@@ -254,8 +254,8 @@ export const djYsPages: Record<string, DjYsPage> = {
     "description": "Meet Jordan Townsend, formerly DJ YoungStar and now DJ YS, a Twin Cities DJ working across arenas, live stages, weddings and corporate events.",
     "label": "JORDAN TOWNSEND / DJ YS",
     "headline": "One instinct. Every room.",
-    "intro": "Jordan Townsend first performed as DJ YoungStar and now performs as DJ YS. Based in the Twin Cities, his work moves between arena nights, live stages, nightlife and personal celebrations.",
-    "proof": "The scale changes from room to room. The discipline does not: prepare deeply, listen closely, and make the next decision count.",
+    "intro": "Jordan Townsend is DJ YS, formerly DJ YoungStar. He is the official DJ for the Minnesota Wild, the PWHL Minnesota Frost, and B Different. Based in the Twin Cities, he works across arenas, live stages, weddings, and corporate events.",
+    "proof": "Across the Minnesota Wild, the PWHL Minnesota Frost, and B Different, DJ YS brings the same room-reading instinct to every performance.",
     "sections": [
       {
         "title": "A feel for the room",
