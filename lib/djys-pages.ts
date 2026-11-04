@@ -176,7 +176,7 @@ export const djYsPages: Record<string, DjYsPage> = {
     "label": "MAKE IT HAPPEN ENTERTAINMENT / CORPORATE + SPECIAL EVENTS",
     "headline": "Make the room move. Keep the program sharp.",
     "intro": "DJ and emcee coverage for company celebrations, galas and brand events in the Twin Cities. Share the audience, program and production plan; we will shape the music around them.",
-    "proof": "High energy only works when the program, stakeholders, production team, and room stay in sync.",
+    "proof": "Documented brand and event work includes Jersey Mike’s at NFL Draft day at Lambeau Field, X Games Ventura, CES, NAMM, and Princess Cruises. These are past-work examples, not endorsements.",
     "sections": [
       {
         "title": "Galas and company celebrations",
