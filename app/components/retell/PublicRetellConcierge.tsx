@@ -45,12 +45,10 @@ export function PublicRetellConcierge({ config }: { config: PublicRetellConfig |
       <h2 id="concierge-title">Talk with the DJ YS event concierge.</h2>
       <p>The assistant can help collect your event details. Your date is not reserved until DJ YS confirms it with you.</p>
       <p className="public-retell-notice">AI-generated responses may be inaccurate. Don’t share payment details or sensitive information. You can use the inquiry form for a direct response.</p>
-      {!consented ? (
-        <div className="public-retell-consent">
-          <label><input type="checkbox" checked={consented} onChange={(event) => setConsented(event.currentTarget.checked)} /> I agree to start an AI-assisted conversation.</label>
-          <button type="button" disabled={!consented} onClick={startConversation}>Start AI conversation</button>
-        </div>
-      ) : null}
+      <div className="public-retell-consent">
+        <label><input type="checkbox" checked={consented} onChange={(event) => setConsented(event.currentTarget.checked)} /> I agree to start an AI-assisted conversation.</label>
+        <button type="button" disabled={!consented} onClick={startConversation}>Start AI conversation</button>
+      </div>
       {loadError ? <p role="alert">The concierge did not load. <Link href="/booking">Send an event inquiry instead.</Link></p> : null}
       <p><Link href="/booking">Prefer the inquiry form?</Link> Read our <Link href="/privacy">privacy notice</Link>.</p>
     </section>
