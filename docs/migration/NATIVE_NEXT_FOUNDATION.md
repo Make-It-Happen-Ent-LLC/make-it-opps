@@ -48,3 +48,11 @@ Do not merge to the main release or cut over the production site until: backend 
 - The existing native Next.js preview was deployed directly using authenticated Vercel CLI and is `READY` at https://dj-ys-sites-migration-e0ss0zl2c-johnnyc.vercel.app. It remains protected by Vercel Authentication. Production aliases were not modified.
 
 **Next gates:** accept Neon integration terms; create and link the free preview database; deploy the schema only to that dedicated database; port D1 SQL and file storage; implement subject-bound staff/portal membership claiming and revocation; complete authenticated and transaction-level E2E before production.
+
+## Neon Realtime / native intake implementation (November 4, 2026)
+
+- The isolated DJ YS Neon free project has 32 migrated application tables, a verified live PostgreSQL connection, enabled Realtime, and the private `dj-ys-private` bucket. Neon services are configured only on the migration project's Preview environment.
+- `/api/inquiries` now uses a Neon transaction with six related CRM/audit records when `DATABASE_URL` is set, with submission-key replay protection and an atomic per-window rate limiter. The original Cloudflare Worker/D1 path is preserved when no Neon URL is present; failed Neon writes never fall back to D1.
+- `/admin/realtime` is a protected staff-only read-only inquiry view. `POST /api/admin/live-inquiries` requires a server-verified Clerk session and `snapshot.sales` capability before issuing a short-lived sealed live SQL query. The client receives the WSS endpoint and query capability, never the database connection or Realtime sealing secret. Query renewal repeats authorization.
+- Context7 and official Neon guides confirm query sealing, Realtime React SDK, dynamic live SQL, optimistic mutations and storage branching. See `docs/migration/NEON_REALTIME_ARCHITECTURE.md` for feature-by-feature decisions and documentation links.
+- This does not restore unfinished client portal, admin command, finance, guest list, MCP, or private asset flows. Do not merge to production until their independent end-to-end tests pass. Existing development Clerk keys remain temporary.
