@@ -46,4 +46,6 @@ test('public funnel never links visitors to the staff-only Retell preview', () =
   const funnel = read('app/components/FunnelFrontDoor.tsx');
   assert.doesNotMatch(funnel, /retell-preview/);
   assert.match(funnel, /href="#start-inquiry"/);
+  assert.match(funnel, /href="\/concierge"/);
+  assert.match(funnel, /conciergeEnabled/);
 });
