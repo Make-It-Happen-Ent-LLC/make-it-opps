@@ -8,6 +8,13 @@
       "when": 1793770421193,
       "tag": "0000_past_molten_man",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1793825160000,
+      "tag": "0001_eve_session_owners",
+      "breakpoints": true
     }
   ]
 }
