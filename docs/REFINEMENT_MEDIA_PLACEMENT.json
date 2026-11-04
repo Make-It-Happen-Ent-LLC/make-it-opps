@@ -1,0 +1,129 @@
+{
+  "baseline": "85e3a32e1859a640ae93d67fe59a861770ee7509",
+  "reviewOnly": true,
+  "publicLaunchApproved": false,
+  "changes": [
+    {
+      "slot": "home-live-film",
+      "asset": "/media/archive/poster-14-crowd.jpg",
+      "source": "Frame at 5 seconds from the existing supplied /media/archive/reel-14.mp4",
+      "sourceFrameSeconds": 5,
+      "nativeDimensions": [720, 1280],
+      "sha256": "4f8bc3fa5e5a27fc5b12dc63f4d0625fe7d7b44d5635f698ef824ed9fbaa5cfd",
+      "frame": "Intact 9:16 native player; editorial split on desktop and stacked on mobile",
+      "purpose": "Show the DJ, decks and crowd together before playback. Preserve the complete source frame and native controls.",
+      "rightsStatus": "Existing supplied archive; no new publication permission inferred",
+      "transformation": "Still-frame extraction only; no generative edits, regrading or crop."
+    },
+    {
+      "slot": "home-artist",
+      "asset": "/media/redesign/artist-smile-1280.webp",
+      "frame": "Existing homepage portrait frame",
+      "objectPosition": "49% 40%",
+      "purpose": "Approachable identity; replaces the earlier booth-smile photo.",
+      "sourceUrl": "https://drive.google.com/file/d/1yI5FwuYt4IYOMP3AOVxhnNwff5WgJG6a/view",
+      "nativeDimensions": [
+        2727,
+        4240
+      ],
+      "rightsStatus": "publication-review-required; user-curated shared Drive, no photographer/model/brand release located"
+    },
+    {
+      "slot": "wedding-hero",
+      "asset": "/media/redesign/wedding-first-dance-1280.webp",
+      "frame": "Existing tall wedding opening photograph",
+      "objectPosition": "51% 50%",
+      "purpose": "First-dance emotion in the original portrait composition; the couple remains the subject.",
+      "sourceUrl": "https://drive.google.com/file/d/1Za4zaCMiICVIKRS0AhIlpXdcIFXQBy8W/view",
+      "nativeDimensions": [
+        2160,
+        3840
+      ],
+      "rightsStatus": "publication-review-required; user-curated shared Drive, no photographer/model/brand release located"
+    },
+    {
+      "slot": "corporate-events-hero",
+      "asset": "/media/redesign/corporate-ces-wide-1280.webp",
+      "frame": "Original full-bleed corporate hero",
+      "objectPosition": "51% 57% desktop; 55% center narrow",
+      "purpose": "Actual event environment and production context. No current endorsement or date inferred.",
+      "sourceUrl": "https://drive.google.com/file/d/13tCqc5HnBfXwD2V1Cyt71_vKX67h1YCE/view",
+      "nativeDimensions": [
+        1280,
+        720
+      ],
+      "rightsStatus": "publication-review-required; user-curated shared Drive, no photographer/model/brand release located"
+    },
+    {
+      "slot": "home-corporate-scene",
+      "asset": "/media/redesign/corporate-ces-wide-1280.webp",
+      "frame": "Original full-bleed corporate carousel scene",
+      "objectPosition": "center 45%",
+      "purpose": "The corporate event experience preview retains the original panoramic composition.",
+      "sourceUrl": "https://drive.google.com/file/d/13tCqc5HnBfXwD2V1Cyt71_vKX67h1YCE/view",
+      "nativeDimensions": [
+        1280,
+        720
+      ],
+      "rightsStatus": "publication-review-required; user-curated shared Drive, no photographer/model/brand release located"
+    },
+    {
+      "slot": "live-hero",
+      "asset": "/media/field-notes/soundset-stage.webp",
+      "frame": "Original full-bleed Live hero",
+      "objectPosition": "center 38% desktop; 76% center narrow",
+      "purpose": "Restores earlier performer-and-crowd panorama instead of repeating the homepage nightclub crowd. Subject and live audience share the scene.",
+      "nativeDimensions": [
+        2000,
+        1314
+      ],
+      "source": "Existing supplied DJ YS archive; also used in earlier live hero."
+    },
+    {
+      "slot": "music-hero",
+      "asset": "/media/redesign/sports-xgames-action-1280.webp",
+      "frame": "Original full-bleed Music hero",
+      "objectPosition": "52% center",
+      "purpose": "A native wide, actual mixing photograph replaces a social screenshot with embedded carousel/mute chrome, preserving the full-bleed composition. No date inferred.",
+      "sourceUrl": "https://drive.google.com/file/d/1pBbKqqturqHA2tKDLFBtBJwFqVpBCYOa/view",
+      "nativeDimensions": [
+        1280,
+        720
+      ],
+      "rightsStatus": "publication-review-required; user-curated shared Drive, no photographer/model/brand release located"
+    },
+    {
+      "slot": "corporate-events-proof-2",
+      "asset": "/media/drive/corporate-verizon-1280.webp",
+      "frame": "Original secondary corporate proof panel",
+      "objectPosition": "50% 12%",
+      "purpose": "Keeps the face intact in the corrected proof grid."
+    }
+  ],
+  "preserved": [
+    {
+      "slot": "home-wedding-scene",
+      "asset": "/media/generated-wedding/illustrative-wedding-couple-portrait-1280.webp",
+      "reason": "The original expressly illustrative artwork remains with its visible label. No authentic wide replacement with a fitting crop was established."
+    },
+    {
+      "slot": "about-hero",
+      "asset": "/media/dj-ys-portrait.jpeg",
+      "reason": "Preserves the original face placement and wide image/type overlap."
+    },
+    {
+      "slot": "corporate-proof",
+      "assets": [
+        "/media/selected/ces-audiocu-portrait.mp4",
+        "/media/drive/corporate-yahoo-1280.webp",
+        "/media/drive/corporate-verizon-1280.webp"
+      ],
+      "reason": "Keeps corrected v36 dominant-film/secondary-photo hierarchy."
+    }
+  ],
+  "notes": [
+    "Historical v37 routes/purposes in redesign-media-provenance.json describe the rejected redesign, not current placement. Source metadata and hashes remain authoritative.",
+    "All new derivatives remain publication-review-required.",
+    "No generative image transformation, source regrading, or destructive image crop was performed. CSS framing only."
+  ]
+}

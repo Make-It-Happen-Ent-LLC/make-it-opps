@@ -1,0 +1,1016 @@
+{
+  "checkedAt": "2026-10-09",
+  "publicLaunchApproved": false,
+  "sourceAccount": "Mplsjohnnycage connected Drive",
+  "assets": [
+    {
+      "name": "performance-teal",
+      "sourceId": "1cv84KLyAiQR4Pw9bcH6GuKQP9naF7148",
+      "sourceUrl": "https://drive.google.com/file/d/1cv84KLyAiQR4Pw9bcH6GuKQP9naF7148/view",
+      "originalFilename": "IMG_6045.jpg",
+      "originalPath": "/workspace/shared/djys-redesign/media/originals/1cv84KLyAiQR4Pw9bcH6GuKQP9naF7148_IMG_6045.jpg",
+      "masterPath": "/workspace/shared/djys-redesign/media/originals/1cv84KLyAiQR4Pw9bcH6GuKQP9naF7148_IMG_6045.jpg",
+      "originalSha256": "67264e80a2542cfd02b8a7f8096eef74f3f27d4ba154e60373de099a88b84411",
+      "width": 3024,
+      "height": 4032,
+      "nativeAspectRatio": 0.75,
+      "routes": [
+        "/artist",
+        "/live"
+      ],
+      "purpose": "Artist split hero; quiet portrait between live sequences",
+      "alt": "DJ YS performing at a controller under teal stage light.",
+      "objectPosition": "45% 55%",
+      "cropGuidance": "Use native 3:4 or modest 4:5; keep head and controller in frame.",
+      "pixelInspection": "Inspected original photo or extracted keyframe on 2026-10-09",
+      "rightsStatus": "publication-review-required; user-curated shared Drive, no photographer/model/brand release located",
+      "transformation": "EXIF orientation / HEIC decode or video frame extraction; proportionally downsampled WebP. No generative edits, filtering, retouching, or crop.",
+      "deliveries": [
+        {
+          "path": "public/media/redesign/performance-teal-480.webp",
+          "filename": "performance-teal-480.webp",
+          "width": 480,
+          "height": 640,
+          "bytes": 20032,
+          "sha256": "a094c60896b0ccc2355d2b62ec3d8be78345e29f1c6813d483030f2c16ef2e89"
+        },
+        {
+          "path": "public/media/redesign/performance-teal-768.webp",
+          "filename": "performance-teal-768.webp",
+          "width": 768,
+          "height": 1024,
+          "bytes": 37510,
+          "sha256": "9edada83c3fd389474e4e2c2c515082e24989281cfe1b4e1dd04629fb2504eea"
+        },
+        {
+          "path": "public/media/redesign/performance-teal-1280.webp",
+          "filename": "performance-teal-1280.webp",
+          "width": 1280,
+          "height": 1707,
+          "bytes": 95370,
+          "sha256": "0955cb114d72be1eaee3a4e671c464f5313a9576b42f7b534508457ca490e8ee"
+        },
+        {
+          "path": "public/media/redesign/performance-teal-1600.webp",
+          "filename": "performance-teal-1600.webp",
+          "width": 1600,
+          "height": 2133,
+          "bytes": 146500,
+          "sha256": "02a74a7ef2971642007be7fc361a946a26f2245e43ba4abf5789f37976210e91"
+        }
+      ]
+    },
+    {
+      "name": "artist-smile",
+      "sourceId": "1yI5FwuYt4IYOMP3AOVxhnNwff5WgJG6a",
+      "sourceUrl": "https://drive.google.com/file/d/1yI5FwuYt4IYOMP3AOVxhnNwff5WgJG6a/view",
+      "originalFilename": "11B01114-EC26-4AA0-A394-64EB82AA4EF3.JPG",
+      "originalPath": "/workspace/shared/djys-redesign/media/originals/1yI5FwuYt4IYOMP3AOVxhnNwff5WgJG6a_11B01114-EC26-4AA0-A394-64EB82AA4EF3.JPG",
+      "masterPath": "/workspace/shared/djys-redesign/media/originals/1yI5FwuYt4IYOMP3AOVxhnNwff5WgJG6a_11B01114-EC26-4AA0-A394-64EB82AA4EF3.JPG",
+      "originalSha256": "4cac070a420859f9fe86a2b5c78ec57bf304727dc0a8c11eed92ef397bc50046",
+      "width": 2727,
+      "height": 4240,
+      "nativeAspectRatio": 0.64316,
+      "routes": [
+        "/artist",
+        "/contact"
+      ],
+      "purpose": "Approachable Artist portrait; booking close",
+      "alt": "DJ YS smiling behind the decks, holding the brim of his cap.",
+      "objectPosition": "49% 44%",
+      "cropGuidance": "Native 2:3; retain both hands and face. Avoid wide hero.",
+      "pixelInspection": "Inspected original photo or extracted keyframe on 2026-10-09",
+      "rightsStatus": "publication-review-required; user-curated shared Drive, no photographer/model/brand release located",
+      "transformation": "EXIF orientation / HEIC decode or video frame extraction; proportionally downsampled WebP. No generative edits, filtering, retouching, or crop.",
+      "deliveries": [
+        {
+          "path": "public/media/redesign/artist-smile-480.webp",
+          "filename": "artist-smile-480.webp",
+          "width": 480,
+          "height": 746,
+          "bytes": 81034,
+          "sha256": "4e25bbb28e528dd0e6767730fb2d6649000cccfc6dc98edc8ed5183fd6ebe2a6"
+        },
+        {
+          "path": "public/media/redesign/artist-smile-768.webp",
+          "filename": "artist-smile-768.webp",
+          "width": 768,
+          "height": 1194,
+          "bytes": 162888,
+          "sha256": "2b877ac8f8dd26780dd6fa45da99143a6c38d27ba67f96c409849a250f87a0fa"
+        },
+        {
+          "path": "public/media/redesign/artist-smile-1280.webp",
+          "filename": "artist-smile-1280.webp",
+          "width": 1280,
+          "height": 1990,
+          "bytes": 328966,
+          "sha256": "fb9441a522db223b799ced9fa53fffe287bcd779ad2c8407d5805a90a1cc3950"
+        },
+        {
+          "path": "public/media/redesign/artist-smile-1600.webp",
+          "filename": "artist-smile-1600.webp",
+          "width": 1600,
+          "height": 2488,
+          "bytes": 430632,
+          "sha256": "4822335b47d1c8ed549a30af442be385d584a8b8b8e5db08e64f733964186164"
+        }
+      ]
+    },
+    {
+      "name": "planning-decks",
+      "sourceId": "1osXRpyc2tf_jHbkRWrTe98IqCvPwWtRR",
+      "sourceUrl": "https://drive.google.com/file/d/1osXRpyc2tf_jHbkRWrTe98IqCvPwWtRR/view",
+      "originalFilename": "F13C2BA0-36EE-481D-886B-08E0A285807C.JPG",
+      "originalPath": "/workspace/shared/djys-redesign/media/originals/1osXRpyc2tf_jHbkRWrTe98IqCvPwWtRR_F13C2BA0-36EE-481D-886B-08E0A285807C.JPG",
+      "masterPath": "/workspace/shared/djys-redesign/media/originals/1osXRpyc2tf_jHbkRWrTe98IqCvPwWtRR_F13C2BA0-36EE-481D-886B-08E0A285807C.JPG",
+      "originalSha256": "f74fda75b16fa063d3bcc53d673b66f661f4f82d082c2f126ddf078d51afa877",
+      "width": 2832,
+      "height": 4240,
+      "nativeAspectRatio": 0.66792,
+      "routes": [
+        "/services",
+        "/live"
+      ],
+      "purpose": "Planning/setup detail or live craft supporting image",
+      "alt": "DJ YS at the controller with a laptop beside the decks.",
+      "objectPosition": "60% 50%",
+      "cropGuidance": "Native 2:3; preserve hands, laptop, and controller. Do not invent event identity.",
+      "pixelInspection": "Inspected original photo or extracted keyframe on 2026-10-09",
+      "rightsStatus": "publication-review-required; user-curated shared Drive, no photographer/model/brand release located",
+      "transformation": "EXIF orientation / HEIC decode or video frame extraction; proportionally downsampled WebP. No generative edits, filtering, retouching, or crop.",
+      "deliveries": [
+        {
+          "path": "public/media/redesign/planning-decks-480.webp",
+          "filename": "planning-decks-480.webp",
+          "width": 480,
+          "height": 719,
+          "bytes": 69654,
+          "sha256": "adbf8874f089a44898bd5f89aaaecedcc1681174452102e608e9a568f0b2768d"
+        },
+        {
+          "path": "public/media/redesign/planning-decks-768.webp",
+          "filename": "planning-decks-768.webp",
+          "width": 768,
+          "height": 1150,
+          "bytes": 147660,
+          "sha256": "2366102ec854f79f9d3b547caa543234d624916b4f72162f335722bd1183f9bb"
+        },
+        {
+          "path": "public/media/redesign/planning-decks-1280.webp",
+          "filename": "planning-decks-1280.webp",
+          "width": 1280,
+          "height": 1916,
+          "bytes": 425828,
+          "sha256": "4a86b17f5a571b230644ff3fac2993b975b3abddcad5ce5dfe916a4963815be2"
+        },
+        {
+          "path": "public/media/redesign/planning-decks-1600.webp",
+          "filename": "planning-decks-1600.webp",
+          "width": 1600,
+          "height": 2395,
+          "bytes": 657810,
+          "sha256": "86143f3f6f798f9d5386333db7c2675cf9d896655e216a492ebc947b5f961c13"
+        }
+      ]
+    },
+    {
+      "name": "wedding-dj-prep",
+      "sourceId": "1hNUMUIeCKaw4M3ANjuAZqVwnixGyMCLT",
+      "sourceUrl": "https://drive.google.com/file/d/1hNUMUIeCKaw4M3ANjuAZqVwnixGyMCLT/view",
+      "originalFilename": "IMG_4114.heic",
+      "originalPath": "/workspace/shared/djys-redesign/media/originals/wedding-IMG_4114.heic",
+      "masterPath": "/workspace/shared/djys-redesign/media/frames/wedding-IMG_4114.heic.jpg",
+      "originalSha256": "0f11fb5210e08b9c4356e5a48b90833d70ac14adc2e416572a25a77e4530699c",
+      "width": 4074,
+      "height": 5709,
+      "nativeAspectRatio": 0.71361,
+      "routes": [
+        "/weddings",
+        "/services"
+      ],
+      "purpose": "Wedding planning reassurance; preparation and coordination",
+      "alt": "DJ YS preparing music at a laptop beside a controller in a softly lit reception setting.",
+      "objectPosition": "49% 50%",
+      "cropGuidance": "Native near 5:7; retain full equipment. 4:5 acceptable.",
+      "pixelInspection": "Inspected original photo or extracted keyframe on 2026-10-09",
+      "rightsStatus": "publication-review-required; user-curated shared Drive, no photographer/model/brand release located",
+      "transformation": "EXIF orientation / HEIC decode or video frame extraction; proportionally downsampled WebP. No generative edits, filtering, retouching, or crop.",
+      "deliveries": [
+        {
+          "path": "public/media/redesign/wedding-dj-prep-480.webp",
+          "filename": "wedding-dj-prep-480.webp",
+          "width": 480,
+          "height": 673,
+          "bytes": 45402,
+          "sha256": "1673d968fbdc9863bf6084e54f82d65751104a7e07a23d3568461d7462371846"
+        },
+        {
+          "path": "public/media/redesign/wedding-dj-prep-768.webp",
+          "filename": "wedding-dj-prep-768.webp",
+          "width": 768,
+          "height": 1076,
+          "bytes": 89582,
+          "sha256": "fd6c38207dd0e6ab0555169db4a41eb10945a9ced646262282dc3be27ee08f6c"
+        },
+        {
+          "path": "public/media/redesign/wedding-dj-prep-1280.webp",
+          "filename": "wedding-dj-prep-1280.webp",
+          "width": 1280,
+          "height": 1794,
+          "bytes": 180234,
+          "sha256": "0d97bce6d543156a8900e9565b418698b43412453c1523300751739c24ce7e2c"
+        },
+        {
+          "path": "public/media/redesign/wedding-dj-prep-1600.webp",
+          "filename": "wedding-dj-prep-1600.webp",
+          "width": 1600,
+          "height": 2242,
+          "bytes": 245208,
+          "sha256": "7067712b16e56f8d8f80c019ea97bb492f9459a0eef8ea56c81991d7ccf0bf69"
+        }
+      ]
+    },
+    {
+      "name": "wedding-dj-smile",
+      "sourceId": "1n3DWSIT8HX7X2cGK-mHxlfq8KLKnIgwa",
+      "sourceUrl": "https://drive.google.com/file/d/1n3DWSIT8HX7X2cGK-mHxlfq8KLKnIgwa/view",
+      "originalFilename": "IMG_4124.HEIC",
+      "originalPath": "/workspace/shared/djys-redesign/media/originals/wedding-IMG_4124.HEIC",
+      "masterPath": "/workspace/shared/djys-redesign/media/frames/wedding-IMG_4124.HEIC.jpg",
+      "originalSha256": "39f7abec31d7fea4c76a9dcdf69953963ee07cae841ba98537fd1e4b056d31d7",
+      "width": 3024,
+      "height": 4032,
+      "nativeAspectRatio": 0.75,
+      "routes": [
+        "/weddings",
+        "/contact"
+      ],
+      "purpose": "Friendly wedding service introduction or contact close",
+      "alt": "DJ YS smiling behind a controller against cream drapes and blue uplighting.",
+      "objectPosition": "50% 44%",
+      "cropGuidance": "Native 3:4 or 4:5; keep hat and decks. Right-bottom paper is not for readable captions.",
+      "pixelInspection": "Inspected original photo or extracted keyframe on 2026-10-09",
+      "rightsStatus": "publication-review-required; user-curated shared Drive, no photographer/model/brand release located",
+      "transformation": "EXIF orientation / HEIC decode or video frame extraction; proportionally downsampled WebP. No generative edits, filtering, retouching, or crop.",
+      "deliveries": [
+        {
+          "path": "public/media/redesign/wedding-dj-smile-480.webp",
+          "filename": "wedding-dj-smile-480.webp",
+          "width": 480,
+          "height": 640,
+          "bytes": 40230,
+          "sha256": "77139bc76045fa47e63ecc16058c414efc708bbd6ba7ce75f0a17771e2023295"
+        },
+        {
+          "path": "public/media/redesign/wedding-dj-smile-768.webp",
+          "filename": "wedding-dj-smile-768.webp",
+          "width": 768,
+          "height": 1024,
+          "bytes": 76584,
+          "sha256": "73a8fc6289b5bb8c947b74e62539bded1f6a9b7e5bdb7f728787b308b776ad2d"
+        },
+        {
+          "path": "public/media/redesign/wedding-dj-smile-1280.webp",
+          "filename": "wedding-dj-smile-1280.webp",
+          "width": 1280,
+          "height": 1707,
+          "bytes": 155064,
+          "sha256": "69ecb819368ed793ae9bbe83701ae746ecaa858a9347d9e16d83b05cfb701604"
+        },
+        {
+          "path": "public/media/redesign/wedding-dj-smile-1600.webp",
+          "filename": "wedding-dj-smile-1600.webp",
+          "width": 1600,
+          "height": 2133,
+          "bytes": 208276,
+          "sha256": "7d6953ad8442c8a50fc38ee7d9aecf95b60d72cb7e72b6c8d9334311c3b33d57"
+        }
+      ]
+    },
+    {
+      "name": "wedding-couple-proof",
+      "sourceId": "1ILkGuQO1dG4ePAQbFsz96Fq19eMR5bbB",
+      "sourceUrl": "https://drive.google.com/file/d/1ILkGuQO1dG4ePAQbFsz96Fq19eMR5bbB/view",
+      "originalFilename": "IMG_7845.JPG",
+      "originalPath": "/workspace/shared/djys-redesign/media/originals/1ILkGuQO1dG4ePAQbFsz96Fq19eMR5bbB_IMG_7845.JPG",
+      "masterPath": "/workspace/shared/djys-redesign/media/originals/1ILkGuQO1dG4ePAQbFsz96Fq19eMR5bbB_IMG_7845.JPG",
+      "originalSha256": "d42f436b2db3f33b3524dba65270e4c742019b886201b76dd0d9d2c782293ea4",
+      "width": 4284,
+      "height": 5712,
+      "nativeAspectRatio": 0.75,
+      "routes": [
+        "/weddings",
+        "/media"
+      ],
+      "purpose": "Small documentary gallery, below fold",
+      "alt": "DJ YS standing with a wedding couple in a reception room.",
+      "objectPosition": "53% 46%",
+      "cropGuidance": "Native 3:4; all three people must remain visible. Do not identify guests or add dates.",
+      "pixelInspection": "Inspected original photo or extracted keyframe on 2026-10-09",
+      "rightsStatus": "publication-review-required; user-curated shared Drive, no photographer/model/brand release located",
+      "transformation": "EXIF orientation / HEIC decode or video frame extraction; proportionally downsampled WebP. No generative edits, filtering, retouching, or crop.",
+      "deliveries": [
+        {
+          "path": "public/media/redesign/wedding-couple-proof-480.webp",
+          "filename": "wedding-couple-proof-480.webp",
+          "width": 480,
+          "height": 640,
+          "bytes": 63654,
+          "sha256": "d3ec5090aabfa93bbc323814bc4457fa364d367251afd54a30ce67be90cd1239"
+        },
+        {
+          "path": "public/media/redesign/wedding-couple-proof-768.webp",
+          "filename": "wedding-couple-proof-768.webp",
+          "width": 768,
+          "height": 1024,
+          "bytes": 149924,
+          "sha256": "ef6f480d5cd62188cf46476f36edb2e1603498be367cdf2d80b2e3e92f42e4fc"
+        },
+        {
+          "path": "public/media/redesign/wedding-couple-proof-1280.webp",
+          "filename": "wedding-couple-proof-1280.webp",
+          "width": 1280,
+          "height": 1707,
+          "bytes": 367092,
+          "sha256": "cd21fb655c442af0d92e1b4b82e5f12516e4aa11337cdb04d3ab6755d95c990f"
+        },
+        {
+          "path": "public/media/redesign/wedding-couple-proof-1600.webp",
+          "filename": "wedding-couple-proof-1600.webp",
+          "width": 1600,
+          "height": 2133,
+          "bytes": 517060,
+          "sha256": "b31011f282f28affa14ab42605933ebdf9dea3c02ce23b77223ec14911f9f9f7"
+        }
+      ]
+    },
+    {
+      "name": "corporate-ces-wide",
+      "sourceId": "13tCqc5HnBfXwD2V1Cyt71_vKX67h1YCE",
+      "sourceUrl": "https://drive.google.com/file/d/13tCqc5HnBfXwD2V1Cyt71_vKX67h1YCE/view",
+      "originalFilename": "CES Timelapse.MOV",
+      "originalPath": "/workspace/shared/djys-redesign/media/originals/corporate-ces-timelapse.mov",
+      "masterPath": "/workspace/shared/djys-redesign/media/frames/corporate-ces-wide-master.jpg",
+      "originalSha256": "7766f345754a7a5a7cb6c841e54ceb713c9879d086d3482ace28dc65e8331ac1",
+      "width": 1280,
+      "height": 720,
+      "nativeAspectRatio": 1.77778,
+      "routes": [
+        "/corporate",
+        "/media"
+      ],
+      "purpose": "Wide corporate activation proof; actual DJ and production context",
+      "alt": "DJ YS performing in a blue-lit exhibition booth beneath TCL signage.",
+      "objectPosition": "51% 57%",
+      "cropGuidance": "Native 16:9. Prefer image alongside copy rather than text over signage. For mobile use separate portrait CES photo.",
+      "pixelInspection": "Inspected original photo or extracted keyframe on 2026-10-09",
+      "rightsStatus": "publication-review-required; user-curated shared Drive, no photographer/model/brand release located",
+      "transformation": "EXIF orientation / HEIC decode or video frame extraction; proportionally downsampled WebP. No generative edits, filtering, retouching, or crop.",
+      "deliveries": [
+        {
+          "path": "public/media/redesign/corporate-ces-wide-480.webp",
+          "filename": "corporate-ces-wide-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 27498,
+          "sha256": "220156a1e8e451b30d7d05d19d92156dcafbeb43e4f2d7938b8436e75b3eaddc"
+        },
+        {
+          "path": "public/media/redesign/corporate-ces-wide-768.webp",
+          "filename": "corporate-ces-wide-768.webp",
+          "width": 768,
+          "height": 432,
+          "bytes": 48944,
+          "sha256": "59660d058f68d772e86045881b96d1e7c4a3905314c28cd624aedcc3a7f78da9"
+        },
+        {
+          "path": "public/media/redesign/corporate-ces-wide-1280.webp",
+          "filename": "corporate-ces-wide-1280.webp",
+          "width": 1280,
+          "height": 720,
+          "bytes": 84330,
+          "sha256": "0dde1feeb262f527779440dddd0db048a4a18a52a609bd2e84eb69734ce2443e"
+        }
+      ],
+      "frameSeconds": 7.2
+    },
+    {
+      "name": "sports-xgames-action",
+      "sourceId": "1pBbKqqturqHA2tKDLFBtBJwFqVpBCYOa",
+      "sourceUrl": "https://drive.google.com/file/d/1pBbKqqturqHA2tKDLFBtBJwFqVpBCYOa/view",
+      "originalFilename": "Xgames Ventura CA 2025.mov",
+      "originalPath": "/workspace/shared/djys-redesign/media/originals/corporate-xgames.mov",
+      "masterPath": "/workspace/shared/djys-redesign/media/frames/sports-xgames-action-master.jpg",
+      "originalSha256": "663ed33dd12e207ffb75438e1417a19224240ca4c9a48f92ea43c45f9fc8ca5b",
+      "width": 1280,
+      "height": 720,
+      "nativeAspectRatio": 1.77778,
+      "routes": [
+        "/corporate",
+        "/media",
+        "/live"
+      ],
+      "purpose": "Sport activation detail with real equipment and hands",
+      "alt": "DJ YS mixing at a controller in front of an X Games backdrop.",
+      "objectPosition": "57% 51%",
+      "cropGuidance": "Native 16:9; preserve hands. File title says 2025 but backdrop says 2024: omit event year.",
+      "pixelInspection": "Inspected original photo or extracted keyframe on 2026-10-09",
+      "rightsStatus": "publication-review-required; user-curated shared Drive, no photographer/model/brand release located",
+      "transformation": "EXIF orientation / HEIC decode or video frame extraction; proportionally downsampled WebP. No generative edits, filtering, retouching, or crop.",
+      "deliveries": [
+        {
+          "path": "public/media/redesign/sports-xgames-action-480.webp",
+          "filename": "sports-xgames-action-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 23462,
+          "sha256": "54858ac1300bb090098182cc9ad969c35d1feb4d6e3f87c699fc298fd854e3f2"
+        },
+        {
+          "path": "public/media/redesign/sports-xgames-action-768.webp",
+          "filename": "sports-xgames-action-768.webp",
+          "width": 768,
+          "height": 432,
+          "bytes": 44118,
+          "sha256": "7ad2b98bc2b19d530de3389a4ba85fddeb1e2094a9aab94c8f8ad96241a4ee9c"
+        },
+        {
+          "path": "public/media/redesign/sports-xgames-action-1280.webp",
+          "filename": "sports-xgames-action-1280.webp",
+          "width": 1280,
+          "height": 720,
+          "bytes": 79520,
+          "sha256": "f02ff7f1a39268013fb601ca278361babe33bb224a8012e01eb834da3730fd7c"
+        }
+      ],
+      "frameSeconds": 13.81,
+      "claimCaution": "Source filename says 2025; photographed backdrop visibly says 2024. Omit date."
+    },
+    {
+      "name": "sports-frozen-fest",
+      "sourceId": "1Y5nYVgefb3AY0Rd3yQHVa4pDF_h8t7SL",
+      "sourceUrl": "https://drive.google.com/file/d/1Y5nYVgefb3AY0Rd3yQHVa4pDF_h8t7SL/view",
+      "originalFilename": "Frozen fest 2.PNG",
+      "originalPath": "/workspace/shared/djys-redesign/media/originals/1Y5nYVgefb3AY0Rd3yQHVa4pDF_h8t7SL_Frozen_fest_2.PNG",
+      "masterPath": "/workspace/shared/djys-redesign/media/originals/1Y5nYVgefb3AY0Rd3yQHVa4pDF_h8t7SL_Frozen_fest_2.PNG",
+      "originalSha256": "bf972c9880597526e3f086d5e1600059cf7c6e014804596c5fc2e372ac20bc4a",
+      "width": 1508,
+      "height": 1812,
+      "nativeAspectRatio": 0.83223,
+      "routes": [
+        "/corporate",
+        "/media"
+      ],
+      "purpose": "Sports context thumbnail or paired credential photo",
+      "alt": "DJ YS beneath a Frozen Fest sign.",
+      "objectPosition": "49% 64%",
+      "cropGuidance": "Native near 5:6. Keep Frozen Fest sign if used as context. Does not establish endorsement.",
+      "pixelInspection": "Inspected original photo or extracted keyframe on 2026-10-09",
+      "rightsStatus": "publication-review-required; user-curated shared Drive, no photographer/model/brand release located",
+      "transformation": "EXIF orientation / HEIC decode or video frame extraction; proportionally downsampled WebP. No generative edits, filtering, retouching, or crop.",
+      "deliveries": [
+        {
+          "path": "public/media/redesign/sports-frozen-fest-480.webp",
+          "filename": "sports-frozen-fest-480.webp",
+          "width": 480,
+          "height": 577,
+          "bytes": 30184,
+          "sha256": "6ef5a38f6d7e45e01f56436d0f1c417988b57d00ee59144e8ec021a4359afc2a"
+        },
+        {
+          "path": "public/media/redesign/sports-frozen-fest-768.webp",
+          "filename": "sports-frozen-fest-768.webp",
+          "width": 768,
+          "height": 923,
+          "bytes": 50742,
+          "sha256": "4d73c605b95b4728e58be491ef08353c98d820f7a81f64543339a917f9a4861b"
+        },
+        {
+          "path": "public/media/redesign/sports-frozen-fest-1280.webp",
+          "filename": "sports-frozen-fest-1280.webp",
+          "width": 1280,
+          "height": 1538,
+          "bytes": 88540,
+          "sha256": "31a971c3744ee0f918ee80d6cb7f7895f3f017e1ff39ca7e92c90a8d9e2d9874"
+        }
+      ]
+    },
+    {
+      "name": "live-stage-wide",
+      "sourceId": "1Ejb8co9P2pva-4M67JaeDvaPuwQqF1yE",
+      "sourceUrl": "https://drive.google.com/file/d/1Ejb8co9P2pva-4M67JaeDvaPuwQqF1yE/view",
+      "originalFilename": "IMG_6034.jpg",
+      "originalPath": "/workspace/shared/djys-redesign/media/originals/IMG_6034.jpg",
+      "masterPath": "/workspace/shared/djys-redesign/media/originals/IMG_6034.jpg",
+      "originalSha256": "e4935f5ffb634c03b5c7fb5463137e9cc8d94d68b1bf9343ec16a91bed251eb3",
+      "width": 4032,
+      "height": 3024,
+      "nativeAspectRatio": 1.33333,
+      "routes": [
+        "/live",
+        "/media"
+      ],
+      "purpose": "Wide performance-scale image; stage proof",
+      "alt": "A performance stage with DJ YS on the large screen behind the equipment.",
+      "objectPosition": "47% 48%",
+      "cropGuidance": "Native 4:3; use wide 4:3 or 16:9 only after crop review. Not a tight artist portrait.",
+      "pixelInspection": "Inspected original photo or extracted keyframe on 2026-10-09",
+      "rightsStatus": "publication-review-required; user-curated shared Drive, no photographer/model/brand release located",
+      "transformation": "EXIF orientation / HEIC decode or video frame extraction; proportionally downsampled WebP. No generative edits, filtering, retouching, or crop.",
+      "deliveries": [
+        {
+          "path": "public/media/redesign/live-stage-wide-480.webp",
+          "filename": "live-stage-wide-480.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 28588,
+          "sha256": "7090e102add9263e9a43256d8a28e8c6de8e886493a1ee6ff6b40a7a087ec8af"
+        },
+        {
+          "path": "public/media/redesign/live-stage-wide-768.webp",
+          "filename": "live-stage-wide-768.webp",
+          "width": 768,
+          "height": 576,
+          "bytes": 52738,
+          "sha256": "b6c176daa92fbd09ffce072da4b07a02595e15327aab87a14deda2d4dc4f96b5"
+        },
+        {
+          "path": "public/media/redesign/live-stage-wide-1280.webp",
+          "filename": "live-stage-wide-1280.webp",
+          "width": 1280,
+          "height": 960,
+          "bytes": 105466,
+          "sha256": "5fe7145b477d8ba58cdc8b19bd6089155ff2063eb494cbbec4f9fd59975e4d1c"
+        },
+        {
+          "path": "public/media/redesign/live-stage-wide-1600.webp",
+          "filename": "live-stage-wide-1600.webp",
+          "width": 1600,
+          "height": 1200,
+          "bytes": 137210,
+          "sha256": "592d7490361fb7ec03041ae0facb37d00bace07965cd33ea533bfe7de688b04f"
+        }
+      ]
+    },
+    {
+      "name": "live-booth",
+      "sourceId": "1iuMZHoJeo86l-4Ja83UK0GOy5bNpm4wP",
+      "sourceUrl": "https://drive.google.com/file/d/1iuMZHoJeo86l-4Ja83UK0GOy5bNpm4wP/view",
+      "originalFilename": "IMG_1468.JPG",
+      "originalPath": "/workspace/shared/djys-redesign/media/originals/1iuMZHoJeo86l-4Ja83UK0GOy5bNpm4wP_IMG_1468.JPG",
+      "masterPath": "/workspace/shared/djys-redesign/media/originals/1iuMZHoJeo86l-4Ja83UK0GOy5bNpm4wP_IMG_1468.JPG",
+      "originalSha256": "5e669db2bb9526eee80679cdcc5974c959d080040ef0cccfdc919e4c8b090601",
+      "width": 2316,
+      "height": 3088,
+      "nativeAspectRatio": 0.75,
+      "routes": [
+        "/live",
+        "/media"
+      ],
+      "purpose": "Nightlife counterpoint in mixed-aspect media grid",
+      "alt": "DJ YS performing behind a controller under purple and blue lights.",
+      "objectPosition": "51% 45%",
+      "cropGuidance": "Native 3:4; keep hand on cap and decks. No location/date claim.",
+      "pixelInspection": "Inspected original photo or extracted keyframe on 2026-10-09",
+      "rightsStatus": "publication-review-required; user-curated shared Drive, no photographer/model/brand release located",
+      "transformation": "EXIF orientation / HEIC decode or video frame extraction; proportionally downsampled WebP. No generative edits, filtering, retouching, or crop.",
+      "deliveries": [
+        {
+          "path": "public/media/redesign/live-booth-480.webp",
+          "filename": "live-booth-480.webp",
+          "width": 480,
+          "height": 640,
+          "bytes": 44558,
+          "sha256": "fb9fe986eaf193e59d5231af867daefa4496b6bfa0d5ea798baf21288120aa44"
+        },
+        {
+          "path": "public/media/redesign/live-booth-768.webp",
+          "filename": "live-booth-768.webp",
+          "width": 768,
+          "height": 1024,
+          "bytes": 104030,
+          "sha256": "87bc0550a2ff32d32c033947f7b5a43710b7904aa80f742e317107809471cf75"
+        },
+        {
+          "path": "public/media/redesign/live-booth-1280.webp",
+          "filename": "live-booth-1280.webp",
+          "width": 1280,
+          "height": 1707,
+          "bytes": 230958,
+          "sha256": "c2fe45a50d3fda17bfbbc4bd59fa20c59f3241ba70579889915b90669bd9addd"
+        },
+        {
+          "path": "public/media/redesign/live-booth-1600.webp",
+          "filename": "live-booth-1600.webp",
+          "width": 1600,
+          "height": 2133,
+          "bytes": 318912,
+          "sha256": "239ffc114df0f95a761caad46650c08e56ea2fb26ef74064870d448793ba82a6"
+        }
+      ]
+    },
+    {
+      "name": "private-gala",
+      "sourceId": "17XAex7xVx1PNWsNG-XABif-aCO4roJN_",
+      "sourceUrl": "https://drive.google.com/file/d/17XAex7xVx1PNWsNG-XABif-aCO4roJN_/view",
+      "originalFilename": "Image 6-25-26 at 2.18 PM.PNG",
+      "originalPath": "/workspace/shared/djys-redesign/media/originals/mn-opera-gala-original.png",
+      "masterPath": "/workspace/shared/djys-redesign/media/originals/mn-opera-gala-original.png",
+      "originalSha256": "14afad09dde982d626692d89476c9f236bd1c5167f7df896d3e28a77f8af5d26",
+      "width": 1804,
+      "height": 1700,
+      "nativeAspectRatio": 1.06118,
+      "routes": [
+        "/corporate",
+        "/media"
+      ],
+      "purpose": "Private/gala atmosphere supporting image",
+      "alt": "DJ YS standing in front of a Minnesota Opera gala backdrop.",
+      "objectPosition": "52% 52%",
+      "cropGuidance": "Native near square. Frame his full body and visible signage. Participation only; no endorsement inferred.",
+      "pixelInspection": "Inspected original photo or extracted keyframe on 2026-10-09",
+      "rightsStatus": "publication-review-required; user-curated shared Drive, no photographer/model/brand release located",
+      "transformation": "EXIF orientation / HEIC decode or video frame extraction; proportionally downsampled WebP. No generative edits, filtering, retouching, or crop.",
+      "deliveries": [
+        {
+          "path": "public/media/redesign/private-gala-480.webp",
+          "filename": "private-gala-480.webp",
+          "width": 480,
+          "height": 452,
+          "bytes": 30576,
+          "sha256": "df479f32f2e768030169f0ee01399e48ae2811e134706f3b6f5bc46d6e1b9659"
+        },
+        {
+          "path": "public/media/redesign/private-gala-768.webp",
+          "filename": "private-gala-768.webp",
+          "width": 768,
+          "height": 724,
+          "bytes": 62338,
+          "sha256": "3e86c2d1c2080d0a43bbf9102aa3aba75dbee9321c88b24b0bd36d1e94887ee6"
+        },
+        {
+          "path": "public/media/redesign/private-gala-1280.webp",
+          "filename": "private-gala-1280.webp",
+          "width": 1280,
+          "height": 1206,
+          "bytes": 120896,
+          "sha256": "d927d6b89bb4b35b3137ed5e53b4f339f229a40f6861c9715ceabfd7b6ef0677"
+        },
+        {
+          "path": "public/media/redesign/private-gala-1600.webp",
+          "filename": "private-gala-1600.webp",
+          "width": 1600,
+          "height": 1508,
+          "bytes": 160350,
+          "sha256": "bf3e4c871699e28f250076d3834f18e896b58a26b081c59f2f61bbd705987bf3"
+        }
+      ]
+    },
+    {
+      "name": "wedding-first-dance",
+      "sourceId": "1Za4zaCMiICVIKRS0AhIlpXdcIFXQBy8W",
+      "sourceUrl": "https://drive.google.com/file/d/1Za4zaCMiICVIKRS0AhIlpXdcIFXQBy8W/view",
+      "originalFilename": "IMG_5982.mov",
+      "originalPath": "/workspace/shared/djys-redesign/media/originals/wedding-IMG_5982.mov",
+      "masterPath": "/workspace/shared/djys-redesign/media/frames/wedding-first-dance-master.jpg",
+      "originalSha256": "4480e0c128ac4178ddf93ade577f8841eb44c87c7cda9d380d5043f691abaf61",
+      "width": 2160,
+      "height": 3840,
+      "nativeAspectRatio": 0.5625,
+      "routes": [
+        "/weddings",
+        "/media"
+      ],
+      "purpose": "Authentic documentary first-dance portrait; supporting film poster",
+      "alt": "A wedding couple sharing a first dance in a reception room with draped lights.",
+      "objectPosition": "51% 58%",
+      "cropGuidance": "Native 9:16. Do not force into landscape. No guest names or date.",
+      "pixelInspection": "Inspected original photo or extracted keyframe on 2026-10-09",
+      "rightsStatus": "publication-review-required; user-curated shared Drive, no photographer/model/brand release located",
+      "transformation": "EXIF orientation / HEIC decode or video frame extraction; proportionally downsampled WebP. No generative edits, filtering, retouching, or crop.",
+      "deliveries": [
+        {
+          "path": "public/media/redesign/wedding-first-dance-480.webp",
+          "filename": "wedding-first-dance-480.webp",
+          "width": 480,
+          "height": 853,
+          "bytes": 48348,
+          "sha256": "0bcc98effa89e349e148f808828a8fdef8e919cbefcf7f2fd66c0e79a1b2accc"
+        },
+        {
+          "path": "public/media/redesign/wedding-first-dance-768.webp",
+          "filename": "wedding-first-dance-768.webp",
+          "width": 768,
+          "height": 1365,
+          "bytes": 80640,
+          "sha256": "e86440007a81ffbbc0b261468d283c8aaf1a9e3fa83142f0ce0dd1a901cb2468"
+        },
+        {
+          "path": "public/media/redesign/wedding-first-dance-1280.webp",
+          "filename": "wedding-first-dance-1280.webp",
+          "width": 1280,
+          "height": 2276,
+          "bytes": 142014,
+          "sha256": "362153ac73089e59b9df8b2af53b38a9244a4b8ec3855ad91412f0811ee306c1"
+        },
+        {
+          "path": "public/media/redesign/wedding-first-dance-1600.webp",
+          "filename": "wedding-first-dance-1600.webp",
+          "width": 1600,
+          "height": 2844,
+          "bytes": 186612,
+          "sha256": "773f29657285dc0a7fe65a8e2e4193dec999e1e2d8c0241a26e57b2bfcb1448c"
+        }
+      ],
+      "frameSeconds": 7.82
+    },
+    {
+      "name": "corporate-ces-portrait",
+      "sourceId": "18r7gqYl4Z3QMD-OsxBnsogesdSDwWpPk",
+      "sourceUrl": "https://drive.google.com/file/d/18r7gqYl4Z3QMD-OsxBnsogesdSDwWpPk/view",
+      "originalFilename": "IMG_4142.JPG",
+      "originalPath": "/workspace/shared/djys-redesign/media/originals/18r7gqYl4Z3QMD-OsxBnsogesdSDwWpPk_IMG_4142.JPG",
+      "masterPath": "/workspace/shared/djys-redesign/media/originals/18r7gqYl4Z3QMD-OsxBnsogesdSDwWpPk_IMG_4142.JPG",
+      "originalSha256": "3727f35bd298cdb03f5964074123948b53a44019de8ccbd9b15e94673b692f96",
+      "width": 3024,
+      "height": 4032,
+      "nativeAspectRatio": 0.75,
+      "routes": [
+        "/corporate"
+      ],
+      "purpose": "Mobile corporate hero or supporting portrait",
+      "alt": "DJ YS at a controller inside a blue-lit exhibition booth.",
+      "objectPosition": "48% 48%",
+      "cropGuidance": "Native 3:4. Keep operator and controller; no event date inferred.",
+      "pixelInspection": "Inspected original photo or extracted keyframe on 2026-10-09",
+      "rightsStatus": "publication-review-required; user-curated shared Drive, no photographer/model/brand release located",
+      "transformation": "EXIF orientation / HEIC decode or video frame extraction; proportionally downsampled WebP. No generative edits, filtering, retouching, or crop.",
+      "deliveries": [
+        {
+          "path": "public/media/redesign/corporate-ces-portrait-480.webp",
+          "filename": "corporate-ces-portrait-480.webp",
+          "width": 480,
+          "height": 640,
+          "bytes": 49886,
+          "sha256": "467536695e7f7559fce0cd5915a70885db1b45f60d9866b4787346588fa964ab"
+        },
+        {
+          "path": "public/media/redesign/corporate-ces-portrait-768.webp",
+          "filename": "corporate-ces-portrait-768.webp",
+          "width": 768,
+          "height": 1024,
+          "bytes": 102236,
+          "sha256": "32af5f1fef460901bbe8c4f0386f9db8c8a12aee2e57a25e23dbd2612b9d6673"
+        },
+        {
+          "path": "public/media/redesign/corporate-ces-portrait-1280.webp",
+          "filename": "corporate-ces-portrait-1280.webp",
+          "width": 1280,
+          "height": 1707,
+          "bytes": 213568,
+          "sha256": "db72e13eafb5227063ebeeca04460d36505326d5dc76a70a827406b96aab3e84"
+        },
+        {
+          "path": "public/media/redesign/corporate-ces-portrait-1600.webp",
+          "filename": "corporate-ces-portrait-1600.webp",
+          "width": 1600,
+          "height": 2133,
+          "bytes": 282622,
+          "sha256": "3862ecf57349aab065e3dca4f146dffff1c1a2c2318ccb250983ed746bf756b9"
+        }
+      ]
+    },
+    {
+      "name": "live-crowd-wide",
+      "sourceId": "1p3Jzck3tu49iBqkuWlfJfC9_kkbs98J-",
+      "sourceUrl": "https://drive.google.com/file/d/1p3Jzck3tu49iBqkuWlfJfC9_kkbs98J-/view",
+      "originalFilename": "IMG_2157.mov",
+      "originalPath": "/workspace/shared/djys-redesign/media/originals/club-IMG_2157.mov",
+      "masterPath": "/workspace/shared/djys-redesign/media/frames/live-crowd-wide-master.jpg",
+      "originalSha256": "f11bbd30e63d238557791564f71ab67f914d7107903cfebbe422d934b12d7d63",
+      "width": 3840,
+      "height": 2160,
+      "nativeAspectRatio": 1.77778,
+      "routes": [
+        "/live",
+        "/media"
+      ],
+      "purpose": "Wide crowd energy proof; live-page supporting film poster",
+      "alt": "A packed audience facing a brightly lit live performance stage.",
+      "objectPosition": "50% 54%",
+      "cropGuidance": "Native 16:9. Use full breadth; do not label performer or venue from filename.",
+      "pixelInspection": "Inspected original photo or extracted keyframe on 2026-10-09",
+      "rightsStatus": "publication-review-required; user-curated shared Drive, no photographer/model/brand release located",
+      "transformation": "EXIF orientation / HEIC decode or video frame extraction; proportionally downsampled WebP. No generative edits, filtering, retouching, or crop.",
+      "deliveries": [
+        {
+          "path": "public/media/redesign/live-crowd-wide-480.webp",
+          "filename": "live-crowd-wide-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 16244,
+          "sha256": "891dcc5e68eea4473220a1327f28ed4bfefd676ac1dd883be60953ecaa4f5f04"
+        },
+        {
+          "path": "public/media/redesign/live-crowd-wide-768.webp",
+          "filename": "live-crowd-wide-768.webp",
+          "width": 768,
+          "height": 432,
+          "bytes": 27012,
+          "sha256": "a485e9784aaa29fe4f92707f8c8614c68c6f52a17019fea4a3507ac321b1f943"
+        },
+        {
+          "path": "public/media/redesign/live-crowd-wide-1280.webp",
+          "filename": "live-crowd-wide-1280.webp",
+          "width": 1280,
+          "height": 720,
+          "bytes": 49074,
+          "sha256": "49fcbf67531f6db54c519e2a2c67bc4678fbd46013acbfb560aeec754dba04fa"
+        },
+        {
+          "path": "public/media/redesign/live-crowd-wide-1600.webp",
+          "filename": "live-crowd-wide-1600.webp",
+          "width": 1600,
+          "height": 900,
+          "bytes": 64860,
+          "sha256": "62437ac75e1e16a82d24108287500c112cac50e01582363675dcbfb44c3a5d78"
+        }
+      ],
+      "frameSeconds": 9.0
+    },
+    {
+      "name": "live-microphone",
+      "sourceId": "1VrLHMATQRK8sDVKIt2lGyxkuIRGQ9mdg",
+      "sourceUrl": "https://drive.google.com/file/d/1VrLHMATQRK8sDVKIt2lGyxkuIRGQ9mdg/view",
+      "originalFilename": "IMG_0265.HEIC",
+      "originalPath": "/workspace/shared/djys-redesign/media/originals/club-IMG_0265.HEIC",
+      "masterPath": "/workspace/shared/djys-redesign/media/frames/club-IMG_0265.HEIC.jpg",
+      "originalSha256": "32ed322a8b4f7bb7228b416dea2e5d19ad91da55a1bb4074fc1282e0e514b6da",
+      "width": 3024,
+      "height": 4032,
+      "nativeAspectRatio": 0.75,
+      "routes": [
+        "/live",
+        "/services"
+      ],
+      "purpose": "MC capability, event hosting service detail",
+      "alt": "DJ YS holding a microphone beside the decks with an audience in front of him.",
+      "objectPosition": "62% 46%",
+      "cropGuidance": "Native 3:4. Preserve microphone and face; support hosting copy without invented event.",
+      "pixelInspection": "Inspected original photo or extracted keyframe on 2026-10-09",
+      "rightsStatus": "publication-review-required; user-curated shared Drive, no photographer/model/brand release located",
+      "transformation": "EXIF orientation / HEIC decode or video frame extraction; proportionally downsampled WebP. No generative edits, filtering, retouching, or crop.",
+      "deliveries": [
+        {
+          "path": "public/media/redesign/live-microphone-480.webp",
+          "filename": "live-microphone-480.webp",
+          "width": 480,
+          "height": 640,
+          "bytes": 36676,
+          "sha256": "c60e9294e7bceebfa85397c64899fc6fee533711b6ca7bfb888aebd9e8954914"
+        },
+        {
+          "path": "public/media/redesign/live-microphone-768.webp",
+          "filename": "live-microphone-768.webp",
+          "width": 768,
+          "height": 1024,
+          "bytes": 66600,
+          "sha256": "ba0e72e5b0b7dbe2d6862d4052ca0fadae0464fb2fef32ebce85bb99a9967bd0"
+        },
+        {
+          "path": "public/media/redesign/live-microphone-1280.webp",
+          "filename": "live-microphone-1280.webp",
+          "width": 1280,
+          "height": 1707,
+          "bytes": 135680,
+          "sha256": "4088d2c1742b3600b9b7bc2e7addc515dd237c9d68b14d4a0595d55e4582754e"
+        },
+        {
+          "path": "public/media/redesign/live-microphone-1600.webp",
+          "filename": "live-microphone-1600.webp",
+          "width": 1600,
+          "height": 2133,
+          "bytes": 185784,
+          "sha256": "42e57901b405e1e1e1b3811de14ea33cb0876507396cc451760d70a29d1c3c5d"
+        }
+      ]
+    },
+    {
+      "name": "nightclub-decks-crowd",
+      "sourceId": "1uzOvL8nH3JZq6xSwgX6pj0325bR8qRUj",
+      "sourceUrl": "https://drive.google.com/file/d/1uzOvL8nH3JZq6xSwgX6pj0325bR8qRUj/view",
+      "originalFilename": "IMG_0757.mov",
+      "originalPath": "/workspace/shared/djys-redesign/media/originals/club-IMG_0757.mov",
+      "masterPath": "/workspace/shared/djys-redesign/media/frames/nightclub-decks-crowd-master.jpg",
+      "originalSha256": "9a9b8fb4260e259ee8ac74fc2f2294cdc6ae05255f8327bf8193d17851b1ff59",
+      "width": 2160,
+      "height": 3840,
+      "nativeAspectRatio": 0.5625,
+      "routes": [
+        "/live",
+        "/media"
+      ],
+      "purpose": "Portrait dance-floor payoff from the DJ booth",
+      "alt": "A purple-lit crowd seen beyond the DJ controller.",
+      "objectPosition": "50% 55%",
+      "cropGuidance": "Native 9:16. Keep portrait, no landscape crop.",
+      "pixelInspection": "Inspected original photo or extracted keyframe on 2026-10-09",
+      "rightsStatus": "publication-review-required; user-curated shared Drive, no photographer/model/brand release located",
+      "transformation": "EXIF orientation / HEIC decode or video frame extraction; proportionally downsampled WebP. No generative edits, filtering, retouching, or crop.",
+      "deliveries": [
+        {
+          "path": "public/media/redesign/nightclub-decks-crowd-480.webp",
+          "filename": "nightclub-decks-crowd-480.webp",
+          "width": 480,
+          "height": 853,
+          "bytes": 47574,
+          "sha256": "9307f260d7b9130021be5758ca40fb9d36a390a8f5dfe356e56fc0b156030689"
+        },
+        {
+          "path": "public/media/redesign/nightclub-decks-crowd-768.webp",
+          "filename": "nightclub-decks-crowd-768.webp",
+          "width": 768,
+          "height": 1365,
+          "bytes": 81418,
+          "sha256": "6e1b95532648aaf05eb370e4b7b10e699ec93a59fdabb96a4d3f753ab5d69e43"
+        },
+        {
+          "path": "public/media/redesign/nightclub-decks-crowd-1280.webp",
+          "filename": "nightclub-decks-crowd-1280.webp",
+          "width": 1280,
+          "height": 2276,
+          "bytes": 150376,
+          "sha256": "e1f26567f68007266135e03e33615a565df03f05be68f14be8409c6c81b0a392"
+        },
+        {
+          "path": "public/media/redesign/nightclub-decks-crowd-1600.webp",
+          "filename": "nightclub-decks-crowd-1600.webp",
+          "width": 1600,
+          "height": 2844,
+          "bytes": 189658,
+          "sha256": "b4b1da0242d62e481cf9f78bed2e3140387506dc3dc1190fa9bedcfd45dbfad3"
+        }
+      ],
+      "frameSeconds": 4.13
+    },
+    {
+      "name": "wedding-dance-floor",
+      "sourceId": "1p5kj0Ae8ephZ8ZBmjTXRpYnzn6RfWKyw",
+      "sourceUrl": "https://drive.google.com/file/d/1p5kj0Ae8ephZ8ZBmjTXRpYnzn6RfWKyw/view",
+      "originalFilename": "IMG_6876.MOV",
+      "originalPath": "/workspace/shared/djys-redesign/media/originals/wedding-IMG_6876.MOV",
+      "masterPath": "/workspace/shared/djys-redesign/media/frames/wedding-dance-floor-master.jpg",
+      "originalSha256": "0708c48b3f6174c5cd731e15c7fc90d1eb64735a017e5a6ae5a4ecc476c9e887",
+      "width": 2160,
+      "height": 3840,
+      "nativeAspectRatio": 0.5625,
+      "routes": [
+        "/weddings",
+        "/media"
+      ],
+      "purpose": "Authentic wedding-party energy beside first-dance proof",
+      "alt": "Wedding guests dancing with raised hands beyond the DJ controller.",
+      "objectPosition": "50% 53%",
+      "cropGuidance": "Native 9:16. Keep portrait. Generic guests only, no identity claims.",
+      "pixelInspection": "Inspected original photo or extracted keyframe on 2026-10-09",
+      "rightsStatus": "publication-review-required; user-curated shared Drive, no photographer/model/brand release located",
+      "transformation": "EXIF orientation / HEIC decode or video frame extraction; proportionally downsampled WebP. No generative edits, filtering, retouching, or crop.",
+      "deliveries": [
+        {
+          "path": "public/media/redesign/wedding-dance-floor-480.webp",
+          "filename": "wedding-dance-floor-480.webp",
+          "width": 480,
+          "height": 853,
+          "bytes": 43128,
+          "sha256": "7443e466b450a20798877d17d8c59321d453cc82d532eb3a763ba4a209850fb9"
+        },
+        {
+          "path": "public/media/redesign/wedding-dance-floor-768.webp",
+          "filename": "wedding-dance-floor-768.webp",
+          "width": 768,
+          "height": 1365,
+          "bytes": 76074,
+          "sha256": "ec7fcb2c25ae9c5c208ef8eed0cca4e0fb336a58d92cc90087d2405da7c04ecc"
+        },
+        {
+          "path": "public/media/redesign/wedding-dance-floor-1280.webp",
+          "filename": "wedding-dance-floor-1280.webp",
+          "width": 1280,
+          "height": 2276,
+          "bytes": 141642,
+          "sha256": "cda7f0e1f875e7d385272469cbc07b853f2858715785cd17f4790178a8cba12b"
+        },
+        {
+          "path": "public/media/redesign/wedding-dance-floor-1600.webp",
+          "filename": "wedding-dance-floor-1600.webp",
+          "width": 1600,
+          "height": 2844,
+          "bytes": 187532,
+          "sha256": "d7de62b17c34fb5585f141ba9702442256f81ae5c30d90a9ee74453d19acaddd"
+        }
+      ],
+      "frameSeconds": 4.2
+    }
+  ]
+}

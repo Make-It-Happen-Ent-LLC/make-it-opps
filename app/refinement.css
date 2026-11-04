@@ -1,0 +1,282 @@
+/* v36 preservation pass: text roles and media legibility, never page composition.
+   Display/serif contrast, hero frames, section order and motion remain in their
+   original stylesheets. These public-only rules do not affect private tools. */
+.public-site {
+  --public-body: 'MIH Instrument Sans', Arial, sans-serif;
+  --public-label: 'MIH DM Mono', monospace;
+}
+.public-site :is(.nm-label, .sl-eyebrow, .px-kicker, .rh-kicker,
+  .px-proof-board > header > p, .px-manifesto > p, .px-final > div > p,
+  .archive-hero > div > p, .archive-identities-copy > p) {
+  font-family: var(--public-label);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: .065em;
+}
+.public-site :is(.nm-about-copy > p, .nm-section-heading > div > p,
+  .nm-service-content p, .nm-principles p, .nm-faq-list .nm-collapse p,
+  .px-detail article p, .px-conviction > p:not(.px-conviction-kicker),
+  .sl-overture-footer p, .sl-craft-body > div > p, .wedding-jordan > div > p,
+  .wedding-documentary header > p:last-child, .ys-credential-rows p,
+  .px-legal-copy p) {
+  font-family: var(--public-body);
+  font-size: clamp(16px, 1.15vw, 18px);
+  line-height: 1.7;
+  letter-spacing: 0;
+  max-width: 65ch;
+}
+.public-site :is(.px-hero-copy > div > span, .sl-opening-bottom > p,
+  .archive-hero > div > span, .archive-identities-copy > span) {
+  font-family: var(--public-body);
+  font-size: clamp(16px, 1.25vw, 19px);
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+.public-site .px-hero-copy > div > span { max-width: 48ch; }
+.public-site :is(.px-detail article li, .nm-service-content li,
+  .nm-process-panels article > div, .ys-official-video-grid article > p:not(.ys-official-date)) {
+  font-family: var(--public-body);
+  font-size: 16px;
+  line-height: 1.65;
+}
+.public-site :is(.px-proof-grid figcaption, .wedding-documentary figcaption,
+  .archive-card > span, .archive-identities figcaption, .sl-photo-caption small,
+  .nm-portrait figcaption, .nm-film > .nm-mono, .ys-official-date,
+  .ys-official-disclosure, .ys-source-note) {
+  font-family: var(--public-label);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: .02em;
+}
+.public-site .px-proof-grid figcaption {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 30px 20px 18px;
+  gap: 12px;
+  color: #fff7e9;
+  background: linear-gradient(transparent, #090806e8);
+  text-transform: none;
+  pointer-events: none;
+}
+.public-site .px-proof-grid .scroll-video-control {
+  top: auto;
+  left: auto;
+  right: 20px;
+  bottom: 72px;
+  width: auto;
+  height: 44px;
+  max-width: calc(100% - 40px);
+  align-self: start;
+}
+.public-site [data-media-slot="corporate-events-proof-2"] img { object-position: 50% 12%; }
+.public-site .archive-card > span { color: #fff7e9; text-transform: none; }
+.public-site .ys-marquee-track .ys-marquee-divider {
+  width: 1px;
+  height: .7em;
+  margin-inline: .8em;
+  background: currentColor;
+  opacity: .45;
+}
+.public-site .ys-marquee-tools { font: 12px/1.5 var(--public-label); }
+/* Original accordion assumed dark media. Keep its text legible without a photo. */
+.public-site .nm-service { background-color: #151310; color: #f3ede3; }
+.public-site .nm-service.is-open { background-color: #211d16; }
+.public-site .nm-service .nm-mono { color: #d5cbbd; }
+.public-site .nm-service .nm-mono b { color: #e8be6a; }
+.public-site .nm-service-content p { color: #ddd5c9; }
+.public-site .nm-portrait > img { object-position: 49% 40%; }
+.public-site .sl-opening-photo > img { object-position: 51% 50%; }
+.public-site .sl-photo-caption { padding-right: 190px; }
+.public-site .sl-photo-caption small { overflow-wrap: normal; }
+.public-site .px-key-corporate-events .px-hero-media > img { object-position: 51% 57%; }
+.public-site .px-key-music .px-hero-media > img { object-position: 52% center; }
+.public-site .booking-intro > p:not(.rh-kicker) { max-width: 34ch; }
+.public-site .booking-progress > div { font-family: var(--public-label); line-height: 1.45; }
+.public-site :is(.form-step-note, .consent-label, .form-step label) { font-family: var(--public-body); }
+.public-site .form-step-note { font-size: 14px; line-height: 1.65; }
+.public-site .consent-label a { text-decoration: underline; text-underline-offset: 3px; }
+.public-site .ys-published-credentials {
+  --nm-paper: #f3ede3;
+  --nm-ink: #0b0a08;
+  --nm-muted: #675f54;
+  --nm-line: #0b0a0826;
+}
+.public-site .public-error-actions { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 32px; }
+/* Added explicit destinations still fit the existing navigation composition. */
+@media (min-width: 701px) and (max-width: 1100px) {
+  .nm-header .nm-nav { gap: 14px; padding-inline: 4px; }
+  .nm-header .nm-nav a { font-size: 12px; }
+  .nm-header .nm-header-cta { gap: 8px; padding-inline: 14px; }
+}
+@media (max-width: 700px) {
+  .public-site .booking-progress > div { font-size: 10px; gap: 5px; }
+  .public-site .sl-photo-caption { padding-right: 145px; }
+  .public-site .px-proof-grid figcaption { padding: 25px 16px 15px; }
+  .public-site .px-key-corporate-events .px-hero-media > img { object-position: 55% center; }
+  .public-site .px-key-live .px-hero-media > img { object-position: 76% center; }
+  .public-site .px-key-live .px-hero-copy h1 { max-width: 6.2ch; text-wrap: initial; }
+  .public-site :is(.px-key-live, .px-key-live-music) .px-hero-mark { display: none; }
+}
+
+/* QA: gold decision controls and paper sections keep readable text contrast. */
+.noma-site .booking-form-nav > button:last-child,
+.noma-site .booking-progress > div.is-current > span,
+.noma-site .form-success-v2 .rh-button { color: #0b0a08; }
+.nm-wedding::after { display: none; }
+
+/* Existing paper sections need dark utility text and their own inherited tokens. */
+.nm-header[data-surface="paper"] { background: #151310; }
+.public-site .px-legal h1 { letter-spacing: -.015em; word-spacing: .05em; line-height: 1.02; }
+.public-site :is(.px-key-press, .px-key-about) .px-detail :is(.px-kicker, article > span) { color: #675f54; }
+.public-site .ys-published-credentials { padding: 90px clamp(22px, 5vw, 80px); }
+.public-site .ys-published-credentials h2 {
+  font-family: var(--font-djys-display), 'Arial Narrow', sans-serif;
+  font-size: clamp(44px, 5.5vw, 80px); line-height: 1.02; letter-spacing: -.015em;
+  text-transform: uppercase; margin: 0;
+}
+.public-site .ys-published-credentials h2 em { color: #795519; }
+body .site-footer { gap: 24px; flex-wrap: wrap; }
+body .site-footer .duo-brand { width: 164px; min-width: 164px; height: 74px; flex: 0 0 164px; gap: 14px; }
+body .site-footer .duo-brand > img { height: 64px !important; width: auto !important; max-width: 76px !important; }
+body .site-footer > p { flex: 0 0 130px; margin: 0; }
+body .site-footer > nav { flex: 1 1 430px; }
+body .site-footer > span { flex: 1 1 230px; }
+@media (max-width: 760px) {
+  .public-site .ys-published-credentials .nm-section-heading { grid-template-columns: 1fr; }
+  body .site-footer > :is(p, nav, span, .duo-brand) { flex: none; }
+}
+.event-world .px-detail :is(.px-kicker, article > span, article li) { color: #675f54; }
+.public-site .ys-published-credentials nav a svg, .public-site .mih-review-source svg { display: inline-block; width: 1em; height: 1em; vertical-align: -.1em; }
+@media (prefers-reduced-motion: reduce) {
+  .px-hero-media video.scroll-video { display: block; }
+}
+
+.public-site .px-proof-board h2 { letter-spacing: -.015em; word-spacing: .06em; line-height: 1.02; }
+@media (prefers-reduced-motion: reduce) {
+  .nm-hero-video { display: block; }
+}
+
+/* Final responsive QA: retain the established frames, repair clipping and focal points. */
+.noma-site .nm-wedding h2 em { color: #795519 !important; }
+.noma-site .nm-wedding .nm-label > span,
+.noma-site .nm-note-list > a:is(:hover, :focus-visible) h3 { color: #795519; }
+.public-site .archive-grid { scroll-margin-top: 160px; }
+.public-site .ys-official-video-grid a svg { display: inline-block; width: 1em; height: 1em; vertical-align: -.1em; }
+@media (min-width: 701px) {
+  .noma-home[data-hero-scene="2"] .nm-hero-title > .nm-script { margin-right: 100px; }
+}
+@media (max-width: 760px) {
+  .event-world .sl-night { height: auto; max-height: none; }
+  .public-site .px-key-sports .px-hero-media :is(video, img) { object-position: 72% center; }
+}
+@media (max-width: 700px) {
+  .noma-site .nm-hero-title { max-width: calc(100vw - 44px); }
+  .noma-site .nm-hero-title:has(.nm-mih-hero-title) > .nm-script {
+    max-width: calc(100vw - 44px); white-space: normal; text-wrap: balance;
+    font-size: clamp(36px, 10vw, 54px); margin-right: 0;
+  }
+  .public-site .px-key-live-music .px-hero-media > img { object-position: 76% center; }
+  .public-site :is(.px-key-live, .px-key-live-music) .px-hero-wash {
+    background: linear-gradient(0deg, #080808ef, #080808bb 70%, #080808bb);
+  }
+}
+
+/* Supporting text stays quiet so the original display/serif identity can lead. */
+.public-site .nm-hero-description {
+  font-family: var(--public-body);
+  font-size: clamp(18px, 1.8vw, 22px) !important;
+  font-weight: 500;
+  line-height: 1.4 !important;
+  letter-spacing: 0;
+  text-transform: none;
+  max-width: 26ch;
+}
+.public-site .nm-about-copy h3 {
+  font-family: var(--public-body);
+  font-size: clamp(26px, 2.6vw, 34px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -.02em;
+  text-transform: none;
+  margin-bottom: 24px;
+}
+.public-site .nm-facts dd {
+  font-family: var(--public-body);
+  font-size: clamp(16px, 1.5vw, 18px);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.public-site :is(a.nm-link, a.nm-header-cta, button.nm-menu-button) {
+  font-family: var(--public-body);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.public-site .nm-blue-panel .nm-link { align-self: flex-start; justify-content: flex-start; gap: 16px; }
+.public-site .nm-faq-list h3 > button {
+  font-family: var(--public-body);
+  font-size: clamp(18px, 1.75vw, 22px);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.public-site .nm-faq-list h3 > button > .nm-mono { color: #795519; flex-shrink: 0; }
+.public-site .nm-faq-list h3 > button > svg { flex-shrink: 0; }
+
+/* Every planning step remains identifiable before it is selected. */
+.public-site .nm-process-panels h3 {
+  font-family: var(--public-body);
+  font-size: clamp(18px, 1.65vw, 24px);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: none;
+  opacity: 1;
+  transform: none;
+}
+.public-site .nm-process-panels article.is-active > button { justify-content: flex-start; }
+.public-site .nm-process-panels article.is-active h3 { margin-top: 0; margin-bottom: 0; }
+.public-site .nm-process-panels button:focus-visible { outline-offset: -5px; }
+
+/* The archive reel is natively portrait: present the complete room, uncropped. */
+.public-site .nm-film {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
+  column-gap: clamp(40px, 8vw, 120px);
+  row-gap: 18px;
+  align-items: start;
+}
+.public-site .nm-film-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: center;
+  gap: 0;
+  margin-bottom: 0;
+}
+.public-site .nm-film-heading > .nm-link { align-self: flex-start; margin-top: 32px; }
+.public-site .nm-film video {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+}
+.public-site .nm-film > .nm-mono { grid-column: 2; margin-top: 0; }
+@media (max-width: 700px) {
+  .public-site .nm-hero-description { max-width: 23ch; }
+  .public-site .nm-hero-description > span { display: block; }
+  .public-site .nm-about-copy h3 { font-size: 28px; }
+  .public-site .nm-process-panels h3 { font-size: 21px; }
+  .public-site .nm-film { grid-template-columns: minmax(0, 1fr); row-gap: 20px; }
+  .public-site .nm-film-heading { margin-bottom: 16px; }
+  .public-site .nm-film > .nm-mono { grid-column: 1; }
+}

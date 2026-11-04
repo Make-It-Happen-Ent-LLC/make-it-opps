@@ -1,0 +1,44 @@
+/* All event routes inherit the approved homepage's cream / charcoal / gold identity. */
+.event-world{background:var(--nm-paper);color:var(--nm-ink)}
+.event-world .nm-header{background:#101210e8}
+.event-world :is(.px-page,.restored-wedding,.setlist-home,.rh-wedding-world){background:var(--nm-paper);color:var(--nm-ink)}
+.event-world :is(h1,h2,h3){font-family:var(--nm-display);font-weight:800;letter-spacing:-.035em;text-transform:uppercase}
+.event-world :is(.px-hero,.sl-opening){margin:0;border:0;border-radius:0;min-height:760px}
+.event-world .px-hero{color:var(--nm-paper)}
+.event-world .px-hero-copy{padding-left:var(--nm-pad);padding-right:var(--nm-pad)}
+.event-world .px-hero-copy h1{font-size:clamp(74px,9vw,148px);line-height:.92;max-width:1150px;color:var(--nm-paper)}
+.event-world .px-hero-wash{background:linear-gradient(90deg,#101210df,#10121030),linear-gradient(0deg,#101210b0,transparent 65%)}
+.event-world .px-hero-mark,.event-world .px-portrait-layer{display:none}
+.event-world :is(.px-manifesto,.px-detail,.px-proof-board,.sl-overture,.sl-craft,.wedding-jordan){background:var(--nm-paper);color:var(--nm-ink);padding:100px var(--nm-pad);border-color:var(--nm-line)}
+.event-world :is(.px-manifesto h2,.px-proof-board h2,.sl-overture h2,.sl-craft h2,.wedding-jordan h2){color:var(--nm-ink);font-size:clamp(44px,5.8vw,88px);line-height:1}
+.event-world :is(.px-manifesto>p,.px-kicker,.px-proof-board header>p,.sl-eyebrow){color:#795519;font:12px/1.5 var(--mono);letter-spacing:.075em}
+.event-world :is(.px-detail article h2,.px-detail article p,.px-manifesto h2,.sl-promises strong){color:var(--nm-ink)}
+.event-world :is(.px-detail article p,.sl-overture-footer p,.sl-craft-body>div>p,.wedding-jordan>div>p){color:var(--nm-muted);line-height:1.75;font-size:17px}
+.event-world :is(.px-detail article,.sl-promises>div){border-color:var(--nm-line)}
+.event-world :is(.px-route-rail,.px-subroute-nav){background:var(--nm-paper);color:var(--nm-ink);border-color:var(--nm-line);padding-inline:var(--nm-pad)}
+.event-world :is(.px-route-rail a,.px-subroute-nav a){color:var(--nm-ink);border-color:var(--nm-line)}
+.event-world :is(.px-route-rail .is-active,.px-subroute-nav [aria-current]){color:#795519}
+.event-world :is(.px-hero-copy>div>a,.px-final>a,.sl-text-link,.sl-night-bottom>a){display:inline-flex;gap:20px;align-items:center;min-height:48px;background:#d3b16b;color:#151712;padding:14px 22px;border:0;border-radius:30px;font:700 18px/1.2 var(--nm-display);text-transform:uppercase}
+.event-world .sl-opening{background:var(--nm-paper);padding-top:95px;color:var(--nm-ink)}
+.event-world .sl-opening-copy{padding-left:var(--nm-pad)}
+.event-world .sl-opening h1{font-size:clamp(80px,9vw,150px);color:var(--nm-ink);line-height:.9}
+.event-world .sl-opening h1 em{font-family:'YS Script',cursive;text-transform:none;font-weight:400;color:#a97b2a}
+.event-world .sl-opening-bottom p{color:var(--nm-muted);font-size:19px;line-height:1.5}
+.event-world .sl-opening-photo{border-radius:2px;overflow:hidden}
+.event-world .sl-opening-strip{background:#101210;color:var(--nm-paper);border:0}
+.event-world .sl-photo-stamp{background:#d3b16b;color:#151712}
+.event-world .sl-circle-link{background:#d3b16b;color:#151712;border:0}
+.event-world :is(.sl-night,.px-conviction,.px-final){background:#121612;color:var(--nm-paper)}
+.event-world :is(.sl-night h2,.px-conviction h2,.px-final h2){color:var(--nm-paper)}
+.event-world :is(.sl-night em,.px-conviction em){color:#e6c47f}
+.event-world .px-conviction{padding:110px var(--nm-pad)}
+.event-world .px-conviction>span{opacity:.035}
+.event-world .px-conviction>p{color:#d0cec4}
+.event-world .px-final{padding:70px var(--nm-pad)}
+.event-world .ys-press-sources{background:#e9e7df;color:var(--nm-ink);padding:55px var(--nm-pad)}
+.event-world .ys-press-sources a{color:#795519}
+.event-world .site-footer{background:#121612;color:var(--nm-paper);border-top:1px solid #ffffff25;padding:55px var(--nm-pad)}
+.event-world .site-footer .brand{display:flex;max-width:340px;margin-bottom:30px}
+.event-world .site-footer:before{content:'DJ YS';display:block;font:900 90px/.9 var(--nm-display);letter-spacing:-.055em;margin-bottom:30px}
+@media(max-width:760px){.event-world :is(.px-hero,.sl-opening){min-height:680px}.event-world .px-hero-copy h1{font-size:clamp(60px,13vw,100px)}.event-world :is(.px-manifesto,.px-detail,.px-proof-board,.sl-overture,.sl-craft,.wedding-jordan,.px-conviction){padding:65px 22px}.event-world .sl-opening{padding-top:90px}.event-world .sl-opening-copy{padding-inline:22px}.event-world .sl-opening h1{font-size:clamp(76px,18vw,120px)}.event-world .px-final{padding:55px 22px}.event-world .px-final h2{font-size:46px}}
+@media(prefers-reduced-motion:reduce){.event-world *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}

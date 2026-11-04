@@ -1,0 +1,27 @@
+/* Reference: actual Make It Happen Modulify demo, two opposite-direction tracks, 46s / 52s. */
+.ys-credential-marquee{overflow:hidden;padding:38px 0 25px;background:#0b0a08;color:#f3ede3}.ys-marquee-bands{transform:rotate(-2deg) scale(1.04)}.ys-marquee-band{overflow:hidden;background:#e8be6a;color:#0b0a08;padding:17px 0}.ys-marquee-band.ys-marquee-reverse{background:#151310;color:#f3ede3;border-block:1px solid #f3ede324}.ys-marquee{display:flex;width:max-content}.ys-marquee-track{list-style:none;display:flex;align-items:center;flex-shrink:0;margin:0;padding:0;animation:ys-marquee-scroll 46s linear infinite}.ys-marquee-track li{display:flex;align-items:center;white-space:nowrap;font:800 clamp(36px,6.2vw,104px)/1 var(--nm-display);text-transform:uppercase;letter-spacing:-.025em}.ys-marquee-track li>span{font-size:.5em;margin:0 .9em}.ys-marquee-reverse .ys-marquee-track{animation-duration:52s;animation-direction:reverse}.ys-marquee-reverse li>span{color:#e8be6a}.ys-credential-marquee:hover .ys-marquee-track,.ys-credential-marquee:focus-within .ys-marquee-track,.ys-credential-marquee[data-paused=true] .ys-marquee-track{animation-play-state:paused}.ys-marquee-tools{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:42px var(--nm-pad) 0;font:12px/1.5 var(--mono)}.ys-marquee-tools button{background:transparent;color:#f3ede3;border:1px solid #f3ede360!important;border-radius:24px;padding:10px 16px;min-height:44px}.ys-marquee-tools a{text-decoration:underline;text-underline-offset:4px}@keyframes ys-marquee-scroll{to{transform:translateX(-100%)}}
+/* Preserve the composition: fewer large scenes, no rotated/overlapping photograph pile. */
+.event-world .ys-wedding-library{background:#f3ede3;color:#0b0a08;padding:85px var(--nm-pad)}
+.event-world .ys-wedding-library-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:35px;margin-top:42px;align-items:start}
+.event-world .ys-wedding-library-grid figure:nth-child(n){grid-column:auto;grid-row:auto!important;transform:none;margin:0!important;z-index:auto}
+.event-world .ys-wedding-library-grid figure:first-child{grid-column:1/-1}
+.event-world .ys-wedding-library-grid figure:nth-child(n) picture{aspect-ratio:3/2;border:0;box-shadow:none;border-radius:2px}
+.event-world .ys-wedding-library-grid img{object-fit:cover;object-position:center}
+.event-world .ys-wedding-library-grid figcaption{font:12px/1.5 var(--mono);color:#675f54;margin:15px 0 0;text-transform:uppercase}
+.event-world .sl-opening-photo{min-height:0;aspect-ratio:4/5;align-self:center}
+.event-world .sl-opening-photo>img{object-fit:cover;object-position:50% 40%}
+.event-world .sl-photo-stamp{display:none}
+.event-world .sl-photo-caption{background:linear-gradient(transparent,#0b0a08bd);left:0;right:0;bottom:0;padding:45px 22px 22px;color:#f3ede3}
+.event-world .sl-photo-caption small{color:#f3ede3}
+.event-world .sl-craft-body>figure{min-height:0;aspect-ratio:3/2}
+.event-world .sl-craft-body>figure>img{object-fit:cover;object-position:center}
+.event-world .sl-night{display:grid;grid-template-columns:1fr minmax(280px,42%);grid-template-rows:auto 1fr auto;column-gap:6vw;height:auto;min-height:840px;padding:70px var(--nm-pad);overflow:hidden}
+.event-world .sl-night>.scroll-video{position:absolute;left:auto;right:var(--nm-pad);top:60px;bottom:60px;width:40%;height:calc(100% - 120px);object-fit:contain;background:#151310}
+.event-world .sl-night-shade{display:none}
+.event-world .sl-night-top,.event-world .sl-night h2,.event-world .sl-night-bottom{position:relative;grid-column:1;z-index:1}
+.event-world .sl-night h2{font-size:clamp(75px,8vw,128px);line-height:.9;margin-block:45px}
+.event-world .sl-night-top>span{display:none}
+.event-world .sl-night-bottom{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.event-world .sl-night>.scroll-video-control{right:calc(var(--nm-pad) + 15px);bottom:75px}
+@media(max-width:760px){.event-world .ys-wedding-library{padding:65px 22px}.event-world .ys-wedding-library-grid{grid-template-columns:1fr;gap:30px}.event-world .ys-wedding-library-grid figure:first-child{grid-column:auto}.event-world .sl-opening-photo{aspect-ratio:4/5;margin:0 22px 22px}.event-world .sl-night{display:flex;flex-direction:column;padding:55px 22px;min-height:0}.event-world .sl-night>.scroll-video{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:9/16;max-height:640px;order:3;margin:25px 0;object-fit:contain}.event-world .sl-night h2{font-size:76px;margin-block:30px}.event-world .sl-night-bottom{order:4}.event-world .sl-night>.scroll-video-control{position:relative;inset:auto;order:3;align-self:flex-start;margin:-10px 0 25px}.ys-marquee-tools{font-size:10px;padding-inline:22px}}
+@media(prefers-reduced-motion:reduce){.ys-marquee-bands{transform:none}.ys-marquee{width:100%}.ys-marquee-track{animation:none;flex-wrap:wrap;gap:18px;width:100%;padding:12px 22px}.ys-marquee-track[aria-hidden=true]{display:none}.ys-marquee-track li{font-size:clamp(24px,5vw,44px);white-space:normal}.ys-marquee-tools button{display:none}}

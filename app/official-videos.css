@@ -1,0 +1,52 @@
+.ys-official-videos{background:#f3ede3;color:#0b0a08;padding:90px clamp(22px,3.4vw,64px);font-family:'MIH Instrument Sans',Arial,sans-serif}.ys-official-videos>header{margin-bottom:40px}.ys-official-videos>header>p,.ys-official-date{font:11px/1.5 'MIH DM Mono',monospace;letter-spacing:.05em;color:#675f54}.ys-official-videos h2{font:400 clamp(45px,6vw,84px)/1.05 'MIH Anton',Impact,sans-serif;text-transform:uppercase;letter-spacing:-.02em;margin:16px 0}.ys-official-videos>header>span{color:#675f54;font-size:17px}.ys-official-video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:35px}.ys-official-mix .ys-official-video-grid{grid-template-columns:minmax(0,1fr);max-width:1000px}.ys-official-player{aspect-ratio:16/9;background:#151310}.ys-official-player iframe{display:block;width:100%;height:100%;border:0}.ys-official-player button{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:22px;border:1px solid #e8be6a50;background:#151310;color:#f3ede3;cursor:pointer}.ys-official-player button:hover{background:#242019}.ys-official-play{display:grid;place-items:center;background:#e8be6a;color:#0b0a08;border-radius:50%;width:62px;height:62px;font-size:22px;padding-left:4px}.ys-official-player strong{font:400 clamp(24px,2.7vw,38px)/1.1 'MIH Anton',Impact,sans-serif;max-width:90%}.ys-official-player small{font:11px 'MIH DM Mono',monospace;color:#f3d9a4}.ys-official-videos h3{font:400 27px/1.2 'MIH Anton',Impact,sans-serif;margin:8px 0}.ys-official-video-grid article>p:not(.ys-official-date){font-size:15px;line-height:1.7;color:#675f54;max-width:580px}.ys-official-video-grid a{display:inline-block;margin-top:8px;padding-block:10px;font-size:14px;color:#795519;text-decoration:underline;text-underline-offset:5px}.ys-official-disclosure{font-size:12px;line-height:1.7;color:#675f54;margin-top:35px}.ys-official-videos :focus-visible{outline:3px solid #a77a2d;outline-offset:5px}.media-world .archive-page{padding-top:100px}.media-world .archive-hero{margin-top:0}@media(max-width:760px){.ys-official-videos{padding-block:65px}.ys-official-video-grid{grid-template-columns:1fr;gap:38px}}
+/* Each scene carries its service brand and a direct route, within one shared composition. */
+.noma-site .nm-hero-title .nm-mih-hero-title{width:clamp(220px,29vw,410px);height:clamp(190px,26vw,350px);line-height:1;font-size:0}.nm-mih-hero-title img{width:100%;height:100%;object-fit:contain;filter:invert(1)}.noma-home[data-hero-scene="1"] .nm-hero-frame:nth-child(2)>img{object-fit:cover!important;object-position:70% 40%!important}.noma-home[data-hero-scene="2"] .nm-hero-title{left:auto;right:var(--nm-pad);top:18%;text-align:right}.noma-home[data-hero-scene="2"] .nm-hero-title>.nm-mono{max-width:390px}.noma-home[data-hero-scene="2"] .nm-hero-description{left:var(--nm-pad);right:auto;bottom:19%;max-width:310px}.noma-home[data-hero-scene="2"] .nm-hero-shade{background:linear-gradient(90deg,#0b0a0830,#0b0a0855 45%,#0b0a08a0),linear-gradient(0deg,#0b0a08d9,transparent 65%)}.nm-hero-title>.nm-mono{max-width:520px;line-height:1.6}.nm-frame-picker{bottom:25%;}.nm-hero-bottom>.nm-link{max-width:330px}
+@media(max-width:700px){.noma-site .nm-hero-title .nm-mih-hero-title{width:220px;height:190px}.noma-home[data-hero-scene="1"] .nm-hero-title{top:24%}.noma-home[data-hero-scene="2"] .nm-hero-title{left:22px;right:auto;top:20%;text-align:left}.noma-home[data-hero-scene="2"] .nm-hero-title>.nm-mono{max-width:290px}.noma-home[data-hero-scene="2"] .nm-hero-description{left:22px;bottom:20%;max-width:235px}.nm-frame-picker{bottom:25%}.nm-hero-title>.nm-mono{max-width:285px}.nm-hero-bottom>.nm-link{max-width:215px;font-size:16px}.nm-hero-description{max-width:240px}}
+/* Keep the scene row independent of the legacy desktop picker width. */
+@media(max-width:760px){
+ .noma-site .nm-frame-picker{top:92px;bottom:auto;left:22px;right:22px;width:auto;max-width:340px;flex-direction:row;gap:8px;z-index:5}
+ .noma-site .nm-frame-picker>button{flex:1 0 44px;width:auto;min-width:44px;max-width:62px;height:44px}
+ .noma-site .nm-frame-picker>.nm-pause{flex:0 0 44px;width:44px;height:44px;align-self:center}
+}
+/* A larger studio stage reveals the original extrusion instead of flattening it. */
+.noma-site .nm-monogram-reveal{height:340px;background:radial-gradient(ellipse at 50% 42%,#302a20 0,#111210 58%,#090b0c 100%);border:1px solid #e8be6a25;border-radius:2px;isolation:isolate}
+.noma-site .nm-monogram-reveal>img{object-fit:contain!important;padding:8px 8px 30px!important;transform:none;filter:none;mix-blend-mode:lighten}
+.noma-site .nm-monogram-canvas{inset:8px 0 36px}
+.noma-site .nm-monogram-reveal>span{bottom:15px;font-size:9px;letter-spacing:.13em;color:#e7dfd1}
+@media(max-width:760px){.noma-site .nm-monogram-reveal{height:300px}}
+
+/* Detail copy no longer repeats the proof-board photograph. */
+.px-detail.px-detail-text{grid-template-columns:minmax(0,1fr);max-width:1100px;margin-inline:auto}
+/* Each section earns its own media; editorial copy no longer repeats pictures. */
+.nm-service-content:not([hidden]){grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px)}
+.nm-discipline-grid{grid-template-columns:minmax(0,1fr)}
+.nm-mosaic-stage{background:radial-gradient(ellipse at 50% 42%,#383125,#141310 60%)}
+.nm-wedding{background:#e7dfd1;color:#151310;min-height:620px}
+.nm-wedding>div{margin-left:0}.noma-site .nm-wedding h2 em{color:#94651d}
+.nm-process-panels article{background:#171612}.nm-process-panels article.is-active{background:#322a1b}
+.booking-world.booking-world-typographic{background:linear-gradient(140deg,#26221a,#0b0a08)!important}
+.px-hero-type{background:#0b0a08}.px-hero-type .px-hero-wash{background:none}
+.px-proof-grid:has(>figure:only-child){grid-template-columns:minmax(0,1fr);max-width:690px;margin-inline:auto}
+.px-proof-grid>figure:only-child{grid-column:auto;grid-row:auto;height:min(78svh,680px);min-height:380px;background:#11120f}
+.px-proof-grid>figure:only-child video{object-fit:contain}
+/* Keep the portrait-video cap only while it is the sole proof asset. */
+.px-key-corporate-events .px-proof-grid:has(>figure:only-child){max-width:410px}
+.px-key-corporate-events .px-proof-grid>figure:only-child{aspect-ratio:9/16;height:auto;min-height:0}
+.restored-wedding .sl-craft-body,.restored-wedding .wedding-jordan{grid-template-columns:minmax(0,1fr)}
+.restored-wedding .sl-craft-body>div,.restored-wedding .wedding-jordan>div{max-width:900px}
+.wedding-documentary{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,420px);align-items:center;gap:clamp(30px,8vw,120px);padding:90px var(--nm-pad);background:#f3ede3;color:#0b0a08}
+.wedding-documentary h2{font:400 clamp(50px,6vw,92px)/1.04 'MIH Anton',Impact,sans-serif;text-transform:uppercase;margin:22px 0}
+.wedding-documentary h2 em{font-family:'MIH Instrument Serif',Georgia,serif;text-transform:none;color:#94651d;font-weight:400}
+.wedding-documentary header>p:last-child{max-width:450px;font:17px/1.7 'MIH Instrument Sans',Arial,sans-serif;color:#675f54}
+.wedding-documentary figure{position:relative;margin:0;background:#151310;overflow:hidden}
+.wedding-documentary figure video.scroll-video{position:relative;inset:auto;display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:contain;z-index:0}
+.wedding-documentary figcaption{padding:16px;color:#f3ede3;font:10px/1.5 'MIH DM Mono',monospace}
+.wedding-documentary .scroll-video-control{position:absolute;inset:auto 16px 60px auto;width:auto;height:44px;max-width:calc(100% - 32px);z-index:3}
+.wedding-documentary-reverse{background:#e7dfd1}
+@media(max-width:760px){.nm-service-content:not([hidden]),.wedding-documentary{grid-template-columns:1fr}.wedding-documentary{padding:60px 22px;gap:28px}.wedding-documentary figure{width:100%;max-width:390px;justify-self:center}.nm-wedding{min-height:550px}.px-proof-grid>figure:only-child{min-height:300px}}
+/* Reset legacy multi-row proof grids when a page has one or two reserved assets. */
+.px-page .px-proof-grid:has(>figure:only-child){grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
+.px-page .px-proof-grid>figure:only-child{grid-column:1;grid-row:1}
+.px-page .px-proof-grid:has(>figure:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;gap:18px}
+.px-page .px-proof-grid:has(>figure:nth-child(2):last-child)>figure{grid-column:auto;grid-row:auto;min-height:520px}
+@media(max-width:760px){.px-page .px-proof-grid:has(>figure:nth-child(2):last-child){grid-template-columns:1fr}.px-page .px-proof-grid:has(>figure:nth-child(2):last-child)>figure{min-height:480px}}

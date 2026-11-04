@@ -1,0 +1,8 @@
+{
+  "surface": "customer-portal",
+  "routes": ["/portal"],
+  "skillsApplied": ["ui-ux-pro-max", "impeccable", "anti-slop-ui-review", "frontend-app-builder"],
+  "tasteDisposition": "not-applied-scope-exclusion: public landing-page patterns were not forced into the planning portal",
+  "impeccablePasses": ["shape", "audit", "harden", "polish"],
+  "status": "implemented"
+}

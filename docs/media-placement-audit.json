@@ -1,0 +1,349 @@
+{
+  "routes": [
+    "/about",
+    "/booking",
+    "/contact",
+    "/corporate-events",
+    "/",
+    "/live-music",
+    "/live",
+    "/media",
+    "/music",
+    "/press",
+    "/sports",
+    "/weddings",
+    "/weddings/planners-and-venues",
+    "/weddings/planning-process"
+  ],
+  "families": {
+    "/media/dj-ys-portrait.jpeg": {
+      "placements": [
+        [
+          "/about",
+          "about-hero"
+        ]
+      ],
+      "source_aliases": [
+        "/media/dj-ys-portrait.jpeg"
+      ]
+    },
+    "performance-film-17": {
+      "placements": [
+        [
+          "/about",
+          "about-proof-0"
+        ]
+      ],
+      "source_aliases": [
+        "/media/archive/poster-17.webp",
+        "/media/archive/reel-17.mp4"
+      ]
+    },
+    "corporate-hero": {
+      "placements": [
+        [
+          "/",
+          "home-hero"
+        ],
+        [
+          "/corporate-events",
+          "corporate-events-hero"
+        ]
+      ],
+      "source_aliases": [
+        "/media/selected/redbull-vehicle-original.jpeg"
+      ]
+    },
+    "ces-audiocu": {
+      "placements": [
+        [
+          "/corporate-events",
+          "corporate-events-proof-0"
+        ]
+      ],
+      "source_aliases": [
+        "/media/selected/ces-audiocu-portrait.mp4",
+        "/media/selected/ces-audiocu-poster.jpg"
+      ]
+    },
+    "arena-hero": {
+      "placements": [
+        [
+          "/",
+          "home-hero"
+        ],
+        [
+          "/sports",
+          "sports-hero"
+        ]
+      ],
+      "source_aliases": [
+        "/media/arena-hero-original-1080.mp4",
+        "/media/arena-hero-original-720.mp4",
+        "/media/arena-hero-poster.jpg"
+      ]
+    },
+    "wedding-hero": {
+      "placements": [
+        [
+          "/",
+          "home-hero"
+        ],
+        [
+          "/weddings",
+          "wedding-hero"
+        ]
+      ],
+      "source_aliases": [
+        "/media/generated-wedding/illustrative-wedding-couple-portrait-1280.webp"
+      ]
+    },
+    "nightlife-hero": {
+      "placements": [
+        [
+          "/",
+          "home-hero"
+        ],
+        [
+          "/live",
+          "live-hero"
+        ]
+      ],
+      "source_aliases": [
+        "/media/field-notes/packed-club.webp"
+      ]
+    },
+    "/media/dj-ys-live-smile.jpeg": {
+      "placements": [
+        [
+          "/",
+          "home-artist"
+        ]
+      ],
+      "source_aliases": [
+        "/media/dj-ys-live-smile.jpeg"
+      ]
+    },
+    "original-logo": {
+      "placements": [
+        [
+          "/",
+          "home-artist"
+        ]
+      ],
+      "source_aliases": [
+        "/media/djys-monogram-studio.png"
+      ]
+    },
+    "controller": {
+      "placements": [
+        [
+          "/",
+          "home-controller"
+        ]
+      ],
+      "source_aliases": [
+        "/media/djys-flx10-poster.png"
+      ]
+    },
+    "performance-film-14": {
+      "placements": [
+        [
+          "/",
+          "home-live-film"
+        ]
+      ],
+      "source_aliases": [
+        "/media/archive/poster-14.webp",
+        "/media/archive/reel-14.mp4"
+      ]
+    },
+    "festival-wide": {
+      "placements": [
+        [
+          "/live-music",
+          "live-music-hero"
+        ]
+      ],
+      "source_aliases": [
+        "/media/field-notes/soundset-stage.webp"
+      ]
+    },
+    "first-avenue": {
+      "placements": [
+        [
+          "/live-music",
+          "live-music-proof-0"
+        ]
+      ],
+      "source_aliases": [
+        "/media/field-notes/first-avenue.webp"
+      ]
+    },
+    "/media/field-notes/soundset-close.webp": {
+      "placements": [
+        [
+          "/live-music",
+          "live-music-proof-1"
+        ]
+      ],
+      "source_aliases": [
+        "/media/field-notes/soundset-close.webp"
+      ]
+    },
+    "performance-film-01": {
+      "placements": [
+        [
+          "/live",
+          "live-proof-0"
+        ]
+      ],
+      "source_aliases": [
+        "/media/archive/poster-01.webp",
+        "/media/archive/reel-01.mp4"
+      ]
+    },
+    "/media/archive/ys-purple-stage.webp": {
+      "placements": [
+        [
+          "/media",
+          "media-archive"
+        ]
+      ],
+      "source_aliases": [
+        "/media/archive/ys-purple-stage.webp"
+      ]
+    },
+    "website-select-couple-moment": {
+      "placements": [
+        [
+          "/media",
+          "media-archive"
+        ]
+      ],
+      "source_aliases": [
+        "/media/weddings/website-select-couple-moment-poster.webp",
+        "/media/weddings/website-select-couple-moment.mp4"
+      ]
+    },
+    "/media/archive/ys-booth-closeup.webp": {
+      "placements": [
+        [
+          "/media",
+          "media-archive"
+        ]
+      ],
+      "source_aliases": [
+        "/media/archive/ys-booth-closeup.webp"
+      ]
+    },
+    "/media/dj-ys-radio.jpeg": {
+      "placements": [
+        [
+          "/music",
+          "music-hero"
+        ]
+      ],
+      "source_aliases": [
+        "/media/dj-ys-radio.jpeg"
+      ]
+    },
+    "performance-film-07": {
+      "placements": [
+        [
+          "/music",
+          "music-proof-0"
+        ]
+      ],
+      "source_aliases": [
+        "/media/archive/poster-07.webp",
+        "/media/archive/reel-07.mp4"
+      ]
+    },
+    "/media/selected/arena-jersey-20.jpeg": {
+      "placements": [
+        [
+          "/sports",
+          "sports-proof-0"
+        ]
+      ],
+      "source_aliases": [
+        "/media/selected/arena-jersey-20.jpeg"
+      ]
+    },
+    "/media/dj-ys-wild-on-ice.jpeg": {
+      "placements": [
+        [
+          "/sports",
+          "sports-proof-1"
+        ]
+      ],
+      "source_aliases": [
+        "/media/dj-ys-wild-on-ice.jpeg"
+      ]
+    },
+    "/media/field-notes/arena-booth.webp": {
+      "placements": [
+        [
+          "/sports",
+          "sports-proof-2"
+        ]
+      ],
+      "source_aliases": [
+        "/media/field-notes/arena-booth.webp"
+      ]
+    },
+    "website-select-first-dance": {
+      "placements": [
+        [
+          "/weddings",
+          "wedding-first-dance"
+        ]
+      ],
+      "source_aliases": [
+        "/media/weddings/website-select-first-dance-poster.webp",
+        "/media/weddings/website-select-first-dance.mp4"
+      ]
+    },
+    "wedding-ceremony": {
+      "placements": [
+        [
+          "/weddings",
+          "wedding-ceremony"
+        ]
+      ],
+      "source_aliases": [
+        "/media/selected/wedding-ceremony-poster.jpg",
+        "/media/selected/wedding-ceremony.mp4"
+      ]
+    },
+    "outdoor-dance-floor": {
+      "placements": [
+        [
+          "/weddings",
+          "wedding-reception"
+        ]
+      ],
+      "source_aliases": [
+        "/media/selected/outdoor-dance-floor-poster.jpg",
+        "/media/selected/outdoor-dance-floor.mp4"
+      ]
+    },
+    "/media/dj-ys-event-02.jpg": {
+      "placements": [
+        [
+          "/weddings/planning-process",
+          "weddings/planning-process-hero"
+        ]
+      ],
+      "source_aliases": [
+        "/media/dj-ys-event-02.jpg"
+      ]
+    }
+  },
+  "violations": [],
+  "duplicate_long_copy": [],
+  "scope": "Rendered public routes only. Essential brand entrance/header/footer marks and shared forms excluded; responsive images, hero selector thumbnails, posters and video sources share one logical slot.",
+  "source_revision": "Prepared after live v32; no public deployment implied",
+  "original_logo_sha256": "842d00a8fc4fc4b5637e640065389a6c3e4168d53edc861f3095e8438d5cc843"
+}

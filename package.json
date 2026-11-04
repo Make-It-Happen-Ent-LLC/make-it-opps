@@ -1,0 +1,57 @@
+{
+  "name": "dj-ys-official",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "install:ci": "bash scripts/install-ci.sh",
+    "dev": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vite",
+    "build": "bash scripts/build-verified.sh",
+    "start": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext start",
+    "test": "npm run build && node --experimental-loader ./scripts/cloudflare-node-loader.mjs --test tests/rendered-html.test.mjs tests/seo-rendered.test.mjs tests/inquiry-persistence.test.mjs tests/portal-financial-boundary.test.mjs tests/redesign-rendered.test.mjs tests/workflow-qa.test.mjs tests/activity-order.test.mjs tests/business-workflows.test.mjs tests/security-boundaries.test.mjs",
+    "validate:artifact": "bash scripts/validate-artifact.sh",
+    "lint": "bash scripts/sites-env.sh -- eslint . --ignore-pattern dist --ignore-pattern .next --ignore-pattern .audit",
+    "db:generate": "bash scripts/sites-env.sh -- drizzle-kit generate",
+    "typecheck": "bash scripts/sites-env.sh -- tsc --noEmit",
+    "preflight": "node scripts/sites-preflight.mjs",
+    "seed:private-assets": "node scripts/seed-private-assets.mjs",
+    "verify": "npm run typecheck && npm run lint && node --experimental-strip-types --test tests/site-contract.test.mjs tests/authorization.test.mjs tests/mcp-contract.test.mjs tests/guest-list-registration.test.mjs tests/editorial-polish.test.mjs tests/reference-home.test.mjs tests/premium-conversion.test.mjs tests/seo.test.mjs tests/public-header.test.mjs tests/public-header-render.test.mjs tests/drive-corporate-assets.test.mjs tests/redesign-contract.test.mjs tests/command-retry-migration.test.mjs tests/qa-interactions.test.mjs tests/business-time.test.mjs tests/admin-journeys.test.mjs tests/admin-readability.test.mjs tests/portal-time-render.test.mjs && npm run preflight"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.7",
+    "@react-three/fiber": "^9.6.1",
+    "drizzle-orm": "0.45.2",
+    "gsap": "^3.15.0",
+    "lucide-react": "^1.27.0",
+    "motion": "^12.43.0",
+    "next": "16.2.6",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "three": "^0.185.1",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "1.37.1",
+    "@cloudflare/workers-types": "^4.20260702.1",
+    "@tailwindcss/postcss": "4.2.1",
+    "@types/node": "22.19.19",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@types/three": "^0.185.0",
+    "@vitejs/plugin-react": "6.0.2",
+    "@vitejs/plugin-rsc": "0.5.26",
+    "drizzle-kit": "0.31.10",
+    "eslint": "9.39.4",
+    "eslint-config-next": "16.2.6",
+    "react-server-dom-webpack": "19.2.6",
+    "tailwindcss": "4.2.1",
+    "typescript": "5.9.3",
+    "vinext": "0.0.50",
+    "vite": "8.0.13",
+    "wrangler": "4.92.0"
+  },
+  "type": "module",
+  "displayName": "DJ YS Official"
+}

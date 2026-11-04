@@ -1,0 +1,15 @@
+{
+  "type": "generated_marketing_illustrations",
+  "generator": "built-in image generation",
+  "actual_event_evidence": false,
+  "assets": [
+    {
+      "path": "/media/wedding-celebration-2026.webp",
+      "prompt": "Cinematic wedding reception, joyful adult bride and groom with diverse adult guests, warm amber candlelight, disco ball, subtle emerald lighting, premium candid film photography. No text or logos. Fictional illustrative wedding scene."
+    },
+    {
+      "path": "/media/wedding-first-dance-2026.webp",
+      "prompt": "Intimate first dance in elegant modern wedding venue, adult couple in ivory bridal gown and tailored black suit, warm hanging lights, dramatic dark background, luxury candid editorial photography. No text or logos. Fictional illustrative wedding scene."
+    }
+  ]
+}

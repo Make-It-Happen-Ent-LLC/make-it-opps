@@ -1,0 +1,218 @@
+/* Impeccable audit fixes: readable type, clear contrast, calm tracking, and label hierarchy. */
+.restored-home {
+  --rh-copy: #c9c3b9;
+  --rh-copy-strong: #e2ddd4;
+  --rh-label: #e5c987;
+}
+
+/* Small text remains supporting information, never a required reading test. */
+.restored-home .rh-kicker {
+  display: block;
+  color: var(--rh-label);
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: .06em;
+}
+.restored-home .rh-kicker + :is(h1, h2, h3) {
+  margin-top: 20px;
+}
+.restored-home .rh-hero-copy .rh-kicker + h1 {
+  margin-top: 22px;
+}
+.restored-home .rh-hero-copy h1 em {
+  color: #e5c987;
+  -webkit-text-fill-color: #e5c987;
+  -webkit-text-stroke: 0;
+}
+.restored-home .performance-film-shade {
+  background: linear-gradient(0deg, #080808f5 0%, #080808c9 38%, #08080844 72%, transparent 100%);
+}
+.restored-home .performance-film-copy h2 em {
+  color: #e5c987;
+  -webkit-text-fill-color: #e5c987;
+  -webkit-text-stroke: 0;
+}
+.restored-home .performance-film-copy p {
+  color: #fffaf0;
+  text-shadow: 0 1px 8px #000;
+}
+.restored-home .rh-wedding-feature .rh-kicker {
+  color: #5c4931;
+  font-size: 14px;
+  letter-spacing: .02em;
+  text-transform: none;
+}
+.restored-home .rh-process .rh-kicker {
+  color: #e5c987;
+  font-size: 14px;
+  letter-spacing: .02em;
+  text-transform: none;
+}
+
+/* Keep the eyebrow and heading visibly distinct in the four flagged sections. */
+.restored-home .rh-archive header .rh-kicker + h2,
+.restored-home .rh-corporate .rh-kicker + h2,
+.restored-home .rh-process .rh-kicker + h2,
+.refined-booking .booking-intro .rh-kicker + :is(h1,h2) {
+  margin-top: 0;
+}
+.restored-home .rh-archive header .rh-kicker,
+.restored-home .rh-corporate .rh-kicker,
+.restored-home .rh-process .rh-kicker,
+.refined-booking .booking-intro .rh-kicker {
+  margin-bottom: 24px;
+}
+.restored-home .rh-wedding-door small,
+.restored-home .rh-range nav small,
+.restored-home .rh-notes small,
+.restored-home .world-caption small {
+  color: var(--rh-copy-strong);
+  font-size: 14px;
+  line-height: 1.55;
+  letter-spacing: .01em;
+  text-transform: none;
+}
+.restored-home .world-choices button { color: #ded8ce; }
+.restored-home .world-choices button[aria-pressed="true"] { color: #f1d095; }
+.restored-home .rh-wedding-door small { color: #ded7ca; }
+.restored-home .rh-range nav small,
+.restored-home .rh-notes small { color: #e5c987; }
+.restored-home .rh-door-photo b,
+.restored-home .rh-button,
+.restored-home .rh-link,
+.restored-home .world-choices button,
+.restored-home .world-caption a {
+  font-size: 16px;
+  letter-spacing: 0;
+}
+
+/* Keep descriptions comfortable to read and separate them from their labels. */
+.restored-home :is(.rh-lede, .rh-arena > div > p:not(.rh-kicker), .rh-corporate p:not(.rh-kicker),
+  .rh-two-worlds p:not(.rh-kicker), .rh-notes a p, .rh-process-detail, .world-caption p) {
+  color: var(--rh-copy);
+  font-size: 17px;
+  line-height: 1.72;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.restored-home .rh-hero-foot {
+  color: var(--rh-copy-strong);
+  font-size: 14px;
+  line-height: 1.55;
+  letter-spacing: .01em;
+  text-transform: none;
+}
+.restored-home .rh-hero-foot a { color: #f0d99f; }
+.restored-home .rh-door-photo b { color: #f0d99f; }
+.restored-home .rh-film figcaption {
+  color: #f2ede4;
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: .02em;
+  text-transform: none;
+}
+.restored-home .rh-wedding-feature figcaption {
+  color: #fffaf0;
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.restored-home .rh-wedding-feature figure img {
+  object-position: center 30%;
+}
+.restored-home .rh-media-note {
+  color: #c4beb4;
+  font-size: 15px;
+  line-height: 1.65;
+  letter-spacing: normal;
+}
+.restored-home .rh-notes nav a {
+  color: #e2ddd4;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.restored-home .rh-notes h3,
+.restored-home .rh-range nav span,
+.restored-home .rh-process h2,
+.restored-home .rh-corporate h2,
+.restored-home .rh-arena h2 {
+  letter-spacing: -.025em;
+}
+.restored-home .rh-process > h2 { margin-top: 0; }
+.restored-home .rh-process-detail { margin-top: 24px; }
+.restored-home .world-caption small {
+  display: block;
+  max-width: 34rem;
+  color: #e0d9cd;
+  margin-top: 20px;
+}
+.refined-booking .booking-world-note {
+  color: #ded8ce;
+  font: 400 15px/1.6 var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.refined-booking .booking-progress > div,
+.refined-booking .booking-form-nav > span,
+.refined-booking .booking-more summary,
+.refined-booking .booking-more summary > span {
+  color: #d3cdc3;
+  font-size: 15px;
+  line-height: 1.55;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.refined-booking .form-step > p,
+.refined-booking .form-step-note,
+.refined-booking .availability-form-v2 label:not(.event-choice),
+.refined-booking .availability-form-v2 .field-optional,
+.refined-booking .availability-form-v2 .consent-label,
+.refined-booking .form-success-v2 small {
+  color: #d0c9bf !important;
+  font-size: 15px !important;
+  line-height: 1.6 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+.refined-booking .event-choice,
+.refined-booking .event-choice > span {
+  color: #eee8df !important;
+  font-size: 16px !important;
+  line-height: 1.45 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+.refined-booking .form-step-note { margin-top: 20px !important; }
+.restored-brand .brand-wordmark small {
+  color: #ded8ce;
+  font-size: 11px;
+  letter-spacing: .04em;
+}
+
+/* Footer utility copy and links stay legible without competing with the page. */
+.site-footer {
+  color: #c9c3b9 !important;
+  font-size: 13px !important;
+  line-height: 1.6 !important;
+  letter-spacing: .01em !important;
+  text-transform: none !important;
+}
+.site-footer p { color: #ded8ce !important; }
+.site-footer nav { gap: 12px 22px; }
+.site-footer nav a { font-size: 14px; }
+.site-footer > span { font-size: 13px; }
+
+@media (max-width: 760px) {
+  .restored-home .rh-hero-foot {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    font-size: 13px;
+  }
+  .restored-home .rh-kicker + :is(h1, h2, h3),
+  .restored-home .rh-hero-copy .rh-kicker + h1 { margin-top: 18px; }
+  .restored-home .world-caption small { margin-top: 16px; }
+}

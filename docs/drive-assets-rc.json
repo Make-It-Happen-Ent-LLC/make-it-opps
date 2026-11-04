@@ -1,0 +1,78 @@
+{
+  "checkedAt": "2026-10-09",
+  "publicLaunchApproved": false,
+  "sourceCollection": "DJ YS Corporate / Website Selects",
+  "note": "Source access and curation verified; no standalone photographer/model/brand release was located. Confirm publication rights before launch. Existing hero/video and redundant Redbull.png were preserved.",
+  "assets": [
+    {
+      "path": "public/media/drive/corporate-yahoo.jpg",
+      "originalFilename": "Yahoo.jpg",
+      "sourceUrl": "https://drive.google.com/file/d/1MQVU5Cb72RrkNHVSGs3SpufMN0ig4aZi/view",
+      "sha256": "3db1a8fb67bb5eeaf1ee880ab1751716aed5d83b84c5a365b1048c0688106a24",
+      "rightsStatus": "publication-review-required",
+      "purpose": "Corporate documentary proof in saved release candidate",
+      "transformation": "None; original supplied JPEG",
+      "deliveries": [
+        {
+          "path": "public/media/drive/corporate-yahoo-480.webp",
+          "width": 480,
+          "height": 323,
+          "bytes": 37022,
+          "sha256": "e838c31759c2a70f078b60d3d262929fc9321c09766e07be0d1ac2362507df9f",
+          "transformation": "Proportional downsample and WebP compression; no crop or generative edit"
+        },
+        {
+          "path": "public/media/drive/corporate-yahoo-768.webp",
+          "width": 768,
+          "height": 516,
+          "bytes": 79268,
+          "sha256": "91e9c1d0a30fa1120eba39c8640cfcd68a84effa2cb8999fd7f1a9d91ee90c27",
+          "transformation": "Proportional downsample and WebP compression; no crop or generative edit"
+        },
+        {
+          "path": "public/media/drive/corporate-yahoo-1280.webp",
+          "width": 1280,
+          "height": 860,
+          "bytes": 170184,
+          "sha256": "7d39f7824db96c474271f1cd424cc70bf04e9384fca0d9add02d2837bae220c0",
+          "transformation": "Proportional downsample and WebP compression; no crop or generative edit"
+        }
+      ]
+    },
+    {
+      "path": "public/media/drive/corporate-verizon.jpg",
+      "originalFilename": "Verizon.jpg",
+      "sourceUrl": "https://drive.google.com/file/d/1Gj7_W35i5iyOkWmY9KQwvmhcMrt3tz2x/view",
+      "sha256": "96336516d43ba1d2579b7d176e2b5cd36af5fc724191e6de75f1a277c7d3d0b4",
+      "rightsStatus": "publication-review-required",
+      "purpose": "Corporate documentary proof in saved release candidate",
+      "transformation": "None; original supplied JPEG",
+      "deliveries": [
+        {
+          "path": "public/media/drive/corporate-verizon-480.webp",
+          "width": 480,
+          "height": 599,
+          "bytes": 39212,
+          "sha256": "9dbbe24f541699cd232c267cf259512b94d3724a98d19e5d0187a9015d93fe75",
+          "transformation": "Proportional downsample and WebP compression; no crop or generative edit"
+        },
+        {
+          "path": "public/media/drive/corporate-verizon-768.webp",
+          "width": 768,
+          "height": 958,
+          "bytes": 69342,
+          "sha256": "79955597b6e1b28493000fefc99156d4ae945e29c389c2e5adc5f6e4633dc57a",
+          "transformation": "Proportional downsample and WebP compression; no crop or generative edit"
+        },
+        {
+          "path": "public/media/drive/corporate-verizon-1280.webp",
+          "width": 1280,
+          "height": 1597,
+          "bytes": 128736,
+          "sha256": "afdaf882e4b3605b18e28cb5e423fa0977f2477891e9f3f759fba51e1c8c9bc0",
+          "transformation": "Proportional downsample and WebP compression; no crop or generative edit"
+        }
+      ]
+    }
+  ]
+}

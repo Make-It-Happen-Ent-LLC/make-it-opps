@@ -1,0 +1,43 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { metadataForPage, canonicalPath, publicIdentityGraph, serviceGraph, serializeJsonLd, publicSiteUrl, canonicalPublicPaths } from '../lib/public-seo.ts';
+
+test('service metadata distinguishes MIH from DJ YS and matches sharing metadata', () => {
+  for (const key of ['weddings', 'corporate-events']) {
+    const meta = metadataForPage(key, { title: 'Fallback', description: 'Fallback' });
+    assert.match(meta.title.absolute, /Minneapolis/);
+    assert.match(meta.title.absolute, /Make It Happen/);
+    assert.equal(meta.openGraph.title, meta.title.absolute);
+    assert.equal(meta.twitter.description, meta.description);
+    assert.equal(meta.alternates.canonical, `/${key}`);
+  }
+  assert.match(metadataForPage('sports', {title:'Sports',description:'Sports'}).title.absolute, /DJ YS/);
+});
+test('only the verified identical booking alias is consolidated without redirects', () => {
+  assert.equal(canonicalPath('booking'), '/contact');
+  assert.equal(canonicalPath('live-music'), '/live-music');
+  assert(!canonicalPublicPaths.includes('/booking'));
+  assert(!canonicalPublicPaths.some(path => /^\/(admin|portal|proposal|api|unauthorized)/.test(path)));
+});
+test('identity and service graphs use stable IDs with no fabricated local claims', () => {
+  const graph = publicIdentityGraph()['@graph'];
+  assert.deepEqual(graph.map(item => item['@type']), ['Person', 'Organization']);
+  const service = serviceGraph('weddings');
+  assert.equal(service.provider['@id'], `${publicSiteUrl()}/#make-it-happen`);
+  assert.equal(service['@type'], 'Service');
+  assert.equal(serviceGraph('contact'), null);
+  assert(!JSON.stringify(graph).match(/aggregateRating|PostalAddress|LocalBusiness|priceRange/));
+  assert(!JSON.stringify(service).match(/aggregateRating|offers|price/));
+});
+test('private-page metadata cannot gain indexable schema and JSON-LD escapes scripts', () => {
+  assert.deepEqual(metadataForPage('hidden', {title:'Private',description:'Private',noindex:true}).robots, {index:false,follow:false});
+  assert.equal(serializeJsonLd({name:'</script>'}), '{"name":"\\u003c/script>"}');
+});
+
+test('restricted surfaces retain noindex and identity markup stays off the root layout', async () => {
+  const {readFileSync} = await import('node:fs');
+  for (const path of ['app/admin/page.tsx','app/admin/[view]/page.tsx','app/portal/page.tsx','app/proposal/[token]/page.tsx','app/unauthorized/page.tsx']) {
+    assert.match(readFileSync(path,'utf8'), /index: false/);
+  }
+  assert.doesNotMatch(readFileSync('app/layout.tsx','utf8'), /application\/ld\+json/);
+});

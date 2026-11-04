@@ -1,0 +1,8 @@
+{
+  "surface": "operator-cockpit",
+  "routes": ["/admin", "/admin/calendar", "/admin/leads", "/admin/reports", "/admin/team", "/admin/bookings", "/admin/proposals", "/admin/clients", "/admin/portal", "/admin/live", "/admin/content", "/admin/automations", "/admin/settings"],
+  "skillsApplied": ["ui-ux-pro-max", "impeccable", "anti-slop-ui-review", "frontend-app-builder"],
+  "tasteDisposition": "not-applied-scope-exclusion: landing-page patterns were not forced into the operator dashboard",
+  "impeccablePasses": ["shape", "audit", "harden", "polish"],
+  "status": "implemented"
+}

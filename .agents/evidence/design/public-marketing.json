@@ -1,0 +1,10 @@
+{
+  "surface": "public-marketing",
+  "routes": ["/", "/weddings", "/corporate-events", "/live", "/about", "/contact"],
+  "skillsApplied": ["product-marketing", "copywriting", "cro", "site-architecture", "seo-audit", "analytics", "revops", "ui-ux-pro-max", "impeccable", "design-taste-frontend", "frontend-app-builder"],
+  "uiUxQueries": ["premium wedding DJ", "editorial arena artist brand", "dark cinematic color", "condensed typography", "wedding landing conversion", "GSAP storytelling", "React Three Fiber performance", "accessible forms", "mobile interaction"],
+  "impeccablePasses": ["shape", "critique", "distill", "overdrive", "animate", "audit", "harden", "polish"],
+  "antiSlopFindingsResolved": ["no generic purple mesh hero", "no repeated feature cards", "no fabricated metrics", "no meaningless 3D blobs", "no dashboard-as-homepage", "no excessive glassmorphism"],
+  "reducedMotion": "All scenes become static DOM sections; canvas and controls are removed.",
+  "status": "implemented-pending-browser-screenshot-review"
+}

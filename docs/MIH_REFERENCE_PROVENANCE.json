@@ -1,0 +1,68 @@
+{
+  "referenceUrl": "https://make-it-happen-entertainment.modulify.website/",
+  "observedAt": "2026-10-09",
+  "reviewOnly": true,
+  "publicLaunchApproved": false,
+  "assets": [
+    {
+      "path": "public/media/reference/dj-ys-logo.png",
+      "sourceUrl": "https://make-it-happen-entertainment.modulify.website/brand/dj-ys-logo.png",
+      "bytes": 29706,
+      "sha256": "13b851e7d93dfb9c4e9f2f800f5af279b0f9cdf5e9fc8395cdb6e9c1a44e11b5",
+      "transformation": "None; source bytes retained. Responsive object-fit framing only.",
+      "rightsStatus": "User-selected first-party reference; no broader publication or redistribution license inferred."
+    },
+    {
+      "path": "public/media/reference/dj-ys-arena.jpg",
+      "sourceUrl": "https://make-it-happen-entertainment.modulify.website/images/dj-ys-arena.jpg",
+      "bytes": 1314600,
+      "sha256": "8ed593bc418e9d43f0d966131f0ffeb2f993d257085cd0a4a6460824c213bbdd",
+      "transformation": "None; source bytes retained. Responsive object-fit framing only.",
+      "rightsStatus": "User-selected first-party reference; no broader publication or redistribution license inferred."
+    },
+    {
+      "path": "public/media/reference/turntables.jpg",
+      "sourceUrl": "https://make-it-happen-entertainment.modulify.website/images/turntables.jpg",
+      "bytes": 1457482,
+      "sha256": "07afd18969604932791d31f6a82c251b938a96dabaecfd791f483990b58b29c1",
+      "transformation": "None; source bytes retained. Responsive object-fit framing only.",
+      "rightsStatus": "User-selected first-party reference; no broader publication or redistribution license inferred."
+    },
+    {
+      "path": "public/media/reference/arena-booth.jpg",
+      "sourceUrl": "https://make-it-happen-entertainment.modulify.website/images/arena-booth.jpg",
+      "bytes": 1534857,
+      "sha256": "fd73f6d74e55b0fe81de6c3e9cc6941e49ab42ea38309783c34fea108899d615",
+      "transformation": "None; source bytes retained. Responsive object-fit framing only.",
+      "rightsStatus": "User-selected first-party reference; no broader publication or redistribution license inferred."
+    }
+  ],
+  "reused": {
+    "hero": "Existing arena-hero-original-1080.mp4 / 720.mp4 and arena-hero-poster.jpg",
+    "mihLogo": "Existing mih-demo-logo.png is byte-identical to reference /brand/mih-logo.png",
+    "services": "Existing supplied Drive-derived public/media/redesign assets",
+    "reels": [
+      "Existing archive/reel-07.mp4, native 16:9, labeled live nightclub footage",
+      "Existing weddings/website-select-first-dance.mp4, native 9:16, labeled wedding footage"
+    ],
+    "heroVerification": {
+      "sourceUrl": "https://make-it-happen-entertainment.cdn.modulify.website/media/video/hero-1080.mp4",
+      "sha256": "f41f8121a57cb5b8370ef2f83d0a6de63122804effbed4ad742949674f643998",
+      "result": "Byte-identical to existing 1080 source; reference cover/65% center framing preserved."
+    }
+  },
+  "factualSubstitutions": [
+    "Unverified reference counters replaced by source-supported service facts in the same 2-by-2 ruled composition.",
+    "No inauguration claim, event count, rating stars, availability guarantee or new endorsement added.",
+    "Review summaries are labeled as summaries; genuine short quote retains its existing source and attribution."
+  ],
+  "supportingFonts": [
+    {
+      "path": "public/fonts/demo/instrument-serif-regular-latin.woff2",
+      "sourceUrl": "https://fonts.gstatic.com/s/instrumentserif/v5/jizBRFtNs2ka5fXjeivQ4LroWlx-6zUTjg.woff2",
+      "sha256": "5eb09b5ac0e28b67c2f041c8ba6d244604ca0c0980d65912ab2d47fed84ddc31",
+      "license": "public/fonts/demo/instrument-serif-OFL.txt",
+      "licenseSource": "https://raw.githubusercontent.com/google/fonts/main/ofl/instrumentserif/OFL.txt"
+    }
+  ]
+}

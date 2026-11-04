@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "1.0.0",
+  "package": {
+    "name": "DJ YS \u2014 Website + Operating System",
+    "kind": "chatgpt-sites-source-package",
+    "release": "private-review",
+    "publicLaunchApproved": false
+  },
+  "runtime": {
+    "framework": "Vinext / Next.js App Router",
+    "node": ">=22.13.0",
+    "bindings": {
+      "d1": "DB",
+      "r2": "FILES"
+    },
+    "migrations": [
+      "drizzle/0000_djys_operating_system.sql",
+      "drizzle/0001_operating_defaults.sql",
+      "drizzle/0002_mcp_security.sql",
+      "drizzle/0003_command_retry_uniqueness.sql"
+    ]
+  },
+  "surfaces": {
+    "public": [
+      "weddings-first cinematic homepage",
+      "wedding experience and planning routes",
+      "corporate and special-event routes",
+      "live, music, residencies, and guest-list routes",
+      "inquiry and proposal-response workflows",
+      "SEO metadata, sitemap, robots, accessibility, privacy, and terms"
+    ],
+    "admin": [
+      "overview command center",
+      "calendar, holds, blocks, consultations, and event operations",
+      "lead CRM, assignment, notes, tasks, search, and exports",
+      "reports and attribution",
+      "team access and roles",
+      "bookings, proposals, contracts, payment milestones, and readiness",
+      "client groups and portal operations",
+      "shows, guest lists, capacity, check-in, and exports",
+      "claims, evidence, rights, publish controls, and instant unpublish",
+      "automations, integrations, audit history, health, and settings"
+    ],
+    "portal": [
+      "event dashboard",
+      "versioned questionnaire",
+      "shared timeline",
+      "music requests and do-not-play controls",
+      "vendor directory",
+      "payment status and receipt metadata",
+      "private documents",
+      "staff/client messages"
+    ]
+  },
+  "integrations": {
+    "email": "Resend adapter",
+    "calendar": "D1 source of truth + private ICS + optional write-through webhook",
+    "contracts": "provider-neutral metadata and verified webhook adapter",
+    "payments": "external hosted collection + reconciliation-only webhook",
+    "analytics": "attribution and admin reporting foundation"
+  },
+  "presentationAssets": [
+    {
+      "path": "public/brands/minnesota-wild.svg",
+      "bytes": 4151,
+      "sha256": "e559a6e0324df81bcb921a6609a1ffc8a320e415fcd6985a57fde3e7a6e20116"
+    },
+    {
+      "path": "public/brands/grand-casino-arena.svg",
+      "bytes": 12093,
+      "sha256": "0ab64ffeda97a18d8518b7fb4d75682c0d57556a2e6f4bc73b77acd977da2e45"
+    },
+    {
+      "path": "public/media/grand-casino-arena-exterior.webp",
+      "bytes": 18574,
+      "sha256": "2b4c553fc57ee44295850aac63606237b93a5bea39406f49d4b9255c647ae7cd"
+    }
+  ],
+  "verificationCommands": [
+    "npm run typecheck",
+    "npm run lint",
+    "npm run test",
+    "npm run preflight",
+    "npm run build"
+  ],
+  "launchGates": [
+    "owner/admin identity configured",
+    "D1 and R2 provisioned",
+    "migrations applied",
+    "provider secrets configured outside source",
+    "public claims and relationship marks evidence/rights approved",
+    "real pricing, testimonials, case studies, and media approved",
+    "privacy and terms reviewed",
+    "private preview acceptance completed"
+  ]
+}
