@@ -94,3 +94,68 @@
 .funnel-front .funnel-credentials { max-width:630px; margin:0; color:#f9f5ee; font:600 clamp(14px,1.3vw,17px)/1.55 var(--mh-body); }
 .funnel-front .funnel-story h1 { text-wrap:balance; }
 @media (max-width:760px) { .funnel-front .funnel-credentials { max-width:36ch; } }
+
+
+/* Hero art direction: put DJ YS in the room before asking for the booking. */
+@media (min-width:761px) {
+  .funnel-front .funnel-hero {
+    grid-template-columns:minmax(0,1.18fr) minmax(390px,.82fr);
+    align-items:stretch;
+    min-height:min(820px,calc(100svh - 76px));
+  }
+  .funnel-front .funnel-story {
+    position:relative;
+    min-height:780px;
+    overflow:hidden;
+  }
+  .funnel-front .funnel-hero-visual {
+    position:absolute;
+    inset:0;
+    height:auto;
+  }
+  .funnel-front .funnel-hero-visual img {
+    object-position:center 38%;
+    transform:scale(1.015);
+  }
+  .funnel-front .funnel-hero-shade {
+    background:linear-gradient(0deg,#090b0de8 0%,#090b0da6 31%,#090b0d10 78%),linear-gradient(90deg,#090b0d48,#090b0d00 75%);
+  }
+  .funnel-front .funnel-image-note { top:24px; bottom:auto; }
+  .funnel-front .funnel-story-content {
+    position:absolute;
+    z-index:1;
+    inset:auto 0 0;
+    padding:clamp(34px,4vw,68px);
+  }
+  .funnel-front .funnel-story h1 { max-width:760px; font-size:clamp(68px,7vw,108px); margin:16px 0 19px; }
+  .funnel-front .funnel-lead { max-width:620px; }
+  .funnel-front .funnel-booking {
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:clamp(32px,4vw,62px);
+  }
+}
+@media (max-width:760px) {
+  .funnel-front .funnel-story {
+    position:relative;
+    min-height:clamp(650px,185vw,760px);
+    overflow:hidden;
+  }
+  .funnel-front .funnel-hero-visual { position:absolute; inset:0; height:auto; }
+  .funnel-front .funnel-hero-visual img { object-position:center 35%; }
+  .funnel-front .funnel-hero-shade {
+    background:linear-gradient(0deg,#090b0df2 0%,#090b0dc9 40%,#090b0d1a 100%);
+  }
+  .funnel-front .funnel-image-note { top:20px; bottom:auto; left:22px; }
+  .funnel-front .funnel-story-content {
+    position:absolute;
+    z-index:1;
+    inset:auto 0 0;
+    padding:30px 22px 26px;
+  }
+  .funnel-front .funnel-story h1 { font-size:clamp(52px,14vw,74px); margin:13px 0 17px; }
+  .funnel-front .funnel-kicker { font-size:10px; }
+  .funnel-front .funnel-benefits { margin:18px 0; }
+  .funnel-front .funnel-paths { padding-bottom:15px; }
+}
