@@ -31,6 +31,7 @@ import './build-polish.css';
 import './design-tokens.css';
 import './auth-brand.css';
 import './eve-launcher.css';
+import './launch-fixes.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL(publicSiteUrl()),

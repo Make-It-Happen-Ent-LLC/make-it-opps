@@ -128,6 +128,7 @@ const routeArt: Record<string, RouteArt> = {
     finalTitle: 'Put DJ YS in the room.',
     visuals: [
       { kind: 'video', src: '/media/archive/reel-01.mp4', poster: '/media/archive/poster-01.webp', alt: 'DJ YS at the decks facing an engaged nightclub crowd', label: 'Inside the club / live footage' },
+      { kind: 'video', src: '/media/selected/live-palace-opening-set.mp4', poster: '/media/selected/live-palace-opening-set-poster.jpg', alt: 'DJ YS on the decks during an opening set, with a packed theater floor behind him', label: 'The Palace / opening set' },
     ],
   },
   music: {
@@ -206,7 +207,7 @@ function ExperienceRail({ routeKey }: { routeKey: string }) {
 
 function ProofBoard({ art, routeKey }: { art: RouteArt; routeKey:string }) {
   return <section className={`px-proof-board px-proof-${art.layout}`} aria-labelledby="proof-board-title">
-    <header><p>{art.proofLabel}</p><h2 id="proof-board-title">{art.proofTitle}</h2></header>
+    <header><h2 id="proof-board-title">{art.proofTitle}</h2></header>
     <div className="px-proof-grid">
       {art.visuals.map((visual, index) => <figure data-media-slot={`${routeKey}-proof-${index}`} key={`${visual.src}-${index}`}>
         {visual.kind === 'video' ? <ScrollVideo src={visual.src} poster={visual.poster ?? ''} label={visual.alt} captions={visual.src.includes('/archive/') ? '/media/dj-ys-performance-captions.vtt' : visual.src.includes('arena') ? '/media/dj-ys-arena-captions.vtt' : undefined} /> : <picture>{visual.srcSet && <source type="image/webp" srcSet={visual.srcSet} sizes="(max-width: 820px) 100vw, 34vw" />}<Image src={visual.src} alt={visual.alt} fill unoptimized sizes="(max-width: 820px) 100vw, 42vw" /></picture>}
@@ -228,7 +229,7 @@ export function PublicExperiencePage({ routeKey, page, initialEventType = '' }: 
   } : routeKey === 'live-music' ? {...routeArt.live,
     hero:'/media/field-notes/soundset-stage.webp',heroAlt:'DJ YS on an outdoor festival stage',
     proofLabel:'ON STAGE',proofTitle:'A microphone. A crowd. A live connection.',detailKicker:'Artist and festival appearances',convictionEyebrow:'LIVE PERFORMANCE',convictionTitle:'From the first entrance',convictionAccent:'to the final handoff.',convictionBody:'On-stage work follows the artist, the audience and the production around them.',finalEyebrow:'ARTISTS + FESTIVALS',finalTitle:'Build the live set.',
-    visuals:[{src:'/media/field-notes/first-avenue.webp',alt:'DJ YS on the microphone at First Avenue under blue and yellow lighting',label:'First Avenue / from the source archive'},{src:'/media/field-notes/soundset-close.webp',alt:'DJ YS on the microphone in the supplied Soundset archive',label:'Soundset / on the microphone'}]
+    visuals:[{src:'/media/field-notes/first-avenue-clean.webp',alt:'DJ YS on the microphone at First Avenue under blue and yellow lighting',label:'First Avenue / from the source archive'},{src:'/media/field-notes/soundset-close-clean.webp',alt:'DJ YS on the microphone in the supplied Soundset archive',label:'Soundset / on the microphone'}]
   } : routeArt[routeKey] ?? {...routeArt.about,hero:'',visuals:[]};
   const isPrimaryExperience = routeKey === 'weddings' || routeKey === 'corporate-events' || routeKey === 'live';
   const kicker = routeKey === 'weddings' ? 'The wedding should sound like your people' : page.label;

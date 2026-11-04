@@ -1,0 +1,94 @@
+{
+  "generated": "2026-11-04",
+  "note": "Website Selects added during launch QA. Originals pulled from the owner\u2019s Drive; checksums verified against Drive file sizes.",
+  "clips": [
+    {
+      "path": "/media/selected/private-party-packed-room.mp4",
+      "poster": "/media/selected/private-party-packed-room-poster.jpg",
+      "sourceId": "1JVH4tffxFmc9DbksjFknavGOp9z_sXGA",
+      "sourceUrl": "https://drive.google.com/file/d/1JVH4tffxFmc9DbksjFknavGOp9z_sXGA/view",
+      "originalFilename": "Kansas fraternity party 2.mov",
+      "driveFolder": "Website - Private Party / 01 Website Selects",
+      "originalSha256": "29415ea39b97260331ab38462bbb7ce11902f73c74c69f35682b4f08ef5a8bb0",
+      "sourceStartSeconds": 8.0,
+      "durationSeconds": 8.0,
+      "width": 720,
+      "height": 1280,
+      "audio": "removed",
+      "bytes": 3103274,
+      "sha256": "3236fbeb436e72bc175f33447df4bffe17d48b367192dce02283cf677cdb8e6a",
+      "encode": "H.264 high, CRF 26, preset veryfast, 30 fps, faststart",
+      "placedOn": "/music archive (Private)",
+      "rightsStatus": "publication-review-required; user-curated shared Drive, no photographer/model/venue release located"
+    },
+    {
+      "path": "/media/selected/live-palace-opening-set.mp4",
+      "poster": "/media/selected/live-palace-opening-set-poster.jpg",
+      "sourceId": "1fkGHryoWm_AMQWQmcfZDKh3F58Qlq0K6",
+      "sourceUrl": "https://drive.google.com/file/d/1fkGHryoWm_AMQWQmcfZDKh3F58Qlq0K6/view",
+      "originalFilename": "Opening for The Killers at The Palace.mov",
+      "driveFolder": "Website - Private Party / 01 Website Selects",
+      "originalSha256": "6a7a4652a802f7354c794e2660117d87ec375066411132b4ce9302ccaedf731b",
+      "sourceStartSeconds": 0.0,
+      "durationSeconds": 6.4,
+      "width": 720,
+      "height": 1280,
+      "audio": "removed",
+      "bytes": 2190611,
+      "sha256": "4c75a89e7b69572c1c428c3c2b6417cf23ba4f2d9b48d4ee804e0f612ecac508",
+      "encode": "H.264 high, CRF 26, preset veryfast, 30 fps, faststart",
+      "placedOn": "/live proof board; /music archive (Live)",
+      "rightsStatus": "publication-review-required; user-curated shared Drive, no photographer/model/venue release located"
+    },
+    {
+      "path": "/media/selected/corporate-namm-booth.mp4",
+      "poster": "/media/selected/corporate-namm-booth-poster.jpg",
+      "sourceId": "1WmPgPb7vwX2pK0Pwlg6izdaWNelPho1K",
+      "sourceUrl": "https://drive.google.com/file/d/1WmPgPb7vwX2pK0Pwlg6izdaWNelPho1K/view",
+      "originalFilename": "NAMM Anaheim CA 2025.mov",
+      "driveFolder": "Website - Corporate events / 01 Website Selects",
+      "originalSha256": "6f8a457585ff73fd78e1fc778e69cbbd3bd226f48ebf7cd90e8fae591d7904c2",
+      "sourceStartSeconds": 16.0,
+      "durationSeconds": 8.0,
+      "width": 720,
+      "height": 1280,
+      "audio": "removed",
+      "bytes": 1462921,
+      "sha256": "0c446e0ae580f757abc97ff8615244402f65047e65fa0f93f1d571bf117b5308",
+      "encode": "H.264 high, CRF 26, preset veryfast, 30 fps, faststart",
+      "placedOn": "/music archive (Corporate)",
+      "rightsStatus": "publication-review-required; user-curated shared Drive, no photographer/model/venue release located"
+    },
+    {
+      "path": "/media/selected/wedding-loft-first-dance.mp4",
+      "poster": "/media/selected/wedding-loft-first-dance-poster.jpg",
+      "sourceId": "1IXNXd4dXhqGgc7DBJnF_Mj4E70popida",
+      "sourceUrl": "https://drive.google.com/file/d/1IXNXd4dXhqGgc7DBJnF_Mj4E70popida/view",
+      "originalFilename": "IMG_7643.MOV",
+      "driveFolder": "Website - Wedding videos / 01 Website Selects",
+      "originalSha256": "c376d13914928ab4d072adb160fc2cc22203da8f3449d242d5c19002315d7de2",
+      "sourceStartSeconds": 0.0,
+      "durationSeconds": 8.0,
+      "width": 720,
+      "height": 1280,
+      "audio": "removed",
+      "bytes": 1307322,
+      "sha256": "127a6ba827dca061e2d9033ff0be46e8a5a2c9982b96b4beb4202d67c4892289",
+      "encode": "H.264 high, CRF 26, preset veryfast, 30 fps, faststart",
+      "placedOn": "/music archive (Wedding)",
+      "rightsStatus": "publication-review-required; user-curated shared Drive, no photographer/model/venue release located"
+    }
+  ],
+  "imageCrops": [
+    {
+      "path": "/media/field-notes/first-avenue-clean.webp",
+      "from": "/media/field-notes/first-avenue.webp",
+      "change": "Cropped out the Instagram header bar and tag glyph"
+    },
+    {
+      "path": "/media/field-notes/soundset-close-clean.webp",
+      "from": "/media/field-notes/soundset-close.webp",
+      "change": "Cropped out the Instagram header bar, the 1/4 carousel counter and tag glyph"
+    }
+  ]
+}
