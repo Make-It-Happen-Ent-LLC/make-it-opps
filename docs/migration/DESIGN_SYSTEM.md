@@ -51,3 +51,15 @@ The 21st CLI is available via `npx @21st-dev/cli`, but catalog code installs req
 ## Security and dependency audit
 
 The UI pass identified an existing critical Next.js vulnerability in pinned Next.js 16.2.6. The migration branch has been updated to **Next.js 16.4.5**, matching `eslint-config-next` and **Zod 4.6.6**. After a non-force `npm audit fix`, the **production dependency** audit (`npm audit --omit=dev`) reports no known advisories. The **entire development dependency tree is not clean**: npm audit still reports advisories associated with legacy Cloudflare/Vinext-related tooling; those require a separate tested upgrade and are not authorization to force-upgrade or delete migration source. Keep production promotion gated independently.
+
+## 21st.dev integration: Records Table (November 4, 2026)
+
+Integrated the official [Records Table by theshanelevine](https://mcp.21st.dev/@theshanelevine/components/records-table) as a **substantial DJ YS-specific adaptation** under `app/components/admin/InquiryRecordsTable.tsx`. Catalog lookup and code retrieval ran through the authorized 21st.dev CLI in the DJ YS Sprite. This is not a generic dropped-in CRM demo: none of the original example companies or links are shipped. The table takes the authorized `LiveInquiryRow` array from existing Neon Realtime; no external feed, component API key, or new database capability is wired into browser code.
+
+Behavior: sticky lead-ID column; accessible, reversible column sorting; keyboard-focusable horizontal scroll on phones; selectable rows with a native mixed-state Select All; copy-visible-selected lead IDs to clipboard with success/failure feedback; mobile toolbar; subdued stage and priority tags. Search and sorting stay local to the 50-row sealed read-only result. Source attribution is retained in the component code and design CSS.
+
+Test contract: `tests/inquiry-records-table.test.mjs` validates no input mutation, default newest-first, date sorting with missing dates last, operational priority ranking, case-insensitive search/ID search, and presence of accessible table semantics without demo data. `npm run verify:next` covers this test together with existing Neon/Clerk invariants.
+
+21st.dev account configuration is intentionally not a repo concern. The API key is stored **outside this repository** in the Sprite's private configuration file and loaded only for authorized CLI operations. The free tier reported one remaining code retrieval after inspecting Records Table; no generation credits or charges were used. Revalidate quota before any further retrieval. The API key was shared via chat and ought to be rotated independently.
+
+Release blockers are unchanged: authenticated browser and responsive visual QA, actual Neon Realtime E2E subscription, permanent Clerk owner sign-in, backend parity, and independent review before any merge or production cutover.

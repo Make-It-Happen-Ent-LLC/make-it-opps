@@ -23,13 +23,13 @@ test("Shared brand tokens are mapped into Tailwind and preserve local fonts", ()
   assert.match(css, /prefers-reduced-motion/);
   assert.match(read("../app/layout.tsx"), /design-tokens.css/);
 });
-test("Live inquiries uses accessible shadcn table and responsive layout", () => {
+test("Live inquiries uses shadcn controls and the adapted 21st records table", () => {
   const source = read("../app/components/admin/LiveInquiries.tsx");
-  assert.match(source, /components\/ui\/table/);
+  assert.match(source, /InquiryRecordsTable/);
   assert.match(source, /components\/ui\/card/);
   assert.match(source, /components\/ui\/badge/);
   assert.match(source, /aria-live/);
-  assert.match(source, /overflow-x-auto/);
+  assert.match(read("../app/components/admin/InquiryRecordsTable.tsx"), /overflow-x-auto/);
   assert.match(source, /refreshQuery/);
 });
 

@@ -13,9 +13,8 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
-import {
-  Table, TableBody, TableCell, TableHead, TableHeader, TableRow,
-} from "@/components/ui/table";
+import { InquiryRecordsTable } from "./InquiryRecordsTable";
+import { DEFAULT_INQUIRY_SORT, sortAndFilterInquiries, type InquirySort, type InquirySortKey } from "@/lib/inquiry-records";
 import type { LiveInquiryRow } from "@/lib/neon-realtime";
 
 type QueryPayload = { sealedQuery: SealedLiveQuery<LiveInquiryRow>; url: string };
@@ -53,14 +52,14 @@ function Rows({ query }: { query: SealedLiveQuery<LiveInquiryRow> }) {
   const renew = useCallback(async () => (await fetchQuery()).sealedQuery, []);
   const live = useLiveQuery(query, { refreshQuery: renew });
   const [filter, setFilter] = useState("");
-  const ordered = useMemo(() => [...(live.data ?? [])].sort((a, b) => b.id - a.id), [live.data]);
-  const visible = useMemo(() => {
-    const term = filter.trim().toLowerCase();
-    return term
-      ? ordered.filter((row) => [String(row.id), row.event_type, row.stage, row.priority, row.event_date ?? ""]
-          .some((value) => value.toLowerCase().includes(term)))
-      : ordered;
-  }, [ordered, filter]);
+  const [sort, setSort] = useState<InquirySort>(DEFAULT_INQUIRY_SORT);
+  const ordered = useMemo(() => sortAndFilterInquiries(live.data ?? [], "", DEFAULT_INQUIRY_SORT), [live.data]);
+  const visible = useMemo(() => sortAndFilterInquiries(ordered, filter, sort), [ordered, filter, sort]);
+  const onSort = useCallback((key: InquirySortKey) => {
+    setSort((current) => current.key === key
+      ? { key, direction: current.direction === "asc" ? "desc" : "asc" }
+      : { key, direction: key === "id" ? "desc" : "asc" });
+  }, []);
 
   const countsReady = live.data !== undefined;
   const metrics = [
@@ -129,34 +128,7 @@ function Rows({ query }: { query: SealedLiveQuery<LiveInquiryRow> }) {
             <p>{filter ? "Try a different event type, stage, or lead ID." : "New requests will appear automatically once they are saved."}</p>
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <Table className="min-w-[650px]" aria-labelledby="live-feed-heading">
-              <TableHeader>
-                <TableRow>
-                  <TableHead scope="col">Lead</TableHead>
-                  <TableHead scope="col">Event type</TableHead>
-                  <TableHead scope="col">Stage</TableHead>
-                  <TableHead scope="col">Priority</TableHead>
-                  <TableHead scope="col">Event date</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {visible.map((item) => (
-                  <TableRow key={item.id}>
-                    <TableCell className="djys-workspace-id">#{item.id}</TableCell>
-                    <TableCell className="font-medium">{item.event_type}</TableCell>
-                    <TableCell><Badge variant="secondary" className="capitalize">{item.stage.replaceAll("_", " ")}</Badge></TableCell>
-                    <TableCell>
-                      <Badge variant={item.priority === "high" ? "default" : "outline"} className="capitalize">
-                        {item.priority}
-                      </Badge>
-                    </TableCell>
-                    <TableCell className="whitespace-nowrap text-muted-foreground">{item.event_date ?? "Not specified"}</TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </div>
+          <InquiryRecordsTable rows={visible} sort={sort} onSort={onSort} />
         )}
         <div className="djys-workspace-footnote">
           <ShieldCheck className="size-4 shrink-0 text-primary" aria-hidden="true" />
