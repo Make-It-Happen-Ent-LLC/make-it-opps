@@ -12,9 +12,8 @@ export function RetellPreviewWidget() {
 
   return (
     <Script
-      id="djys-retell-preview-widget"
+      id="retell-widget"
       src="https://dashboard.retellai.com/retell-widget-v2.js"
-      type="module"
       strategy="afterInteractive"
       data-public-key={config.chat?.publicKey}
       data-agent-id={config.chat?.agentId}
