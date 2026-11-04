@@ -34,6 +34,11 @@ export function FunnelFrontDoor({ conciergeEnabled = false }: { conciergeEnabled
               <h1 id="funnel-title">DJ YS.<br /><em>Make the room move.</em></h1>
               <p className="funnel-lead">Wedding and corporate DJ + emcee services, shaped around your people, your program, and the room in front of you.</p>
               <p className="funnel-credentials">Official DJ for the Minnesota Wild, the PWHL Minnesota Frost, and B Different.</p>
+              <p className="funnel-residency">Thursdays at The Dog House Bar &amp; Grill · Maplewood, Minnesota</p>
+              <a className="funnel-primary-cta" href="#start-inquiry">
+                Check availability for your event <ArrowUpRight aria-hidden="true" />
+              </a>
+              <p className="funnel-cta-note">A personal reply. Your date is not reserved by sending an inquiry.</p>
               <div className="funnel-benefits" aria-label="Why work with DJ YS">
                 <span><Sparkles aria-hidden="true" /> Tailored to your event</span>
                 <span><CalendarCheck2 aria-hidden="true" /> Personal availability review</span>
@@ -73,6 +78,18 @@ export function FunnelFrontDoor({ conciergeEnabled = false }: { conciergeEnabled
             <Link href="/booking?event=corporate">Send a corporate event brief <ArrowUpRight aria-hidden="true" /></Link>
           </article>
         </section>
+        <nav className="funnel-more-events" aria-label="Other event types">
+          <span>Also celebrating something else?</span>
+          <Link href="/private-parties">Private parties <ArrowUpRight aria-hidden="true" /></Link>
+          <Link href="/proms">Proms &amp; school dances <ArrowUpRight aria-hidden="true" /></Link>
+        </nav>
+        <aside className="funnel-source-proof" aria-label="Live performance example">
+          <p>FROM THE DJ BOOTH TO THE DANCE FLOOR</p>
+          <span>See a real DJ YS arena performance on the artist&apos;s original Instagram reel.</span>
+          <a href="https://www.instagram.com/reel/DC0RohbuZUP/" target="_blank" rel="noopener noreferrer">
+            Watch DJ YS live <ArrowUpRight aria-hidden="true" />
+          </a>
+        </aside>
 
         <section className="funnel-followup">
           <p>MAKE IT HAPPEN ENTERTAINMENT / DJ YS</p>

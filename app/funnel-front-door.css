@@ -159,3 +159,67 @@
   .funnel-front .funnel-benefits { margin:18px 0; }
   .funnel-front .funnel-paths { padding-bottom:15px; }
 }
+
+/* Bot 1: one dominant, same-page inquiry action. Verified source links do not copy new media. */
+.funnel-front .funnel-residency {
+  margin:9px 0 0; color:#ead5b6;
+  font:500 13px/1.55 var(--mh-body);
+}
+.funnel-front .funnel-primary-cta {
+  display:inline-flex; align-items:center; justify-content:space-between; gap:24px;
+  min-height:54px; margin-top:24px; padding:15px 20px;
+  background:var(--funnel-accent); border:2px solid var(--funnel-accent);
+  color:var(--funnel-ink); font:700 16px/1.25 var(--mh-body);
+  text-decoration:none; transition:background-color .18s ease, color .18s ease;
+}
+.funnel-front .funnel-primary-cta svg { width:20px; height:20px; flex:none; }
+.funnel-front .funnel-primary-cta:hover { background:#f4dfba; border-color:#f4dfba; }
+.funnel-front .funnel-primary-cta:focus-visible,
+.funnel-front .funnel-more-events a:focus-visible,
+.funnel-front .funnel-source-proof a:focus-visible {
+  outline:3px solid var(--funnel-accent); outline-offset:4px;
+}
+.funnel-front .funnel-cta-note {
+  margin:9px 0 0; color:#f5efe6c7; font:400 12px/1.5 var(--mh-body);
+}
+.funnel-front .funnel-more-events {
+  display:flex; align-items:center; justify-content:center; flex-wrap:wrap;
+  gap:10px 24px; padding:20px clamp(22px,5vw,76px);
+  background:#e8ded0; color:#272523; border-top:1px solid #17191a2b;
+}
+.funnel-front .funnel-more-events > span {
+  font:600 13px/1.45 var(--mh-body);
+}
+.funnel-front .funnel-more-events a,
+.funnel-front .funnel-source-proof a {
+  display:inline-flex; align-items:center; gap:7px;
+  color:inherit; font:600 13px/1.5 var(--mh-body);
+  text-underline-offset:4px; text-decoration:underline;
+  min-height:44px;
+}
+.funnel-front .funnel-more-events svg,
+.funnel-front .funnel-source-proof svg { width:15px; height:15px; }
+.funnel-front .funnel-source-proof {
+  display:flex; align-items:center; justify-content:space-between;
+  flex-wrap:wrap; gap:8px 26px; padding:24px clamp(22px,5vw,76px);
+  color:#eee9df; background:#202526; border-bottom:1px solid #ffffff25;
+}
+.funnel-front .funnel-source-proof p {
+  font:500 11px/1.4 var(--mh-mono); letter-spacing:.11em;
+  color:#d5ae72; margin:0;
+}
+.funnel-front .funnel-source-proof span {
+  font:400 14px/1.5 var(--mh-body); color:#e6dfd4;
+}
+@media (max-width:760px) {
+  .funnel-front .funnel-story { min-height:0; }
+  .funnel-front .funnel-story-content {
+    position:relative; inset:auto;
+    padding:clamp(210px,55vw,260px) 22px 30px;
+  }
+  .funnel-front .funnel-primary-cta { display:flex; width:100%; gap:12px; }
+  .funnel-front .funnel-benefits { margin:15px 0; }
+  .funnel-front .funnel-more-events { justify-content:flex-start; gap:3px 22px; }
+  .funnel-front .funnel-more-events > span { width:100%; }
+  .funnel-front .funnel-source-proof { align-items:flex-start; flex-direction:column; }
+}
