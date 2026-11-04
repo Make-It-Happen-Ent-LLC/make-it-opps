@@ -23,6 +23,17 @@ export function validatePreviewUrl(rawUrl) {
   return url.origin;
 }
 
+function isVercelProtection401(status, responseBody) {
+  if (status !== 401 || typeof responseBody !== 'string') return false;
+  try {
+    const payload = JSON.parse(responseBody);
+    return payload?.protection?.vercel_auth_enabled === true ||
+      (payload?.message === 'Protected by Vercel Authentication' && payload?.protection != null);
+  } catch {
+    return false;
+  }
+}
+
 export async function checkPreview(rawUrl, { fetchImpl = fetch, timeoutMs = 10000 } = {}) {
   const origin = validatePreviewUrl(rawUrl); // validate BEFORE any network activity
   const checks = [];
@@ -37,15 +48,21 @@ export async function checkPreview(rawUrl, { fetchImpl = fetch, timeoutMs = 1000
         signal: AbortSignal.timeout(timeoutMs),
       });
       const redirectLocation = response.headers?.get('location') ?? '';
-      const isVercelProtection = response.status >= 300 && response.status < 400 &&
+      const isVercelRedirect = response.status >= 300 && response.status < 400 &&
         /^https:\/\/(?:www\.)?vercel\.com\/(?:login|sso-api)(?:[/?#]|$)/i.test(redirectLocation);
+      // Vercel can protect a preview with JSON 401 responses as well as SSO redirects.
+      // Inspect only the boolean marker; never return or log the response body.
+      const responseBody = response.status === 401 ? await response.text() : '';
+      const isVercelJson401 = isVercelProtection401(response.status, responseBody);
+      const isVercelProtection = isVercelRedirect || isVercelJson401;
+      const passed = response.status === item.expected && !isVercelProtection;
       checks.push({
         path: item.path,
         expected: item.expected,
         actual: response.status,
-        passed: response.status === item.expected,
+        passed,
         reason: isVercelProtection ? 'vercel_protection' :
-          response.status === item.expected ? 'ok' : 'unexpected_status',
+          passed ? 'ok' : 'unexpected_status',
       });
     } catch {
       checks.push({ path: item.path, expected: item.expected, actual: null, passed: false, reason: 'network_error' });
@@ -58,6 +75,7 @@ export async function checkPreview(rawUrl, { fetchImpl = fetch, timeoutMs = 1000
     checks,
     limitations: [
       'This checks only anonymous preview route status; no owner/portal authentication.',
+      'A Vercel SSO redirect or Vercel Authentication JSON 401 means application routes were not reached.',
       'Does not assert inquiry persistence, Retell/Eve inference, Stripe, contracts or data migration.',
     ],
   };
