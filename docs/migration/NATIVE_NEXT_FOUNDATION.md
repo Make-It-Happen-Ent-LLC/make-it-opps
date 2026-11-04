@@ -29,3 +29,10 @@ Status: staging foundation, NOT a completed production migration.
 ## Deployment gate
 
 Do not merge to the main release or cut over the production site until: backend migrations and permissions are applied; public writes and idempotency work; role/membership audits and cross-group tests pass; private asset storage is authorized; Clerk real sessions are verified; and authenticated mobile/desktop end-to-end tests and Vercel preview are green.
+
+## Provisioning and preview follow-up (November 3, 2026)
+
+- Supabase returned a quoted project price of $0/month but rejected new project creation: the connected organization's owner has already reached the two-active-free-project cap. No unrelated Supabase projects were paused, deleted, upgraded, or reused. Managed database provisioning remains blocked until a distinct eligible organization or account is available, or an explicit paid-plan decision is made.
+- Preview-only, temporary Clerk development credentials were added to the dedicated DJ YS Vercel project's Preview environment; no production configuration was changed. Replace these with claimed, durable credentials before any production rollout.
+- Vercel's Git-triggered preview of PR #4 was BLOCKED because its first commit used an unmapped Sprite author. A subsequent commit will be authored with the actual GitHub `mplsjohnnycage` account. A Vercel deploy can alternatively use the connected Vercel account via CLI without a Git-triggered job.
+- `.vercelignore` excludes all local secrets, accountless Clerk state, generated runtime caches, and original source-only media. Tracked `public/` media remains included in deployments; `media-source/` remains preserved in Git.
