@@ -53,3 +53,13 @@ test("Core workspace text and primary action colors meet WCAG AA contrast", () =
   assert.ok(contrast("--muted-foreground","--card") >= 4.5, "muted text on cards");
   assert.ok(contrast("--primary-foreground","--primary") >= 4.5, "primary action text");
 });
+
+test("Mobile buyer hero gives the booking CTA a full row and has readable navigation", () => {
+  const css = read("../app/design-tokens.css");
+  assert.match(css, /\.mh-hero-actions\s*>\s*\.mh-action\s*\{[^}]*grid-column:\s*1\s*\/\s*-1/s);
+  assert.match(css, /\.mh-hero-actions\s*>\s*\.mh-action\s*\{[^}]*white-space:\s*nowrap/s);
+  assert.match(css, /\.mh-hero-actions\s*>\s*\.mh-caption-toggle\s*\{[^}]*grid-row:\s*2/s);
+  const header = read("../app/components/SiteHeader.tsx");
+  assert.match(header, /nm-cta-label-mobile/);
+  assert.match(header, /nm-cta-label-desktop/);
+});

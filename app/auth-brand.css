@@ -247,3 +247,12 @@
     transition-duration: .01ms !important;
   }
 }
+
+/* On the first Clerk screen the branded page provides its own heading.
+   Leave MFA, recovery and verification stage titles visible and accessible. */
+.djys-auth-clerk [data-localization-key="signIn.start.title"],
+.djys-auth-clerk [data-localization-key="signIn.start.subtitle"],
+.djys-auth-clerk [data-localization-key="signUp.start.title"],
+.djys-auth-clerk [data-localization-key="signUp.start.subtitle"] {
+  display: none !important;
+}

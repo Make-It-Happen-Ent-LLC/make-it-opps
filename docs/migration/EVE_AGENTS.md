@@ -63,3 +63,11 @@ DJYS_EVE_ENABLED=true npm run build
 Inspect both compiled manifests: `agents/*/.eve/compile/compiled-agent-manifest.json` must list exactly the three allowed tools above. No default shell/filesystem/network tools may be callable.
 
 **Not yet verified:** authenticated browser sign-in, fully resumed streaming sessions, end-to-end approvals through the real client, actual provider inference, customer-to-staff session isolation, live tool execution against Preview Neon, concurrency for approval/resume, model usage budgets, abuse/spam controls, and external payment/email/contract integrations. No production deployment or merge is authorized on this evidence alone.
+
+## Embedded launcher (same-day buyer preview)
+
+`app/components/eve/EveLauncher.tsx` is mounted on the public home and service pages and inside authenticated `/admin` as a staff-only companion. It displays the existing durable Eve chat client **only** when `DJYS_EVE_ENABLED=true`. While disabled, the widget states the actual unavailable status and links to the functional booking form or authorized Command Center. Source route: `app/page.tsx`, `app/[...slug]/page.tsx`, `app/admin/page.tsx`. Browser checks cover the public launcher; staff session and model execution remain unverified and held.
+
+## Embedded launcher (same-day buyer preview)
+
+`app/components/eve/EveLauncher.tsx` is mounted on the public home and service pages and inside authenticated `/admin` as a staff-only companion. It displays the existing durable Eve chat client **only** when `DJYS_EVE_ENABLED=true`. While disabled, the widget states the actual unavailable status and links to the functional booking form or authorized Command Center. Source route: `app/page.tsx`, `app/[...slug]/page.tsx`, `app/admin/page.tsx`. Browser checks cover the public launcher; staff session and model execution remain unverified and held.

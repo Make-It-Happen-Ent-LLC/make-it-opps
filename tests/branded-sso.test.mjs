@@ -39,3 +39,10 @@ test("short /login alias redirects to the existing Clerk sign-in", () => {
   const source = read("../app/login/page.tsx");
   assert.match(source,/redirect\("\/sign-in"\)/);
 });
+
+test("Branded sign-in suppresses generic initial Clerk application title but retains verification headers", () => {
+  const css = read("../app/auth-brand.css");
+  assert.match(css, /data-localization-key="signIn\.start\.title"/);
+  assert.match(css, /data-localization-key="signUp\.start\.title"/);
+  assert.doesNotMatch(css, /\.cl-header\s*\{\s*display:\s*none/);
+});

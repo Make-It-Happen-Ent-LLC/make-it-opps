@@ -4,6 +4,7 @@ import { notFound, permanentRedirect } from 'next/navigation';
 import { PublicExperiencePage } from '@/app/components/PublicExperiencePage';
 import { SiteFooter } from '@/app/components/SiteFooter';
 import { SiteHeader } from '@/app/components/SiteHeader';
+import { EveLauncher } from '@/app/components/eve/EveLauncher';
 import { djYsPages } from '@/lib/djys-pages';
 import { bookingEventType } from '@/lib/booking-context';
 
@@ -36,5 +37,6 @@ export default async function PublicRoute({ params, searchParams }: Props) {
     <SiteHeader />
     <PublicExperiencePage routeKey={key} page={page} initialEventType={initialEventType} />
     <SiteFooter />
+    {!['privacy', 'terms', 'accessibility'].includes(key) && <EveLauncher channel="customer" enabled={process.env.DJYS_EVE_ENABLED === 'true'} />}
   </div>;
 }
