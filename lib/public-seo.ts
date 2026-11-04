@@ -6,7 +6,7 @@ export const canonicalPath = (key: string) => key === 'contact' ? '/booking' : k
 export const canonicalPublicPaths = ['/', '/weddings', '/weddings/planning-process', '/weddings/planners-and-venues', '/corporate-events', '/private-parties', '/proms', '/live', '/music', '/about', '/press', '/booking', '/sports', '/live-music', '/privacy', '/terms', '/accessibility'];
 
 const pageSeo: Record<string, { title: string; description: string }> = {
-  '': { title: 'DJ YS + Make It Happen Entertainment | Twin Cities DJs', description: 'DJ YS for sports, artists and nightlife. Make It Happen Entertainment for weddings and corporate events in Minneapolis, St. Paul and the Twin Cities.' },
+  '': { title: 'Minneapolis Wedding & Corporate Event DJ | DJ YS', description: 'Plan Twin Cities wedding entertainment or a Minneapolis corporate event with Jordan Townsend, DJ YS. Official DJ for the Minnesota Wild, the PWHL Minnesota Frost, and B Different.' },
   weddings: { title: 'Minneapolis Wedding DJ | Make It Happen Entertainment', description: 'Plan your Twin Cities wedding music and emcee flow with Make It Happen Entertainment and DJ YS. Personal music, clear planning and venue coordination.' },
   'private-parties': { title: 'Twin Cities Private Party DJ | DJ YS', description: 'Plan DJ music for a birthday, milestone or private celebration with DJ YS in the Twin Cities. Share the occasion and your event brief.' },
   proms: { title: 'Minnesota Prom and School Dance DJ | DJ YS', description: 'Plan a prom or school dance event with DJ YS. Share your school, date, venue, audience and event requirements to start an inquiry.' },
@@ -43,7 +43,7 @@ export function publicIdentityGraph() {
   const base = publicSiteUrl();
   return { '@context': 'https://schema.org', '@graph': [
     { '@type': 'Person', '@id': `${base}/#dj-ys`, name: 'Jordan Townsend', alternateName: 'DJ YS', url: `${base}/about`, jobTitle: 'Professional DJ', homeLocation: { '@type': 'Place', name: 'Twin Cities, Minnesota' } },
-    { '@type': 'EntertainmentBusiness', '@id': `${base}/#make-it-happen`, name: 'Make It Happen Entertainment', alternateName: 'MIH', url: `${base}/`, description: 'Wedding and corporate event DJ and emcee services in the Twin Cities, Minnesota.' },
+    { '@type': ['LocalBusiness', 'EntertainmentBusiness'], '@id': `${base}/#make-it-happen`, name: 'Make It Happen Entertainment', alternateName: 'MIH', url: `${base}/`, description: 'Wedding and corporate event DJ and emcee services in the Twin Cities, Minnesota.', areaServed: { '@type': 'Place', name: 'Twin Cities, Minnesota' } },
   ] };
 }
 
