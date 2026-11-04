@@ -4,7 +4,7 @@ import { ArrowUpRight, CalendarCheck2, MessageCircleMore, ShieldCheck, Sparkles 
 import { publicIdentityGraph, serializeJsonLd } from '@/lib/public-seo';
 import { AvailabilityForm } from './AvailabilityForm';
 
-export function FunnelFrontDoor() {
+export function FunnelFrontDoor({ conciergeEnabled = false }: { conciergeEnabled?: boolean }) {
   return (
     <div className="public-site mih-standard funnel-front">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(publicIdentityGraph()) }} />
@@ -43,10 +43,10 @@ export function FunnelFrontDoor() {
                 <Link href="/booking?event=wedding">Check your wedding date <ArrowUpRight aria-hidden="true" /></Link>
                 <Link href="/booking?event=corporate">Send a corporate event brief <ArrowUpRight aria-hidden="true" /></Link>
               </div>
-              <div className="funnel-agent" aria-label="Start a conversation about your event">
+              <div className="funnel-agent" aria-label="Event conversation options">
                 <div><MessageCircleMore aria-hidden="true" /><strong>Prefer to talk it through?</strong></div>
-                <p>Share what you know about the date, venue, and occasion. Jordan will review your event details personally.</p>
-                <a href="#start-inquiry">Start your event inquiry <ArrowUpRight aria-hidden="true" /></a>
+                <p>Use the public concierge to organize your event brief, or send the inquiry form for a personal response.</p>
+                {conciergeEnabled ? <Link href="/concierge">Talk with the AI concierge <ArrowUpRight aria-hidden="true" /></Link> : <a href="#start-inquiry">Start your event inquiry <ArrowUpRight aria-hidden="true" /></a>}
               </div>
             </div>
           </div>
