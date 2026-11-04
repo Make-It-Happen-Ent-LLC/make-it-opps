@@ -49,3 +49,10 @@ The deployed preview currently uses Clerk development keys; long-term production
 Run `npm run verify:next`, `npm run build`, targeted ESLint, `npm audit --omit=dev` and a real Vercel Preview smoke check. PGlite tests exercise actual PostgreSQL transactions but **are not equivalent to end-to-end provider authentication or real S3/Stripe/Resend/browser tests**.
 
 Security: do not commit `.env*` or the previously shared 21st.dev key. Never create a public Neon storage bucket or enable permissive client-side SQL. Do not modify the original Sites production site. No new production deployment is authorized.
+
+### OmniRoute Eve implementation — held for live provider connectivity
+
+- Both Eve agents use a direct OpenAI-compatible OmniRoute model, no AI Gateway fallback; strict server-only endpoint/key/model validation, bounded session usage and timeouts.
+- A separate `eve_session_owners` ACL now protects session continuation and stream routes; Preview Neon migration applied and verified. New agent ACL tests and tool-calling preflight tests pass.
+- Real OmniRoute HTTPS endpoint, API key, tool-capable model, live inference, multiple-principal streaming tests, and owner-approved deployment switch are **not yet verified**. The connected Windows OmniRoute machine currently appears offline; Vercel Preview has no OmniRoute model variables. `DJYS_EVE_ENABLED` remains unset/disabled. Public booking still works.
+- See `docs/migration/EVE_AGENTS.md` for the exact preflight and activation gate.

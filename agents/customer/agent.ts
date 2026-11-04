@@ -1,8 +1,18 @@
 import { defineAgent } from "eve";
+import { createOmniRouteModel, resolveOmniRouteConfig } from "../../lib/omniroute-model";
+
+const omni = resolveOmniRouteConfig();
 
 export default defineAgent({
-  description: "DJ YS public booking concierge with availability context and approved inquiry intake.",
+  description: "DJ YS customer event concierge using approved private Neon inquiry tools.",
   tool: false,
   defaultTools: false,
-  model: "openai/gpt-5.5",
+  model: createOmniRouteModel(omni),
+  modelContextWindowTokens: omni.contextTokens,
+  limits: {
+    sessionTimeoutMs: 30 * 60 * 1000,
+    sessionUsage: ({ window }) =>
+      window.inputTokens - window.cacheReadTokens >= 50000 ||
+      window.outputTokens >= 8000,
+  },
 });

@@ -1,8 +1,18 @@
 import { defineAgent } from "eve";
+import { createOmniRouteModel, resolveOmniRouteConfig } from "../../lib/omniroute-model";
+
+const omni = resolveOmniRouteConfig();
 
 export default defineAgent({
-  description: "DJ YS authorized staff assistant for live CRM and reviewed operational actions.",
+  description: "DJ YS verified back-office assistant executing authorized and audited CRM tasks.",
   tool: false,
   defaultTools: false,
-  model: "openai/gpt-5.5",
+  model: createOmniRouteModel(omni),
+  modelContextWindowTokens: omni.contextTokens,
+  limits: {
+    sessionTimeoutMs: 60 * 60 * 1000,
+    sessionUsage: ({ window }) =>
+      window.inputTokens - window.cacheReadTokens >= 100000 ||
+      window.outputTokens >= 16000,
+  },
 });

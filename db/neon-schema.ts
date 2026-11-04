@@ -587,3 +587,15 @@ export const schemaVersion = pgTable(
   },
   (table) => [primaryKey({ columns: [table.key] })],
 );
+
+/** Durable Eve conversation access control. Never rely on route token validity alone. */
+export const eveSessionOwners = pgTable(
+  "eve_session_owners",
+  {
+    sessionId: text("session_id").primaryKey(),
+    channel: text("channel").notNull(),
+    principalId: text("principal_id").notNull(),
+    createdAt,
+  },
+  (table) => [index("eve_session_owners_principal_idx").on(table.channel, table.principalId)],
+);

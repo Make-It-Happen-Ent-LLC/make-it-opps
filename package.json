@@ -21,12 +21,14 @@
     "build:sites": "bash scripts/build-verified.sh",
     "dev:sites": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vite",
     "start:sites": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext start",
-    "test:next": "node --experimental-strip-types --test tests/native-next-runtime.test.mjs tests/clerk-identity.test.mjs tests/neon-schema.test.mjs tests/neon-migration.test.mjs tests/neon-inquiries.test.mjs tests/neon-rate-limit.test.mjs tests/neon-realtime.test.mjs tests/design-system.test.mjs tests/inquiry-records-table.test.mjs tests/neon-admin-snapshot.test.mjs tests/neon-auth-onboarding.test.mjs tests/neon-guest-list.test.mjs tests/neon-portal-snapshot.test.mjs tests/neon-portal-command.test.mjs tests/neon-admin-command.test.mjs tests/neon-proposals.test.mjs tests/neon-stripe-reconciliation.test.mjs tests/neon-contracts.test.mjs tests/neon-files.test.mjs tests/eve-agents.test.mjs tests/branded-sso.test.mjs tests/eve-embedded.test.mjs",
+    "test:next": "node --experimental-strip-types --test tests/native-next-runtime.test.mjs tests/clerk-identity.test.mjs tests/neon-schema.test.mjs tests/neon-migration.test.mjs tests/neon-inquiries.test.mjs tests/neon-rate-limit.test.mjs tests/neon-realtime.test.mjs tests/design-system.test.mjs tests/inquiry-records-table.test.mjs tests/neon-admin-snapshot.test.mjs tests/neon-auth-onboarding.test.mjs tests/neon-guest-list.test.mjs tests/neon-portal-snapshot.test.mjs tests/neon-portal-command.test.mjs tests/neon-admin-command.test.mjs tests/neon-proposals.test.mjs tests/neon-stripe-reconciliation.test.mjs tests/neon-contracts.test.mjs tests/neon-files.test.mjs tests/eve-agents.test.mjs tests/branded-sso.test.mjs tests/eve-embedded.test.mjs tests/omniroute-model.test.mjs tests/omniroute-preflight.test.mjs tests/eve-session-ownership.test.mjs",
     "verify:next": "npm run test:next && npm run typecheck",
-    "verify:eve": "DJYS_EVE_ENABLED=true eve build && node scripts/check-eve-tooling.mjs",
+    "preflight:omniroute": "node --experimental-strip-types scripts/omniroute-preflight.mjs",
+    "verify:eve": "DJYS_EVE_ENABLED=false OMNIROUTE_BASE_URL=https://compile-only.invalid/v1 OMNIROUTE_API_KEY=compile-placeholder OMNIROUTE_MODEL=compile-placeholder eve build && node scripts/check-eve-tooling.mjs",
     "db:generate:neon": "drizzle-kit generate --config drizzle.neon.config.ts"
   },
   "dependencies": {
+    "@ai-sdk/openai-compatible": "3.0.84",
     "@aws-sdk/client-s3": "^3.1161.0",
     "@clerk/nextjs": "^7.9.24",
     "@neon/realtime": "^0.1.2",
