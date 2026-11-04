@@ -32,6 +32,7 @@ import {
   Search,
   Send,
   Settings,
+  Sparkles,
   ShieldCheck,
   TrendingUp,
   Trash2,
@@ -256,6 +257,7 @@ export function AdminCommandCenter({ view, user }: { view: AdminView; user: { di
         <div className="toolbar-title"><button ref={sidebarToggleRef} className="sidebar-toggle" type="button" aria-label="Open navigation" aria-controls="admin-navigation" aria-expanded={sidebarOpen} onClick={() => setSidebarOpen(true)}><Menu aria-hidden="true" /></button><div><span>DJ YS / PRIVATE WORKSPACE</span><h1>{currentNav.label}</h1><p>{currentGuide.description}</p></div></div>
         <div className="toolbar-actions">
           {hasStaffCapability(user.role, 'snapshot.sales') ? <Link className="admin-button subtle" href="/admin/realtime"><Radio aria-hidden="true" /> Live inquiries</Link> : null}
+          {hasStaffCapability(user.role, 'snapshot.sales') || hasStaffCapability(user.role, 'task.write') ? <Link className="admin-button subtle" href="/admin/eve"><Sparkles aria-hidden="true" /> Eve Ops</Link> : null}
           <button className="icon-control" type="button" aria-label="Refresh workspace data" title="Refresh workspace data" onClick={() => void load()} disabled={loading}><RefreshCw aria-hidden="true" className={loading ? 'is-spinning' : ''} /></button>
           {exportKind && canExportAdminKind(user.role, exportKind) ? <a className="admin-button subtle" href={`/api/admin/export?kind=${exportKind}`}><Download aria-hidden="true" /> Export {exportKind.replace('-', ' ')}</a> : null}
           <div className="admin-user"><span>{user.displayName.slice(0, 1).toUpperCase()}</span><div><strong>{user.displayName}</strong><small>{user.role}</small></div></div>

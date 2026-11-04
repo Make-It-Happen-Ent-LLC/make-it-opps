@@ -34,6 +34,8 @@ The deployed preview currently uses Clerk development keys; long-term production
 | External Google Calendar | Existing optional webhook adapter | Provider endpoint/secret and sync verification |
 | Backoffice source data | 32-table schema initialized in Neon, but source D1 production dataset has **not** been migrated | Approved and reconciled export/import, row counts and privacy review |
 
+| Eve autonomous concierge and operations | Two Eve v1.0.0-rc.3 named agents, 6 typed capability-scoped Neon tools, signed JWT channels, approval-gated writes, React chat screens; compiled with no default shell/filesystem/web tools | **Held** until session read/stream ownership ACL, owner Clerk login, model/AI Gateway and budgets, real provider inference and approval-resume/browser E2E tests. See `EVE_AGENTS.md`. |
+
 ## Data and authority boundary
 
 - Never treat an email address or headers as proof of identity; only Clerk's verified `providerSubject` is durable.

@@ -52,3 +52,7 @@ next-env.d.ts
 # authenticated admin routes. See private-assets/README.md for reseeding.
 /private-assets/archive/
 .clerk/
+
+# Eve agent generated runtime, compile caches and local credentials
+**/.eve/
+**/.output/

@@ -1,0 +1,65 @@
+# DJ YS Eve — runnable dual-agent implementation
+
+Implementation date: **2026-11-04**. This is migration-branch code, not a production cutover.
+
+## Framework and topology (verified using Context7)
+
+Eve is the [Vercel filesystem-first durable agent framework](https://github.com/vercel/eve). The official Next.js adapter is `withEve` from `eve/next`. With named agents in `agents/<name>/`, it mounts `/eve/customer/v1/*` and `/eve/operations/v1/*` as **separate runtime services**. With `DJYS_EVE_ENABLED=true`, `next build` was verified to emit `.vercel/output/config.json` services `eve-customer` and `eve-operations`; `eve build` also compiles both agents. Vercel project's Node.js version is 26.x, meeting Eve's Node >=24 requirement.
+
+Sources:
+- [Next.js Eve integration](https://github.com/vercel/eve/blob/main/docs/guides/frontend/nextjs.mdx)
+- [Typed tool definitions and approvals](https://github.com/vercel/eve/blob/main/docs/tools/overview.mdx)
+- [Auth and route protection](https://github.com/vercel/eve/blob/main/docs/guides/auth-and-route-protection.md)
+- [Multi-tenant authentication](https://github.com/vercel/eve/blob/main/docs/patterns/multi-tenant-auth.md)
+- [React agent hook](https://github.com/vercel/eve/blob/main/docs/guides/frontend/nextjs.mdx)
+
+## Two agents, intentionally isolated
+
+**Customer Eve**: `agents/customer`, public concierge. Authorized bearer token audience `djys-eve-customer` (anonymous browser gets a stable, short-lived signed visitor token from `POST /api/eve/customer-token`). Tools:
+- `browse_packages`: read active public packages and baseline prices
+- `check_event_window`: evaluate recorded booking conflicts without disclosing customer identities or promising availability
+- `submit_inquiry`: **always approval-gated**, rate-limited, persists contact, lead, attribution, audit and follow-up task into Neon; does not reserve a date or guarantee price
+
+**Back-office Eve**: `agents/operations`, signed-in Clerk staff only. Short-lived token from `POST /api/eve/operations-token` after a verified Clerk admin check. Eve's channel rechecks a subject-bound active staff record for each request; tools independently verify `ctx.session.auth.current` and current staff capabilities:
+- `list_leads`: read sales summary
+- `create_followup_task`: commit actual CRM task with atomic audit, `task.write` capability
+- `draft_proposal`: **always approval-gated**, commits draft using the trusted package pricing and auditable command handler; no sending or acceptance
+
+No generic Shell, filesystem read/write, Web fetch/search, or default agents/tools: each agent explicitly sets **`defaultTools:false`**. The compiled Eve manifest confirms **only its three authored tools**. `tool:false` prevents root-copy delegation; `uploadPolicy:"disabled"` prevents unsolicited attachment ingestion. Agents are not connected to any other company's services or data.
+
+## Transport and authorization
+
+`lib/eve-tokens.ts` issues HS256 JWTs with exact issuer, channel-specific audience, expiry, and principal ID. The server-only signing secret must be >=32 chars. Customer tokens are 30-minute, operations tokens 10-minute. Both issuance endpoints require same-origin POST and have no-store responses. The public endpoint also enforces salted Neon-backed rate limiting. Client uses `eve/react` `useEveAgent` and renews tokens through the Next.js origin, never from local storage.
+
+`lib/eve-access.ts` re-evaluates identity and required capability for **every tool** using the actual Neon staff membership and bootstrap owner subject. Caller claims passed by the model are never treated as identity. Anonymous visitors cannot access staff tools. Eve's native durable approval interactions are rendered by `EveChatPanel`, which uses `eve.respond([{interactionId,optionId}])` to approve/deny.
+
+**Known session boundary to review before enabling**: Eve's official docs explicitly state route authentication does **not** automatically enforce ownership of existing durable session IDs. The current channel verifies the signed current caller and staff membership; tools reject a current principal that differs from the session initiator, but a dedicated per-principal **session read/stream ownership ACL** has not yet been independently demonstrated. Do **not** enable these public `/eve/*` routes for external users until that is closed and adversarially tested.
+
+## Deployment controls / no surprise spend
+
+`next.config.ts` calls `withEve` **only if** `DJYS_EVE_ENABLED=true`. The flag is currently not set in Vercel Preview, and both UI pages display a disabled status. No model tokens or provider charges are triggered while disabled.
+
+Before allowing a preview pilot, configure:
+- `DJYS_EVE_SESSION_SECRET`: randomly generated sensitive server secret
+- `DJYS_EVE_ENABLED=true`: explicitly authorized Preview environment only, after authentication/session-ACL review
+- an authorized Eve/Vercel AI Gateway model route, budget, and usage monitoring (agents currently specify `openai/gpt-5.5`; the model must be accessible in that deployment)
+- `DATABASE_URL` for the dedicated DJ YS Neon project
+- `RATE_LIMIT_SALT` for anonymous customer session issuance
+- valid Clerk app keys and `DJYS_BOOTSTRAP_OWNER_SUBJECT` for the actual owner
+- verified independent review of the session authorization boundaries and robust tool-call auditing
+
+No database schema changes were required to compile the dual agents. The private S3 and payment provider gaps documented in `BACKEND_E2E_STATUS.md` are **separate** from agent compilation; these two agents do not receive corresponding tools until provider integrations are verified.
+
+## Verify
+
+```bash
+npm run verify:next
+DJYS_EVE_ENABLED=true npx eve info --agent customer
+DJYS_EVE_ENABLED=true npx eve info --agent operations
+DJYS_EVE_ENABLED=true npx eve build
+DJYS_EVE_ENABLED=true npm run build
+```
+
+Inspect both compiled manifests: `agents/*/.eve/compile/compiled-agent-manifest.json` must list exactly the three allowed tools above. No default shell/filesystem/network tools may be callable.
+
+**Not yet verified:** authenticated browser sign-in, fully resumed streaming sessions, end-to-end approvals through the real client, actual provider inference, customer-to-staff session isolation, live tool execution against Preview Neon, concurrency for approval/resume, model usage budgets, abuse/spam controls, and external payment/email/contract integrations. No production deployment or merge is authorized on this evidence alone.
