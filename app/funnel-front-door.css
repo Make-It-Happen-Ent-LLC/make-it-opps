@@ -90,3 +90,7 @@
 @media (prefers-reduced-motion:reduce) {
  .funnel-front *, .funnel-front *::before, .funnel-front *::after { scroll-behavior:auto!important; transition:none!important; }
 }
+
+.funnel-front .funnel-credentials { max-width:630px; margin:0; color:#f9f5ee; font:600 clamp(14px,1.3vw,17px)/1.55 var(--mh-body); }
+.funnel-front .funnel-story h1 { text-wrap:balance; }
+@media (max-width:760px) { .funnel-front .funnel-credentials { max-width:36ch; } }
