@@ -26,7 +26,11 @@ The tool issues exactly five requests with no cookies and no redirected navigati
 | GET /api/admin/snapshot | 401 |
 | GET /api/portal/snapshot | 401 |
 
-It returns JSON and a non-zero exit code when any check fails. Redirect to Vercel login is reported as vercel_protection, **not** a passing site check. Network and unexpected-status failures remain visible without exposing secrets.
+**Important distinction:** a 401 alone does not prove that the application returned the authorization response. Vercel Deployment Protection can return HTTP 401 with JSON containing the vercel_auth_enabled boolean marker and message Protected by Vercel Authentication. The harness inspects this marker and classifies both that response and Vercel SSO redirects as vercel_protection with passed=false. It returns only the classification; it never returns or logs the response body, tokens, or callback nonce. Therefore a protected preview is reported as **not yet application-verified**, not as a green route or an application failure.
+
+For an application-level anonymous authorization check, run against an approved preview path where Vercel Deployment Protection has already been safely satisfied through an authorized test session, or use an explicitly approved private QA path that preserves deployment protection. Never disable preview protection or pass bypass secrets through this harness.
+
+The tool returns JSON and a non-zero exit code when any check fails. Network and unexpected-status failures remain visible without exposing secrets.
 
 ## Required remaining release gates
 
