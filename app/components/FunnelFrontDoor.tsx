@@ -9,10 +9,7 @@ export function FunnelFrontDoor() {
     <div className="public-site mih-standard funnel-front">\n      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(publicIdentityGraph()) }} />
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="funnel-header">
-        <Link href="/site" className="funnel-brand" aria-label="Make It Happen Entertainment — full website">
-          <span className="funnel-brand-mark">MIH<span>.</span></span>
-          <span>MAKE IT HAPPEN<br />ENTERTAINMENT</span>
-        </Link>
+        <Link href="/site" className="funnel-brand" aria-label="DJ YS — full website">\n          <span className="funnel-brand-mark">DJ YS</span>\n          <span>JORDAN<br />TOWNSEND</span>\n        </Link>
         <nav aria-label="Primary navigation">
           <Link href="/weddings">Weddings</Link>
           <Link href="/corporate-events">Corporate</Link>
@@ -29,27 +26,17 @@ export function FunnelFrontDoor() {
               <span className="funnel-image-note">Experience. Preparation. Atmosphere.</span>
             </div>
             <div className="funnel-story-content">
-              <p className="funnel-kicker">WEDDINGS / CORPORATE EVENTS / PRIVATE CELEBRATIONS</p>
-              <h1 id="funnel-title">The right energy.<br /><em>Every detail considered.</em></h1>
-              <p className="funnel-lead">Elevated DJ, emcee, and event entertainment for celebrations that deserve more than a playlist. Thoughtful preparation, genuine connection, and a room that feels like yours.</p>
+              <p className="funnel-kicker">JORDAN TOWNSEND · MINNEAPOLIS / ST. PAUL</p>\n              <h1 id="funnel-title">DJ YS.<br /><em>Make the room move.</em></h1>\n              <p className="funnel-lead">Wedding and corporate DJ + emcee services, shaped around your people, your program, and the room in front of you.</p>\n              <p className="funnel-credentials">Official DJ for the Minnesota Wild, the PWHL Minnesota Frost, and B Different.</p>
               <div className="funnel-benefits" aria-label="Why work with DJ YS">
                 <span><Sparkles aria-hidden="true" /> Tailored to your event</span>
                 <span><CalendarCheck2 aria-hidden="true" /> Personal availability review</span>
                 <span><ShieldCheck aria-hidden="true" /> No commitment to inquire</span>
               </div>
               <div className="funnel-paths">
-                <Link href="/weddings">Explore wedding entertainment <ArrowUpRight aria-hidden="true" /></Link>
-                <Link href="/corporate-events">Explore corporate events <ArrowUpRight aria-hidden="true" /></Link>
+                <Link href="/booking?event=wedding">Check your wedding date <ArrowUpRight aria-hidden="true" /></Link>
+                <Link href="/booking?event=corporate">Send a corporate event brief <ArrowUpRight aria-hidden="true" /></Link>
               </div>
-              <div className="funnel-agent" aria-label="AI concierge">
-                <div><MessageCircleMore aria-hidden="true" /><strong>Prefer a conversation?</strong></div>
-                <p>Our concierge pilot is being tested. The form here is the verified way to send your event details.</p>
-                {conciergePreview
-                  ? <Link href="/retell-preview">Try the concierge in Preview <ArrowUpRight aria-hidden="true" /></Link>
-                  : <a href="#start-inquiry">Start with your event details <ArrowUpRight aria-hidden="true" /></a>}
-              </div>
-            </div>
-          </div>
+              <div className="funnel-agent" aria-label="Start a conversation about your event">\n                <div><MessageCircleMore aria-hidden="true" /><strong>Prefer to talk it through?</strong></div>\n                <p>Share what you know about the date, venue, and occasion. Jordan will review your event details personally.</p>\n                <a href="#start-inquiry">Start your event inquiry <ArrowUpRight aria-hidden="true" /></a>\n              </div>\n            </div>\n          </div>
 
           <aside className="funnel-booking" id="start-inquiry" aria-label="Start your event inquiry">
             <p className="funnel-form-eyebrow">01 / START HERE</p>
