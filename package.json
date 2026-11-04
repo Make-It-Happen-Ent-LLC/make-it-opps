@@ -21,11 +21,12 @@
     "build:sites": "bash scripts/build-verified.sh",
     "dev:sites": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vite",
     "start:sites": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext start",
-    "test:next": "node --experimental-strip-types --test tests/native-next-runtime.test.mjs tests/clerk-identity.test.mjs tests/neon-schema.test.mjs tests/neon-migration.test.mjs tests/neon-inquiries.test.mjs tests/neon-rate-limit.test.mjs tests/neon-realtime.test.mjs tests/design-system.test.mjs tests/inquiry-records-table.test.mjs",
+    "test:next": "node --experimental-strip-types --test tests/native-next-runtime.test.mjs tests/clerk-identity.test.mjs tests/neon-schema.test.mjs tests/neon-migration.test.mjs tests/neon-inquiries.test.mjs tests/neon-rate-limit.test.mjs tests/neon-realtime.test.mjs tests/design-system.test.mjs tests/inquiry-records-table.test.mjs tests/neon-admin-snapshot.test.mjs tests/neon-auth-onboarding.test.mjs tests/neon-guest-list.test.mjs tests/neon-portal-snapshot.test.mjs tests/neon-portal-command.test.mjs tests/neon-admin-command.test.mjs tests/neon-proposals.test.mjs tests/neon-stripe-reconciliation.test.mjs tests/neon-contracts.test.mjs tests/neon-files.test.mjs",
     "verify:next": "npm run test:next && npm run typecheck",
     "db:generate:neon": "drizzle-kit generate --config drizzle.neon.config.ts"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1161.0",
     "@clerk/nextjs": "^7.9.24",
     "@neon/realtime": "^0.1.2",
     "@neon/realtime-react": "^0.1.1",

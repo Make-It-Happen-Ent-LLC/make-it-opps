@@ -3,6 +3,9 @@ import { hasStaffCapability } from '@/lib/authorization';
 import { recordAudit } from '@/lib/audit';
 import { isPrivateAssetName, privateAssetContentType, privateAssetObjectKey } from '@/lib/private-assets';
 import { requireAdminApi } from '@/lib/admin-auth';
+import { getNeonDb } from '@/db/neon';
+import { auditEvents } from '@/db/neon-schema';
+import { listNeonObjects, neonStorageWriter } from '@/lib/neon-storage';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,6 +19,12 @@ export async function GET() {
   }
 
   try {
+    if (process.env.DATABASE_URL) {
+      const objects = await listNeonObjects('brand-archive/');
+      const assets = objects.filter((o) => isPrivateAssetName(o.key.slice('brand-archive/'.length)))
+        .map((o) => ({ name: o.key.slice('brand-archive/'.length), size: o.size, uploadedAt: o.uploadedAt }));
+      return Response.json({ assets, count: assets.length }, { headers: { 'cache-control': 'private, no-store' } });
+    }
     const bucket = getFileBucket();
     const assets: Array<{ name: string; size: number; uploadedAt: string }> = [];
     let cursor: string | undefined;
@@ -78,6 +87,21 @@ export async function POST(request: Request) {
     const bytes = new Uint8Array(size);
     let offset = 0;
     for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
+    if (process.env.DATABASE_URL) {
+      const objectKey = privateAssetObjectKey(name);
+      await neonStorageWriter.put(objectKey, bytes, expectedType);
+      try {
+        await getNeonDb().insert(auditEvents).values({
+          actorEmail: auth.email, action: 'asset.private_uploaded',
+          entityType: 'asset', entityId: name,
+          dataJson: JSON.stringify({ size, type: expectedType, rightsStatus: 'internal_review' }),
+        });
+      } catch (error) {
+        await neonStorageWriter.delete(objectKey).catch((cleanup) => console.error('Private asset cleanup failed', cleanup));
+        throw error;
+      }
+      return Response.json({ ok: true, asset: { name, size, status: 'internal_review' } }, { status: 201, headers: { 'cache-control': 'no-store' } });
+    }
     await getFileBucket().put(privateAssetObjectKey(name), bytes.buffer, {
       httpMetadata: {
         contentType: expectedType,

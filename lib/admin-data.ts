@@ -41,6 +41,10 @@ const asNumber = (value: number | null | undefined) => value ?? 0;
 const isoNow = () => new Date().toISOString();
 
 export async function getAdminSnapshot(): Promise<AdminSnapshot> {
+    if (process.env.DATABASE_URL) {
+      const { getNeonAdminSnapshot } = await import("./neon-admin-data");
+      return getNeonAdminSnapshot();
+    }
     const db = getDb();
     const [
       leadRows,

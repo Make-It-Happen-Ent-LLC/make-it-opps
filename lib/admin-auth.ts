@@ -1,6 +1,9 @@
 import { redirect } from "next/navigation";
 import { getChatGPTUser, chatGPTSignInPath, type ChatGPTUser } from "@/app/chatgpt-auth";
 import { isBootstrapOwner } from "@/lib/auth-identity";
+import { eq, and } from "drizzle-orm";
+import { getNeonDb } from "@/db/neon";
+import { staffMembers } from "@/db/neon-schema";
 
 export type AdminUser = ChatGPTUser & { role: string };
 
@@ -9,10 +12,23 @@ export async function getAdminUser(): Promise<AdminUser | null> {
   if (!identity) return null;
 
   // New migration identities are bound to stable provider subjects, never to
-  // user-controlled email headers. Staff role lookup remains disabled until
-  // the new backend supplies a subject-bound membership table.
+  // user-controlled email headers. The owner must explicitly enroll a subject;
+  // staff access additionally requires an active subject-and-email match.
   if (isBootstrapOwner(identity, process.env.DJYS_BOOTSTRAP_OWNER_SUBJECT)) {
     return { ...identity, role: "owner" };
+  }
+  // A verified subject is the binding authority. Never promote by email alone.
+  if (process.env.DATABASE_URL) {
+    const [member] = await getNeonDb().select({
+      role: staffMembers.role,
+      email: staffMembers.email,
+    }).from(staffMembers).where(and(
+      eq(staffMembers.clerkUserId, identity.providerSubject),
+      eq(staffMembers.active, 1),
+    )).limit(1);
+    if (member && member.email.toLowerCase() === identity.email) {
+      return { ...identity, role: member.role };
+    }
   }
   return null;
 }

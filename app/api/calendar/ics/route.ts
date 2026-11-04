@@ -3,6 +3,8 @@ import { hasStaffCapability } from '@/lib/authorization';
 import { getAdminUser } from '@/lib/admin-auth';
 import { getDb } from '@/db';
 import { events } from '@/db/schema';
+import { getNeonDb } from '@/db/neon';
+import { events as neonEvents } from '@/db/neon-schema';
 
 const escapeIcs = (value: string) => value.replaceAll('\\', '\\\\').replaceAll(';', '\\;').replaceAll(',', '\\,').replaceAll('\n', '\\n');
 const asIcsDate = (value: string) => new Date(value).toISOString().replaceAll('-', '').replaceAll(':', '').replace('.000', '');
@@ -17,8 +19,9 @@ export async function GET(request: Request) {
   if (!tokenAllowed && !staffAllowed) return new Response('Calendar feed authorization required.', { status: admin ? 403 : 401 });
 
   try {
-    const db = getDb();
-    const rows = await db.select().from(events).orderBy(asc(events.startAt)).limit(1000);
+    const rows = process.env.DATABASE_URL
+      ? await getNeonDb().select().from(neonEvents).orderBy(asc(neonEvents.startAt)).limit(1000)
+      : await getDb().select().from(events).orderBy(asc(events.startAt)).limit(1000);
     const lines = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',

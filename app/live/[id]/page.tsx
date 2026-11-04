@@ -6,15 +6,27 @@ import { SiteFooter } from '@/app/components/SiteFooter';
 import { SiteHeader } from '@/app/components/SiteHeader';
 import { getDb } from '@/db';
 import { guestListEntries, shows } from '@/db/schema';
+import { getNeonDb } from '@/db/neon';
+import { guestListEntries as neonGuests, shows as neonShows } from '@/db/neon-schema';
 
 type Props = { params: Promise<{ id: string }> };
 
 async function getShow(id: number) {
   if (!Number.isSafeInteger(id) || id <= 0) return null;
-  const db = getDb();
-  const [show] = await db.select().from(shows).where(eq(shows.id, id)).limit(1);
+  const [show, entries] = process.env.DATABASE_URL
+    ? await (async () => {
+      const db = getNeonDb();
+      const [record] = await db.select().from(neonShows).where(eq(neonShows.id, id)).limit(1);
+      const guests = record ? await db.select().from(neonGuests).where(eq(neonGuests.showId, id)) : [];
+      return [record, guests] as const;
+    })()
+    : await (async () => {
+      const db = getDb();
+      const [record] = await db.select().from(shows).where(eq(shows.id, id)).limit(1);
+      const guests = record ? await db.select().from(guestListEntries).where(eq(guestListEntries.showId, id)) : [];
+      return [record, guests] as const;
+    })();
   if (!show) return null;
-  const entries = await db.select().from(guestListEntries).where(eq(guestListEntries.showId, id));
   const startsAt = Date.parse(show.startsAt);
   const guestListOpen = Boolean(show.guestListEnabled && show.status === 'scheduled' && Number.isFinite(startsAt) && startsAt > Date.now());
   return { ...show, guestCount: entries.reduce((total, entry) => total + (entry.status === 'confirmed' || entry.status === 'checked_in' ? entry.partySize : 0), 0), guestListOpen };

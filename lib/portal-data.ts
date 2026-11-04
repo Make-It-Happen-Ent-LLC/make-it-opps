@@ -40,6 +40,11 @@ export type PortalSnapshot = {
 
 
 export async function getPortalMembership(user: ChatGPTUser, clientGroupId?: number) {
+  if (process.env.DATABASE_URL) {
+    const { getNeonPortalMembership } = await import('./neon-portal-data');
+    const { getNeonDb } = await import('@/db/neon');
+    return getNeonPortalMembership(getNeonDb(), user, clientGroupId);
+  }
   const db = getDb();
   const [membership] = await db.select().from(portalMemberships).where(and(eq(portalMemberships.email, user.email.toLowerCase()), inArray(portalMemberships.status, ['invited', 'active', 'accepted']), ...(clientGroupId === undefined ? [] : [eq(portalMemberships.clientGroupId, clientGroupId)]))).limit(1);
   if (!membership || !normalizePortalRole(membership.role)) return null;
@@ -60,6 +65,11 @@ export async function getPortalMembership(user: ChatGPTUser, clientGroupId?: num
 }
 
 export async function getPortalSnapshot(user: ChatGPTUser, clientGroupId?: number): Promise<PortalSnapshot | null> {
+  if (process.env.DATABASE_URL) {
+    const { getNeonPortalSnapshot } = await import('./neon-portal-data');
+    const { getNeonDb } = await import('@/db/neon');
+    return getNeonPortalSnapshot(getNeonDb(), user, clientGroupId);
+  }
   const db = getDb();
   const membership = await getPortalMembership(user, clientGroupId);
   if (!membership || !normalizePortalRole(membership.role)) return null;

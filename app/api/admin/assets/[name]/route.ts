@@ -2,6 +2,7 @@ import { getFileBucket } from '@/db';
 import { requireAdminApi } from '@/lib/admin-auth';
 import { hasStaffCapability } from '@/lib/authorization';
 import { isPrivateAssetName, privateAssetObjectKey } from '@/lib/private-assets';
+import { readNeonObject } from '@/lib/neon-storage';
 
 export const dynamic = 'force-dynamic';
 
@@ -27,6 +28,24 @@ export async function GET(request: Request, { params }: Props) {
   if (!isPrivateAssetName(name)) return new Response('Asset not found.', { status: 404, headers: secureHeaders() });
 
   try {
+    if (process.env.DATABASE_URL) {
+      let object;
+      try { object = await readNeonObject(privateAssetObjectKey(name), request.headers.get('range') ?? undefined); }
+      catch (error) {
+        if (error instanceof Error && /NoSuchKey|NotFound/i.test(error.name)) {
+          return new Response('Asset not found.', { status: 404, headers: secureHeaders() });
+        }
+        throw error;
+      }
+      if (!object.Body) return new Response('Asset not found.', { status: 404, headers: secureHeaders() });
+      const headers = secureHeaders();
+      headers.set('content-type', object.ContentType ?? 'application/octet-stream');
+      headers.set('content-disposition', `inline; filename="${name}"`);
+      if (object.ETag) headers.set('etag', object.ETag);
+      if (object.ContentLength !== undefined) headers.set('content-length', String(object.ContentLength));
+      if (object.ContentRange) headers.set('content-range', object.ContentRange);
+      return new Response(object.Body.transformToWebStream(), { status: object.ContentRange ? 206 : 200, headers });
+    }
     const object = await getFileBucket().get(privateAssetObjectKey(name), { range: request.headers });
     if (!object) return new Response('Asset not found.', { status: 404, headers: secureHeaders() });
     const headers = secureHeaders();
