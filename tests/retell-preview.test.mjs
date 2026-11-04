@@ -64,6 +64,9 @@ test('Retell widget is isolated and preview route cannot render outside preview'
   const widget = readFileSync(new URL('../app/components/retell/RetellPreviewWidget.tsx', import.meta.url), 'utf8');
   const page = readFileSync(new URL('../app/retell-preview/page.tsx', import.meta.url), 'utf8');
   assert.match(widget, /retell-widget-v2\.js/);
+  assert.match(widget, /id="retell-widget"/);
+  assert.doesNotMatch(widget, /type="module"/);
+  assert.doesNotMatch(widget, /id="djys-retell-preview-widget"/);
   assert.match(widget, /getRetellPreviewConfig/);
   assert.doesNotMatch(widget, /RETELL_API_KEY|DATABASE_URL|CLERK_SECRET_KEY/);
   assert.match(page, /notFound/);
