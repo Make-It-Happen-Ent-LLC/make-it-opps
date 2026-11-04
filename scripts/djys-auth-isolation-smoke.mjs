@@ -1,5 +1,11 @@
 import { pathToFileURL } from "node:url";
 
+const DJYS_PREVIEW_HOST = /^dj-ys-sites-migration-[a-z0-9-]+-johnnyc\.vercel\.app$/;
+const DJYS_PRODUCTION_HOSTS = new Set([
+  "dj-ys-sites-migration-johnnyc.vercel.app",
+  "dj-ys-sites-migration-git-main-johnnyc.vercel.app",
+]);
+
 function fail(code) {
   throw new Error(code);
 }
@@ -16,15 +22,18 @@ export function validateAuthSmokeConfig({
   ownerSubject,
   outsiderSubject,
   bypassToken = "",
+  previewDeploymentVerified = false,
 } = {}) {
   if (typeof origin !== "string" || typeof expectedHostname !== "string") fail("invalid_preview_origin");
   let parsed;
   try { parsed = new URL(origin); } catch { fail("invalid_preview_origin"); }
   if (parsed.protocol !== "https:" || parsed.origin !== origin ||
       parsed.hostname !== expectedHostname ||
-      !parsed.hostname.endsWith(".vercel.app") ||
+      !DJYS_PREVIEW_HOST.test(parsed.hostname) ||
+      DJYS_PRODUCTION_HOSTS.has(parsed.hostname) ||
       parsed.username || parsed.password || parsed.port ||
       parsed.search || parsed.hash) fail("invalid_preview_origin");
+  if (previewDeploymentVerified !== true) fail("preview_deployment_source_not_verified");
 
   const validCookie = (value) =>
     typeof value === "string" && /^__session=[^;\s]+$/.test(value);
@@ -88,12 +97,23 @@ export async function runAuthIsolationSmoke(rawConfig, { fetchImpl = fetch } = {
     "owner_admin", "application/json");
   await rejectVercelProtection(ownerResponse);
   if (ownerResponse.status !== 200) fail("owner_admin_unavailable");
+  let ownerPayload;
+  try { ownerPayload = await ownerResponse.clone().json(); }
+  catch { fail("owner_admin_invalid_json"); }
+  if (ownerPayload?.user?.role !== "owner") fail("owner_role_not_owner");
+  if (ownerPayload?.user?.providerSubject !== config.ownerSubject) fail("owner_subject_mismatch");
   checks.push("owner_admin_access");
 
   const outsiderResponse = await get("/api/admin/snapshot", config.outsiderCookie,
     "outsider_admin", "application/json");
   await rejectVercelProtection(outsiderResponse);
-  if (![401, 403].includes(outsiderResponse.status)) fail("outsider_admin_not_denied");
+  if (outsiderResponse.status !== 401) fail("outsider_admin_not_denied");
+  let outsiderPayload;
+  try { outsiderPayload = await outsiderResponse.clone().json(); }
+  catch { fail("outsider_admin_invalid_json"); }
+  if (outsiderPayload?.error !== "Admin authorization required.") {
+    fail("outsider_application_denial_unverified");
+  }
   checks.push("outsider_admin_denied");
 
   return { ok: true, checks };
@@ -108,6 +128,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     ownerSubject: process.env.DJYS_OWNER_CLERK_SUBJECT,
     outsiderSubject: process.env.DJYS_OUTSIDER_CLERK_SUBJECT,
     bypassToken: process.env.DJYS_VERCEL_AUTOMATION_BYPASS || "",
+    previewDeploymentVerified: process.env.DJYS_PREVIEW_DEPLOYMENT_VERIFIED === "true",
   }).then(
     (result) => console.log(JSON.stringify(result)),
     (error) => {

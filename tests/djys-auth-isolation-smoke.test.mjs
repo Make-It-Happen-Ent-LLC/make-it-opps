@@ -3,13 +3,14 @@ import test from "node:test";
 import { validateAuthSmokeConfig, runAuthIsolationSmoke } from "../scripts/djys-auth-isolation-smoke.mjs";
 
 const base = {
-  origin: "https://dj-ys-sites-migration-git-preview-team.vercel.app",
-  expectedHostname: "dj-ys-sites-migration-git-preview-team.vercel.app",
+  origin: "https://dj-ys-sites-migration-p7p0b8331-johnnyc.vercel.app",
+  expectedHostname: "dj-ys-sites-migration-p7p0b8331-johnnyc.vercel.app",
   ownerCookie: "__session=owner_test_cookie",
   outsiderCookie: "__session=outsider_test_cookie",
   ownerSubject: "user_owner",
   outsiderSubject: "user_outsider",
   bypassToken: "bypass_test_token",
+  previewDeploymentVerified: true,
 };
 
 function fakeFetch(options = {}) {
@@ -29,8 +30,11 @@ function fakeFetch(options = {}) {
         { status },
       );
     }
-    return new Response("sensitive content intentionally not printed", {
-      status: options.adminStatus?.[role] ?? (role === "owner" ? 200 : 403),
+    const body = options.adminBody?.[role] ?? (role === "owner"
+      ? { user: { role: "owner", providerSubject: "user_owner" }, snapshot: {} }
+      : { error: "Admin authorization required." });
+    return Response.json(body, {
+      status: options.adminStatus?.[role] ?? (role === "owner" ? 200 : 401),
     });
   };
   return { fetchImpl, calls };
@@ -47,6 +51,13 @@ test("pins only an explicitly expected HTTPS Vercel preview hostname", () => {
   ]) {
     assert.throws(() => validateAuthSmokeConfig({ ...base, ...invalid }));
   }
+});
+
+test("requires explicit operator verification of the Vercel Preview deployment source", () => {
+  assert.throws(
+    () => validateAuthSmokeConfig({ ...base, previewDeploymentVerified: false }),
+    /preview_deployment_source_not_verified/,
+  );
 });
 
 test("requires two genuinely different Clerk sessions and subjects", () => {
@@ -143,4 +154,41 @@ test("does not mistake Vercel deployment-protection 401 JSON for an owner backen
     runAuthIsolationSmoke(base, { fetchImpl: protectedFetch }),
     /vercel_deployment_protection_intercepted/,
   );
+});
+
+
+test("rejects arbitrary Vercel projects and production aliases before sending credentials", async () => {
+  for (const hostname of [
+    "attacker-controlled.vercel.app",
+    "dj-ys-sites-migration-git-main-johnnyc.vercel.app",
+  ]) {
+    let requests = 0;
+    const fetchImpl = async () => { requests += 1; return new Response("unexpected"); };
+    await assert.rejects(
+      runAuthIsolationSmoke({ ...base, origin: "https://" + hostname, expectedHostname: hostname }, { fetchImpl }),
+      /invalid_preview_origin/,
+    );
+    assert.equal(requests, 0);
+  }
+});
+
+test("requires the owner snapshot to prove the exact owner role and Clerk subject", async () => {
+  const { fetchImpl } = fakeFetch({
+    adminBody: { owner: { user: { role: "manager", providerSubject: "user_owner" }, snapshot: {} } },
+  });
+  await assert.rejects(runAuthIsolationSmoke(base, { fetchImpl }), /owner_role_not_owner/);
+});
+
+test("requires the owner snapshot subject to match the independently verified Clerk identity", async () => {
+  const { fetchImpl } = fakeFetch({
+    adminBody: { owner: { user: { role: "owner", providerSubject: "user_other" }, snapshot: {} } },
+  });
+  await assert.rejects(runAuthIsolationSmoke(base, { fetchImpl }), /owner_subject_mismatch/);
+});
+
+test("requires the outsider denial to be the DJ YS application authorization response", async () => {
+  const { fetchImpl } = fakeFetch({
+    adminBody: { outsider: { error: "Unexpected proxy rejection." } },
+  });
+  await assert.rejects(runAuthIsolationSmoke(base, { fetchImpl }), /outsider_application_denial_unverified/);
 });
