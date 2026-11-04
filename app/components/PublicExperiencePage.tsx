@@ -54,7 +54,7 @@ const routeArt: Record<string, RouteArt> = {
     finalEyebrow: 'YOUR PEOPLE / YOUR DATE / YOUR NIGHT',
     finalTitle: 'Tell us what you are planning.',
     visuals: [
-      { src: '/media/wedding-first-dance-2026.webp', alt: 'AI wedding creative: an intimate first dance', label: 'The first dance / AI wedding creative' },
+      { src: '/media/dj-ys-event-01.jpg', alt: 'DJ YS preparing music in an event booth', label: 'DJ YS / event preparation' },
       { src: '/media/dj-ys-live-smile.jpeg', alt: 'DJ YS smiling while performing', label: 'The energy / human' },
       { src: '/media/dj-ys-event-01.jpg', alt: 'DJ YS preparing music in a professional event booth', label: 'The preparation / exact' },
     ],
