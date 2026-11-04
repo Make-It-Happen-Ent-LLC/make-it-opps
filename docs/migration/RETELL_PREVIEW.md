@@ -37,3 +37,9 @@ The preview must have a real Retell chat agent for text; a distinct voice agent 
 8. Keep PR #4 unmerged and production **NO-GO** pending owner authentication, data migration, access/session isolation, and end-to-end verification.
 
 Source: https://docs.retellai.com/deploy/chat-widget
+
+## Protected internal QA page
+
+The `/retell-preview` page now requires two independent checks before any Retell widget configuration is rendered: the production environment must be rejected with a 404, and a server-verified Clerk identity must have a current DJ YS owner/staff role through `requireAdminPage`. A visitor with access only to Vercel Deployment Protection does **not** qualify for the Retell preview. Logged-out users are redirected to sign-in, and authenticated non-staff users go to `/unauthorized`.
+
+This is an internal preview access gate, **not** proof of customer or voice-agent transcript isolation. Keep `DJYS_RETELL_PREVIEW_ENABLED` disabled until exact-origin public keys, provider sessions, authorized staff access, privacy UX and two-session isolation E2E have been verified on the protected preview. Do not disable Vercel protection; do not enable Retell in production on the strength of this source check.

@@ -1,14 +1,18 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { requireAdminPage } from '@/lib/admin-auth';
 import { RetellPreviewWidget } from '@/app/components/retell/RetellPreviewWidget';
 import { getRetellPreviewConfig, isRetellPreviewEnvironment } from '@/lib/retell-preview';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'DJ YS Concierge | Preview-only QA', robots: { index: false, follow: false } };
 
-export default function RetellPreviewPage() {
+export default async function RetellPreviewPage() {
   // Runtime hard stop: never expose Retell preview route in production.
   if (!isRetellPreviewEnvironment(process.env)) notFound();
+  // A protected Vercel preview alone does not establish Clerk staff identity.
+  // Require an exact-subject authorized DJ YS owner/staff account before rendering.
+  await requireAdminPage('/retell-preview');
   const config = getRetellPreviewConfig(process.env);
 
   return (
