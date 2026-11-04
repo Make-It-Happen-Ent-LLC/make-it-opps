@@ -21,12 +21,14 @@
     "build:sites": "bash scripts/build-verified.sh",
     "dev:sites": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vite",
     "start:sites": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext start",
-    "test:next": "node --experimental-strip-types --test tests/native-next-runtime.test.mjs tests/clerk-identity.test.mjs tests/neon-schema.test.mjs tests/neon-migration.test.mjs",
+    "test:next": "node --experimental-strip-types --test tests/native-next-runtime.test.mjs tests/clerk-identity.test.mjs tests/neon-schema.test.mjs tests/neon-migration.test.mjs tests/neon-inquiries.test.mjs tests/neon-rate-limit.test.mjs tests/neon-realtime.test.mjs",
     "verify:next": "npm run test:next && npm run typecheck",
     "db:generate:neon": "drizzle-kit generate --config drizzle.neon.config.ts"
   },
   "dependencies": {
     "@clerk/nextjs": "^7.9.24",
+    "@neon/realtime": "^0.1.2",
+    "@neon/realtime-react": "^0.1.1",
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.6.1",
     "drizzle-orm": "0.45.2",
