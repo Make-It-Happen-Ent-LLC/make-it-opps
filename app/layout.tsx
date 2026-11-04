@@ -28,6 +28,7 @@ import './public-header.css';
 import './refinement.css';
 import './mih-reference.css';
 import './build-polish.css';
+import './design-tokens.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL(publicSiteUrl()),
