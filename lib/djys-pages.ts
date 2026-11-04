@@ -120,6 +120,56 @@ export const djYsPages: Record<string, DjYsPage> = {
     "ctaHref": "/booking?event=wedding",
     "theme": "wedding"
   },
+  "private-parties": {
+    "title": "Private Parties & Celebrations",
+    "description": "DJ YS private event inquiries for birthdays, milestones, and celebrations in the Twin Cities.",
+    "label": "MAKE IT HAPPEN ENTERTAINMENT / PRIVATE PARTIES",
+    "headline": "Bring your people together.",
+    "intro": "For birthdays, milestones, and private celebrations, the music should fit the people in the room. Tell DJ YS what you're celebrating, who is coming, and the atmosphere you want.",
+    "proof": "Start with the occasion and the people who make it yours. An inquiry is a conversation, not a reserved date.",
+    "sections": [
+      {
+        "title": "A celebration shaped by your guests",
+        "body": "Share the occasion, the people you are bringing together, and the musical atmosphere you want. Your priorities give DJ YS a useful starting point."
+      },
+      {
+        "title": "Send the details you have",
+        "body": "Include a date, venue or city, approximate guest count and anything that matters to the flow. Leave unknown details open rather than guessing."
+      },
+      {
+        "title": "Review the next step",
+        "body": "Send an event inquiry for review. Availability, service scope, and any agreement are confirmed separately; the form does not reserve a date."
+      }
+    ],
+    "cta": "Book a private event",
+    "ctaHref": "/booking?event=private",
+    "theme": "wedding"
+  },
+  "proms": {
+    "title": "Proms and School Dances",
+    "description": "DJ YS prom and school dance inquiries in Minnesota, with a clear path to share your school's event brief.",
+    "label": "MAKE IT HAPPEN ENTERTAINMENT / PROM + SCHOOL EVENTS",
+    "headline": "Give prom a night worth remembering.",
+    "intro": "Make the music part of the memory. Share your school, date, venue, expected audience, and the atmosphere you're planning. DJ YS can review the event brief and the requirements for the night.",
+    "proof": "The best first step is a clear school event brief, with the audience, schedule and school requirements stated up front.",
+    "sections": [
+      {
+        "title": "Start with the school and the occasion",
+        "body": "Tell DJ YS the event date, location, expected attendance and who is coordinating the event. Include any program milestones or timetable already agreed."
+      },
+      {
+        "title": "Set the musical direction",
+        "body": "Describe the audience and the atmosphere you want to create, along with any school-specific music guidance or content requirements for review."
+      },
+      {
+        "title": "Share the event requirements",
+        "body": "Include venue rules, approval contacts and technical needs for discussion. Services, equipment and school requirements are not confirmed by sending an inquiry."
+      }
+    ],
+    "cta": "Plan your prom",
+    "ctaHref": "/booking?event=prom",
+    "theme": "corporate"
+  },
   "corporate-events": {
     "title": "Corporate and Special Events",
     "description": "Twin Cities DJ and emcee services for company celebrations, galas and brand events, with music shaped around the audience and run of show.",

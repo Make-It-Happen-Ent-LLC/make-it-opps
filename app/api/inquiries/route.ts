@@ -19,7 +19,7 @@ const inquirySchema = z.object({
   email: z.string().trim().email().max(200),
   phone: z.string().trim().max(50).nullable().optional(),
   company: z.string().trim().max(160).nullable().optional(),
-  eventType: z.enum(['Wedding', 'Corporate event', 'Live / nightlife', 'Sports / Arena', 'Artist / Live Performance', 'Nightlife / Club', 'Gala / nonprofit', 'Private event', 'Other']),
+  eventType: z.enum(['Wedding', 'Corporate event', 'Live / nightlife', 'Sports / Arena', 'Artist / Live Performance', 'Nightlife / Club', 'Gala / nonprofit', 'Private event', 'Prom / School dance', 'Other']),
   eventDate: z.string().trim().refine((value) => value === '' || isCalendarDate(value), 'Choose a valid calendar date.').nullable().optional(),
   venue: z.string().trim().max(240).nullable().optional(),
   city: z.string().trim().max(160).nullable().optional(),

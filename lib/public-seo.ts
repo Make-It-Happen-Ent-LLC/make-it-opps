@@ -3,11 +3,13 @@ import type { Metadata } from 'next';
 export const publicSiteUrl = () => (process.env.PUBLIC_SITE_URL || 'https://dj-ys-official.mplsjohnnycage.chatgpt.site').replace(/\/$/, '');
 // /booking uses exactly the same ContactExperience as /contact; preserve both URLs.
 export const canonicalPath = (key: string) => key === 'contact' ? '/booking' : key === 'media' ? '/music' : key ? `/${key}` : '/';
-export const canonicalPublicPaths = ['/', '/weddings', '/weddings/planning-process', '/weddings/planners-and-venues', '/corporate-events', '/live', '/music', '/about', '/press', '/booking', '/sports', '/live-music', '/privacy', '/terms', '/accessibility'];
+export const canonicalPublicPaths = ['/', '/weddings', '/weddings/planning-process', '/weddings/planners-and-venues', '/corporate-events', '/private-parties', '/proms', '/live', '/music', '/about', '/press', '/booking', '/sports', '/live-music', '/privacy', '/terms', '/accessibility'];
 
 const pageSeo: Record<string, { title: string; description: string }> = {
   '': { title: 'DJ YS + Make It Happen Entertainment | Twin Cities DJs', description: 'DJ YS for sports, artists and nightlife. Make It Happen Entertainment for weddings and corporate events in Minneapolis, St. Paul and the Twin Cities.' },
   weddings: { title: 'Minneapolis Wedding DJ | Make It Happen Entertainment', description: 'Plan your Twin Cities wedding music and emcee flow with Make It Happen Entertainment and DJ YS. Personal music, clear planning and venue coordination.' },
+  'private-parties': { title: 'Twin Cities Private Party DJ | DJ YS', description: 'Plan DJ music for a birthday, milestone or private celebration with DJ YS in the Twin Cities. Share the occasion and your event brief.' },
+  proms: { title: 'Minnesota Prom and School Dance DJ | DJ YS', description: 'Plan a prom or school dance event with DJ YS. Share your school, date, venue, audience and event requirements to start an inquiry.' },
   'corporate-events': { title: 'Minneapolis Corporate Event DJ | Make It Happen Entertainment', description: 'Make It Happen Entertainment and DJ YS bring DJ and emcee services to Twin Cities company celebrations, galas and brand events. Start an event brief.' },
   'weddings/planning-process': { title: 'Wedding DJ Planning | Make It Happen Entertainment', description: 'Explore the Make It Happen Entertainment wedding planning process with DJ YS: fit review, proposal, private planning and final venue and music coordination.' },
   'weddings/planners-and-venues': { title: 'Wedding Planners + Venues | Make It Happen Entertainment', description: 'Coordinate Twin Cities wedding music with Make It Happen Entertainment and DJ YS. Review cues, load-in, sound limits and event-day responsibilities.' },
@@ -48,6 +50,8 @@ export function publicIdentityGraph() {
 export function serviceGraph(key: string) {
   const services: Record<string, { name: string; serviceType: string; provider: string }> = {
     weddings: { name: 'Make It Happen Entertainment Wedding DJ', serviceType: 'Wedding DJ and emcee services', provider: 'make-it-happen' },
+    'private-parties': { name: 'DJ YS Private Celebration DJ', serviceType: 'Private event DJ services', provider: 'make-it-happen' },
+    proms: { name: 'DJ YS Prom and School Dance DJ', serviceType: 'Prom and school dance DJ services', provider: 'make-it-happen' },
     'corporate-events': { name: 'Make It Happen Entertainment Corporate Event DJ', serviceType: 'Corporate event DJ and emcee services', provider: 'make-it-happen' },
     sports: { name: 'DJ YS Sports + Arena', serviceType: 'Sports and arena DJ services', provider: 'dj-ys' },
     live: { name: 'DJ YS Live + Nightlife', serviceType: 'Live performance and nightlife DJ services', provider: 'dj-ys' },

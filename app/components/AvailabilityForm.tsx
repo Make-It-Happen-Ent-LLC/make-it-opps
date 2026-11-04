@@ -1,14 +1,14 @@
 'use client';
 
 import { trackConversion } from './ConversionEvents';
-import { ArrowLeft, ArrowRight, CheckCircle2, CircleAlert, Send, ArrowUpRight, Heart, Building2, Trophy, Mic2, Disc3, Sparkles, Users, Plus } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle2, CircleAlert, Send, ArrowUpRight, Heart, Building2, Trophy, Mic2, Disc3, Sparkles, Users, GraduationCap, Plus } from 'lucide-react';
 import Link from 'next/link';
 import { type FormEvent, useEffect, useRef, useState } from 'react';
 
 type FormStatus = { kind: 'idle' } | { kind: 'sending' } | { kind: 'success'; message: string } | { kind: 'error'; message: string };
 
-const eventChoices = ['Wedding', 'Corporate event', 'Sports / Arena', 'Artist / Live Performance', 'Nightlife / Club', 'Gala / nonprofit', 'Private event', 'Other'] as const;
-const choiceIcons = [Heart, Building2, Trophy, Mic2, Disc3, Sparkles, Users, Plus];
+const eventChoices = ['Wedding', 'Corporate event', 'Sports / Arena', 'Artist / Live Performance', 'Nightlife / Club', 'Gala / nonprofit', 'Private event', 'Prom / School dance', 'Other'] as const;
+const choiceIcons = [Heart, Building2, Trophy, Mic2, Disc3, Sparkles, Users, GraduationCap, Plus];
 
 export function AvailabilityForm({ initialEventType = '', headingAs: Heading = 'h2', presentation = 'guided' }: { initialEventType?: string; showCredentialAssets?: boolean; headingAs?: 'h1' | 'h2'; presentation?: 'guided' | 'continuous' }) {
   const [status, setStatus] = useState<FormStatus>({ kind: 'idle' });
@@ -23,7 +23,7 @@ export function AvailabilityForm({ initialEventType = '', headingAs: Heading = '
 
 
   useEffect(() => {
-    try { const room=sessionStorage.getItem('djys-room'); const mapped:Record<string,string>={wedding:'Wedding',corporate:'Corporate event',arena:'Sports / Arena',live:'Artist / Live Performance',private:'Private event'}; if(!initialEventType && room && mapped[room]) { const timer=window.setTimeout(()=>setEventType(mapped[room]),0); return ()=>window.clearTimeout(timer) } } catch {/* Storage is optional. */}
+    try { const room=sessionStorage.getItem('djys-room'); const mapped:Record<string,string>={wedding:'Wedding',corporate:'Corporate event',arena:'Sports / Arena',live:'Artist / Live Performance',private:'Private event',prom:'Prom / School dance'}; if(!initialEventType && room && mapped[room]) { const timer=window.setTimeout(()=>setEventType(mapped[room]),0); return ()=>window.clearTimeout(timer) } } catch {/* Storage is optional. */}
   },[initialEventType]);
 
   useEffect(() => {
