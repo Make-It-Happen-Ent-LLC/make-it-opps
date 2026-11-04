@@ -1,62 +1,35 @@
-import { eq } from "drizzle-orm";
 import { redirect } from "next/navigation";
 import { getChatGPTUser, chatGPTSignInPath, type ChatGPTUser } from "@/app/chatgpt-auth";
-import { getDb } from "@/db";
-import { staffMembers } from "@/db/schema";
+import { isBootstrapOwner } from "@/lib/auth-identity";
+import { eq, and } from "drizzle-orm";
+import { getNeonDb } from "@/db/neon";
+import { staffMembers } from "@/db/neon-schema";
 
 export type AdminUser = ChatGPTUser & { role: string };
 
-function configuredAdminEmails(): Set<string> {
-  return new Set(
-    (process.env.ADMIN_EMAILS ?? "")
-      .split(",")
-      .map((value) => value.trim().toLowerCase())
-      .filter(Boolean),
-  );
-}
-
 export async function getAdminUser(): Promise<AdminUser | null> {
-  const user = await getChatGPTUser();
-  if (!user) return null;
+  const identity = await getChatGPTUser();
+  if (!identity) return null;
 
-  const normalizedEmail = user.email.toLowerCase();
-  const envAdmins = configuredAdminEmails();
-  if (envAdmins.has(normalizedEmail)) {
-    try {
-      const db = getDb();
-      await db.insert(staffMembers).values({
-        email: normalizedEmail,
-        displayName: user.fullName || user.displayName || normalizedEmail,
-        role: "owner",
-        active: 1,
-      }).onConflictDoUpdate({
-        target: staffMembers.email,
-        set: {
-          displayName: user.fullName || user.displayName || normalizedEmail,
-          role: "owner",
-          active: 1,
-          updatedAt: new Date().toISOString(),
-        },
-      });
-    } catch {
-      // The environment allowlist remains the emergency owner boundary; D1
-      // availability is enforced separately by every data-bearing operation.
+  // New migration identities are bound to stable provider subjects, never to
+  // user-controlled email headers. The owner must explicitly enroll a subject;
+  // staff access additionally requires an active subject-and-email match.
+  if (isBootstrapOwner(identity, process.env.DJYS_BOOTSTRAP_OWNER_SUBJECT)) {
+    return { ...identity, role: "owner" };
+  }
+  // A verified subject is the binding authority. Never promote by email alone.
+  if (process.env.DATABASE_URL) {
+    const [member] = await getNeonDb().select({
+      role: staffMembers.role,
+      email: staffMembers.email,
+    }).from(staffMembers).where(and(
+      eq(staffMembers.clerkUserId, identity.providerSubject),
+      eq(staffMembers.active, 1),
+    )).limit(1);
+    if (member && member.email.toLowerCase() === identity.email) {
+      return { ...identity, role: member.role };
     }
-    return { ...user, role: "owner" };
   }
-
-  try {
-    const db = getDb();
-    const [staff] = await db
-      .select()
-      .from(staffMembers)
-      .where(eq(staffMembers.email, normalizedEmail))
-      .limit(1);
-    if (staff?.active) return { ...user, role: staff.role };
-  } catch {
-    return null;
-  }
-
   return null;
 }
 

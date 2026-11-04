@@ -4,12 +4,15 @@ import { getDb } from '@/db';
 import { auditEvents, proposals } from '@/db/schema';
 import { proposalResponseMessage, requestContractHandoff, type ContractHandoffStatus } from '@/lib/proposal-response';
 import { transitionProposal } from '@/lib/proposal-transition';
+import { getNeonDb } from '@/db/neon';
+import { respondToNeonProposal } from '@/lib/neon-proposals';
 
 const schema = z.object({ token: z.string().trim().min(16).max(160), action: z.enum(['accept', 'decline']) });
 
 export async function POST(request: Request) {
   const parsed = schema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return Response.json({ error: 'Invalid proposal response.' }, { status: 400 });
+  if (process.env.DATABASE_URL) return respondToNeonProposal(getNeonDb(), parsed.data);
   try {
     const db = getDb();
     const [proposal] = await db.select().from(proposals).where(eq(proposals.publicToken, parsed.data.token)).limit(1);

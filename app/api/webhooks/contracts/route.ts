@@ -2,6 +2,8 @@ import { eq } from 'drizzle-orm';
 import { z } from 'zod';
 import { getDb, getD1Binding } from '@/db';
 import { contracts } from '@/db/schema';
+import { getNeonDb } from '@/db/neon';
+import { applyNeonContractEvent } from '@/lib/neon-contracts';
 
 const schema = z.object({ externalId: z.string().min(1).max(240), status: z.enum(['sent', 'viewed', 'signed', 'declined', 'expired']), signedDocumentKey: z.string().max(500).nullable().optional() });
 
@@ -10,6 +12,7 @@ export async function POST(request: Request) {
   if (!secret || request.headers.get('authorization') !== `Bearer ${secret}`) return Response.json({ error: 'Unauthorized.' }, { status: 401 });
   const parsed = schema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return Response.json({ error: parsed.error.issues[0]?.message ?? 'Invalid contract event.' }, { status: 400 });
+  if (process.env.DATABASE_URL) return applyNeonContractEvent(getNeonDb(), parsed.data);
   try {
     const db = getDb();
     const [contract] = await db.select().from(contracts).where(eq(contracts.externalId, parsed.data.externalId)).limit(1);

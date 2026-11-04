@@ -1,6 +1,8 @@
 import { eq } from 'drizzle-orm';
 import { getDb, getD1Binding } from '@/db';
 import { bookings, paymentSchedules } from '@/db/schema';
+import { getNeonDb } from '@/db/neon';
+import { reconcileNeonStripeCheckout } from '@/lib/neon-stripe-reconciliation';
 
 const encoder = new TextEncoder();
 const hex = (buffer: ArrayBuffer) => Array.from(new Uint8Array(buffer)).map((byte) => byte.toString(16).padStart(2, '0')).join('');
@@ -36,6 +38,12 @@ export async function POST(request: Request) {
     if (sessionId && ['checkout.session.completed', 'checkout.session.async_payment_succeeded'].includes(event.type)) {
       // Checkout can complete while an asynchronous payment is still unpaid.
       if (object.payment_status !== 'paid') return Response.json({ received: true, pending: true });
+      if (process.env.DATABASE_URL) {
+        return reconcileNeonStripeCheckout(getNeonDb(), {
+          eventId: event.id, eventType: event.type, sessionId,
+          currency: object.currency, amountTotal: object.amount_total,
+        });
+      }
       const db = getDb();
       const [payment] = await db.select().from(paymentSchedules).where(eq(paymentSchedules.stripeSessionId, sessionId)).limit(1);
       if (payment) {

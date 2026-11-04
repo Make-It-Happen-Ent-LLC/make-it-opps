@@ -6,10 +6,13 @@ import { ProposalResponse } from '@/app/components/ProposalResponse';
 import { getDb } from '@/db';
 import { contacts, leads, packages, proposalItems, proposals } from '@/db/schema';
 import { transitionProposal } from '@/lib/proposal-transition';
+import { getNeonDb } from '@/db/neon';
+import { loadNeonPublicProposal } from '@/lib/neon-proposals';
 
 type Props = { params: Promise<{ token: string }> };
 
 async function loadProposal(token: string) {
+  if (process.env.DATABASE_URL) return loadNeonPublicProposal(getNeonDb(), token);
   try {
     const db = getDb();
     const [proposal] = await db.select().from(proposals).where(eq(proposals.publicToken, token)).limit(1);

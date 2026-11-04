@@ -6,6 +6,8 @@ import { bookings } from '@/db/schema';
 import { canRunPortalCommand, getPortalCapabilities } from '@/lib/authorization';
 import { commandReplay, insertAudited, CommandReplayConflict } from '@/lib/command-replay';
 import { getPortalMembership, getPortalSnapshot } from '@/lib/portal-data';
+import { getNeonDb } from '@/db/neon';
+import { runNeonPortalCommand } from '@/lib/neon-portal-command';
 
 const schema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('music.add'), bookingId: z.number().int().positive(), song: z.string().trim().min(1).max(180), artist: z.string().trim().max(180).nullable().optional(), requestType: z.enum(['must_play', 'play_if_possible', 'do_not_play', 'special_moment']), moment: z.string().trim().max(160).nullable().optional(), notes: z.string().trim().max(1000).nullable().optional() }),
@@ -23,6 +25,8 @@ export async function POST(request: Request) {
   try { body = JSON.parse(raw); } catch { body = null; }
   const parsed = schema.safeParse(body);
   if (!parsed.success) return Response.json({ error: parsed.error.issues[0]?.message ?? 'Invalid request.' }, { status: 400 });
+
+  if (process.env.DATABASE_URL) return runNeonPortalCommand(getNeonDb(), user, parsed.data);
 
   try {
     const db = getDb();

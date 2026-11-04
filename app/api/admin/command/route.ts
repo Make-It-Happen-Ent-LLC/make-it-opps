@@ -22,6 +22,8 @@ import {
   tasks,
 } from '@/db/schema';
 import { requireAdminApi } from '@/lib/admin-auth';
+import { getNeonDb } from '@/db/neon';
+import { runNeonAdminCommand } from '@/lib/neon-admin-command';
 import { getAdminSnapshot } from '@/lib/admin-data';
 import { transitionProposal } from '@/lib/proposal-transition';
 import { commandReplay, insertAudited, CommandReplayConflict } from '@/lib/command-replay';
@@ -62,9 +64,11 @@ const commandSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('package.create'), name: z.string().trim().min(1).max(160), audience: z.enum(['wedding', 'corporate', 'live']), description: z.string().trim().min(1).max(1200), baseAmountCents: z.number().int().nonnegative() }),
   z.object({ type: z.literal('automation.retry'), automationId: z.number().int().positive() }),
   z.object({ type: z.literal('integration.status'), key: z.string().trim().min(1).max(80), provider: z.string().trim().min(1).max(120), status: z.enum(['not_configured', 'configured', 'disabled', 'ready_for_secret', 'binding_required', 'not_selected']), lastError: z.string().trim().max(1000).nullable().optional() }),
-  z.object({ type: z.literal('staff.upsert'), email: z.string().trim().email().max(200), displayName: z.string().trim().min(1).max(160), role: z.enum(['owner', 'manager', 'sales', 'operations', 'content', 'staff']) }),
+  z.object({ type: z.literal('staff.upsert'), email: z.string().trim().email().max(200), displayName: z.string().trim().min(1).max(160), role: z.enum(['owner', 'manager', 'sales', 'operations', 'content', 'staff']), clerkUserId: z.string().regex(/^user_[A-Za-z0-9]+$/).optional() }),
   z.object({ type: z.literal('staff.status'), email: z.string().trim().email().max(200), active: z.boolean() }),
 ]).and(z.object({ submissionKey: z.string().trim().min(12).max(160).optional() }));
+
+export type AdminCommand = z.infer<typeof commandSchema>;
 
 class CommandInputError extends Error {}
 
@@ -82,6 +86,8 @@ export async function POST(request: Request) {
   if (!canRunAdminCommand(auth.role, parsed.data.type)) {
     return Response.json({ error: 'This staff role cannot perform that command.' }, { status: 403 });
   }
+
+  if (process.env.DATABASE_URL) return runNeonAdminCommand(getNeonDb(), auth, parsed.data, new URL(request.url).origin);
 
   try {
     const db = getDb();

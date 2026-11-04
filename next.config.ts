@@ -1,7 +1,11 @@
 import type { NextConfig } from "next";
+import { withEve } from "eve/next";
 
 const nextConfig: NextConfig = {
   images: { unoptimized: true },
 };
 
-export default nextConfig;
+// Eve services are gated until the preview has signed JWT auth, a configured
+// model, and complete owner/browser verification. The main site still builds
+// and deploys independently without starting an unauthenticated agent.
+export default process.env.DJYS_EVE_ENABLED === "true" ? withEve(nextConfig) : nextConfig;

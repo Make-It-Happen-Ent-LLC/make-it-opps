@@ -5,6 +5,9 @@ import { shows } from '@/db/schema';
 import { recordAudit } from '@/lib/audit';
 import { guestListRegistrationParams, guestListRegistrationSql } from '@/lib/guest-list-registration';
 import { enforcePublicRateLimit } from '@/lib/rate-limit';
+import { enforceNeonPublicRateLimit } from '@/lib/neon-public-limit';
+import { getNeonDb } from '@/db/neon';
+import { registerNeonGuest, NeonGuestListError } from '@/lib/neon-guest-list';
 
 const schema = z.object({
   showId: z.number().int().positive(),
@@ -23,6 +26,13 @@ export async function POST(request: Request) {
     return Response.json({ error: errors[String(parsed.error.issues[0]?.path[0])] ?? 'Check the guest-list details and try again.' }, { status: 400 });
   }
   try {
+    if (process.env.DATABASE_URL) {
+      const db = getNeonDb();
+      const limited = await enforceNeonPublicRateLimit(db, request, 'guest-list', { limit: 20, windowMs: 10 * 60 * 1000 });
+      if (limited) return limited;
+      const registered = await registerNeonGuest(db, parsed.data);
+      return Response.json({ ok: true, entryId: registered.entryId, message: 'Guest-list request confirmed.' }, { status: 201 });
+    }
     const limited = await enforcePublicRateLimit(request, 'guest-list', { limit: 20, windowMs: 10 * 60 * 1000 });
     if (limited) return limited;
     const db = getDb();
@@ -51,6 +61,7 @@ export async function POST(request: Request) {
     }
     return Response.json({ ok: true, entryId: entry.id, message: 'Guest-list request confirmed.' }, { status: 201 });
   } catch (error) {
+    if (error instanceof NeonGuestListError) return Response.json({ error: error.message }, { status: error.status });
     console.error('Guest-list request failed', error);
     return Response.json({ error: 'The guest-list request could not be saved right now.' }, { status: 500 });
   }

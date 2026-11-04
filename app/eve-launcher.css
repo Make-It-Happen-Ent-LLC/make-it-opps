@@ -1,0 +1,162 @@
+
+/* Buyer-ready Eve entry points, embedded without impersonating a working model. */
+.djys-eve-launcher {
+  position: fixed;
+  z-index: 210;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  font-family: var(--font-djys-sans), system-ui, sans-serif;
+  color: #f3f1e9;
+  color-scheme: dark;
+}
+.djys-eve-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 0 18px;
+  border: 1px solid rgba(242,210,151,.68);
+  border-radius: 999px;
+  background: #1c261e;
+  color: #f4e8d1;
+  box-shadow: 0 12px 45px rgba(0,0,0,.32);
+  font-size: 14px;
+  font-weight: 750;
+  letter-spacing: -.015em;
+  cursor: pointer;
+}
+.djys-eve-trigger:hover { background: #29362a; }
+.djys-eve-trigger:focus-visible,
+.djys-eve-window button:focus-visible,
+.djys-eve-window a:focus-visible {
+  outline: 3px solid #f0d6a0;
+  outline-offset: 3px;
+}
+.djys-eve-trigger-soon {
+  margin-left: 4px;
+  border-radius: 999px;
+  border: 1px solid rgba(237,210,166,.32);
+  padding: 3px 7px;
+  color: #ead1a2;
+  font-size: 10px;
+  font-weight: 650;
+}
+.djys-eve-window {
+  width: min(430px, calc(100vw - 28px));
+  max-height: min(740px, calc(100svh - 106px));
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 12px;
+  border: 1px solid rgba(221,186,119,.45);
+  border-radius: 20px;
+  background: #141c16;
+  box-shadow: 0 18px 80px rgba(0,0,0,.56);
+}
+.djys-eve-window-bar {
+  padding: 13px 16px;
+  border-bottom: 1px solid rgba(240,226,193,.14);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  background: #1d281e;
+}
+.djys-eve-window-bar p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 730;
+  margin: 0;
+}
+.djys-eve-window-bar p svg { color: #e4bf7a; }
+.djys-eve-window-status {
+  color: #c9c3ac;
+  font-size: 10px;
+  font-weight: 550;
+  border: 1px solid rgba(235,223,197,.2);
+  border-radius: 100px;
+  padding: 3px 6px;
+}
+.djys-eve-window-close {
+  width: 38px;
+  min-height: 38px;
+  display: grid;
+  place-items: center;
+  color: #f3ede3;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.19);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.djys-eve-window-pending {
+  overflow-y: auto;
+  padding: clamp(22px, 5vw, 32px) 25px;
+  min-height: 255px;
+}
+.djys-eve-window-seal {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  border: 1px solid rgba(221,186,119,.36);
+  color: #e3be77;
+  background: rgba(221,186,119,.07);
+}
+.djys-eve-window-pending h2 {
+  font-size: 28px;
+  font-weight: 790;
+  line-height: 1.1;
+  margin: 20px 0 11px;
+  color: #f3ede3;
+}
+.djys-eve-window-pending p {
+  color: #c8cec2;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0 0 19px;
+}
+.djys-eve-window-pending .djys-eve-window-note {
+  margin: 14px 0 0;
+  font-size: 11px;
+  color: #a9b6a6;
+}
+.djys-eve-window-fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-decoration: none;
+  padding: 13px 16px;
+  color: #1a201a;
+  background: #e4bf7a;
+  border-radius: 100px;
+  font-weight: 750;
+  font-size: 14px;
+}
+.djys-eve-window-fallback:hover { background: #f2d59f; color: #151c16; }
+.djys-eve-window .djys-eve-panel { border: 0; border-radius: 0; max-height: calc(100svh - 190px); overflow-y: auto; }
+.djys-eve-window .djys-eve-messages { min-height: 175px; max-height: 40svh; }
+@media (max-width: 650px) {
+  .djys-eve-launcher {
+    right: max(13px, env(safe-area-inset-right));
+    bottom: max(13px, env(safe-area-inset-bottom));
+  }
+  .djys-eve-window {
+    max-height: min(640px, calc(100svh - 91px));
+    border-radius: 16px;
+  }
+  .djys-eve-trigger { min-height: 51px; padding-inline: 16px; }
+  .djys-eve-window .djys-eve-messages { max-height: 32svh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .djys-eve-launcher *, .djys-eve-launcher *::before, .djys-eve-launcher *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}

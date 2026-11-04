@@ -1,4 +1,9 @@
-import { env } from "cloudflare:workers";
+// Cloudflare bindings are optional at module evaluation time so Next.js can
+// build the migration preview without a Worker runtime. Access still fails closed
+// when a database or private bucket has not been provisioned.
+const env = await import("cloudflare:workers")
+  .then((module) => module.env)
+  .catch(() => ({}));
 import { handleMcpRequest, type McpBindings } from "@/lib/mcp";
 
 export const dynamic = "force-dynamic";
