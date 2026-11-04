@@ -41,3 +41,9 @@ test('separate site route preserves the original MIH homepage', () => {
   const events = read('app/events/page.tsx');
   assert.match(events, /FunnelFrontDoor/);
 });
+
+test('public funnel never links visitors to the staff-only Retell preview', () => {
+  const funnel = read('app/components/FunnelFrontDoor.tsx');
+  assert.doesNotMatch(funnel, /retell-preview/);
+  assert.match(funnel, /href="#start-inquiry"/);
+});
