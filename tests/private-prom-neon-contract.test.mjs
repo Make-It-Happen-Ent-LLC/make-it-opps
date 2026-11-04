@@ -10,8 +10,8 @@ import { bookingEventType } from '../lib/booking-context.ts';
 
 const migration = readFileSync(new URL('../drizzle/neon/0000_past_molten_man.sql', import.meta.url), 'utf8');
 const cases = [
-  { key: 'private-parties', query: 'private', kind: 'Private event', source: '/private-parties' },
-  { key: 'proms', query: 'prom', kind: 'Prom / School dance', source: '/proms' },
+  { key: 'private-parties', query: 'private', kind: 'Private event', referrerPath: '/private-parties' },
+  { key: 'proms', query: 'prom', kind: 'Prom / School dance', referrerPath: '/proms' },
 ];
 
 test('both buyer CTAs persist a full private/prom CRM graph with exact event types, attribution, and idempotent retry', async () => {
@@ -27,10 +27,11 @@ test('both buyer CTAs persist a full private/prom CRM graph with exact event typ
       const payload = {
         firstName: 'Test', lastName: 'Buyer', email: 'buyer' + index + '@example.test',
         eventType: item.kind, eventDate: '2027-05-01',
-        source: 'website', sourcePage: item.source,
+        source: 'website', sourcePage: '/booking',
         submissionKey: 'djys-buyer-' + index + '-pglite-2026',
         utmSource: 'utm-fixture-' + index, utmMedium: 'web',
-        utmCampaign: 'buyer-funnel', utmContent: item.query, referrer: null,
+        utmCampaign: 'buyer-funnel', utmContent: item.query,
+        referrer: 'https://dj-ys-official.mplsjohnnycage.chatgpt.site' + item.referrerPath,
       };
       const created = await persistNeonInquiry(db, payload);
       assert.equal(created.duplicate, false);
@@ -39,13 +40,15 @@ test('both buyer CTAs persist a full private/prom CRM graph with exact event typ
       assert.deepEqual(replay, { leadId: created.leadId, duplicate: true });
       const [lead] = (await pg.query('SELECT event_type, source_page, submission_key FROM leads WHERE id=$1', [created.leadId])).rows;
       assert.deepEqual(lead, {
-        event_type: item.kind, source_page: item.source, submission_key: payload.submissionKey,
+        event_type: item.kind, source_page: '/booking', submission_key: payload.submissionKey,
       });
       const touches = (await pg.query('SELECT source,medium,campaign,content,landing_page FROM attribution_touches WHERE lead_id=$1', [created.leadId])).rows;
       assert.deepEqual(touches, [{
         source: payload.utmSource, medium: 'web', campaign: 'buyer-funnel',
-        content: item.query, landing_page: item.source,
+        content: item.query, landing_page: '/booking',
       }]);
+      const referrer = (await pg.query('SELECT referrer FROM attribution_touches WHERE lead_id=$1', [created.leadId])).rows[0].referrer;
+      assert.equal(referrer, payload.referrer);
       const audit = (await pg.query("SELECT action FROM audit_events WHERE entity_type='lead' AND entity_id=$1", [String(created.leadId)])).rows;
       assert.deepEqual(audit, [{ action: 'inquiry.submitted' }]);
       const tasks = (await pg.query('SELECT count(*)::int AS n FROM tasks WHERE lead_id=$1', [created.leadId])).rows;
