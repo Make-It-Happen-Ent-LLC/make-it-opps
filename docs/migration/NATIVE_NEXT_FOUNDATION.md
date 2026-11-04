@@ -18,7 +18,7 @@ Status: staging foundation, NOT a completed production migration.
 
 ## Known limitations (not safe for public cutover)
 
-- Relational database calls still rely on D1. Supabase Postgres is the preferred migration target because the existing app uses a large relational Drizzle/SQL schema and transactional D1 operations. The migration has not been implemented or provisioned.
+- Relational application calls still rely on D1. Neon PostgreSQL is the selected target; its separate 32-table Drizzle schema and migration are prepared and tested, but application queries are not ported and the production database has not been provisioned.
 - Private files still rely on the Sites R2 FILES binding. Transfer required private objects to an isolated, authenticated backend storage bucket after an authorized inventory.
 - MCP DB operations, public inquiries, guest-list registration, admin commands, portal workflows, financial downloads, proposal transitions, and webhooks still require backend porting and end-to-end verification.
 - Clerk setup currently uses temporary development credentials. Do not use these as production credentials or expose them through Git.
@@ -36,3 +36,15 @@ Do not merge to the main release or cut over the production site until: backend 
 - Preview-only, temporary Clerk development credentials were added to the dedicated DJ YS Vercel project's Preview environment; no production configuration was changed. Replace these with claimed, durable credentials before any production rollout.
 - Vercel's Git-triggered preview of PR #4 was BLOCKED because its first commit used an unmapped Sprite author. A subsequent commit will be authored with the actual GitHub `mplsjohnnycage` account. A Vercel deploy can alternatively use the connected Vercel account via CLI without a Git-triggered job.
 - `.vercelignore` excludes all local secrets, accountless Clerk state, generated runtime caches, and original source-only media. Tracked `public/` media remains included in deployments; `media-source/` remains preserved in Git.
+
+## Neon PostgreSQL schema preparation (November 3, 2026)
+
+- Backend decision changed from Supabase to Neon PostgreSQL: Supabase organization cannot add a third active free project. No Supabase assets were changed.
+- Preserved the legacy D1 schema and generated a **separate PostgreSQL Drizzle schema** at `db/neon-schema.ts` and migration under `drizzle/neon/`. The 32 table names and all existing database column names are retained, including financial data represented as integer cents.
+- `staff_members.clerk_user_id` and `portal_memberships.clerk_user_id` were introduced with subject uniqueness indexes. These columns must be populated only from a verified Clerk session and an approved staff or invitation claim; matching email alone must never grant privileges.
+- Generated `drizzle/neon/0000_past_molten_man.sql` using `npx drizzle-kit generate --config drizzle.neon.config.ts`. Verified Drizzle migration journal and three execution tests using an isolated PGlite PostgreSQL engine: table creation and timestamps, per-user/group identity uniqueness, and command retry idempotency. Tests do not touch production.
+- `db/neon.ts` provides a **separate server-only database client** using `DATABASE_URL`, TLS, transaction-pooler-compatible settings, and no default/fallback project. Existing D1-backed routes were **not** silently redirected: transaction semantics, authorization, and rate limits require intentional porting and regression tests.
+- The dedicated Neon Vercel marketplace resource is still **not created**. Vercel requires human acceptance of third-party marketplace terms: https://vercel.com/johnnyc/~/integrations/accept-terms/neon?source=cli . Retrying the free-plan install before acceptance is rejected. Do not accept a paid plan, or provision a project in a different workspace.
+- The existing native Next.js preview was deployed directly using authenticated Vercel CLI and is `READY` at https://dj-ys-sites-migration-e0ss0zl2c-johnnyc.vercel.app. It remains protected by Vercel Authentication. Production aliases were not modified.
+
+**Next gates:** accept Neon integration terms; create and link the free preview database; deploy the schema only to that dedicated database; port D1 SQL and file storage; implement subject-bound staff/portal membership claiming and revocation; complete authenticated and transaction-level E2E before production.
