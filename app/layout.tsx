@@ -48,3 +48,4 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1, them
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return <html lang="en"><body><ClerkProvider>{children}<RoomContext /><ConversionEvents /></ClerkProvider></body></html>;
 }
+import './funnel-front-door.css';
