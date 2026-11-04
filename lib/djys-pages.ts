@@ -33,11 +33,11 @@ export const djYsPages: Record<string, DjYsPage> = {
       },
       {
         "title": "A clean run of show",
-        "body": "DJ YS coordinates with the planner, venue, photographer, and key vendors so announcements and moments land on time.",
+        "body": "Bring the planner, venue, photographer, and key vendor contacts into the conversation. Timing and coordination are reviewed against the event brief.",
         "points": [
           "Timeline collaboration",
           "Name pronunciation and cue review",
-          "Backup and technical planning",
+          "Venue and technical requirements review",
           "Clear event-week confirmation"
         ]
       },
