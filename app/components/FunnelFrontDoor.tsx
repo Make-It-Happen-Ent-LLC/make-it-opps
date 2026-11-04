@@ -3,9 +3,7 @@ import Link from 'next/link';
 import { ArrowUpRight, CalendarCheck2, MessageCircleMore, ShieldCheck, Sparkles } from 'lucide-react';
 import { AvailabilityForm } from './AvailabilityForm';
 
-type Props = { conciergePreview?: boolean };
-
-export function FunnelFrontDoor({ conciergePreview = false }: Props) {
+export function FunnelFrontDoor() {
   return (
     <div className="public-site mih-standard funnel-front">
       <a className="skip-link" href="#main">Skip to content</a>
@@ -45,9 +43,7 @@ export function FunnelFrontDoor({ conciergePreview = false }: Props) {
               <div className="funnel-agent" aria-label="AI concierge">
                 <div><MessageCircleMore aria-hidden="true" /><strong>Prefer a conversation?</strong></div>
                 <p>Our concierge pilot is being tested. The form here is the verified way to send your event details.</p>
-                {conciergePreview
-                  ? <Link href="/retell-preview">Try the concierge in Preview <ArrowUpRight aria-hidden="true" /></Link>
-                  : <a href="#start-inquiry">Start with your event details <ArrowUpRight aria-hidden="true" /></a>}
+                <a href="#start-inquiry">Start with your event details <ArrowUpRight aria-hidden="true" /></a>
               </div>
             </div>
           </div>

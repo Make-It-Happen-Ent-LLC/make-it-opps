@@ -41,3 +41,12 @@ test('separate site route preserves the original MIH homepage', () => {
   const events = read('app/events/page.tsx');
   assert.match(events, /FunnelFrontDoor/);
 });
+
+test('public funnel never sends visitors to the Clerk staff-only Retell preview', () => {
+  const funnel = read('app/components/FunnelFrontDoor.tsx');
+  const home = read('app/page.tsx');
+  const events = read('app/events/page.tsx');
+  assert.doesNotMatch(funnel, /href=["']\/retell-preview["']/);
+  assert.match(funnel, /href="#start-inquiry"/);
+  assert.doesNotMatch(home + events, /conciergePreview=/);
+});
