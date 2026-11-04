@@ -1,13 +1,12 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, CalendarCheck2, MessageCircleMore, ShieldCheck, Sparkles } from 'lucide-react';
+import { publicIdentityGraph, serializeJsonLd } from '@/lib/public-seo';
 import { AvailabilityForm } from './AvailabilityForm';
 
-type Props = { conciergePreview?: boolean };
-
-export function FunnelFrontDoor({ conciergePreview = false }: Props) {
+export function FunnelFrontDoor() {
   return (
-    <div className="public-site mih-standard funnel-front">
+    <div className="public-site mih-standard funnel-front">\n      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(publicIdentityGraph()) }} />
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="funnel-header">
         <Link href="/site" className="funnel-brand" aria-label="Make It Happen Entertainment — full website">
@@ -17,7 +16,7 @@ export function FunnelFrontDoor({ conciergePreview = false }: Props) {
         <nav aria-label="Primary navigation">
           <Link href="/weddings">Weddings</Link>
           <Link href="/corporate-events">Corporate</Link>
-          <Link className="funnel-nav-site" href="/site">Explore the full experience <ArrowUpRight aria-hidden="true" /></Link>
+          <Link className="funnel-nav-site" href="#start-inquiry">Check availability <ArrowUpRight aria-hidden="true" /></Link>
         </nav>
       </header>
 
@@ -25,7 +24,7 @@ export function FunnelFrontDoor({ conciergePreview = false }: Props) {
         <section className="funnel-hero" aria-labelledby="funnel-title">
           <div className="funnel-story">
             <div className="funnel-hero-visual">
-              <Image src="/media/dj-ys-event-02.jpg" alt="DJ YS preparing the music equipment for an event" fill priority unoptimized sizes="(max-width: 900px) 100vw, 56vw" />
+              <Image src="/media/dj-ys-event-02.jpg" alt="DJ YS preparing music equipment for an event" fill priority quality={78} sizes="(max-width: 900px) 100vw, 56vw" />
               <div className="funnel-hero-shade" aria-hidden="true" />
               <span className="funnel-image-note">Experience. Preparation. Atmosphere.</span>
             </div>
@@ -65,13 +64,13 @@ export function FunnelFrontDoor({ conciergePreview = false }: Props) {
             <p>WEDDINGS & CELEBRATIONS</p>
             <h2>Every moment, unmistakably yours.</h2>
             <p>From the ceremony to the last dance, music and hosting shaped around your people, your vision, and the energy of the room.</p>
-            <Link href="/weddings">Wedding experience <ArrowUpRight aria-hidden="true" /></Link>
+            <Link href="/booking?event=wedding">Check your wedding date <ArrowUpRight aria-hidden="true" /></Link>
           </article>
           <article>
             <p>CORPORATE & LIVE EVENTS</p>
             <h2>Energy that understands the room.</h2>
             <p>Professional event entertainment for brand experiences, galas, and team celebrations—coordinated with the people running the show.</p>
-            <Link href="/corporate-events">Corporate experience <ArrowUpRight aria-hidden="true" /></Link>
+            <Link href="/booking?event=corporate">Send a corporate event brief <ArrowUpRight aria-hidden="true" /></Link>
           </article>
         </section>
 
@@ -82,7 +81,7 @@ export function FunnelFrontDoor({ conciergePreview = false }: Props) {
         </section>
       </main>
       <footer className="funnel-footer">
-        <span>© 2026 DJ YS · Twin Cities, Minnesota · Available for travel</span>
+        <span>© 2026 DJ YS · Twin Cities, Minnesota · Travel inquiries welcome</span>
         <nav aria-label="Footer navigation">
           <Link href="/site">Full DJ YS website</Link>
           <Link href="/privacy">Privacy</Link>
