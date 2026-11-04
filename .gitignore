@@ -51,3 +51,4 @@ next-env.d.ts
 # Production copies live in the private R2 bucket and are served only through
 # authenticated admin routes. See private-assets/README.md for reseeding.
 /private-assets/archive/
+.clerk/

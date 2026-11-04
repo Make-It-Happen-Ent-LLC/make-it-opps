@@ -1,62 +1,19 @@
-import { eq } from "drizzle-orm";
 import { redirect } from "next/navigation";
 import { getChatGPTUser, chatGPTSignInPath, type ChatGPTUser } from "@/app/chatgpt-auth";
-import { getDb } from "@/db";
-import { staffMembers } from "@/db/schema";
+import { isBootstrapOwner } from "@/lib/auth-identity";
 
 export type AdminUser = ChatGPTUser & { role: string };
 
-function configuredAdminEmails(): Set<string> {
-  return new Set(
-    (process.env.ADMIN_EMAILS ?? "")
-      .split(",")
-      .map((value) => value.trim().toLowerCase())
-      .filter(Boolean),
-  );
-}
-
 export async function getAdminUser(): Promise<AdminUser | null> {
-  const user = await getChatGPTUser();
-  if (!user) return null;
+  const identity = await getChatGPTUser();
+  if (!identity) return null;
 
-  const normalizedEmail = user.email.toLowerCase();
-  const envAdmins = configuredAdminEmails();
-  if (envAdmins.has(normalizedEmail)) {
-    try {
-      const db = getDb();
-      await db.insert(staffMembers).values({
-        email: normalizedEmail,
-        displayName: user.fullName || user.displayName || normalizedEmail,
-        role: "owner",
-        active: 1,
-      }).onConflictDoUpdate({
-        target: staffMembers.email,
-        set: {
-          displayName: user.fullName || user.displayName || normalizedEmail,
-          role: "owner",
-          active: 1,
-          updatedAt: new Date().toISOString(),
-        },
-      });
-    } catch {
-      // The environment allowlist remains the emergency owner boundary; D1
-      // availability is enforced separately by every data-bearing operation.
-    }
-    return { ...user, role: "owner" };
+  // New migration identities are bound to stable provider subjects, never to
+  // user-controlled email headers. Staff role lookup remains disabled until
+  // the new backend supplies a subject-bound membership table.
+  if (isBootstrapOwner(identity, process.env.DJYS_BOOTSTRAP_OWNER_SUBJECT)) {
+    return { ...identity, role: "owner" };
   }
-
-  try {
-    const db = getDb();
-    const [staff] = await db
-      .select()
-      .from(staffMembers)
-      .where(eq(staffMembers.email, normalizedEmail))
-      .limit(1);
-    if (staff?.active) return { ...user, role: staff.role };
-  } catch {
-    return null;
-  }
-
   return null;
 }
 
