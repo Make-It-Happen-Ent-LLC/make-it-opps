@@ -3,11 +3,16 @@ import assert from 'node:assert/strict';
 import { checkPreview, validatePreviewUrl } from '../scripts/djys-preview-smoke.mjs';
 
 const preview = 'https://dj-ys-sites-migration-git-preview-abcdef-johnnyc.vercel.app';
-const ok = (status, location = null) => ({
+const ok = (status, location = null, body = '') => ({
   status,
   headers: { get: (name) => name.toLowerCase() === 'location' ? location : null },
+  text: async () => body,
 });
 const paths = ['/', '/booking', '/sign-in', '/api/admin/snapshot', '/api/portal/snapshot'];
+const vercelProtectionBody = JSON.stringify({
+  message: 'Protected by Vercel Authentication',
+  protection: { vercel_auth_enabled: true, token: 'do-not-leak-token', callback_nonce: 'do-not-leak-nonce' },
+});
 
 test('allows only a canonical DJ YS Vercel preview HTTPS origin', () => {
   assert.equal(validatePreviewUrl(preview), preview);
@@ -60,6 +65,36 @@ test('does not misinterpret Vercel authentication redirect as application succes
   assert.equal(result.passed, false);
   assert.equal(result.checks[0].reason, 'vercel_protection');
   assert.equal(result.checks.length, paths.length);
+});
+
+test('marks Vercel-protected 401 JSON as unverified for both admin and portal APIs', async () => {
+  for (const protectedPath of ['/api/admin/snapshot', '/api/portal/snapshot']) {
+    const result = await checkPreview(preview, {
+      fetchImpl: async (url) => {
+        const path = new URL(url).pathname;
+        if (path === protectedPath) return ok(401, null, vercelProtectionBody);
+        return ok(path.startsWith('/api/') ? 401 : 200);
+      },
+    });
+    const check = result.checks.find((item) => item.path === protectedPath);
+    assert.equal(check.actual, 401);
+    assert.equal(check.passed, false);
+    assert.equal(check.reason, 'vercel_protection');
+    assert.equal(result.passed, false);
+  }
+});
+
+test('classifies Vercel JSON 401 on every route as protected, never as application health', async () => {
+  const result = await checkPreview(preview, {
+    fetchImpl: async () => ok(401, null, vercelProtectionBody),
+  });
+  assert.equal(result.passed, false);
+  assert.equal(result.checks.length, paths.length);
+  assert.ok(result.checks.every((item) => item.reason === 'vercel_protection' && !item.passed));
+  const serialized = JSON.stringify(result);
+  assert.equal(serialized.includes('do-not-leak-token'), false);
+  assert.equal(serialized.includes('do-not-leak-nonce'), false);
+  assert.equal(serialized.includes('Protected by Vercel Authentication'), false);
 });
 
 test('network errors become explicit failed checks without masking prior results', async () => {
