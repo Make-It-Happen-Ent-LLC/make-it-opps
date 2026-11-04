@@ -39,8 +39,8 @@ export const metadata: Metadata = {
   applicationName: 'DJ YS',
   icons: { icon: '/favicon.ico', shortcut: '/favicon.ico', apple: '/apple-touch-icon.png' },
   manifest: '/site.webmanifest',
-  openGraph: { type: 'website', siteName: 'DJ YS', title: 'DJ YS | Make the Room Move.', description: 'Sharp planning. Live crowd instinct. Real rooms, real stages, real nights.', images: [{ url: '/og.png', width: 1200, height: 630, alt: 'DJ YS performing for a live outdoor crowd' }] },
-  twitter: { card: 'summary_large_image', title: 'DJ YS | Make the Room Move.', description: 'Sharp planning. Live crowd instinct. Real rooms, real stages, real nights.', images: ['/og.png'] },
+  openGraph: { type: 'website', siteName: 'DJ YS', title: 'DJ YS | Make the Room Move.', description: 'Sharp planning. Live crowd instinct. Real rooms, real stages, real nights.', images: [{ url: '/og-home.jpg', width: 1200, height: 630, alt: 'DJ YS performing for a live outdoor crowd' }] },
+  twitter: { card: 'summary_large_image', title: 'DJ YS | Make the Room Move.', description: 'Sharp planning. Live crowd instinct. Real rooms, real stages, real nights.', images: ['/og-home.jpg'] },
 };
 
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#07050b' };
