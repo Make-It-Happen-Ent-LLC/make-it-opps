@@ -29,6 +29,7 @@ import './refinement.css';
 import './mih-reference.css';
 import './build-polish.css';
 import './design-tokens.css';
+import './auth-brand.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL(publicSiteUrl()),

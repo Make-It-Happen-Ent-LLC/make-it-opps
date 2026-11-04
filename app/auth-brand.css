@@ -1,0 +1,249 @@
+/* DJ YS / Make It Happen Entertainment — branded Clerk sign-in */
+.djys-auth-page {
+  --auth-cream: #f3f0e6;
+  --auth-gold: #ddba77;
+  --auth-ink: #0e130f;
+  --auth-border: rgba(226, 230, 209, .17);
+  min-height: 100svh;
+  color: var(--auth-cream);
+  background: #0d120e;
+  font-family: var(--font-djys-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  color-scheme: dark;
+}
+.djys-auth-page *, .djys-auth-page *::before, .djys-auth-page *::after {
+  box-sizing: border-box;
+}
+.djys-auth-layout {
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(390px, .95fr);
+}
+.djys-auth-intro {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(30px, 4.3vw, 72px);
+  background:
+    radial-gradient(ellipse at 22% 78%, rgba(185, 147, 65, .22), transparent 50%),
+    radial-gradient(ellipse at 86% 8%, rgba(110, 124, 75, .19), transparent 40%),
+    linear-gradient(146deg, #172017 3%, #101710 56%, #20261a 100%);
+  border-right: 1px solid rgba(219, 188, 123, .19);
+}
+.djys-auth-intro::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 70vw;
+  max-width: 840px;
+  height: 70vw;
+  max-height: 840px;
+  right: -49%;
+  bottom: -36%;
+  border: 1px solid rgba(230, 196, 125, .14);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 65px rgba(230, 196, 125, .025),
+    0 0 0 130px rgba(230, 196, 125, .028),
+    0 0 0 195px rgba(230, 196, 125, .018);
+  pointer-events: none;
+}
+.djys-auth-wordmark {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 15px;
+}
+.djys-auth-logo {
+  display: inline-block;
+  color: #f3f0e6;
+  font: 900 38px/1 var(--font-djys-display), Impact, sans-serif;
+  letter-spacing: -.045em;
+  text-decoration: none;
+}
+.djys-auth-logo span { color: var(--auth-gold); }
+.djys-auth-logo:focus-visible,
+.djys-auth-page a:focus-visible,
+.djys-auth-page button:focus-visible {
+  outline: 2px solid #f6dba8;
+  outline-offset: 5px;
+}
+.djys-auth-wordmark-rule {
+  width: 1px; height: 28px;
+  background: rgba(244, 224, 177, .35);
+}
+.djys-auth-parent {
+  font-size: 9px; font-weight: 780;
+  letter-spacing: .19em;
+  color: #d4c9aa;
+}
+.djys-auth-hero {
+  position: relative;
+  padding: 64px 0;
+  max-width: 650px;
+}
+.djys-auth-eyebrow {
+  color: #d5b575;
+  letter-spacing: .24em;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.djys-auth-hero h1 {
+  margin: clamp(18px, 3vw, 32px) 0;
+  font: 800 clamp(64px, 7.7vw, 124px)/.92 var(--font-djys-display), Impact, sans-serif;
+  letter-spacing: -.03em;
+}
+.djys-auth-hero h1 em {
+  font-style: normal;
+  color: #e9ca92;
+}
+.djys-auth-hero > p:last-child {
+  max-width: 390px;
+  color: #c6cbbe;
+  font-size: clamp(14px, 1.1vw, 16px);
+  line-height: 1.9;
+}
+.djys-auth-hero-bottom {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: #aeb8a4;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .19em;
+}
+.djys-auth-line {
+  display: inline-block;
+  width: 50px; height: 1px;
+  background: #bea06e;
+}
+.djys-auth-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  min-width: 0;
+  min-height: 100svh;
+  padding: clamp(26px, 4vw, 56px);
+  background:
+    radial-gradient(ellipse at 78% 10%, rgba(150, 131, 87, .07), transparent 48%),
+    #101510;
+}
+.djys-auth-panel-content {
+  width: 100%;
+  max-width: 440px;
+  margin: 42px auto;
+}
+.djys-auth-panel-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(221, 186, 119, .33);
+  border-radius: 13px;
+  color: var(--auth-gold);
+  font-size: 20px;
+  background: rgba(221,186,119,.06);
+  margin-bottom: 25px;
+}
+.djys-auth-panel-intro { margin-bottom: 29px; }
+.djys-auth-panel-intro h2 {
+  margin: 14px 0 8px;
+  font: 780 clamp(35px, 3.6vw, 50px)/1.1 var(--font-djys-sans), sans-serif;
+  letter-spacing: -.055em;
+}
+.djys-auth-panel-intro > p:last-child {
+  color: #bec4b8;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.djys-auth-clerk {
+  width: 100%;
+  min-height: 300px;
+}
+.djys-auth-clerk [class*="cl-rootBox"],
+.djys-auth-clerk [class*="cl-cardBox"] {
+  width: 100%;
+  max-width: 100%;
+}
+.djys-auth-assurance {
+  margin-top: 24px;
+  max-width: 400px;
+  color: #a9b3a4;
+  font-size: 11px;
+  line-height: 1.7;
+}
+.djys-auth-footer {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+  color: #899384;
+  font-size: 11px;
+}
+.djys-auth-footer a {
+  color: #dec28c;
+  text-underline-offset: 4px;
+}
+.djys-auth-mobile-heading { display: none; }
+.djys-auth-loading {
+  min-height: 250px;
+  display: grid;
+  place-items: center;
+  color: #b9c1b5;
+  font-size: 13px;
+}
+@media (max-width: 900px) {
+  .djys-auth-layout {
+    grid-template-columns: minmax(0, .8fr) minmax(350px, 1fr);
+  }
+  .djys-auth-intro { padding: 26px; }
+  .djys-auth-hero h1 { font-size: clamp(57px, 7.2vw, 75px); }
+  .djys-auth-parent { max-width: 110px; line-height: 1.6; }
+}
+@media (max-width: 650px) {
+  .djys-auth-layout { display: block; }
+  .djys-auth-intro { display: none; }
+  .djys-auth-panel {
+    min-height: 100svh;
+    padding: 24px clamp(18px, 5vw, 28px) 22px;
+  }
+  .djys-auth-mobile-heading {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--auth-border);
+  }
+  .djys-auth-mobile-heading .djys-auth-logo { font-size: 33px; }
+  .djys-auth-mobile-heading span {
+    max-width: 130px;
+    color: #b4bda9;
+    text-align: right;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    line-height: 1.55;
+  }
+  .djys-auth-panel-content { margin: 35px auto; }
+  .djys-auth-panel-mark { width: 36px; height: 36px; margin-bottom: 20px; }
+  .djys-auth-panel-intro { margin-bottom: 24px; }
+  .djys-auth-panel-intro h2 { font-size: clamp(36px, 9vw, 43px); }
+  .djys-auth-footer { font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .djys-auth-page *, .djys-auth-page *::before, .djys-auth-page *::after {
+    animation-duration: .01ms !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
