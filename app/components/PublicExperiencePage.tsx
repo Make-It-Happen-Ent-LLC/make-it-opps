@@ -139,6 +139,7 @@ const routeArt: Record<string, RouteArt> = {
     finalEyebrow: 'CORPORATE + SPECIAL EVENTS',
     finalTitle: 'Start the event brief.',
     visuals: [
+      { src: '/media/selects/corporate-fillmore-ballroom-1600.webp', srcSet: '/media/selects/corporate-fillmore-ballroom-800.webp 800w, /media/selects/corporate-fillmore-ballroom-1600.webp 1600w', alt: 'A packed ballroom with chandeliers seen from the DJ booth at The Fillmore', label: 'The Fillmore / from the booth' },
       { src: '/media/selects/corporate-ces-hisense-1600.webp', srcSet: '/media/selects/corporate-ces-hisense-800.webp 800w, /media/selects/corporate-ces-hisense-1600.webp 1600w', alt: 'DJ YS at a lit Hisense exhibition booth at CES', label: 'Hisense / CES Las Vegas' },
       { src: '/media/selects/corporate-ces-tcl-1600.webp', srcSet: '/media/selects/corporate-ces-tcl-800.webp 800w, /media/selects/corporate-ces-tcl-1600.webp 1600w', alt: 'DJ YS performing at the TCL booth with a laptop on a blue-lit stage', label: 'TCL / CES Las Vegas' },
       { kind: 'video', src: '/media/selected/ces-audiocu-portrait.mp4', poster: '/media/selected/ces-audiocu-poster.jpg', alt: 'DJ YS performing at the AudioCu booth at CES Las Vegas', label: 'AudioCu / CES Las Vegas 2025' },
@@ -161,6 +162,9 @@ const routeArt: Record<string, RouteArt> = {
     finalEyebrow: 'TALENT + LIVE BOOKING',
     finalTitle: 'Put DJ YS in the room.',
     visuals: [
+      { src: '/media/selects/nightlife-kitchen-hands-1600.webp', srcSet: '/media/selects/nightlife-kitchen-hands-800.webp 800w, /media/selects/nightlife-kitchen-hands-1600.webp 1600w', alt: 'DJ YS striking a pose behind the decks in front of glowing amber panels', label: 'Nightlife / the booth' },
+      { src: '/media/selects/nightlife-smile-decks-1600.webp', srcSet: '/media/selects/nightlife-smile-decks-800.webp 800w, /media/selects/nightlife-smile-decks-1600.webp 1600w', alt: 'DJ YS smiling in a hoodie while mixing in a neon-lit venue', label: 'Nightlife / on the decks' },
+      { src: '/media/selects/nightlife-vinyl-booth-1600.webp', srcSet: '/media/selects/nightlife-vinyl-booth-800.webp 800w, /media/selects/nightlife-vinyl-booth-1600.webp 1600w', alt: 'DJ YS mixing on a turntable setup with a laptop in a club', label: 'Nightlife / vinyl and laptop' },
       { src: '/media/selects/live-dj-dark-1600.webp', srcSet: '/media/selects/live-dj-dark-800.webp 800w, /media/selects/live-dj-dark-1600.webp 1600w', alt: 'DJ YS in headphones mixing on stage in low light', label: 'On stage / live set' },
       { src: '/media/selects/live-stage-screen-1600.webp', srcSet: '/media/selects/live-stage-screen-800.webp 800w, /media/selects/live-stage-screen-1600.webp 1600w', alt: 'DJ YS on a large stage screen as the official DJ of the Wild', label: 'Official DJ of the Wild / live stage' },
       { kind: 'video', src: '/media/archive/reel-01.mp4', poster: '/media/archive/poster-01.webp', alt: 'DJ YS at the decks facing an engaged nightclub crowd', label: 'Inside the club / live footage' },
@@ -199,6 +203,8 @@ const routeArt: Record<string, RouteArt> = {
     finalEyebrow: 'MEET THE NIGHT WITH INTENTION',
     finalTitle: 'Bring the room into focus.',
     visuals: [
+      { src: '/media/selects/sports-frozen-four-1600.webp', srcSet: '/media/selects/sports-frozen-four-800.webp 800w, /media/selects/sports-frozen-four-1600.webp 1600w', alt: 'DJ YS standing in front of the 2024 Mens Frozen Four Saint Paul banner', label: '2024 Frozen Four / Saint Paul' },
+      { src: '/media/selects/travel-delta-tarmac-1600.webp', srcSet: '/media/selects/travel-delta-tarmac-800.webp 800w, /media/selects/travel-delta-tarmac-1600.webp 1600w', alt: 'DJ YS on an airport tarmac in front of a Delta Connection jet', label: 'On the road / available for travel' },
       { kind: 'video', src: '/media/archive/reel-17.mp4', poster: '/media/archive/poster-17.webp', alt: 'DJ YS smiling and gesturing beside the controller', label: 'Jordan / room connection' },
     ],
   },
