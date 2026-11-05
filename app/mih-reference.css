@@ -79,7 +79,7 @@
 .mih-standard .mh-hero-meta p { font: inherit; letter-spacing: inherit; }
 .mih-standard .mh-hero-meta p:last-child { display: flex; align-items: center; gap: 12px; }
 .mih-standard .mh-hero-meta i { height: 5px; width: 5px; background: var(--mh-gold); border-radius: 50%; }
-.mih-standard .mh-hero-title { font: 400 clamp(150px,18.5vw,320px)/.95 var(--mh-display); letter-spacing: 0; margin: auto 0; padding: 24px 0 28px; width: max-content; max-width: 100%; }
+.mih-standard .mh-hero-title { font-family: var(--mh-display); font-weight: 400; margin: auto 0; padding: 24px 0 28px; width: max-content; max-width: 100%; }
 .mih-standard .mh-hero-title > span { display: block; }
 .mih-standard .mh-hero-first { position: relative; }
 .mih-standard .mh-hero-first em { position: absolute; left: calc(100% + 8px); top: .12em; color: var(--mh-gold); font: italic 400 clamp(26px,2.6vw,42px)/1 var(--mh-serif); text-transform: none; letter-spacing: -.02em; }
@@ -336,7 +336,6 @@
   .mih-standard .mh-nav { gap: 22px; }
   .mih-standard .mh-hero-bottom { grid-template-columns: 1fr 1.6fr; gap: 28px; }
   .mih-standard .mh-hero-actions { grid-column: 2; }
-  .mih-standard .mh-hero-title { font-size: 18vw; }
   .mih-standard .mh-service-row { grid-template-columns: 40px minmax(0,1.25fr) minmax(0,1fr) 44px; gap: 20px; }
   .mih-standard .mh-about-grid, .mih-standard .mh-mission-grid { gap: 60px; }
   .mih-standard .mh-contact-grid { gap: 50px; }
@@ -365,7 +364,7 @@
   .mih-standard .mh-hero-wash { background: linear-gradient(0deg,#0b0a08ec 0%,#0b0a0880 65%,#0b0a0859); }
   .mih-standard .mh-hero-meta { display: block; }
   .mih-standard .mh-hero-meta p:last-child { display: none; }
-  .mih-standard .mh-hero-title { font-size: clamp(78px,23vw,168px); line-height: .95; padding: 22px 0 28px; margin: 0; }
+  .mih-standard .mh-hero-title { padding: 22px 0 28px; margin: 0; }
   .mih-standard .mh-hero-first em { font-size: clamp(12px,3vw,22px); top: .15em; left: calc(100% + 4px); }
   .mih-standard .mh-hero-bottom { grid-template-columns: 1fr; gap: 24px; padding-top: 20px; margin-top: auto; }
   .mih-standard .mh-hero-summary { max-width: none; }
@@ -465,7 +464,6 @@
  .mih-standard [data-mh-reveal] { opacity: 1; transform: none; }
 }
 @media (max-width:380px) {
- .mih-standard .mh-hero-title { font-size: 23vw; }
  .mih-standard .mh-hero-actions { grid-template-columns: repeat(3,44px); gap: 14px 12px; }
  .mih-standard .mh-hero-actions > .mh-action { grid-column: 1/-1; order: 0; width: max-content; min-width: 200px; }
  .mih-standard .mh-sound { order: 1; }

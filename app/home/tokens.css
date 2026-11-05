@@ -1,0 +1,12 @@
+/* Home type scale + accent tokens */
+:root {
+  --t-display: clamp(3rem, 9vw, 8rem);
+  --t-h1: clamp(2.5rem, 6vw, 5rem);
+  --t-h2: clamp(2rem, 4vw, 3.5rem);
+  --t-h3: clamp(1.25rem, 2vw, 1.75rem);
+  --t-body: 17px;
+  --t-body-lh: 28px;
+  --t-label: 12px;
+  --t-label-track: .18em;
+  --accent: #e8be6a;
+}
