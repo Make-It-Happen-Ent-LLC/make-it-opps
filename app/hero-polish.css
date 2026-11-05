@@ -26,3 +26,5 @@
 @keyframes mh-hero-settle { from { transform: scale(1.08); } to { transform: scale(1); } }
 @keyframes mh-hero-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 .mih-standard .mh-hero-wash { background-image: linear-gradient(to top, rgba(7, 7, 10, .88) 0%, rgba(7, 7, 10, .45) 32%, rgba(7, 7, 10, 0) 62%); }
+.mih-standard .mh-hero-title{font-size:var(--t-display);line-height:.95;letter-spacing:-.005em}
+.mih-standard .mh-hero{min-height:100svh;max-height:none}
