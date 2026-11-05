@@ -49,3 +49,27 @@ test('public funnel never links visitors to the staff-only Retell preview', () =
   assert.match(funnel, /href="\/concierge"/);
   assert.match(funnel, /conciergeEnabled/);
 });
+
+test('funnel hero gives a dominant same-page availability action before secondary buyer routes', () => {
+  const funnel = read('app/components/FunnelFrontDoor.tsx');
+  const hero = funnel.slice(funnel.indexOf('<div className="funnel-story-content">'), funnel.indexOf('<aside className="funnel-booking"'));
+  assert.match(hero, /className="funnel-primary-cta"/);
+  assert.match(hero, /href="#start-inquiry"/);
+  assert.ok(hero.indexOf('className="funnel-primary-cta"') < hero.indexOf('className="funnel-paths"'), 'Primary action must precede secondary route choices');
+  assert.match(read('app/funnel-front-door.css'), /\.funnel-front \.funnel-primary-cta\s*\{/);
+});
+
+test('funnel offers discoverable private-party and school dance paths without diluting wedding priority', () => {
+  const funnel = read('app/components/FunnelFrontDoor.tsx');
+  assert.match(funnel, /className="funnel-more-events"/);
+  assert.match(funnel, /href="\/private-parties"/);
+  assert.match(funnel, /href="\/proms"/);
+  assert.ok(funnel.indexOf('className="funnel-more-events"') > funnel.indexOf('className="funnel-segments"'));
+});
+
+test('funnel uses verifiable performance and residency proof without copying new unreviewed media', () => {
+  const funnel = read('app/components/FunnelFrontDoor.tsx');
+  assert.match(funnel, /The Dog House Bar &amp; Grill/);
+  assert.match(funnel, /instagram\.com\/reel\/DC0RohbuZUP/);
+  assert.doesNotMatch(funnel, /<video|<iframe/);
+});
