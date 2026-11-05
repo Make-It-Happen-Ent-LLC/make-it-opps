@@ -218,7 +218,8 @@
 .mih-standard .mh-review-progress > button { flex: 1; height: 44px; border: 0; padding: 21px 0; background: linear-gradient(transparent 21px,#f3ede326 21px,#f3ede326 23px,transparent 23px); }
 .mih-standard .mh-review-progress > button[aria-pressed=true] { background: linear-gradient(transparent 21px,#e8be6a 21px,#e8be6a 23px,transparent 23px); }
 .mih-standard .mh-review-copy { min-height: 340px; }
-.mih-standard .mh-review-copy > .mh-mono { color: var(--mh-muted); margin-bottom: 24px; }
+.mih-standard .mh-review-copy > .mh-mono { color: var(--mh-muted); margin: 40px 0 24px; }
+.mih-standard .mh-review-quote { max-width: 26ch; text-wrap: balance; }
 .mih-standard .mh-review-quote { font-size: clamp(36px,5.4vw,80px); line-height: 1.06; letter-spacing: -.015em; }
 .mih-standard .mh-review-detail { display: grid; grid-template-columns: 1.8fr 1fr; gap: clamp(64px,12vw,180px); margin-top: 54px; }
 .mih-standard .mh-review-detail > p { color: var(--mh-muted); font-size: 16.8px; }

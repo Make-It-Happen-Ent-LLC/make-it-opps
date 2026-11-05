@@ -54,6 +54,8 @@ const routeArt: Record<string, RouteArt> = {
     finalEyebrow: 'YOUR PEOPLE / YOUR DATE / YOUR NIGHT',
     finalTitle: 'Tell us what you are planning.',
     visuals: [
+      { src: '/media/selects/wedding-dj-white-shirt-1600.webp', srcSet: '/media/selects/wedding-dj-white-shirt-800.webp 800w, /media/selects/wedding-dj-white-shirt-1600.webp 1600w', alt: 'DJ YS mixing at a wedding reception in a white shirt and hat', label: 'Wedding reception / the booth' },
+      { src: '/media/selects/wedding-guest-sign-1600.webp', srcSet: '/media/selects/wedding-guest-sign-800.webp 800w, /media/selects/wedding-guest-sign-1600.webp 1600w', alt: 'A bride holding a lit Mr. and Mrs. sign beside the DJ booth at a wedding', label: 'The Taylors / wedding night' },
       { src: '/media/dj-ys-event-01.jpg', alt: 'DJ YS preparing music in an event booth', label: 'DJ YS / event preparation' },
       { src: '/media/dj-ys-live-smile.jpeg', alt: 'DJ YS smiling while performing', label: 'The energy / human' },
       { src: '/media/dj-ys-event-01.jpg', alt: 'DJ YS preparing music in a professional event booth', label: 'The preparation / exact' },
@@ -137,6 +139,8 @@ const routeArt: Record<string, RouteArt> = {
     finalEyebrow: 'CORPORATE + SPECIAL EVENTS',
     finalTitle: 'Start the event brief.',
     visuals: [
+      { src: '/media/selects/corporate-ces-hisense-1600.webp', srcSet: '/media/selects/corporate-ces-hisense-800.webp 800w, /media/selects/corporate-ces-hisense-1600.webp 1600w', alt: 'DJ YS at a lit Hisense exhibition booth at CES', label: 'Hisense / CES Las Vegas' },
+      { src: '/media/selects/corporate-ces-tcl-1600.webp', srcSet: '/media/selects/corporate-ces-tcl-800.webp 800w, /media/selects/corporate-ces-tcl-1600.webp 1600w', alt: 'DJ YS performing at the TCL booth with a laptop on a blue-lit stage', label: 'TCL / CES Las Vegas' },
       { kind: 'video', src: '/media/selected/ces-audiocu-portrait.mp4', poster: '/media/selected/ces-audiocu-poster.jpg', alt: 'DJ YS performing at the AudioCu booth at CES Las Vegas', label: 'AudioCu / CES Las Vegas 2025' },
       { src: '/media/drive/corporate-yahoo-1280.webp', srcSet: '/media/drive/corporate-yahoo-480.webp 480w, /media/drive/corporate-yahoo-768.webp 768w, /media/drive/corporate-yahoo-1280.webp 1280w', alt: 'DJ YS behind the decks in a yellow Yahoo shirt at a branded event', label: 'Yahoo / DJ YS behind the decks' },
       { src: '/media/drive/corporate-verizon-1280.webp', srcSet: '/media/drive/corporate-verizon-480.webp 480w, /media/drive/corporate-verizon-768.webp 768w, /media/drive/corporate-verizon-1280.webp 1280w', alt: 'DJ YS at the turntables in front of a colorful Verizon event backdrop', label: 'Verizon / DJ YS at the turntables' },
@@ -157,6 +161,8 @@ const routeArt: Record<string, RouteArt> = {
     finalEyebrow: 'TALENT + LIVE BOOKING',
     finalTitle: 'Put DJ YS in the room.',
     visuals: [
+      { src: '/media/selects/live-dj-dark-1600.webp', srcSet: '/media/selects/live-dj-dark-800.webp 800w, /media/selects/live-dj-dark-1600.webp 1600w', alt: 'DJ YS in headphones mixing on stage in low light', label: 'On stage / live set' },
+      { src: '/media/selects/live-stage-screen-1600.webp', srcSet: '/media/selects/live-stage-screen-800.webp 800w, /media/selects/live-stage-screen-1600.webp 1600w', alt: 'DJ YS on a large stage screen as the official DJ of the Wild', label: 'Official DJ of the Wild / live stage' },
       { kind: 'video', src: '/media/archive/reel-01.mp4', poster: '/media/archive/poster-01.webp', alt: 'DJ YS at the decks facing an engaged nightclub crowd', label: 'Inside the club / live footage' },
       { kind: 'video', src: '/media/selected/live-palace-opening-set.mp4', poster: '/media/selected/live-palace-opening-set-poster.jpg', alt: 'DJ YS on the decks during an opening set, with a packed theater floor behind him', label: 'The Palace / opening set' },
     ],
