@@ -34,6 +34,7 @@ import './eve-launcher.css';
 import './launch-fixes.css';
 import './home/tokens.css';
 import './home/hero.css';
+import './home/sections.css';
 import './funnel-front-door.css';
 
 export const metadata: Metadata = {

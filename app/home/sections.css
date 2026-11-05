@@ -1,0 +1,45 @@
+/* Critique pass: home sections. Text never fades with scroll; one signature clip-path reveal on media. */
+.mih-standard{font-size:var(--t-body);line-height:var(--t-body-lh)}
+.mih-standard [data-mh-reveal]:is(.mh-display,.mh-intro-statement){animation:none;opacity:1;transform:none}
+.mih-standard .mh-display{line-height:.86;letter-spacing:-.02em}
+@media(prefers-reduced-motion:no-preference){
+ @supports (animation-timeline:view()){
+  .mih-standard :is(.mh-about-photos figure,.mh-reel-grid figure,.mh-gallery-grid figure,.mh-intro-photo){animation:mh-clip-reveal linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+ }
+}
+@keyframes mh-clip-reveal{from{clip-path:inset(12% 8% 12% 8%)}to{clip-path:inset(0)}}
+
+/* Intro: full ivory, photo beside */
+.mih-standard .mh-intro{grid-template-columns:1fr 2.4fr 1.2fr;align-items:start}
+.mih-standard .mh-intro-statement{color:var(--mh-paper);font-size:clamp(2rem,3.4vw,3.6rem)}
+.mih-standard .mh-intro-statement>em{font-style:italic;color:var(--accent)}
+.mih-standard .mh-intro-photo{margin:0;height:60vh;min-height:360px;overflow:hidden}
+.mih-standard .mh-intro-photo img{width:100%;height:100%;object-fit:cover}
+@media(max-width:1000px){.mih-standard .mh-intro{grid-template-columns:1fr}.mih-standard .mh-intro-photo{height:48vh}}
+
+/* Marquee: ~120px band, 72-96px type */
+.mih-standard .mh-ticker ul{padding:0}
+.mih-standard .mh-ticker li{font-size:clamp(48px,6vw,96px);line-height:1.25}
+.mih-standard .mh-ticker-track{animation-duration:40s}
+.mih-standard .mh-ticker-1 .mh-ticker-track{animation-duration:48s}
+
+/* Find your room */
+.mih-standard .mh-service-row{min-height:20vh}
+.mih-standard .mh-service-row h3{font-size:clamp(3rem,8vw,7.5rem);line-height:.9}
+.mih-standard .mh-service-row p{font-size:17px;color:#f3ede3cc}
+.mih-standard .mh-service-row li{font-size:12px}
+.mih-standard .mh-service-row:is(:hover,:focus-visible) h3{transform:translateX(24px)}
+.mih-standard .mh-hover-preview{width:min(36vw,520px);height:min(46vh,380px);transform:none;border-radius:4px}
+
+/* Gallery + reels at full brightness */
+.mih-standard .mh-gallery-grid img,.mih-standard .mh-reel-grid :is(video,img){filter:none;opacity:1}
+.mih-standard .mh-gallery-grid{gap:12px}
+
+/* Paper sections: full ink */
+.mih-standard .mh-paper{color:#0c0c0c}
+.mih-standard .mh-paper :is(h2,h3,.mh-display,.mh-lead){color:#0c0c0c;opacity:1}
+.mih-standard .mh-paper :is(p,li){color:#2a2622;font-size:18px}
+
+/* Inquiry */
+.mih-standard .mh-contact-title{color:#0c0c0c;opacity:1;font-size:clamp(5rem,12vw,12rem)}
+.mih-standard .mh-contact :is(input,select,textarea){font-size:18px;min-height:56px}
