@@ -10,7 +10,7 @@ const pageSeo: Record<string, { title: string; description: string }> = {
   weddings: { title: 'Minneapolis Wedding DJ | Make It Happen Entertainment', description: 'Plan your Twin Cities wedding music and emcee flow with Make It Happen Entertainment and DJ YS. Personal music, clear planning and venue coordination.' },
   'private-parties': { title: 'Twin Cities Private Party DJ | DJ YS', description: 'Plan DJ music for a birthday, milestone or private celebration with DJ YS in the Twin Cities. Share the occasion and your event brief.' },
   proms: { title: 'Minnesota Prom and School Dance DJ | DJ YS', description: 'Plan a prom or school dance event with DJ YS. Share your school, date, venue, audience and event requirements to start an inquiry.' },
-  'corporate-events': { title: 'Minneapolis Corporate Event DJ | Make It Happen Entertainment', description: 'Make It Happen Entertainment and DJ YS bring DJ and emcee services to Twin Cities company celebrations, galas and brand events. Start an event brief.' },
+  'corporate-events': { title: 'Minneapolis Corporate DJ | Make It Happen Entertainment', description: 'Make It Happen Entertainment and DJ YS bring DJ and emcee services to Twin Cities company celebrations, galas and brand events. Start an event brief.' },
   'weddings/planning-process': { title: 'Wedding DJ Planning | Make It Happen Entertainment', description: 'Explore the Make It Happen Entertainment wedding planning process with DJ YS: fit review, proposal, private planning and final venue and music coordination.' },
   'weddings/planners-and-venues': { title: 'Wedding Planners + Venues | Make It Happen Entertainment', description: 'Coordinate Twin Cities wedding music with Make It Happen Entertainment and DJ YS. Review cues, load-in, sound limits and event-day responsibilities.' },
   sports: { title: 'Sports + Arena DJ in Minnesota | DJ YS', description: 'Explore DJ YS’s documented Minnesota Wild game-night work, arena music timing and live production approach. Discuss a sports event.' },
@@ -20,7 +20,7 @@ const pageSeo: Record<string, { title: string; description: string }> = {
   media: { title: 'DJ YS Photos + Films | Selected Work', description: 'Explore selected DJ YS performance photography, films and event moments from arenas, stages, celebrations and corporate events.' },
   about: { title: 'About Jordan Townsend | DJ YS', description: 'Meet Jordan Townsend, the Twin Cities DJ known as DJ YS. Music, emcee presence and personal planning across arenas, live stages and celebrations.' },
   press: { title: 'DJ YS Press + Booking | Biography and Media Requests', description: 'Find the DJ YS biography, published sources and a contact path for press images, interviews, technical information and bookings.' },
-  contact: { title: 'Event Inquiries | DJ YS + Make It Happen Entertainment', description: 'Inquire about Twin Cities weddings, corporate events, sports and live DJ bookings. Share your date and event details for a personal fit and availability review.' },
+  contact: { title: 'Event Inquiries | DJ YS + Make It Happen Entertainment', description: 'Inquire about Twin Cities weddings, corporate events, sports and live DJ bookings. Share your date and event details for a fit and availability review.' },
 };
 
 export function metadataForPage(key: string, page: { title: string; description: string; noindex?: boolean }): Metadata {
