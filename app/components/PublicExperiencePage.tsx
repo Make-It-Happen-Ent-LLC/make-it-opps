@@ -127,8 +127,8 @@ const routeArt: Record<string, RouteArt> = {
     visuals: [],
   },
   'corporate-events': {
-    hero: '/media/redesign/corporate-ces-wide-1280.webp',
-    heroAlt: 'DJ YS performing at a blue-lit exhibition booth beneath TCL signage',
+    hero: '/media/pro/corp-ces-hisense-1280.webp',
+    heroAlt: 'DJ YS performing at a blue-lit Hisense exhibition booth at CES',
     mark: '/media/make-it-happen-chrome.webp',
     layout: 'corporate',
     proofLabel: 'ENERGY WITH CONTROL',
@@ -323,6 +323,6 @@ export function PublicExperiencePage({ routeKey, page, initialEventType = '' }: 
       <div><p>{art.finalEyebrow}</p><h2>{art.finalTitle}</h2></div>
       <Link href={page.ctaHref}>{page.cta}<ArrowRight aria-hidden="true" /></Link>
     </section>
-    {(routeKey==='corporate-events'||routeKey==='live')&&<RevealOnScroll/>}
+    {(routeKey==='corporate-events'||routeKey==='live')&&<><RevealOnScroll/><Link className="pro-sticky" href={page.ctaHref}>Plan your event</Link></>}
   </main>;
 }
