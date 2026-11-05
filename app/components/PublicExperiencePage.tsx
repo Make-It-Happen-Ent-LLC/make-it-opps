@@ -3,6 +3,8 @@ import { PublishedCredentials } from './PublishedCredentials';
 import { OfficialVideoSelections } from './OfficialVideoSelections';
 import { MIHServicesReviews } from './MIHServicesReviews';
 import { ScrollVideo } from './ScrollVideo';
+import { CorporateShowcase, LiveShowcase } from './ProShowcase';
+import { RevealOnScroll } from './RevealOnScroll';
 import Image from 'next/image';
 import { WeddingExperience } from './WeddingExperience';
 import Link from 'next/link';
@@ -280,7 +282,7 @@ export function PublicExperiencePage({ routeKey, page, initialEventType = '' }: 
       <div className="px-hero-copy">
         <p>{kicker}</p>
         <h1 id="px-title">{page.headline}</h1>
-        <div><span>{page.intro}</span><Link href={page.ctaHref}>{page.cta}<ArrowDownRight aria-hidden="true" /></Link></div>
+        <div><span>{page.intro}</span><Link href={page.ctaHref}>{routeKey==='corporate-events'||routeKey==='live'?'Plan your event':page.cta}<ArrowDownRight aria-hidden="true" /></Link></div>
       </div>
       <span className="px-scroll-cue">{'See the proof'} <ArrowDownRight aria-hidden="true" /></span>
     </section>
@@ -297,6 +299,7 @@ export function PublicExperiencePage({ routeKey, page, initialEventType = '' }: 
     {art.visuals.length>0&&<div data-media-slot={`${routeKey}-proof`}><ProofBoard art={art} routeKey={routeKey} /></div>}
 
 
+    {routeKey==='corporate-events'&&<CorporateShowcase/>}
     {routeKey==='corporate-events'&&<OfficialVideoSelections kind="corporate"/>}<section className="px-detail px-detail-text">
       <div>
         <p className="px-kicker">{art.detailKicker}</p>
@@ -307,6 +310,7 @@ export function PublicExperiencePage({ routeKey, page, initialEventType = '' }: 
       </div>
     </section>
 
+    {routeKey==='live'&&<LiveShowcase/>}
     {routeKey==='press'&&<><div className="press-identity"><strong>DJ YS</strong><span>Jordan Townsend · Minneapolis, Minnesota</span><Link href="/booking">Request press materials</Link></div><PublishedCredentials/></>}
     <section className="px-conviction">
       <span aria-hidden="true">YS</span>
@@ -319,5 +323,6 @@ export function PublicExperiencePage({ routeKey, page, initialEventType = '' }: 
       <div><p>{art.finalEyebrow}</p><h2>{art.finalTitle}</h2></div>
       <Link href={page.ctaHref}>{page.cta}<ArrowRight aria-hidden="true" /></Link>
     </section>
+    {(routeKey==='corporate-events'||routeKey==='live')&&<RevealOnScroll/>}
   </main>;
 }
