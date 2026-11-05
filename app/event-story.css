@@ -60,3 +60,38 @@ html.es-motion .es [data-reveal].is-in{opacity:1;transform:none}
  .es-policy dl{grid-template-columns:1fr 1fr}
 }
 @media (prefers-reduced-motion:reduce){.es-hero-img{animation:none}.es *{transition:none!important}}
+
+/* Critique pass: scale, full-bleed imagery, contrast */
+.es{--es-muted:color-mix(in srgb,var(--es-fg) 82%,transparent);font-size:1.125rem}
+.es .es-hero h1{font-size:clamp(4.25rem,15vw,12.5rem)!important;line-height:.86;letter-spacing:-.015em}
+.es-hero-copy{max-width:none;padding-bottom:clamp(2rem,7vh,4.5rem)}
+.es-eyebrow{font-size:.9rem;color:var(--es-fg)}
+.es-label{font-size:.85rem;color:var(--es-gold)}
+.es-lede{font-size:clamp(1.25rem,2.2vw,1.75rem);color:var(--es-fg);max-width:40rem}
+.es-btn{min-height:4rem;padding:0 2.5rem;font-size:1.125rem}
+.es .es-section h2,.es .es-feature h2,.es .es-band-copy h2{font-family:var(--nm-display,"MIH Anton",Impact,sans-serif);font-weight:400;text-transform:uppercase;color:var(--es-fg);opacity:1}
+.es .es-section h2{font-size:clamp(3rem,8.5vw,7.5rem)!important;line-height:.92;max-width:14ch}
+.es .es-band-copy h2{font-size:clamp(3rem,9vw,8rem)!important;line-height:.92;max-width:none}
+.es-section{max-width:90rem;padding-block:clamp(5rem,12vw,10rem)}
+.es-feature{position:relative;min-height:100svh;display:grid;align-items:end;isolation:isolate;overflow:hidden}
+.es-feature-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.es-feature-copy{padding:8rem var(--es-pad) clamp(3rem,9vh,6rem)}
+.es .es-feature h2{font-size:clamp(3.5rem,12vw,10.5rem)!important;line-height:.88;margin:0 0 1.5rem;max-width:12ch}
+.es-feature-copy>p:last-child{max-width:40rem;font-size:clamp(1.15rem,1.8vw,1.5rem);line-height:1.55;color:var(--es-fg)}
+.es .es-timeline h3,.es .es-cards h3{font-size:clamp(1.75rem,2.6vw,2.4rem)!important}
+.es-timeline{border-radius:0;border-inline:0}
+.es-timeline li{padding:2.5rem 1.75rem}
+.es-timeline p,.es-cards p,.es-policy dd,.es-faq details p{font-size:1.125rem;color:var(--es-muted)}
+.es-timeline span{font-size:1rem}
+.es-gallery{padding:0;gap:4px;grid-template-columns:1fr}
+.es-gallery figure{border-radius:0;aspect-ratio:4/3}
+.es-faq summary{font-size:1.35rem}
+@media (min-width:768px){
+ .es-gallery{grid-template-columns:repeat(6,1fr)}
+ .es-gallery figure{aspect-ratio:1}
+ .es-g0{grid-column:span 6;aspect-ratio:21/9!important}
+ .es-g1,.es-g2,.es-g3{grid-column:span 2}
+ .es-g4{grid-column:span 3;aspect-ratio:16/9!important}
+ .es-g5{grid-column:span 3;aspect-ratio:16/9!important}
+}
+.es-hero-img,.es-feature-img{object-position:50% 25%}

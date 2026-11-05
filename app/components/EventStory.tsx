@@ -184,10 +184,14 @@ export function EventStory({ routeKey }: { routeKey: StoryKey }) {
       </div>
     </section>
 
-    <section className="es-section es-intro" data-reveal>
-      <p className="es-label">{s.intro.label}</p>
-      <h2>{s.intro.title}</h2>
-      <p>{s.intro.body}</p>
+    <section className="es-feature" data-reveal>
+      <Photo photo={s.gallery[1]} className="es-feature-img" />
+      <div className="es-scrim" aria-hidden="true" />
+      <div className="es-feature-copy">
+        <p className="es-label">{s.intro.label}</p>
+        <h2>{s.intro.title}</h2>
+        <p>{s.intro.body}</p>
+      </div>
     </section>
 
     <section className="es-section" aria-labelledby="es-tl" data-reveal>
@@ -197,7 +201,7 @@ export function EventStory({ routeKey }: { routeKey: StoryKey }) {
     </section>
 
     <section className="es-gallery" aria-label="Photo gallery" data-reveal>
-      {s.gallery.map((p, i) => <figure key={p.src} className={`es-g${i}`}><Photo photo={p} /></figure>)}
+      {s.gallery.filter((_, i) => i !== 1).concat(s.gallery[1]).map((p, i) => <figure key={p.src} className={`es-g${i}`}><Photo photo={p} /></figure>)}
     </section>
 
     <section className="es-section" aria-labelledby="es-pr" data-reveal>
