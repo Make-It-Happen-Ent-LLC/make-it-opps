@@ -59,7 +59,7 @@ export const djYsPages: Record<string, DjYsPage> = {
     "proof": "One clear planning path keeps the couple, planner, venue, music, timeline, and final decisions aligned.",
     "sections": [
       {
-        "title": "1. Start with what matters",
+        "title": "Start with what matters",
         "body": "Share your date, venue and the moments you want music to carry. Still choosing a space or setting a budget? Tell us what is open. Jordan reviews availability and fit before any commitment.",
         "points": [
           "Ceremony, reception or both",
@@ -68,11 +68,11 @@ export const djYsPages: Record<string, DjYsPage> = {
         ]
       },
       {
-        "title": "2. Agree on the scope",
+        "title": "Agree on the scope",
         "body": "Review the proposed DJ and emcee coverage, timing, audio and lighting needs together. The proposal and agreement define what is included; an inquiry alone does not reserve your date."
       },
       {
-        "title": "3. Make it sound like you",
+        "title": "Make it sound like you",
         "body": "After your booking is accepted, invited clients use the private planning space for music, timeline details and vendor contacts.",
         "points": [
           "Must-play and do-not-play songs",
@@ -81,7 +81,7 @@ export const djYsPages: Record<string, DjYsPage> = {
         ]
       },
       {
-        "title": "4. Bring the plan together",
+        "title": "Bring the plan together",
         "body": "Review the final cue sheet, venue requirements and contact list with Jordan. Confirm who can approve a timing change so the planner, photographer and DJ can stay aligned when the day moves."
       }
     ],

@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const key = keyFrom(slug);
   const page = djYsPages[key];
-  if (!page) return {};
+  if (!page) return { title: 'Page not found', robots: { index: false, follow: false } };
   return metadataForPage(key, page);
 }
 

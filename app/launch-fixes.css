@@ -1,0 +1,82 @@
+/*
+ * Launch QA fixes, 2026-11-04.
+ * Loaded last. Each block names the page and the defect it fixes.
+ */
+
+/* /thank-you: the post-inquiry page had no styles at all */
+.thank-you{background:var(--mh-ink,#0b0a08);color:var(--mh-paper,#f3ede3);min-height:calc(100svh - 80px);display:flex;align-items:center;padding:clamp(72px,11vh,140px) clamp(22px,6vw,96px) clamp(72px,10vh,120px)}
+.thank-you-inner{width:100%;max-width:760px}
+.thank-you-label{margin:0 0 26px;font:400 12px/1.5 'MIH DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mh-gold,#e8be6a)}
+.thank-you h1{margin:0 0 26px;font:400 clamp(64px,10vw,150px)/.9 'MIH Anton',Impact,sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+.thank-you .thank-you-lead{margin:0 0 48px;max-width:44ch;font:400 clamp(19px,1.6vw,23px)/1.5 'MIH Instrument Sans',Arial,sans-serif;color:#d8d1c5}
+.thank-you-steps{list-style:none;margin:0 0 52px;padding:0;border-top:1px solid var(--mh-line,#f3ede326)}
+.thank-you-steps li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding:20px 0;border-bottom:1px solid var(--mh-line,#f3ede326)}
+.thank-you-steps span{font:400 12px/1.9 'MIH DM Mono',monospace;color:var(--mh-gold,#e8be6a)}
+.thank-you-steps strong{display:block;margin-bottom:4px;font:600 17px/1.4 'MIH Instrument Sans',Arial,sans-serif}
+.thank-you .thank-you-steps p{margin:0;max-width:none;font:400 15px/1.6 'MIH Instrument Sans',Arial,sans-serif;color:var(--mh-muted,#a39a8c)}
+.thank-you-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+.thank-you .thank-you-primary{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:999px;background:var(--mh-gold,#e8be6a);color:var(--mh-ink,#0b0a08);font:600 16px 'MIH Instrument Sans',Arial,sans-serif;text-decoration:none}
+.thank-you .thank-you-secondary{display:inline-flex;align-items:center;gap:8px;color:var(--mh-paper,#f3ede3);font:500 16px 'MIH Instrument Sans',Arial,sans-serif;text-decoration:underline;text-underline-offset:5px}
+.thank-you-secondary svg{width:16px;height:16px}
+.thank-you :focus-visible{outline:3px solid var(--mh-gold,#e8be6a);outline-offset:4px}
+
+/* /music archive: the component's classes had no styles; it fell into an old 12-column grid and pushed the page wider than the screen */
+.media-archive{padding:clamp(72px,9vw,128px) clamp(22px,5vw,72px);background:#0b0a09;color:#f6f1e8}
+.media-archive>header{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px 48px;align-items:end;margin-bottom:34px}
+.media-archive>header>p:first-child{grid-column:1/-1;margin:0;font:400 12px/1.5 'MIH DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#f0b02e}
+.media-archive>header h2{margin:0;font:400 clamp(48px,6vw,96px)/.95 'DJ YS Display','MIH Anton',Impact,sans-serif;text-transform:uppercase;color:#f6f1e8}
+.media-archive>header>p:last-child{margin:0;max-width:40ch;font:400 17px/1.6 'MIH Instrument Sans',Arial,sans-serif;color:#aaa49a}
+.media-archive .archive-filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.media-archive .archive-filters button{min-height:44px;padding:0 18px;border:1px solid rgba(246,241,232,.22);border-radius:999px;background:transparent;color:#f6f1e8;font:400 13px/1 'MIH DM Mono',monospace;letter-spacing:.06em;cursor:pointer}
+.media-archive .archive-filters button:hover{border-color:#f0b02e}
+.media-archive .archive-filters button[aria-pressed=true]{background:#f0b02e;border-color:#f0b02e;color:#14110c}
+.media-archive .archive-filters button:focus-visible{outline:3px solid #f0b02e;outline-offset:3px}
+.media-archive .archive-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 14px;padding:0;background:none}
+.media-archive .archive-grid figure{margin:0;min-width:0}
+.media-archive .archive-media{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:4px;background:#151310}
+.media-archive .archive-media :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.media-archive .archive-media .scroll-video-control{position:absolute;inset:auto 12px 12px auto;width:auto;height:auto;z-index:2}
+.media-archive figcaption{display:flex;flex-direction:column;gap:4px;padding-top:12px;font:400 15px/1.4 'MIH Instrument Sans',Arial,sans-serif;color:#f6f1e8}
+.media-archive figcaption span{font:400 12px/1.4 'MIH DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#f0b02e}
+@media(max-width:1000px){.media-archive .archive-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.media-archive>header{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.media-archive .archive-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* /press: the identity strip had no styles and ran together ("DJ YSJordan Townsend…") */
+.press-identity{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;padding:30px clamp(22px,5vw,72px);background:#0b0a09;color:#f6f1e8}
+.press-identity strong{font:400 clamp(30px,3vw,42px)/1 'DJ YS Display','MIH Anton',Impact,sans-serif;text-transform:uppercase}
+.press-identity span{font:400 13px/1.5 'MIH DM Mono',monospace;letter-spacing:.06em;color:#aaa49a}
+.press-identity a{margin-left:auto;display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:1px solid #f0b02e;color:#f0b02e;font:400 13px/1 'MIH DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.press-identity a:hover{background:#f0b02e;color:#14110c}
+@media(max-width:760px){.press-identity a{margin-left:0}}
+
+/* /unauthorized: the card ran past the right edge on phones */
+@media(max-width:560px){.access-page>div{width:100%;max-width:100%;padding:32px 24px}.access-page h1{font-size:clamp(40px,12vw,58px)}}
+
+/* Weddings: the "Check your date" link stretched across a whole grid column */
+.sl-overture-footer .sl-text-link{justify-self:start}
+/* Weddings: "Behind the scenes" and "For your planner & venue" sat touching */
+.sl-craft-body .sl-text-link{margin:14px 12px 0 0}
+/* Weddings: line the craft copy up with its heading column */
+@media(min-width:1101px){.rh-wedding-world .sl-craft-body{padding-left:calc((100% - 50px)/3 + 50px)}}
+
+/* Event pages on cream: gold checkmarks were nearly invisible */
+:is(.event-world,.px-route-about,.px-route-press) .px-detail li svg{color:#8b6a2b}
+
+/* Readability floor: labels and button text were set at 8-11px */
+.public-site.mih-standard :is(.mh-mono,.mh-label,.mh-clip-label){font-size:12px}
+.public-site.mih-standard .mh-inquiry :is(label,label span){font-size:12px}
+.public-site .px-scroll-cue,.public-site .px-conviction-kicker{font-size:12px}
+.public-site:not(.event-world) .px-hero-copy>p:first-child{font-size:12px}
+.public-site:not(.event-world) :is(.px-hero-copy>div>a,.px-final>a){font-size:13px}
+.public-site.mih-standard .mh-about dd,.ys-official-videos small,.sl-opening .sl-eyebrow,.sl-opening .sl-eyebrow span{font-size:12px}
+
+/* Event pages: the proof heading keeps its column now that its duplicate label is gone */
+.px-proof-board>header>h2:first-child{grid-column:-2/-1}
+
+/* /live: two portrait clips (club + The Palace opening set) sit side by side */
+.px-key-live .px-proof-grid:has(>figure:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;gap:14px;max-width:1100px;margin-inline:auto;padding-inline:clamp(22px,5vw,72px)}
+.px-key-live .px-proof-grid:has(>figure:nth-child(2):last-child)>figure{grid-column:auto;grid-row:auto;aspect-ratio:9/14;height:auto;min-height:0}
+@media(max-width:560px){.px-key-live .px-proof-grid:has(>figure:nth-child(2):last-child){grid-template-columns:minmax(0,1fr)}}
+
+/* Homepage: the header "Check your date" button had cream text on gold (about 1.6:1); match every other page */
+.mih-standard .nm-header a.nm-header-cta{color:#0b0a08}

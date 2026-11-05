@@ -12,6 +12,7 @@ export function EveLauncher({ channel, enabled }: { channel: Channel; enabled: b
   const closeRef = useRef<HTMLButtonElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const isStaff = channel === "operations";
+  const hidden = !enabled && !isStaff;
   useEffect(() => {
     if (!open) return;
     closeRef.current?.focus();
@@ -25,6 +26,8 @@ export function EveLauncher({ channel, enabled }: { channel: Channel; enabled: b
     document.addEventListener("keydown", onEscape);
     return () => document.removeEventListener("keydown", onEscape);
   }, [open]);
+
+  if (hidden) return null;
 
   return (
     <div className={`djys-eve-launcher ${isStaff ? "djys-eve-launcher-staff" : ""}`}>

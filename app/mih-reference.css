@@ -472,3 +472,15 @@
  .mih-standard .mh-motion { order: 3; }
  .mih-standard .mh-hero-captions { width: min(280px,calc(100vw - 40px)); }
 }
+
+/* 2026-11-04 layout fixes: services heading no longer crushes its side copy; footer wordmark fits the viewport */
+@media (min-width:761px) {
+  .mih-standard .mh-services-heading { grid-template-columns: minmax(0,1fr) minmax(260px,340px); }
+  .mih-standard .mh-services-heading h2 { width: auto; font-size: clamp(80px,10.5vw,180px); }
+}
+.mih-standard .mh-footer-title { font-size: clamp(34px,8.6vw,200px); }
+@media (max-width:760px) {
+  .mih-standard .mh-services-heading { grid-template-columns: minmax(0,1fr); }
+  .mih-standard .mh-services-heading h2 { width: auto; font-size: 12.5vw; }
+  .mih-standard .mh-footer-title { font-size: 8.2vw; }
+}

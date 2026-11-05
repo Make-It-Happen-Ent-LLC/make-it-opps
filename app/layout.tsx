@@ -31,6 +31,8 @@ import './build-polish.css';
 import './design-tokens.css';
 import './auth-brand.css';
 import './eve-launcher.css';
+import './launch-fixes.css';
+import './funnel-front-door.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL(publicSiteUrl()),
@@ -48,4 +50,3 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1, them
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return <html lang="en"><body><ClerkProvider>{children}<RoomContext /><ConversionEvents /></ClerkProvider></body></html>;
 }
-import './funnel-front-door.css';
