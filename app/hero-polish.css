@@ -1,0 +1,28 @@
+/* Type scale + hero polish. Loaded after the legacy layers so it wins the cascade. */
+:root {
+  --t-display: clamp(3rem, 9vw, 8rem);
+  --t-h1: clamp(2.5rem, 6vw, 5rem);
+  --t-h2: clamp(2rem, 4vw, 3.5rem);
+  --t-h3: clamp(1.25rem, 2vw, 1.75rem);
+  --t-body: 17px;
+  --t-body-lh: 28px;
+  --t-label: 12px;
+  --t-label-track: .18em;
+  --accent: #e8be6a;
+}
+.mih-standard :is(.mh-mono, .mh-label) { font-size: var(--t-label); letter-spacing: var(--t-label-track); text-transform: uppercase; }
+.mih-standard .mh-gallery-head h2 { font-size: var(--t-h1); }
+.mih-standard .mh-gallery-head p { font-size: var(--t-h3); color: var(--accent); }
+
+/* Slow cinematic scale-in on the hero media, plus a stronger bottom scrim for legibility. */
+@media (prefers-reduced-motion: no-preference) {
+  .mih-standard .mh-hero-media > :is(img, video) { animation: mh-hero-settle 1.6s cubic-bezier(.2, .7, .2, 1) both; transform-origin: 65% 40%; }
+  .mih-standard .mh-hero-content > * { animation: mh-hero-rise .6s cubic-bezier(.2, .7, .2, 1) both; }
+  .mih-standard .mh-hero-content > *:nth-child(2) { animation-delay: .08s; }
+  .mih-standard .mh-hero-content > *:nth-child(3) { animation-delay: .16s; }
+  .mih-standard .mh-hero-content > *:nth-child(4) { animation-delay: .24s; }
+  .mih-standard .mh-hero-content > *:nth-child(5) { animation-delay: .32s; }
+}
+@keyframes mh-hero-settle { from { transform: scale(1.08); } to { transform: scale(1); } }
+@keyframes mh-hero-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.mih-standard .mh-hero-wash { background-image: linear-gradient(to top, rgba(7, 7, 10, .88) 0%, rgba(7, 7, 10, .45) 32%, rgba(7, 7, 10, 0) 62%); }

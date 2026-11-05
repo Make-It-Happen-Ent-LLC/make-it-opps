@@ -32,6 +32,7 @@ import './design-tokens.css';
 import './auth-brand.css';
 import './eve-launcher.css';
 import './launch-fixes.css';
+import './hero-polish.css';
 import './funnel-front-door.css';
 
 export const metadata: Metadata = {
