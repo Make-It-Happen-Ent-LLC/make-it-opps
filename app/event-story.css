@@ -63,7 +63,7 @@ html.es-motion .es [data-reveal].is-in{opacity:1;transform:none}
 
 /* Critique pass: scale, full-bleed imagery, contrast */
 .es{--es-muted:color-mix(in srgb,var(--es-fg) 82%,transparent);font-size:1.125rem}
-.es .es-hero h1{font-size:clamp(4.25rem,15vw,12.5rem)!important;line-height:.86;letter-spacing:-.015em}
+.es .es-hero h1{font-size:clamp(2.75rem,14vw,12.5rem)!important;line-height:.88;overflow-wrap:anywhere;letter-spacing:-.015em}
 .es-hero-copy{max-width:none;padding-bottom:clamp(2rem,7vh,4.5rem)}
 .es-eyebrow{font-size:.9rem;color:var(--es-fg)}
 .es-label{font-size:.85rem;color:var(--es-gold)}
