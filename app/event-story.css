@@ -1,0 +1,62 @@
+/* Route-scoped: weddings, private-parties, proms. Uses shared tokens from design-tokens.css. */
+.es{--es-bg:var(--background,#111610);--es-fg:var(--foreground,#f3f1e9);--es-muted:var(--muted-foreground,#b8c0b1);--es-gold:var(--primary,#ddba77);--es-card:var(--card,#1b201b);--es-line:color-mix(in srgb,var(--es-fg) 14%,transparent);--es-pad:clamp(1.25rem,5vw,4rem);background:var(--es-bg);color:var(--es-fg);overflow-x:clip;font-family:var(--font-sans)}
+.es-private{--es-gold:#e4a98a}
+.es-prom{--es-gold:#9fd3ff}
+.es *{box-sizing:border-box}
+.es-hero{position:relative;min-height:100svh;display:grid;align-items:end;isolation:isolate;overflow:hidden}
+.es-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;animation:es-zoom 18s ease-out both}
+.es-scrim{position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(8,10,8,.92) 0%,rgba(8,10,8,.55) 38%,rgba(8,10,8,.1) 70%),linear-gradient(to bottom,rgba(8,10,8,.55),transparent 22%)}
+.es-hero-copy{padding:8rem var(--es-pad) clamp(2.5rem,8vh,5rem);max-width:80rem}
+.es-eyebrow,.es-label{font-family:inherit;font-weight:600;font-size:.75rem;line-height:1;letter-spacing:.22em;text-transform:uppercase;color:var(--es-gold);margin:0 0 1.25rem}
+.es .es-hero h1{font-family:var(--nm-display,"MIH Anton",Impact,sans-serif);font-weight:400;font-size:clamp(2.75rem,8vw,7rem)!important;line-height:.95;letter-spacing:-.01em;text-transform:uppercase;margin:0;text-wrap:balance}
+.es-hero h1 em{font-style:normal;color:var(--es-gold)}
+.es-lede{max-width:34rem;font-size:clamp(1rem,1.6vw,1.25rem);line-height:1.5;color:color-mix(in srgb,var(--es-fg) 86%,transparent);margin:1.5rem 0 2rem}
+.es-btn{display:inline-flex;align-items:center;gap:.6rem;min-height:3.25rem;padding:0 1.75rem;border-radius:999px;background:var(--es-gold);color:#10130f;font-weight:700;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.es-btn:hover{transform:translateY(-2px);box-shadow:0 12px 32px -10px var(--es-gold)}
+.es-btn svg{width:1.1rem;height:1.1rem}
+.es-section{padding:clamp(4rem,10vw,8rem) var(--es-pad);max-width:80rem;margin:0 auto}
+.es .es-section h2{font-family:var(--nm-display,"MIH Anton",Impact,sans-serif);font-weight:400;font-size:clamp(2rem,4.6vw,3.75rem)!important;line-height:1.02;text-transform:uppercase;margin:0 0 1.5rem;max-width:18ch;text-wrap:balance}
+.es-intro p:not(.es-label){max-width:42rem;font-size:clamp(1.05rem,1.8vw,1.3rem);line-height:1.65;color:var(--es-muted)}
+.es-timeline{list-style:none;padding:0;margin:2.5rem 0 0;display:grid;gap:1px;background:var(--es-line);border:1px solid var(--es-line);border-radius:1.25rem;overflow:hidden;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.es-timeline li{background:var(--es-bg);padding:2rem 1.5rem}
+.es-timeline span{font-family:var(--font-mono);font-weight:600;font-size:.8rem;color:var(--es-gold)}
+.es .es-timeline h3,.es .es-cards h3{font-family:var(--nm-display,"MIH Anton",Impact,sans-serif);font-weight:400;font-size:1.5rem!important;line-height:1.1;text-transform:uppercase;margin:.75rem 0 .35rem}
+.es-timeline strong,.es-cards strong{display:block;font-size:.9rem;color:var(--es-gold);margin-bottom:.75rem}
+.es-timeline p,.es-cards p,.es-policy dd,.es-faq details p{color:var(--es-muted);line-height:1.6;margin:0}
+.es-gallery{display:grid;gap:.75rem;padding:0 var(--es-pad);grid-template-columns:repeat(2,1fr)}
+.es-gallery figure{margin:0;border-radius:1rem;overflow:hidden;aspect-ratio:4/5;background:var(--es-card)}
+.es-gallery img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.es-gallery figure:hover img{transform:scale(1.05)}
+.es-cards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));margin-top:2rem}
+.es-cards article{background:var(--es-card);border:1px solid var(--es-line);border-radius:1.25rem;padding:1.75rem;display:flex;flex-direction:column}
+.es-cards ul{padding:0;margin:0 0 1.5rem;list-style:none;display:grid;gap:.5rem;color:var(--es-muted)}
+.es-cards li::before{content:'— ';color:var(--es-gold)}
+.es-cards a{margin-top:auto;display:inline-flex;gap:.4rem;align-items:center;color:var(--es-gold);font-weight:600;text-decoration:none}
+.es-cards a svg{width:1rem;height:1rem}
+.es-note{margin-top:1.25rem;font-size:.85rem;color:var(--es-muted)}
+.es-policy dl{display:grid;gap:1px;margin:2rem 0 0;background:var(--es-line);border:1px solid var(--es-line);border-radius:1.25rem;overflow:hidden}
+.es-policy dl>div{background:var(--es-bg);padding:1.5rem;display:grid;gap:.5rem}
+.es-policy dt{font-family:var(--nm-display,"MIH Anton",Impact,sans-serif);font-weight:400;font-size:1.1rem;text-transform:uppercase;color:var(--es-gold)}
+.es-faq details{border-bottom:1px solid var(--es-line);padding:1.25rem 0}
+.es-faq summary{cursor:pointer;display:flex;justify-content:space-between;gap:1rem;font-weight:600;font-size:1.1rem;list-style:none}
+.es-faq summary::-webkit-details-marker{display:none}
+.es-faq summary svg{flex:none;width:1.25rem;transition:transform .25s}
+.es-faq details[open] summary svg{transform:rotate(180deg)}
+.es-faq details p{padding-top:.75rem;max-width:44rem}
+.es-band{padding:clamp(4rem,9vw,7rem) var(--es-pad);background:linear-gradient(160deg,color-mix(in srgb,var(--es-gold) 14%,var(--es-bg)),var(--es-bg) 60%);border-top:1px solid var(--es-line)}
+.es-band-copy{max-width:80rem;margin:0 auto 2.5rem}
+.es .es-band-copy h2{font-family:var(--nm-display,"MIH Anton",Impact,sans-serif);font-weight:400;font-size:clamp(2rem,5vw,4rem)!important;line-height:1;text-transform:uppercase;margin:0 0 1rem;max-width:16ch}
+.es-band-copy p{color:var(--es-muted);max-width:32rem}
+.es-band>*:not(.es-band-copy){max-width:80rem;margin-inline:auto}
+html.es-motion .es [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+html.es-motion .es [data-reveal].is-in{opacity:1;transform:none}
+@keyframes es-zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+@media (min-width:768px){
+ .es-gallery{grid-template-columns:repeat(6,1fr)}
+ .es-gallery figure{aspect-ratio:1}
+ .es-g0{grid-column:span 4;grid-row:span 2;aspect-ratio:auto!important}
+ .es-g1,.es-g2{grid-column:span 2}
+ .es-g3,.es-g4,.es-g5{grid-column:span 2}
+ .es-policy dl{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){.es-hero-img{animation:none}.es *{transition:none!important}}

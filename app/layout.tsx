@@ -33,6 +33,7 @@ import './auth-brand.css';
 import './eve-launcher.css';
 import './launch-fixes.css';
 import './funnel-front-door.css';
+import './event-story.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL(publicSiteUrl()),
