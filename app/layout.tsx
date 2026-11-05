@@ -48,5 +48,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#07050b' };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><ClerkProvider>{children}<RoomContext /><ConversionEvents /></ClerkProvider></body></html>;
+  const content = <>{children}<RoomContext /><ConversionEvents /></>;
+  // Without a publishable key ClerkProvider throws during render; keep public pages up (auth stays fail-closed).
+  return <html lang="en"><body>{process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ? <ClerkProvider>{content}</ClerkProvider> : content}</body></html>;
 }

@@ -12,9 +12,9 @@ export const metadata: Metadata = {
 export default function SignUpPage() {
   return (
     <AuthShell mode="sign-up">
-      <Suspense fallback={<div className="djys-auth-loading" role="status">Loading secure registration…</div>}>
+      {!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ? <div className="djys-auth-loading" role="status">Sign-in is temporarily unavailable. Please try again soon.</div> : <Suspense fallback={<div className="djys-auth-loading" role="status">Loading secure registration…</div>}>
         <SignUp appearance={djysClerkAppearance} fallbackRedirectUrl="/account" />
-      </Suspense>
+      </Suspense>}
     </AuthShell>
   );
 }
