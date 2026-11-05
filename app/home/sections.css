@@ -43,3 +43,8 @@
 /* Inquiry */
 .mih-standard .mh-contact-title{color:#0c0c0c;opacity:1;font-size:clamp(5rem,12vw,12rem)}
 .mih-standard .mh-contact :is(input,select,textarea){font-size:18px;min-height:56px}
+
+/* Primary CTA: one size up, gold glow on hover */
+.mih-standard .mh-action{min-height:64px;font-size:17px;font-weight:600;background:var(--accent);transition:box-shadow .3s var(--ease-out),transform .3s var(--ease-out)}
+.mih-standard .mh-action:hover{box-shadow:0 0 40px rgba(217,174,93,.35);transform:translateY(-2px)}
+.mih-standard .mh-action-dark:hover{box-shadow:none}
