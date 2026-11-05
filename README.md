@@ -1,115 +1,70 @@
-# DJ YS — Complete ChatGPT Sites Package
+# DJ YS
 
-A real weddings-first DJ website plus private business operating system for Jordan Townsend / DJ YS.
+Weddings-first DJ website and private business system for DJ YS (Jordan Townsend).
 
-This is not a static mockup. The package includes the public WebGL experience, a D1-backed CRM and calendar, proposals, booking operations, a role-protected client portal, R2 documents, live-event and guest-list management, claims/rights controls, reports, staff access, automations, audit history, and external-provider adapters.
+It includes the public site, inquiry and lead capture, a master calendar with a private ICS feed, proposals, a client portal, live-event and guest-list management, and an admin area for staff. Public pages are built with Next.js. Accounts run on Clerk. Data lives in Neon Postgres through Drizzle ORM. Hosting is on Vercel.
 
-## Core architecture
+## Stack
 
-- **Runtime:** ChatGPT Sites-compatible Vinext / Next.js App Router
-- **Frontend:** React 19, TypeScript strict, Tailwind CSS 4, GSAP, React Three Fiber, Three.js
-- **Database:** Cloudflare D1 binding `DB`, Drizzle ORM, versioned SQL migrations
-- **Private files:** Cloudflare R2 binding `FILES`
-- **Authentication:** Sign in with ChatGPT headers plus server-enforced staff and client membership checks
-- **Email:** Resend adapter
-- **Calendar:** internal D1 source of truth, private ICS feed, optional Google Calendar write-through webhook
-- **Commercial records:** versioned proposals, contract metadata, payment schedules, external-provider reconciliation
-- **Security:** Zod validation, idempotent inquiry keys, hashed D1 rate limits, role checks, audit events, signed/private file authorization
-- **Marketing system:** product marketing, customer research, copy, CRO, SEO, RevOps, sales enablement, onboarding, email, referral, and reputation requirements captured in `.agents/product-marketing.md` and `docs/MARKETING_AND_CONVERSION.md`
-- **Design governance:** UI/UX Pro Max-style surface rules, Impeccable shape/critique/distill/overdrive/audit/harden/polish passes, anti-slop constraints, responsive behavior, and operator/portal exceptions captured in `DESIGN.md`
+- **Framework:** Next.js 16 (App Router), React 19, TypeScript
+- **Styling and 3D:** Tailwind CSS 4, GSAP, React Three Fiber, Three.js
+- **Auth:** Clerk (`@clerk/nextjs`), with staff and client membership checked on the server
+- **Database:** Neon PostgreSQL, Drizzle ORM (`drizzle-orm`, `drizzle-kit`), `postgres` driver
+- **Email:** Resend
+- **Hosting:** Vercel
+- **Node:** 22.13 or newer (see `engines` in `package.json`)
 
-## Included product surfaces
-
-### Public
-
-- Weddings-first cinematic homepage with progressive WebGL and static/reduced-motion fallbacks
-- Supplied Minnesota Wild and Grand Casino Arena presentation assets wired into an evidence/rights-gated arena proof section
-- Explicit five-step conversion path from date request through proposal, portal planning, and event execution
-- Weddings, planning process, planners/venues, corporate events, live, music, about, contact, privacy, terms, and accessibility routes
-- Real inquiry form that creates contact, client group, lead, attribution, task, automation record, email event, and audit event
-- Event-specific live pages and capacity-controlled guest-list requests
-- Public proposal response links with immutable server-owned totals
-- Dynamic sitemap, robots rules, metadata, and structured data
-- Public operating-system preview that demonstrates the CRM, calendar, proposal, portal, claims, and review lifecycle without exposing private data
-
-### Private administration
-
-- Overview command center
-- Master calendar, private ICS feed, holds, blocks, consultations, weddings, corporate events, and live dates
-- Leads and CRM with explicit stages, assignment, priority, next actions, notes, search, and exports
-- Conversion, source, revenue, portal-readiness, and risk reports
-- Owner-controlled team access and roles
-- Bookings, contract status, payment milestones, and event readiness
-- Proposal creation, public links, view/accept/decline status, expiration, and trusted totals
-- Client groups and portal operations
-- Shows, guest lists, capacity, check-in, and exports
-- Credentials, evidence, rights, publish status, and instant unpublish
-- State-aware automation queue and retry controls
-- Integration status, packages, audit history, health endpoint, and deployment checklist
-
-### Client portal
-
-- Role-protected event dashboard
-- Versioned questionnaire
-- Shared timeline
-- Must-play, request, and do-not-play music lists
-- Vendor directory
-- Payment schedule/status and receipts metadata
-- Authorized R2 documents
-- Staff/client messages
-
-## Import into ChatGPT Sites
-
-1. Upload this ZIP to a ChatGPT conversation that has **@Sites** available.
-2. Paste the contents of `CHATGPT_SITE_PROMPT.md`. The package also includes `AGENTS.md`, `PACKAGE_MANIFEST.json`, `DESIGN.md`, and the marketing/conversion contract so Sites can preserve the full product.
-3. Let Sites import the source, provision the `DB` and `FILES` bindings, replace the all-zero local D1 placeholder in `wrangler.jsonc`, and apply both SQL migrations in `drizzle/`.
-4. Keep the first version private while reviewing public claims, media rights, authentication, and all workflows.
-5. Configure secrets through Sites settings, never in source or chat.
-6. Save a version, test it, then publish only after the launch checklist passes.
-
-## Local verification
+## Setup
 
 ```bash
 npm install
-npm run verify
-npm run preflight
-npm run build
+cp .env.example .env.local   # then fill in values
 ```
 
-Local Vinext builds require compatible native dependencies for the operating system running the command. ChatGPT Sites installs dependencies in its own supported runtime.
+Environment variables are documented in `.env.example`, grouped by feature. Secrets belong in `.env.local` locally and in Vercel project settings for deployed environments. Never commit `.env*` files (other than `.env.example`).
 
-## Required launch configuration
+Minimum for local pages to render: `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`, and `DATABASE_URL`. Add the Resend, calendar, and agent variables only for the features you are testing.
 
-```text
-ADMIN_EMAILS=<owner ChatGPT account email>
-DEMO_MODE=false
-SHOW_CREDENTIAL_ASSETS=false
-PUBLIC_SITE_URL=https://your-domain.example
+## Database (Neon + Drizzle)
+
+- Schema: `db/neon-schema.ts`. Neon client: `db/neon.ts`.
+- Generate a new migration after a schema change:
+  ```bash
+  npm run db:generate:neon
+  ```
+  This writes SQL to `drizzle/neon/`.
+- Apply migrations to the DJ YS Neon database. The repo has no migrate runner yet, so run the SQL files in `drizzle/neon/` in order against `DATABASE_URL`, for example with `psql "$DATABASE_URL" -f drizzle/neon/<file>.sql`. Start with a Neon preview branch, then apply to production.
+- Use only the dedicated DJ YS Neon database. Do not reuse a connection string from another project.
+
+## Development
+
+```bash
+npm run dev        # Next.js dev server on http://localhost:3000
+npm run build      # production build
+npm run start      # serve the production build
 ```
 
-Then configure the optional provider values documented in `.env.example` and `docs/INTEGRATIONS.md`.
+## Test and check
 
-## Payment boundary
+```bash
+npm run typecheck     # tsc --noEmit
+npm run lint          # ESLint
+npm run test:next     # Next.js runtime, Clerk, Neon, and agent suites
+npm run verify:next   # test:next + typecheck
+```
 
-The Site does not collect card data or create an embedded card-entry experience. It stores trusted proposal totals, payment schedules, due dates, status, and external webhook reconciliation. Actual collection must use an approved third-party payment processor or external hosted payment link.
+`npm run test` and `npm run verify` run the older ChatGPT Sites test set. Prefer the `:next` scripts for this stack.
 
-## Public-claim boundary
+## Deploy to Vercel
 
-The package contains supplied DJ YS credentials for presentation. Before public launch, verify the exact wording, evidence, logo/media rights, and approval status for every credential and relationship. The claims desk is designed to block unsafe publication.
+1. Import the GitHub repository into Vercel. The framework preset is Next.js.
+2. Add every variable from `.env.example` that you need under Project Settings > Environment Variables. Scope each one to Preview or Production. Keep `DJYS_EVE_ENABLED=false` and `DJYS_OMNI_LOCAL_DEV=false`.
+3. Point `DATABASE_URL` at the Neon preview branch first. Apply the migrations (see Database above).
+4. Confirm the Clerk keys match the environment (test keys for Preview, live keys for Production). Add the Vercel domain to Clerk's allowed origins.
+5. Open a Preview deployment, check the public pages, inquiry form, sign-in, and admin area, then promote to Production.
+6. After launch, set `PUBLIC_SITE_URL`, `MCP_RESOURCE_URL`, and `DJYS_SITE_URL` to the production origin, and set `DEMO_MODE=false`.
 
-## Documentation
+## Notes
 
-- `docs/ARCHITECTURE.md`
-- `docs/FEATURE_MATRIX.md`
-- `docs/DATA_MODEL.md`
-- `docs/INTEGRATIONS.md`
-- `docs/SECURITY_AND_PRIVACY.md`
-- `docs/OPERATIONS_RUNBOOK.md`
-- `docs/LAUNCH_CHECKLIST.md`
-- `docs/PRESENTATION_DEMO.md`
-- `docs/VERIFICATION.md`
-- `docs/MARKETING_AND_CONVERSION.md`
-- `docs/GPT_SITES_IMPORT_PRECHECK.md`
-- `DESIGN.md`
-- `.agents/product-marketing.md`
-- `PACKAGE_MANIFEST.json`
+- `wrangler.jsonc`, `db/schema.ts` (D1), `drizzle.config.ts`, and `.vinext/` are from the earlier ChatGPT Sites / Cloudflare build. Keep them only while that runtime is still in use.
+- `.vercelignore` excludes `.env*` (except `.env.example`), local caches, and `media-source/`.
