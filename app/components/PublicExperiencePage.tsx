@@ -4,7 +4,7 @@ import { OfficialVideoSelections } from './OfficialVideoSelections';
 import { MIHServicesReviews } from './MIHServicesReviews';
 import { ScrollVideo } from './ScrollVideo';
 import Image from 'next/image';
-import { WeddingExperience } from './WeddingExperience';
+import { EventStory } from './EventStory';
 import Link from 'next/link';
 import { ArrowDownRight, ArrowRight, Check } from 'lucide-react';
 import { AvailabilityForm } from '@/app/components/AvailabilityForm';
@@ -260,7 +260,7 @@ function ProofBoard({ art, routeKey }: { art: RouteArt; routeKey:string }) {
 }
 
 export function PublicExperiencePage({ routeKey, page, initialEventType = '' }: { routeKey: string; page: DjYsPage; initialEventType?: string }) {
-  if (routeKey === 'weddings') return <WeddingExperience />;
+  if (routeKey === 'weddings' || routeKey === 'private-parties' || routeKey === 'proms') return <EventStory routeKey={routeKey} />;
   if (page.theme === 'legal') return <LegalExperience page={page} />;
   if (routeKey === 'contact' || routeKey === 'booking') return <ContactExperience key={initialEventType} initialEventType={initialEventType} />;
 

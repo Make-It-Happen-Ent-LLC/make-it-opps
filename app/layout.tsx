@@ -36,6 +36,7 @@ import './home/tokens.css';
 import './home/hero.css';
 import './home/sections.css';
 import './funnel-front-door.css';
+import './event-story.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL(publicSiteUrl()),
