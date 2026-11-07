@@ -1,8 +1,10 @@
 import { ClerkProvider } from '@clerk/nextjs';
 import type { Metadata, Viewport } from 'next';
+import { Suspense } from 'react';
 import { publicSiteUrl } from '@/lib/public-seo';
 import './fonts.css';
 import { ConversionEvents } from './components/ConversionEvents';
+import { CampaignAttributionCapture } from './components/CampaignAttributionCapture';
 import { RoomContext } from './components/RoomContext';
 import './globals.css';
 import './public-v2.css';
@@ -46,6 +48,6 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#07050b' };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><ClerkProvider>{children}<RoomContext /><ConversionEvents /></ClerkProvider></body></html>;
+  return <html lang="en"><body><ClerkProvider>{children}<RoomContext /><ConversionEvents /><Suspense fallback={null}><CampaignAttributionCapture /></Suspense></ClerkProvider></body></html>;
 }
 import './funnel-front-door.css';

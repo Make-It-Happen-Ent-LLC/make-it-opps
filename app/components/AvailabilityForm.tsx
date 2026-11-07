@@ -3,6 +3,7 @@
 import { trackConversion } from './ConversionEvents';
 import { ArrowLeft, ArrowRight, CheckCircle2, CircleAlert, Send, ArrowUpRight, Heart, Building2, Trophy, Mic2, Disc3, Sparkles, Users, GraduationCap, Plus } from 'lucide-react';
 import Link from 'next/link';
+import { resolveCampaignAttribution } from '@/lib/funnel-attribution';
 import { type FormEvent, useEffect, useRef, useState } from 'react';
 
 type FormStatus = { kind: 'idle' } | { kind: 'sending' } | { kind: 'success'; message: string } | { kind: 'error'; message: string };
@@ -88,6 +89,9 @@ export function AvailabilityForm({ initialEventType = '', headingAs: Heading = '
     const timeout = window.setTimeout(() => controller.abort(), 20000);
     try {
       const guestRaw = String(data.get('guestCount') ?? '');
+      let attributionStorage: Storage | null = null;
+      try { attributionStorage = window.sessionStorage; } catch { /* Private mode may block storage. */ }
+      const campaignAttribution = resolveCampaignAttribution(window.location.search, attributionStorage);
       const payload = {
         firstName: String(data.get('firstName') ?? ''),
         lastName: String(data.get('lastName') ?? ''),
@@ -105,10 +109,7 @@ export function AvailabilityForm({ initialEventType = '', headingAs: Heading = '
         source: 'website',
         submissionKey: submissionKeyRef.current ??= Array.from(crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, '0')).join(''),
         referrer: document.referrer || null,
-        utmSource: new URLSearchParams(window.location.search).get('utm_source'),
-        utmMedium: new URLSearchParams(window.location.search).get('utm_medium'),
-        utmCampaign: new URLSearchParams(window.location.search).get('utm_campaign'),
-        utmContent: new URLSearchParams(window.location.search).get('utm_content'),
+        ...campaignAttribution,
         consent: data.get('consent') === 'on',
         website: String(data.get('website') ?? ''),
         startedAt: startedAtRef.current,
