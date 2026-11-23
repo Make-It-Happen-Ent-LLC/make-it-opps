@@ -255,12 +255,13 @@ export function PublicExperiencePage({ routeKey, page, initialEventType = '', co
     {art.layout === 'planning' ? <nav className="px-subroute-nav" aria-label="Wedding experience"><Link aria-current={routeKey === 'weddings' ? 'page' : undefined} href="/weddings">Wedding experience</Link><Link aria-current={routeKey === 'weddings/planning-process' ? 'page' : undefined} href="/weddings/planning-process">Planning process</Link><Link aria-current={routeKey === 'weddings/planners-and-venues' ? 'page' : undefined} href="/weddings/planners-and-venues">Planners + venues</Link></nav> : null}
 
     {routeKey==='music'&&<><OfficialVideoSelections kind="mix"/><MediaArchive/></>}
+    {routeKey==='corporate-events'&&art.visuals.length>0&&<div data-media-slot={`${routeKey}-proof`}><ProofBoard art={art} routeKey={routeKey} /></div>}
     <section className="px-manifesto">
       <p>{art.proofLabel}</p>
       <h2>{page.proof}</h2>
     </section>
 
-    {art.visuals.length>0&&<div data-media-slot={`${routeKey}-proof`}><ProofBoard art={art} routeKey={routeKey} /></div>}
+    {routeKey!=='corporate-events'&&art.visuals.length>0&&<div data-media-slot={`${routeKey}-proof`}><ProofBoard art={art} routeKey={routeKey} /></div>}
 
 
     {routeKey==='corporate-events'&&<CorporateDecisionExperience content={corporateContent??defaultCorporateContent} />}

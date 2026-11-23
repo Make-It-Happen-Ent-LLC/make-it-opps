@@ -3,6 +3,12 @@ import { withEve } from "eve/next";
 
 const nextConfig: NextConfig = {
   images: { unoptimized: true },
+  async redirects() {
+    return [
+      { source: '/corporate', destination: '/corporate-events', permanent: true },
+      { source: '/book', destination: '/booking', permanent: true },
+    ];
+  },
 };
 
 // Eve services are gated until the preview has signed JWT auth, a configured

@@ -1,0 +1,93 @@
+/* DJ YS public visual QA release: keep existing editorial system, repair mobile hierarchy. */
+@media (max-width: 760px) {
+  /* Show the real event photo as its own editorial panel rather than a nearly-black backdrop. */
+  .event-world .px-key-corporate-events .px-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    min-height: 0;
+    padding: 0;
+    background: #0c0e13;
+  }
+  .event-world .px-key-corporate-events .px-hero-media {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: clamp(280px, 44svh, 390px);
+    min-height: 280px;
+    opacity: 1;
+    overflow: hidden;
+  }
+  .event-world .px-key-corporate-events .px-hero-media img {
+    object-fit: cover;
+    object-position: 50% 38%;
+    filter: brightness(.96);
+  }
+  .event-world .px-key-corporate-events .px-hero-wash {
+    background: linear-gradient(180deg, rgba(5,6,9,.46), rgba(5,6,9,0) 34%, #0c0e13 100%);
+  }
+  .event-world .px-key-corporate-events .px-hero-copy {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: none;
+    margin-top: -46px;
+    padding: 12px 22px 44px;
+    color: #f8f5ef;
+  }
+  .event-world .px-key-corporate-events .px-hero-copy > p {
+    max-width: 34ch;
+    margin-bottom: 17px;
+    font-size: 12px;
+    line-height: 1.5;
+    letter-spacing: .1em;
+  }
+  .event-world .px-key-corporate-events .px-hero-copy h1 {
+    max-width: 11ch;
+    font-size: clamp(42px, 10.5vw, 58px);
+    line-height: .98;
+    letter-spacing: -.025em;
+    overflow-wrap: normal;
+    text-wrap: balance;
+  }
+  .event-world .px-key-corporate-events .px-hero-copy > div {
+    display: grid;
+    justify-items: start;
+    gap: 19px;
+    margin-top: 22px;
+  }
+  .event-world .px-key-corporate-events .px-hero-copy > div > span {
+    display: block;
+    max-width: 40ch;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .event-world .px-key-corporate-events .px-hero-copy > div > a {
+    display: inline-flex;
+    min-height: 54px;
+    margin: 0;
+    padding: 13px 23px;
+    font-size: 16px;
+    line-height: 1.25;
+  }
+  .event-world .px-key-corporate-events .px-scroll-cue,
+  .event-world .px-key-corporate-events .px-hero-mark { display: none; }
+  /* Actual brand artwork remains the nav identity, scaled to read at phone width. */
+  .public-site .nm-header .nm-mih-wordmark { width: 84px; height: 60px; flex: 0 0 84px; }
+  .public-site .nm-header .nm-menu-button { min-height: 44px; padding: 10px 14px; }
+  .public-site .nm-header a.nm-header-cta { min-height: 44px; font-size: 12px; padding: 10px 12px; }
+  /* Prevent proof gallery pagination labels from becoming illegible on narrow screens. */
+  .event-world .cj-pagination button { font-size: 14px; line-height: 1.35; }
+  .event-world .cj-eyebrow { font-size: 12px; line-height: 1.5; }
+}
+@media (max-width: 360px) {
+  .public-site .nm-header .nm-mih-wordmark { width: 75px; height: 54px; flex-basis: 75px; }
+  .public-site .nm-header { gap: 8px; }
+  .public-site .nm-header a.nm-header-cta { font-size: 11px; padding-inline: 10px; }
+  .event-world .px-key-corporate-events .px-hero-copy h1 { font-size: clamp(38px, 10.3vw, 44px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .event-world .px-key-corporate-events .px-hero-copy *,
+  .event-world .px-key-corporate-events .px-hero-media * { animation: none !important; transition: none !important; }
+}
