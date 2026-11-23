@@ -1,4 +1,6 @@
 import { MediaArchive } from './MediaArchive';
+import { CorporateDecisionExperience } from './CorporateDecisionExperience';
+import { defaultCorporateContent, type CorporateContent } from '@/lib/corporate-experience';
 import { PublishedCredentials } from './PublishedCredentials';
 import { OfficialVideoSelections } from './OfficialVideoSelections';
 import { MIHServicesReviews } from './MIHServicesReviews';
@@ -217,7 +219,7 @@ function ProofBoard({ art, routeKey }: { art: RouteArt; routeKey:string }) {
   </section>;
 }
 
-export function PublicExperiencePage({ routeKey, page, initialEventType = '' }: { routeKey: string; page: DjYsPage; initialEventType?: string }) {
+export function PublicExperiencePage({ routeKey, page, initialEventType = '', corporateContent }: { routeKey: string; page: DjYsPage; initialEventType?: string; corporateContent?: CorporateContent }) {
   if (routeKey === 'weddings') return <WeddingExperience />;
   if (page.theme === 'legal') return <LegalExperience page={page} />;
   if (routeKey === 'contact' || routeKey === 'booking') return <ContactExperience key={initialEventType} initialEventType={initialEventType} />;
@@ -261,6 +263,7 @@ export function PublicExperiencePage({ routeKey, page, initialEventType = '' }: 
     {art.visuals.length>0&&<div data-media-slot={`${routeKey}-proof`}><ProofBoard art={art} routeKey={routeKey} /></div>}
 
 
+    {routeKey==='corporate-events'&&<CorporateDecisionExperience content={corporateContent??defaultCorporateContent} />}
     {routeKey==='corporate-events'&&<OfficialVideoSelections kind="corporate"/>}<section className="px-detail px-detail-text">
       <div>
         <p className="px-kicker">{art.detailKicker}</p>

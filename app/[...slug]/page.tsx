@@ -6,6 +6,7 @@ import { SiteFooter } from '@/app/components/SiteFooter';
 import { SiteHeader } from '@/app/components/SiteHeader';
 import { EveLauncher } from '@/app/components/eve/EveLauncher';
 import { djYsPages } from '@/lib/djys-pages';
+import { readCorporateContent } from '@/lib/corporate-page-store';
 import { bookingEventType } from '@/lib/booking-context';
 
 import { metadataForPage, publicIdentityGraph, serviceGraph, serializeJsonLd } from '@/lib/public-seo';
@@ -29,13 +30,14 @@ export default async function PublicRoute({ params, searchParams }: Props) {
   if (!page) notFound();
   const query = await searchParams;
   const initialEventType = bookingEventType(query.event);
+  const corporateContent=key==='corporate-events' ? await readCorporateContent() : undefined;
   const consistentEvent = key.startsWith('weddings') || key === 'corporate-events' || key === 'sports';
   return <div className={consistentEvent ? `public-site noma-site event-world ${key.startsWith('weddings') || key === 'corporate-events' ? 'mih-led-world' : ''}` : 'public-site'}>
     {consistentEvent&&<DemoEntrance brand={key==='sports'?'djys':'mih'}/>}<a className="skip-link" href="#main">Skip to content</a>
     {!page.noindex && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(publicIdentityGraph()) }} />}
     {!page.noindex && serviceGraph(key) && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(serviceGraph(key)) }} />}
     <SiteHeader />
-    <PublicExperiencePage routeKey={key} page={page} initialEventType={initialEventType} />
+    <PublicExperiencePage routeKey={key} page={page} initialEventType={initialEventType} corporateContent={corporateContent} />
     <SiteFooter />
     {!['privacy', 'terms', 'accessibility'].includes(key) && <EveLauncher channel="customer" enabled={process.env.DJYS_EVE_ENABLED === 'true'} />}
   </div>;

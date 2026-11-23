@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
+import { CorporateContentEditor } from '@/app/components/admin/CorporateContentEditor';
 import {
   ArrowUpRight,
   BarChart3,
@@ -303,7 +304,7 @@ function AdminViewRouter({ view, snapshot, runCommand, setModal, selectedLeadId,
   if (view === 'portal') return <PortalOperationsView snapshot={snapshot} setModal={setModal} userRole={userRole} />;
   if (view === 'live') return <LiveView snapshot={snapshot} setModal={setModal} runCommand={runCommand} working={working} />;
   if (view === 'assets') return <AssetLibraryView />;
-  if (view === 'content') return <ContentView snapshot={snapshot} runCommand={runCommand} working={working} />;
+  if (view === 'content') return <><CorporateContentEditor/><ContentView snapshot={snapshot} runCommand={runCommand} working={working} /></>;
   if (view === 'automations') return <AutomationsView snapshot={snapshot} />;
   if (view === 'settings') return <SettingsView snapshot={snapshot} runCommand={runCommand} setModal={setModal} working={working} userRole={userRole} userEmail={userEmail} />;
   return <OverviewView snapshot={snapshot} runCommand={runCommand} setModal={setModal} working={working} />;

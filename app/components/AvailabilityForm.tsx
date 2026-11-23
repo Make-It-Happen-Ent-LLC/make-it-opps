@@ -10,7 +10,7 @@ type FormStatus = { kind: 'idle' } | { kind: 'sending' } | { kind: 'success'; me
 const eventChoices = ['Wedding', 'Corporate event', 'Sports / Arena', 'Artist / Live Performance', 'Nightlife / Club', 'Gala / nonprofit', 'Private event', 'Other'] as const;
 const choiceIcons = [Heart, Building2, Trophy, Mic2, Disc3, Sparkles, Users, Plus];
 
-export function AvailabilityForm({ initialEventType = '', headingAs: Heading = 'h2', presentation = 'guided' }: { initialEventType?: string; showCredentialAssets?: boolean; headingAs?: 'h1' | 'h2'; presentation?: 'guided' | 'continuous' }) {
+export function AvailabilityForm({ initialEventType = '', headingAs: Heading = 'h2', presentation = 'guided', intelligentPrompt }: { initialEventType?: string; showCredentialAssets?: boolean; headingAs?: 'h1' | 'h2'; presentation?: 'guided' | 'continuous'; intelligentPrompt?: { question: string; placeholder: string; segment: string } }) {
   const [status, setStatus] = useState<FormStatus>({ kind: 'idle' });
   const [step, setStep] = useState(0);
   const [eventType, setEventType] = useState<string>(initialEventType);
@@ -100,7 +100,7 @@ export function AvailabilityForm({ initialEventType = '', headingAs: Heading = '
         city: String(data.get('city') || '') || null,
         guestCount: guestRaw ? Number(guestRaw) : null,
         budgetRange: String(data.get('budgetRange') || '') || null,
-        details: [String(data.get('details') || ''), `Role: ${String(data.get('role') || 'Not supplied')}`, `Referral: ${String(data.get('referralSource') || 'Not supplied')}`].join('\n'),
+        details: [String(data.get('details') || ''), ...(data.get('corporatePriority') ? ['Audience priority (' + (intelligentPrompt?.segment ?? 'corporate') + '): ' + String(data.get('corporatePriority')).slice(0,500)] : []), `Role: ${String(data.get('role') || 'Not supplied')}`, `Referral: ${String(data.get('referralSource') || 'Not supplied')}`].join('\n'),
         sourcePage: window.location.pathname,
         source: 'website',
         submissionKey: submissionKeyRef.current ??= Array.from(crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, '0')).join(''),
@@ -142,6 +142,7 @@ export function AvailabilityForm({ initialEventType = '', headingAs: Heading = '
       <div className="mh-input-row"><label>City <span>(optional)</span><input name="city" maxLength={160} autoComplete="address-level2" placeholder="Where are we celebrating?"/></label><label>Venue <span>(optional)</span><input name="venue" maxLength={240} placeholder="Your venue, if chosen"/></label></div>
       <div className="mh-input-row"><label>Estimated guests <span>(optional)</span><input type="number" name="guestCount" min="1" max="100000" inputMode="numeric" placeholder="About how many?"/></label><label>Budget range <span>(optional)</span><input name="budgetRange" maxLength={120} placeholder="Your budget, or let’s discuss"/></label></div>
       <label>Tell us about it <span>(optional)</span><textarea name="details" rows={3} maxLength={4500} placeholder={isOrganizationEvent?'Your audience, program, DJ / emcee scope and proposal deadline. Share what you know.':'The people, the music, the feeling. Tell us what matters.'}/></label>
+      {intelligentPrompt ? <label className="cj-intelligent-prompt"><small>OPTIONAL / ADAPTED TO YOUR EVENT</small>{intelligentPrompt.question}<textarea name="corporatePriority" rows={2} maxLength={500} placeholder={intelligentPrompt.placeholder}/></label> : null}
       <details className="mh-inquiry-more" open={isOrganizationEvent}><summary>Additional details <span>Optional</span></summary><div className="mh-input-row"><label>Last name<input name="lastName" autoComplete="family-name" maxLength={80}/></label><label>Company / organization<input name="company" maxLength={160} autoComplete="organization"/></label></div><div className="mh-input-row"><label>Your role<input name="role" maxLength={160}/></label><label>How did you find DJ YS?<input name="referralSource" maxLength={160}/></label></div></details>
       <label className="mh-inquiry-consent"><input type="checkbox" name="consent" required/><span>I agree to be contacted about this event request. <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy notice</a>.</span></label>
       <noscript><p>JavaScript is required to submit this form. Open the booking form with JavaScript enabled to send your event details.</p></noscript>
@@ -183,6 +184,7 @@ export function AvailabilityForm({ initialEventType = '', headingAs: Heading = '
             <div className="form-row"><label>First name<input required name="firstName" autoComplete="given-name" maxLength={80} /></label><label>Last name<input name="lastName" autoComplete="family-name" maxLength={80} /></label></div>
             <div className="form-row"><label>Email<input required type="email" name="email" autoComplete="email" maxLength={200} /></label><label>Phone <span className="field-optional">Optional</span><input name="phone" type="tel" autoComplete="tel" maxLength={50} /></label></div>
             <label>What do you have in mind?<textarea name="details" rows={3} maxLength={4500} placeholder={isOrganizationEvent ? "Event objective, DJ / emcee scope, program cues, travel or multi-day plans, and your proposal deadline. Share what you know." : "The people, the music, the feeling. Tell us what matters."} /></label>
+            {intelligentPrompt ? <label className="cj-intelligent-prompt"><small>OPTIONAL / ADAPTED TO YOUR EVENT</small>{intelligentPrompt.question}<textarea name="corporatePriority" rows={2} maxLength={500} placeholder={intelligentPrompt.placeholder}/></label> : null}
             <details className="booking-more" open={isOrganizationEvent}><summary>Organization and referral details <span>Optional</span></summary><label>Company / organization<input name="company" maxLength={160} autoComplete="organization" /></label><div className="form-row"><label>Your role<input name="role" maxLength={160} /></label><label>How did you find DJ YS?<input name="referralSource" maxLength={160} /></label></div></details>
             <label className="consent-label"><input type="checkbox" name="consent" required /><span>I agree to be contacted about this event request. <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy notice</a>.</span></label>
           </div>
