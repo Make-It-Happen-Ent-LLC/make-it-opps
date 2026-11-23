@@ -15,7 +15,7 @@ export function CorporateContentEditor(){
   useEffect(()=>{
     const controller=new AbortController();
     fetch("/api/admin/corporate-content",{signal:controller.signal,cache:"no-store"})
-      .then(async r=>{const data=await r.json();if(!r.ok)throw new Error(data.error??"Content is unavailable");return data;})
+      .then(async r=>{const data=await r.json() as {content:CorporateContent;status:"draft"|"published";error?:string};if(!r.ok)throw new Error(data.error??"Content is unavailable");return data;})
       .then(data=>{if(controller.signal.aborted)return;setContent(data.content);setStatus(data.status??"draft");})
       .catch(e=>{if(!controller.signal.aborted)setError(e instanceof Error?e.message:"Cannot load site content");})
       .finally(()=>{if(!controller.signal.aborted)setLoading(false);});
@@ -28,7 +28,7 @@ export function CorporateContentEditor(){
     setWorking(true);setMessage("");setError("");
     try {
       const response=await fetch("/api/admin/corporate-content",{method:"PUT",headers:{"content-type":"application/json"},body:JSON.stringify({content,status:nextStatus})});
-      const result=await response.json();
+      const result=await response.json() as {ok?:boolean;error?:string};
       if(!response.ok)throw new Error(result.error??"Unable to save changes.");
       setStatus(nextStatus);setMessage(nextStatus==="published"?"Corporate experience published.":"Draft saved. Published page is unchanged.");
     } catch (e) { setError(e instanceof Error?e.message:"Unable to save."); }

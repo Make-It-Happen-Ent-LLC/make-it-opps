@@ -81,7 +81,7 @@ export function CorporateDecisionExperience({content=defaultCorporateContent}:{c
     // Immediate deterministic state keeps useful content visible without network access.
     setSegment(deterministicSegment(context));
     fetch("/api/corporate-decision",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(context),signal:controller.signal})
-      .then(r=>r.ok?r.json():null)
+      .then(async r=>r.ok?(await r.json()) as {segment?:string}:null)
       .then(data=>{const parsed=corporateSegmentSchema.safeParse(data?.segment);if(!controller.signal.aborted && parsed.success)setSegment(parsed.data);})
       .catch(()=>{});
     return ()=>controller.abort();
