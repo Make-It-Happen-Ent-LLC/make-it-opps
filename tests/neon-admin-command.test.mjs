@@ -54,3 +54,15 @@ test("non-owner role cannot execute finance and staff commands; owner can bind C
  assert.equal(created.status,200);
  assert.equal((await c.query("SELECT clerk_user_id FROM staff_members")).rows[0].clerk_user_id,"user_employee001");
 }));
+test("unbound staff cannot be activated and editing a deactivated role preserves access state",async()=>withDb(async(c,db)=>{
+ const email="pending@example.test";
+ const cmd=(v)=>runNeonAdminCommand(db,owner,v,"https://preview.example.test");
+ const roles=(role,clerkUserId)=>({type:"staff.upsert",email,displayName:"Pending Staff",role,...(clerkUserId?{clerkUserId}:{})});
+ const active=async()=>Number((await c.query("SELECT active FROM staff_members WHERE email=$1",[email])).rows[0].active);
+ assert.equal((await cmd(roles("sales"))).status,200); assert.equal(await active(),0);
+ assert.equal((await cmd({type:"staff.status",email,active:true})).status,409);
+ assert.equal((await cmd(roles("sales","user_pending001"))).status,200); assert.equal(await active(),0);
+ assert.equal((await cmd({type:"staff.status",email,active:true})).status,200); assert.equal(await active(),1);
+ assert.equal((await cmd({type:"staff.status",email,active:false})).status,200);
+ assert.equal((await cmd(roles("ops"))).status,200); assert.equal(await active(),0);
+}));

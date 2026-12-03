@@ -24,10 +24,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PublicRoute({ params, searchParams }: Props) {
   const { slug } = await params;
   const key = keyFrom(slug);
-  if (key==='contact') permanentRedirect('/booking');
+  const query = await searchParams;
+  if (key==='contact') {
+    const event = typeof query.event === 'string' && bookingEventType(query.event) ? query.event : null;
+    permanentRedirect(event ? '/booking?' + new URLSearchParams({ event }).toString() : '/booking');
+  }
   const page = djYsPages[key];
   if (!page) notFound();
-  const query = await searchParams;
   const initialEventType = bookingEventType(query.event);
   const consistentEvent = key.startsWith('weddings') || key === 'corporate-events' || key === 'sports';
   return <div data-public-route={key} className={consistentEvent ? `public-site noma-site event-world ${key.startsWith('weddings') || key === 'corporate-events' ? 'mih-led-world' : ''}` : 'public-site'}>

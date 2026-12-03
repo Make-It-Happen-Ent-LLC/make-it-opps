@@ -1,5 +1,6 @@
 'use client';
 import { useId, useState } from 'react';
+import { Button } from '@ui-sdk/react/button';
 import { bookingKindLabels, type BookingKind } from '@/lib/booking-decision';
 
 export function BookingDecisionAssist({onSelect}: {onSelect: (label:string)=>void}) {
@@ -30,7 +31,7 @@ export function BookingDecisionAssist({onSelect}: {onSelect: (label:string)=>voi
       <select id={prefix+'-format'} value={format} disabled={busy} onChange={e=>{setFormat(e.target.value);setResult(undefined);}}>
         <option value="unsure">Choose one</option><option value="ceremony">Ceremony</option><option value="celebration">Celebration</option><option value="program">Program or gala</option><option value="live-show">Live show</option>
       </select>
-      <button type="button" disabled={busy||audience==='unsure'||format==='unsure'} onClick={()=>void suggest()}>{busy?'Checking…':'Suggest an event type'}</button>
+      <Button type="button" pendingAnnouncement="Checking event type" disabled={busy||audience==='unsure'||format==='unsure'} onClick={suggest}>{busy?'Checking…':'Suggest an event type'}</Button>
     </div>
     <div aria-live="polite">
       {result===null?<p>Pick the closest event type above, or choose Other.</p>:result?<button type="button" onClick={()=>onSelect(bookingKindLabels[result])}>Use {bookingKindLabels[result]}</button>:null}

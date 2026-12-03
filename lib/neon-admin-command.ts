@@ -349,9 +349,9 @@ export async function runNeonAdminCommand(
           }
           const [row] = await tx.insert(staffMembers).values({
             email, displayName: command.displayName, role: command.role,
-            active: 1, clerkUserId: command.clerkUserId ?? null,
+            active: command.clerkUserId ? 1 : 0, clerkUserId: command.clerkUserId ?? null,
           }).onConflictDoUpdate({ target: staffMembers.email, set: {
-            displayName: command.displayName, role: command.role, active: 1,
+            displayName: command.displayName, role: command.role,
             ...(command.clerkUserId ? { clerkUserId: command.clerkUserId } : {}), updatedAt: at,
           } }).returning();
           entityId = row.email; result = row;
@@ -361,6 +361,12 @@ export async function runNeonAdminCommand(
           const email = command.email.toLowerCase();
           if (email === actorEmail && !command.active) {
             throw new AdminCommandFailure("The signed-in owner cannot deactivate their own account.");
+          }
+          if (command.active) {
+            const [member] = await tx.select({ subject: staffMembers.clerkUserId }).from(staffMembers)
+              .where(eq(staffMembers.email, email)).limit(1);
+            if (!member) throw new AdminCommandFailure("Staff member not found.", 404);
+            if (!member.subject) throw new AdminCommandFailure("Bind the staff member’s verified Clerk identity before activating access.", 409);
           }
           const [row] = await tx.update(staffMembers).set({
             active: command.active ? 1 : 0, updatedAt: at,
