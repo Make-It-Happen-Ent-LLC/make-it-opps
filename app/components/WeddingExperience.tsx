@@ -14,7 +14,7 @@ export function WeddingExperience(){return <main id="main" className="restored-w
         <a className="sl-text-link djys-hero-cta" href="#availability">Check your wedding date <ArrowRight aria-hidden="true" /></a>
       </div>
       <figure className="sl-opening-photo">
-        <Image src="/media/redesign/wedding-dj-smile-1280.webp" alt="DJ YS behind the decks at a wedding reception" fill priority unoptimized sizes="(max-width:760px) 100vw, 50vw" />
+        <Image src="/media/redesign/wedding-dj-smile-adobe-portrait-1280.jpg" alt="DJ YS behind the decks at a wedding reception" fill priority unoptimized sizes="(max-width:760px) 100vw, 50vw" />
 
       </figure>
       <div className="sl-opening-strip"><span>WEDDINGS / PRIVATE EVENTS / TWIN CITIES & BEYOND</span></div>
