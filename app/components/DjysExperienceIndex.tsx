@@ -3,7 +3,7 @@ const experiences = [
   { title: 'Artists & nightlife', detail: 'Opening sets, artist support and clubs that need a DJ who can read a room.', links: [['Artist bookings', '/live-music'], ['Nightlife', '/live']] },
   { title: 'Sports & major brands', detail: 'Live arena cues and event music shaped around a brand’s run of show.', links: [['Sports & arena', '/sports'], ['Brand events', '/corporate-events']] },
   { title: 'DJ YS', detail: 'Meet Jordan Townsend, the DJ behind the sets.', links: [['Meet Jordan', '/about'], ['Career highlights', '#career']] },
-  { title: 'Make It Happen Entertainment', detail: 'The company behind the experience, from planning and production to the event itself.', links: [['About the company', '#make-it-happen'], ['Talk to us', '#contact']] },
+  { title: 'Make It Happen Entertainment', detail: 'The team that plans the timeline, coordinates sound setup, and brings DJ and emcee services together.', links: [['How we work', '#make-it-happen'], ['Talk to us', '#contact']] },
 ] as const;
 
 export function DjysExperienceIndex() {

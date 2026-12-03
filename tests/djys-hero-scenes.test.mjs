@@ -38,3 +38,14 @@ test('the five editorial destinations are separate from the four hero scenes',()
  assert.match(home,/id="make-it-happen"/);
  assert.equal(heroScenes.length,4);
 });
+
+test('the company journey explains delivery for both weddings and company events',()=>{
+ const home=fs.readFileSync('app/components/MIHReferenceHome.tsx','utf8');
+ const company=home.split('id="make-it-happen"')[1]?.split('</section>')[0];
+ assert.match(company,/The plan behind the<br\/>party/);
+ assert.match(company,/weddings and company events/);
+ assert.match(company,/sound and DJ setup/);
+ assert.match(company,/Jordan handles the music and microphone cues/);
+ assert.doesNotMatch(company,/Enjoy your|full-service/i);
+ assert.match(home,/"#experiences"\}.*"Find your fit"/);
+});
