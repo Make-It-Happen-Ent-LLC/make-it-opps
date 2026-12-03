@@ -19,3 +19,11 @@ test('default Neon adapter preserves the same endpoint and bucket and rejects ar
  assert.equal(readPrivateStorageConfig(env).bucket,'dj-ys-private');
  assert.throws(()=>readPrivateStorageConfig({...env,AWS_ENDPOINT_URL_S3:'https://objects.neon.tech@outside.invalid'}),/Neon HTTPS/);
 });
+
+test('explicit selection permits the dedicated private media bucket only alongside the legacy bucket',()=>{
+ assert.equal(readPrivateStorageConfig({...r2,DJYS_R2_BUCKET:'dj-ys-media'}).bucket,'dj-ys-media');
+ assert.equal(readPrivateStorageConfig({...r2,DJYS_R2_BUCKET:'dj-ys-files'}).bucket,'dj-ys-files');
+ for (const bucket of ['another-project','../dj-ys-media','https://outside.invalid/dj-ys-media','DJ-YS-MEDIA','']) {
+   assert.throws(()=>readPrivateStorageConfig({...r2,DJYS_R2_BUCKET:bucket}),/bucket name/);
+ }
+});
