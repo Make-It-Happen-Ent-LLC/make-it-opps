@@ -87,7 +87,7 @@ export function MIHReferenceHome({showCredentialAssets,editorialCopy,hasFieldNot
     <div className="mh-hero-media"><Image src="/media/arena-hero-poster.jpg" alt="DJ YS at the turntables overlooking an arena" fill priority unoptimized sizes="100vw"/><video ref={heroVideo} poster="/media/arena-hero-poster.jpg" muted={muted} loop playsInline preload="none" aria-label="DJ YS arena performance film"><source src="/media/arena-hero-original-720.mp4" type="video/mp4" media="(max-width: 767px)"/><source src="/media/arena-hero-original-1080.mp4" type="video/mp4"/><track kind="captions" src="/media/dj-ys-arena-captions.vtt" srcLang="en" label="English"/></video></div>
     <div className="mh-hero-wash" aria-hidden="true"/>
     <div className="mh-hero-content">
-     <div className="mh-hero-meta mh-mono"><p>DJ · Emcee · Music · Entertainment</p><p><i/>Twin Cities · Available for travel</p></div>
+     <div className="mh-hero-meta mh-mono"><p>Twin Cities · Wedding DJ &amp; emcee</p><p><i/>Twin Cities · Available for travel</p></div>
      <h1 id="mh-title" className="mh-hero-title">DJ YS</h1>
      <p className="mh-fixed-line">{editorialCopy?.tagline ?? "I play the room, not the playlist."}</p>
      <div className="mh-hero-journey"><Action href="/booking">Check your date</Action><a className="mh-secondary" href="#rooms">Explore events</a></div>

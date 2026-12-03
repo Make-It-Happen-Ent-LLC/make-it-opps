@@ -167,3 +167,16 @@
 .djys-editor button,.djys-site-editor-nav { min-height:44px; padding:8px 16px; border:1px solid currentColor; border-radius:12px; }
 .djys-editor-actions { display:flex; flex-wrap:wrap; gap:9px; margin-block:18px; }
 .djys-site-editor-nav { position:relative; display:inline-flex; align-items:center; margin:12px 18px; }
+/* Round two: the masthead is navigation, not a second identical call to action. */
+.public-site:is(.mih-standard,[data-public-route="weddings"],[data-public-route="corporate-events"]) .nm-header a.nm-header-cta {
+  background: #100e0ab3; color: #f5e5bd; border: 1px solid #d8b56b;
+}
+.public-site:is(.mih-standard,[data-public-route="weddings"],[data-public-route="corporate-events"]) .nm-header a.nm-header-cta:hover {
+  background: #2b2316; color: #fff0ce;
+}
+@media(min-width:1101px) and (max-height:960px){
+ .public-site .restored-wedding .sl-opening-copy { justify-content:flex-start; padding-top:clamp(44px,7svh,75px); }
+}
+@media(max-width:760px){
+ .event-world .px-key-corporate-events .px-hero-media img { scale:1.48; transform-origin:52% 70%; }
+}
