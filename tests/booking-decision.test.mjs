@@ -26,3 +26,12 @@ test('explicit URL aliases are checked independently of suggestions',()=>{
  assert.equal(bookingEventType('constructor'),'');
  assert.equal(bookingEventType(['wedding','corporate']),'');
 });
+test('game shows, sports and nightlife route without waiting on the model when intent is clear',async()=>{
+ const provider=async()=>{throw Error('should not run')};
+ for(const [audience,format,kind] of [
+  ['team','game-show','corporate'],['sports-team','in-arena','sports'],['promoter','live-show','nightlife'],['couple','reception','wedding'],
+ ]){
+  assert.equal(bookingDecisionInput.safeParse({audience,format}).success,true);
+  assert.deepEqual(await suggestBooking({audience,format},provider),{kind,source:'rules'});
+ }
+});
