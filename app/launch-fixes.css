@@ -231,3 +231,49 @@
 .djys-scene-options button:focus-visible{outline:2px solid #fff6db;outline-offset:3px;}
 .mih-standard .mh-hero-actions[hidden]{display:none;}
 @media(max-width:400px){.djys-scene-options button{min-width:0;padding-inline:8px;}.djys-scene-options{gap:5px;}}
+
+/* Credibility and scene choice stay in the existing hero, without a second CTA. */
+.mih-standard .mh-hero-credit {
+  display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; max-inline-size:100%;
+  margin-block:8px 0; color:#f3ede3; font:500 .81rem/1.4 var(--mh-body);
+  text-shadow:0 1px 5px #060504;
+}
+.mih-standard .mh-hero-credit > span:first-child {
+  inline-size:5px; block-size:5px; flex:none; border-radius:50%; background:#e8be6a;
+}
+.mih-standard .mh-hero-credit-divider { color:#e8be6a; }
+.mih-standard .djys-scene-picker .djys-scene-caption { margin-block:6px 0; min-block-size:1.5em; }
+.mih-standard .djys-scene-options button { transition:none; }
+.mih-standard .djys-career { padding-block:clamp(36px,5vw,68px); }
+.mih-standard .djys-career header>p:last-child { margin-top:10px; max-inline-size:68ch; }
+@media(max-width:350px) {
+  .mih-standard .djys-scene-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+
+/* Five destinations, as an editorial index rather than a second scene selector. */
+.mih-standard .djys-experience-index { padding-block:clamp(36px,6vw,86px); }
+.mih-standard .djys-experience-index header { margin-bottom:22px; }
+.mih-standard .djys-experience-index header>p { color:#e8be6a; margin-bottom:10px; }
+.mih-standard .djys-experience-index h2 { font-size:clamp(2.5rem,6vw,5.5rem); line-height:1; }
+.mih-standard .djys-experience-index ol { list-style:none; padding:0; margin:0; border-bottom:1px solid #f3ede335; }
+.mih-standard .djys-experience-index li {
+  display:grid; grid-template-columns:2rem minmax(0,1fr) minmax(12rem,.6fr);
+  gap:12px 22px; align-items:center; padding:13px 0; border-top:1px solid #f3ede335;
+}
+.mih-standard .djys-experience-index li>span { color:#e8be6a; }
+.mih-standard .djys-experience-index h3 {
+  font:700 clamp(1.12rem,2.3vw,1.65rem)/1.2 var(--mh-body); text-transform:none; margin:0 0 3px;
+}
+.mih-standard .djys-experience-index li p { color:#d5cbbd; font-size:.92rem; line-height:1.5; max-width:62ch; }
+.mih-standard .djys-experience-links { display:flex; flex-wrap:wrap; gap:0 16px; justify-content:flex-end; }
+.mih-standard .djys-experience-links a {
+  display:inline-flex; gap:5px; align-items:center; min-height:44px; font-size:.9rem;
+  text-decoration:underline; text-underline-offset:4px;
+}
+.mih-standard .djys-experience-links a>span { color:#e8be6a; }
+.mih-standard .djys-company-identifier { grid-column:1/-1; scroll-margin-top:104px; }
+@media(max-width:700px) {
+  .mih-standard .djys-experience-index li { grid-template-columns:1.35rem minmax(0,1fr); gap:4px 12px; }
+  .mih-standard .djys-experience-links { grid-column:2; justify-content:flex-start; }
+}
+@media(max-width:350px) { .mih-standard .djys-scene-picker .djys-scene-caption { min-block-size:3em; } }

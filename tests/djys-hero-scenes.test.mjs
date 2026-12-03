@@ -17,3 +17,24 @@ test('selector buttons are manually activated without changing route or storing 
  assert.match(home,/heroVideo\.current\?\.pause\(\)/);
  assert.match(home,/scene\.id==="arena"&&<video/);
 });
+
+test('the static hero keeps one booking action and names a sourced event credit',()=>{
+ const home=fs.readFileSync('app/components/MIHReferenceHome.tsx','utf8');
+ const opening=home.split('<section id="hero"')[1].split('</section>')[0];
+ assert.equal((opening.match(/Check your date/g)??[]).length,1);
+ assert.match(opening,/Jordan Townsend.*Minnesota Frost Unity Game DJ/);
+ const timeline=fs.readFileSync('app/components/DjysCareerTimeline.tsx','utf8');
+ assert.match(timeline,/2026-01-21.*Minnesota Frost Unity Game/);
+ assert.match(timeline,/https:\/\/www\.thepwhl\.com\//);
+});
+
+test('the five editorial destinations are separate from the four hero scenes',()=>{
+ const index=fs.readFileSync('app/components/DjysExperienceIndex.tsx','utf8');
+ assert.equal((index.match(/title: '/g)??[]).length,5);
+ for(const title of ['Weddings & corporate','Artists & nightlife','Sports & major brands','DJ YS','Make It Happen Entertainment']) assert(index.includes("title: '"+title+"'"));
+ for(const href of ['/weddings','/corporate-events','/live-music','/live','/sports','/about','#career','#make-it-happen','#contact']) assert(index.includes("'"+href+"'"));
+ const home=fs.readFileSync('app/components/MIHReferenceHome.tsx','utf8');
+ assert.match(home,/<DjysExperienceIndex \/>/);
+ assert.match(home,/id="make-it-happen"/);
+ assert.equal(heroScenes.length,4);
+});
