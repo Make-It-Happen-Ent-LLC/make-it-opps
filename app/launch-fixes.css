@@ -277,3 +277,7 @@
   .mih-standard .djys-experience-links { grid-column:2; justify-content:flex-start; }
 }
 @media(max-width:350px) { .mih-standard .djys-scene-picker .djys-scene-caption { min-block-size:3em; } }
+
+.mih-standard .djys-private-events { padding-bottom:clamp(50px,8vw,110px); }
+.mih-standard .djys-private-events .mh-services-heading { margin-bottom:0; }
+.mih-standard .djys-private-events .mh-text-link { min-height:44px; align-items:center; margin-top:10px; }

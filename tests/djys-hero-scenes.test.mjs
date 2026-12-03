@@ -49,3 +49,15 @@ test('the company journey explains delivery for both weddings and company events
  assert.doesNotMatch(company,/Enjoy your|full-service/i);
  assert.match(home,/"#experiences"\}.*"Find your fit"/);
 });
+
+test('the hero eyebrow follows scene intent without repurposing the default, and private retains its own path',()=>{
+ const home=fs.readFileSync('app/components/MIHReferenceHome.tsx','utf8');
+ const sceneSource=fs.readFileSync('lib/djys-hero-scenes.ts','utf8');
+ assert.match(home,/heroSceneEyebrow\(sceneChoice\)/);
+ for(const label of ['Twin Cities · DJ & emcee','Twin Cities · Arena DJ','Twin Cities · Wedding DJ','Twin Cities · Corporate DJ','Twin Cities · Nightlife DJ']) assert(sceneSource.includes(label));
+ const privateSection=home.split('<section id="rooms"')[1]?.split('</section>')[0];
+ assert.match(privateSection,/Private celebrations/);
+ assert.match(privateSection,/\/booking\?event=private/);
+ assert.doesNotMatch(privateSection,/services\.map|href="\/(?:weddings|corporate-events|sports|live)"/);
+ assert.match(home,/href="\/music"/);
+});
