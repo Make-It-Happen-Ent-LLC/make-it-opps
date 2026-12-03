@@ -25,13 +25,21 @@ export default {
     const key = 'djys/site-media/' + pathname.slice('/media/'.length);
     const meta = await env.MEDIA.head(key);
     if (!meta) return missing();
+    const video = publicMediaAssets[pathname] === 'video/mp4';
+    // Vercel's external rewrite cache can replay the first 206 for unrelated ranges.
+    // Do not share-cache media with byte ranges; images can still be cached.
     const headers = new Headers({
       'accept-ranges': 'bytes',
-      'cache-control': 'public, max-age=3600',
+      'cache-control': video ? 'no-store' : 'public, max-age=3600',
+      'vary': 'Range',
       'content-type': publicMediaAssets[pathname],
       'content-length': String(meta.size),
       'x-content-type-options': 'nosniff',
     });
+    if (video) {
+      headers.set('CDN-Cache-Control', 'no-store');
+      headers.set('Vercel-CDN-Cache-Control', 'no-store');
+    }
     headers.set('etag', meta.httpEtag);
     headers.set('last-modified', meta.uploaded.toUTCString());
     // Range applies only to GET; unsupported or stale If-Range requests get the full object.

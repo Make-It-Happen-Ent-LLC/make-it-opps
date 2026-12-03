@@ -83,7 +83,7 @@ test('unsatisfiable and unsupported ranges do not fetch a body, stale If-Range g
   assert.equal(await stale.text(), bytes);
 });
 
-test('Arena uses exact keys and types; cache only successful public reads for one hour', async () => {
+test('Arena uses exact keys and types; never share-cache MP4 ranges', async () => {
   const f = fixture();
   for (const [key, type] of [
     ['arena-hero-original-720.mp4', 'video/mp4'],
@@ -94,8 +94,20 @@ test('Arena uses exact keys and types; cache only successful public reads for on
     const head = await worker.fetch(req('/media/' + key, {method:'HEAD'}), f);
     assert.equal(head.status, 200);
     assert.equal(head.headers.get('content-type'), type);
-    assert.equal(head.headers.get('cache-control'), 'public, max-age=3600');
-    assert.deepEqual(f.calls.at(-1), ['head', 'djys/site-media/' + key]);
+    const video = type === 'video/mp4';
+    assert.equal(head.headers.get('cache-control'), video ? 'no-store' : 'public, max-age=3600');
+    assert.equal(head.headers.get('vary'), 'Range');
+    if (video) {
+      assert.equal(head.headers.get('cdn-cache-control'), 'no-store');
+      assert.equal(head.headers.get('vercel-cdn-cache-control'), 'no-store');
+      const first = await worker.fetch(req('/media/' + key, {headers:{range:'bytes=0-1'}}), f);
+      const later = await worker.fetch(req('/media/' + key, {headers:{range:'bytes=4-6'}}), f);
+      assert.deepEqual([first,later].map(r => [r.status, r.headers.get('content-range'), r.headers.get('cache-control')]), [
+        [206,'bytes 0-1/10','no-store'], [206,'bytes 4-6/10','no-store'],
+      ]);
+      assert.notEqual(await first.text(), await later.text());
+    }
+    assert.ok(f.calls.some(call => call[0] === 'head' && call[1] === 'djys/site-media/' + key));
   }
   const unknown = await worker.fetch(req('/media/arena-hero-original-1440.mp4'), f);
   assert.equal(unknown.status, 404);
