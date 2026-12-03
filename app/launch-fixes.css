@@ -147,3 +147,10 @@
   .public-site .restored-wedding .sl-opening-bottom { margin-top:24px; }
   .public-site .restored-wedding .sl-opening-photo { min-height:clamp(460px,64svh,630px); }
 }
+
+.djys-booking-routing { margin:0 0 16px; padding:14px; border:1px solid currentColor; border-radius:12px; }
+.djys-booking-routing summary { cursor:pointer; font-weight:650; }
+.djys-booking-routing-fields { display:grid; gap:8px; margin-top:12px; }
+.djys-booking-routing :is(select,button) { min-height:44px; max-width:100%; }
+.djys-booking-routing button { padding:8px 14px; border:1px solid currentColor; border-radius:999px; }
+.djys-booking-routing button:disabled { opacity:.65; }
