@@ -6,7 +6,8 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { ArrowUpRight, ArrowRight, ArrowLeft, ArrowDown, ArrowUp, Pause, Play, Volume2, VolumeX, Camera, Video, Users, Music2 } from 'lucide-react';
 import { AvailabilityForm } from './AvailabilityForm';
 import { SiteHeader } from './SiteHeader';
-import { RoomPicker } from './RoomPicker';
+import { HeroScenePicker } from './HeroScenePicker';
+import { heroScenes, heroBookingHref, type HeroScene } from '@/lib/djys-hero-scenes';
 
 const anchors = [['About','about'],['Rooms','rooms'],['Reels','reels'],['Mission','mission'],['Reviews','reviews'],['Contact','contact']];
 const socials = [['Instagram','https://www.instagram.com/dj_ys/'],['TikTok','https://www.tiktok.com/@dj_ys'],['YouTube','https://www.youtube.com/djyoungstar651'],['Facebook','https://www.facebook.com/YoungStar651']];
@@ -36,6 +37,19 @@ export function MIHReferenceHome({showCredentialAssets,editorialCopy,hasFieldNot
  const [muted,setMuted]=useState(true);
  const [captions,setCaptions]=useState(false);
  const [requested,setRequested]=useState(false);
+ const [sceneChoice,setSceneChoice]=useState<HeroScene|null>(null);
+ const [failedScene,setFailedScene]=useState<HeroScene|null>(null);
+ const scene=heroScenes.find(s=>s.id===sceneChoice)??heroScenes[0];
+ const still=failedScene===scene.id ? heroScenes[0] : scene;
+ function chooseScene(id:HeroScene) {
+  if(id===sceneChoice) return;
+  if(id!==scene.id) {
+   heroVideo.current?.pause();
+   setRequested(false);setPaused(false);setMuted(true);setCaptions(false);
+  }
+  setFailedScene(null);setSceneChoice(id);
+ }
+
  const prefersStatic=useSyncExternalStore(subscribePreference,staticPreference,()=>true);
  const effectivePaused=paused||!requested;
  const [tickerPaused,setTickerPaused]=useState(false);
@@ -54,7 +68,7 @@ export function MIHReferenceHome({showCredentialAssets,editorialCopy,hasFieldNot
   const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()},{threshold:.1});
   observer.observe(section);document.addEventListener('visibilitychange',sync);
   return()=>{observer.disconnect();document.removeEventListener('visibilitychange',sync);video.pause()};
- },[effectivePaused]);
+ },[effectivePaused,scene.id]);
  useEffect(()=>{
   const elements=root.current?.querySelectorAll<HTMLElement>('[data-mh-reveal]');
   if(!elements||prefersStatic)return;
@@ -85,15 +99,15 @@ export function MIHReferenceHome({showCredentialAssets,editorialCopy,hasFieldNot
   <SiteHeader />
   <main id="main">
    <section id="hero" tabIndex={-1} className="mh-hero" ref={hero} aria-labelledby="mh-title">
-    <div className="mh-hero-media"><Image src="/media/arena-hero-poster.jpg" alt="DJ YS at the turntables overlooking an arena" fill priority unoptimized sizes="100vw"/><video ref={heroVideo} poster="/media/arena-hero-poster.jpg" muted={muted} loop playsInline preload="none" aria-label="DJ YS arena performance film"><source src="/media/arena-hero-original-720.mp4" type="video/mp4" media="(max-width: 767px)"/><source src="/media/arena-hero-original-1080.mp4" type="video/mp4"/><track kind="captions" src="/media/dj-ys-arena-captions.vtt" srcLang="en" label="English"/></video></div>
+    <div className="mh-hero-media"><Image key={still.id} src={still.poster} alt={still.alt} fill priority={still.id==="arena"} unoptimized sizes="100vw" style={{objectPosition:still.position}} onError={()=>{if(scene.id!=="arena")setFailedScene(scene.id)}}/>{scene.id==="arena"&&<video ref={heroVideo} poster="/media/arena-hero-poster.jpg" muted={muted} loop playsInline preload="none" aria-label="DJ YS arena performance film"><source src="/media/arena-hero-original-720.mp4" type="video/mp4" media="(max-width: 767px)"/><source src="/media/arena-hero-original-1080.mp4" type="video/mp4"/><track kind="captions" src="/media/dj-ys-arena-captions.vtt" srcLang="en" label="English"/></video>}</div>
     <div className="mh-hero-wash" aria-hidden="true"/>
     <div className="mh-hero-content">
      <div className="mh-hero-meta mh-mono"><p>Twin Cities · Wedding DJ &amp; emcee</p><p><i/>Available for travel</p></div>
      <h1 id="mh-title" className="mh-hero-title">DJ YS</h1>
      <p className="mh-fixed-line">{editorialCopy?.tagline ?? "I play the room, not the playlist."}</p>
-     <div className="mh-hero-journey"><Action href="/booking">Check your date</Action><a className="mh-secondary" href="#rooms">Explore events</a></div>
-     <RoomPicker />
-     <div className="mh-hero-bottom"><div className="mh-identity"><p>Make It Happen Entertainment</p><span className="mh-mono">Formerly DJ YoungStar</span></div><p className="mh-hero-summary">{editorialCopy?.intro ?? "Twin Cities wedding DJ and emcee. Also available for company events and live stages."}</p><div className="mh-hero-actions"><div className="mh-hero-film" role="group" aria-label="Arena film controls"><p id="mh-hero-captions" className="mh-hero-captions" hidden={!captions}>[Arena music and crowd ambience]</p><button className="mh-caption-toggle" type="button" aria-label={captions?'Hide arena captions':'Show arena captions'} aria-pressed={captions} aria-controls="mh-hero-captions" onClick={()=>setCaptions(value=>!value)}>CC</button><button className="mh-sound" type="button" aria-label={muted?'Turn arena film sound on':'Turn arena film sound off'} aria-pressed={!muted} onClick={()=>{setMuted(!muted);setRequested(true);if(heroVideo.current)heroVideo.current.dataset.userPlayIntent='true'}}>{muted?<VolumeX aria-hidden="true"/>:<Volume2 aria-hidden="true"/>}<span>{muted?'Sound off':'Sound on'}</span></button><button className="mh-motion" type="button" aria-label={effectivePaused?'Play hero motion':'Pause hero motion'} aria-pressed={effectivePaused} onClick={()=>{setRequested(true);setPaused(!effectivePaused)}}>{effectivePaused?<Play aria-hidden="true"/>:<Pause aria-hidden="true"/>}</button></div></div></div>
+     <div className="mh-hero-journey"><Action href={heroBookingHref(sceneChoice)}>Check your date</Action><a className="mh-secondary" href={sceneChoice ? scene.explore : "#rooms"}>{sceneChoice ? "Explore " + scene.label : "Explore events"}</a></div>
+     <HeroScenePicker active={scene.id} onPick={chooseScene} />
+     <div className="mh-hero-bottom"><div className="mh-identity"><p>Make It Happen Entertainment</p><span className="mh-mono">Formerly DJ YoungStar</span></div><p className="mh-hero-summary">{editorialCopy?.intro ?? "Twin Cities wedding DJ and emcee. Also available for company events and live stages."}</p><div className="mh-hero-actions" hidden={scene.id!=="arena"}><div className="mh-hero-film" role="group" aria-label="Arena film controls"><p id="mh-hero-captions" className="mh-hero-captions" hidden={!captions}>[Arena music and crowd ambience]</p><button className="mh-caption-toggle" type="button" aria-label={captions?'Hide arena captions':'Show arena captions'} aria-pressed={captions} aria-controls="mh-hero-captions" onClick={()=>setCaptions(value=>!value)}>CC</button><button className="mh-sound" type="button" aria-label={muted?'Turn arena film sound on':'Turn arena film sound off'} aria-pressed={!muted} onClick={()=>{setMuted(!muted);setRequested(true);if(heroVideo.current)heroVideo.current.dataset.userPlayIntent='true'}}>{muted?<VolumeX aria-hidden="true"/>:<Volume2 aria-hidden="true"/>}<span>{muted?'Sound off':'Sound on'}</span></button><button className="mh-motion" type="button" aria-label={effectivePaused?'Play hero motion':'Pause hero motion'} aria-pressed={effectivePaused} onClick={()=>{setRequested(true);setPaused(!effectivePaused)}}>{effectivePaused?<Play aria-hidden="true"/>:<Pause aria-hidden="true"/>}</button></div></div></div>
     </div>
    </section>
 

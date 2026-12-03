@@ -4,7 +4,7 @@ const moments = [
     source: 'https://sportplaylists.com/stadium-dj-of-the-week-71-jordan-townsend-minnesota-wild/',
     sourceLabel: 'Jordan’s Stadium DJ interview' },
   { date: '2026-01-21', label: 'Jan 2026', title: 'Minnesota Frost Unity Game',
-    copy: 'Curated and performed intermission sets celebrating Black artists.',
+    copy: 'Booked to curate and perform intermission sets celebrating Black artists.',
     source: 'https://www.thepwhl.com/en/teams/minnesota-frost/community/black-history-celebration/2026',
     sourceLabel: 'PWHL game program' },
   { date: '2026-10', label: 'Oct 2026', title: 'After dark at the Boardwalk',
