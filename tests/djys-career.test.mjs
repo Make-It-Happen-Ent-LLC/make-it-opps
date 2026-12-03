@@ -10,5 +10,6 @@ test('one compact sourced timeline follows real booking paths without expanding 
  assert.equal((t.match(/source: 'https:/g)||[]).length,3);
  assert.match(t,/thepwhl\.com/);assert.match(t,/dateTime/);
  assert.match(t,/Official DJ for the Minnesota Wild and Minnesota Frost/);
+ assert.match(t,/Lead DJ for .*instagram.com\/1bdifferent/);
  assert.doesNotMatch(t,/exclusive|Anthony Edwards|inauguration/i);
 });

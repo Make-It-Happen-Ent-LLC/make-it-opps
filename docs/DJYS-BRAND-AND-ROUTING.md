@@ -13,3 +13,6 @@ Native provider gate: AI Gateway auth plus exact hosted smoke and bounded usage 
 Compact, three dated text-led moments after service routes. Sources are per-milestone; no logos and no claims above each source's evidence. The merch spot stays editorial only until there is real product, fulfillment and a confirmed checkout.
 
 Current team title: Johnny re-confirmed on Dec 3, 2026 that Jordan is official DJ for both Wild and Frost; this is the direct client attestation for the separate title line, not a claim of exclusivity. The PWHL source verifies the Jan 21 game credit specifically. Instagram reel is not independently inspected or licensed yet. No other artist-title claim is promoted.
+
+- Jordan's artist bio (https://www.instagram.com/dj_ys/, current wording provided by Johnny on Dec 3) explicitly places Wild and Frost under “Official DJ.” This corroborates the requested line; no personal profile details or metrics are carried into copy.
+- Johnny corrected the separate active affiliation to Be Different (@1bdifferent), where Jordan is the main official DJ. Copy: “Lead DJ for Be Different.” The tag alone does not establish the title. Never say personal DJ for Anthony Edwards; no logo or endorsement implied.
