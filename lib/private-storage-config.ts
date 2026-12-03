@@ -13,8 +13,10 @@ export function readPrivateStorageConfig(env: StorageEnv = process.env): Private
     if (!/^[a-f0-9]{32}$/i.test(id)) throw new Error("A verified Cloudflare account ID is required for DJ YS R2.");
     if (zone && !["eu", "us", "fedramp"].includes(zone)) throw new Error("Unsupported DJ YS R2 bucket jurisdiction.");
     if (!accessKeyId || !secretAccessKey) throw new Error("DJ YS R2 credentials are not configured.");
+    const bucket = env.DJYS_R2_BUCKET ?? "dj-ys-files";
+    if (bucket !== "dj-ys-files" && bucket !== "dj-ys-media") throw new Error("Unsupported DJ YS R2 bucket name.");
     const endpoint = new URL("https://" + id + (zone ? "." + zone : "") + ".r2.cloudflarestorage.com/");
-    return { provider, bucket: "dj-ys-files", endpoint: endpoint.href, region: "auto", accessKeyId, secretAccessKey };
+    return { provider, bucket, endpoint: endpoint.href, region: "auto", accessKeyId, secretAccessKey };
   }
   if (provider !== "neon") throw new Error("Unknown DJ YS object storage provider.");
   const endpoint = env.AWS_ENDPOINT_URL_S3;
