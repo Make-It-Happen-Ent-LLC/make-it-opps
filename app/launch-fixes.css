@@ -129,6 +129,8 @@
   .mih-standard .mh-hero-bottom { gap:16px; }
   .mih-standard .mh-hero-journey .mh-action { width:auto; min-width:0; margin:0; }
   .mih-standard .mh-hero-film .mh-hero-captions { inset:auto auto calc(100% + 8px) 0; }
+}
+@media(max-width:900px){
   .event-world .px-key-corporate-events .px-hero { display:flex; flex-direction:column; align-items:stretch; justify-content:flex-start; min-height:0; padding:0; background:#0c0e13; }
   .event-world .px-key-corporate-events .px-hero-media { position:relative; inset:auto; width:100%; height:clamp(220px,31svh,310px); min-height:0; opacity:1; overflow:hidden; }
   .event-world .px-key-corporate-events .px-hero-media img { object-fit:cover; object-position:50% 38%; filter:brightness(.96); }
@@ -177,7 +179,7 @@
 @media(min-width:1101px) and (max-height:960px){
  .public-site .restored-wedding .sl-opening-copy { justify-content:flex-start; padding-top:clamp(44px,7svh,75px); }
 }
-@media(max-width:760px){
+@media(max-width:900px){
  .event-world .px-key-corporate-events .px-hero-media img { scale:1.48; transform-origin:52% 70%; }
 }
 
@@ -192,5 +194,17 @@
   }
   .public-site[data-public-route="weddings"] #availability .event-choice {
     overflow-wrap: anywhere;
+  }
+}
+
+/* Keep the corporate headline readable without burying the performer in a full-screen tint. */
+@media(min-width:901px){
+  .event-world .px-key-corporate-events .px-hero-media{overflow:hidden;}
+  .event-world .px-key-corporate-events .px-hero-media img{
+    scale:1.23; transform-origin:66% 70%; filter:brightness(1.04) saturate(.9);
+  }
+  .event-world .px-key-corporate-events .px-hero-wash{
+    background:linear-gradient(90deg,#0c0e13fa 0%,#0c0e13e8 30%,#0c0e1370 59%,#0c0e130a 82%),
+      linear-gradient(0deg,#0c0e139e 0%,transparent 44%);
   }
 }

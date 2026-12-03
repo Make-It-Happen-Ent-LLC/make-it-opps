@@ -20,3 +20,7 @@ test('server checks owner role and explicit origin; public pages select only pub
  assert.match(model,/isNotNull\(docs.publishedJson\)/);
  assert.doesNotMatch(readFileSync('app/blog/[slug]/page.tsx','utf8'),/dangerouslySetInnerHTML/);
 });
+test('overview does not advertise an unavailable site editor',()=>{
+ const overview=readFileSync('app/admin/page.tsx','utf8');
+ assert.match(overview,/user\.role === "owner" && siteEditorEnabled\(\)/);
+});
