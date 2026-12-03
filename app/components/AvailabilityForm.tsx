@@ -24,7 +24,7 @@ export function AvailabilityForm({ initialEventType = '', headingAs: Heading = '
 
 
   useEffect(() => {
-    try { const room=sessionStorage.getItem('djys-room'); const mapped:Record<string,string>={wedding:'Wedding',corporate:'Corporate event',arena:'Sports / Arena',live:'Artist / Live Performance',private:'Private event'}; if(!initialEventType && room && mapped[room]) { const timer=window.setTimeout(()=>setEventType(current=>current||mapped[room]),0); return ()=>window.clearTimeout(timer) } } catch {/* Storage is optional. */}
+    try { const room=sessionStorage.getItem('djys-room'); const mapped:Record<string,string>={wedding:'Wedding',corporate:'Corporate event',arena:'Sports / Arena',live:'Artist / Live Performance',private:'Private event'}; if(!initialEventType && room && Object.hasOwn(mapped, room)) { const timer=window.setTimeout(()=>setEventType(current=>current||mapped[room]),0); return ()=>window.clearTimeout(timer) } } catch {/* Storage is optional. */}
   },[initialEventType]);
 
   useEffect(() => {

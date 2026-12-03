@@ -3,6 +3,9 @@ import { canonicalPublicPaths, isPrivatePreview, publicSiteUrl } from '@/lib/pub
 
 import { publishedBlogs } from '@/lib/neon-site-editor';
 
+// Published posts must enter and leave the sitemap without a redeploy.
+export const dynamic = "force-dynamic";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (isPrivatePreview()) return [];
   // No manufactured lastModified: a request time is not a content modification.
