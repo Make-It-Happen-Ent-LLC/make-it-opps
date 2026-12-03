@@ -22,10 +22,10 @@ function fixture() {
 }
 function req(uri = path, options) { return new Request(origin + uri, options); }
 
-test('only six exact archives and Arena captions can rewrite, for one exact origin only', () => {
+test('only six exact archives and four Arena assets can rewrite, for one exact origin only', () => {
   assert.deepEqual(publicMediaRewrites(undefined), []);
   const rewrites = publicMediaRewrites(origin);
-  assert.equal(rewrites.length, 7);
+  assert.equal(rewrites.length, 10);
   assert.deepEqual(rewrites.map(x => x.source), Object.keys(publicMediaAssets));
   assert.ok(rewrites.every(x => x.source.startsWith('/media/') && x.destination === origin + x.source));
   assert.ok(!rewrites.some(x => x.source.includes('-07.')));
@@ -81,4 +81,28 @@ test('unsatisfiable and unsupported ranges do not fetch a body, stale If-Range g
   const stale = await worker.fetch(req(path,{headers:{range:'bytes=0-1','if-range':'"stale"'}}), f);
   assert.equal(stale.status, 200);
   assert.equal(await stale.text(), bytes);
+});
+
+test('Arena uses exact keys and types; cache only successful public reads for one hour', async () => {
+  const f = fixture();
+  for (const [key, type] of [
+    ['arena-hero-original-720.mp4', 'video/mp4'],
+    ['arena-hero-original-1080.mp4', 'video/mp4'],
+    ['arena-hero-poster.jpg', 'image/jpeg'],
+    ['dj-ys-arena-captions.vtt', 'text/vtt; charset=utf-8'],
+  ]) {
+    const head = await worker.fetch(req('/media/' + key, {method:'HEAD'}), f);
+    assert.equal(head.status, 200);
+    assert.equal(head.headers.get('content-type'), type);
+    assert.equal(head.headers.get('cache-control'), 'public, max-age=3600');
+    assert.deepEqual(f.calls.at(-1), ['head', 'djys/site-media/' + key]);
+  }
+  const unknown = await worker.fetch(req('/media/arena-hero-original-1440.mp4'), f);
+  assert.equal(unknown.status, 404);
+  assert.equal(unknown.headers.get('cache-control'), 'no-store');
+  const missing = await worker.fetch(req('/media/arena-hero-original-720.mp4'), { MEDIA: {
+    head: async () => null,
+  }});
+  assert.equal(missing.status, 404);
+  assert.equal(missing.headers.get('cache-control'), 'no-store');
 });
