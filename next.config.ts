@@ -6,7 +6,13 @@ import { isPrivatePreview } from "./lib/public-seo";
 const nextConfig: NextConfig = {
   images: { unoptimized: true },
   async headers() {
-    return isPrivatePreview() ? [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }] : [];
+    const rules = isPrivatePreview() ? [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }] : [];
+    // CLI builds can supply the exact source SHA when Vercel Git metadata is unavailable.
+    const release = process.env.VERCEL_GIT_COMMIT_SHA || process.env.DJYS_RELEASE_COMMIT;
+    if (release && /^[a-f0-9]{40}$/.test(release)) {
+      rules.push({ source: "/", headers: [{ key: "X-DJYS-Release", value: release }] });
+    }
+    return rules;
   },
   async rewrites() {
     // Intercept only the pinned entries before local files, leaving other paths untouched.
