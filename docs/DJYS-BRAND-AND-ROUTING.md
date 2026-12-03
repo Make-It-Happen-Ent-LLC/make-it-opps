@@ -10,4 +10,4 @@ Keep the opening Arena scene and add manual Wedding, Corporate, and Nightlife sn
 Native provider gate: AI Gateway auth plus exact hosted smoke and bounded usage before enabling `DJYS_BOOKING_DECISIONS`. Existing Jev connector returned HTTP 402 on synthetic fixtures; no live routing result is claimed.
 
 ## Career timeline
-Compact, three dated text-led moments after service routes. Sources are per-milestone; no logos and no claims above each source's evidence. Nebraska-sized headline not needed: Jordan already has the hero. The merch spot stays editorial only until there is real product, fulfillment and a confirmed checkout.
+Compact, three dated text-led moments after service routes. Sources are per-milestone; no logos and no claims above each source's evidence. The merch spot stays editorial only until there is real product, fulfillment and a confirmed checkout.

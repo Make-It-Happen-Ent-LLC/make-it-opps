@@ -208,3 +208,15 @@
       linear-gradient(0deg,#0c0e139e 0%,transparent 44%);
   }
 }
+
+/* A short portrait of the artist, not a carousel or badge wall. */
+.djys-career { padding-block:clamp(44px,7vw,94px); }
+.djys-career header { margin-bottom:26px; }
+.djys-career header h2 { font-size:clamp(2rem,5vw,4.8rem); line-height:1; margin:10px 0 0; }
+.djys-career ol { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; list-style:none; margin:0; padding:0; }
+.djys-career li { min-inline-size:0; border-top:1px solid #d3b16b55; padding:14px 3px 0; overflow-wrap:anywhere; }
+.djys-career li time { color:#d3b16b; font-size:.85rem; }
+.djys-career li h3 { margin:9px 0; font-size:1.18rem; }
+.djys-career li p { margin:0; }
+.djys-career li a { display:inline-flex; align-items:center; min-height:44px; text-decoration:underline; text-underline-offset:4px; }
+@media (max-width:700px){.djys-career ol{grid-template-columns:minmax(0,1fr);}}
