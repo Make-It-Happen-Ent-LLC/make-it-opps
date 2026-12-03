@@ -1,8 +1,15 @@
 import type { NextConfig } from "next";
 import { withEve } from "eve/next";
+import { isPrivatePreview } from "./lib/public-seo";
 
 const nextConfig: NextConfig = {
   images: { unoptimized: true },
+  async headers() {
+    return isPrivatePreview() ? [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }] : [];
+  },
+  async redirects() {
+    return [{ source: '/explore', destination: '/#rooms', permanent: true }];
+  },
 };
 
 // Eve services are gated until the preview has signed JWT auth, a configured

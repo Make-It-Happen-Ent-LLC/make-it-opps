@@ -80,3 +80,6 @@
 
 /* Homepage: the header "Check your date" button had cream text on gold (about 1.6:1); match every other page */
 .mih-standard .nm-header a.nm-header-cta{color:#0b0a08}
+
+/* Clip decorative art while this mobile page loads, without creating a scroll container. */
+@media(max-width:560px){.public-site[data-public-route="weddings/planning-process"]{overflow-x:clip}}
