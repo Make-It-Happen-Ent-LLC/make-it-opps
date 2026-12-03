@@ -8,10 +8,10 @@ const weddingPromises = ['One accountable DJ', 'Planning built around your room'
 export function WeddingExperience(){return <main id="main" className="restored-wedding"><div className="setlist-home rh-wedding-world">
     <section data-media-slot="wedding-hero" className="sl-opening" aria-labelledby="gateway-title">
       <div className="sl-opening-copy">
-        <p className="sl-eyebrow"><span>01 / THE FEELING</span></p>
+        <p className="sl-eyebrow"><span>WEDDINGS / DJ YS</span></p>
         <h1 id="gateway-title"><em>Love.</em><span>AT FULL</span><span>VOLUME.</span></h1>
-        <div className="sl-opening-bottom"><p>Wedding DJ &amp; emcee in Minneapolis and the Twin Cities.<br />Your music. Your people. DJ YS behind the decks.</p></div>
-        <a className="sl-text-link" href="#availability">Check your date <ArrowRight aria-hidden="true" /></a>
+        <div className="sl-opening-bottom"><p>Twin Cities wedding DJ &amp; emcee. From the ceremony cues to the last song, we plan what matters. Then I read the room and mix live.</p></div>
+        <a className="sl-text-link djys-hero-cta" href="#availability">Check your wedding date <ArrowRight aria-hidden="true" /></a>
       </div>
       <figure className="sl-opening-photo">
         <Image src="/media/redesign/wedding-dj-smile-1280.webp" alt="DJ YS behind the decks at a wedding reception" fill priority unoptimized sizes="(max-width:760px) 100vw, 50vw" />
