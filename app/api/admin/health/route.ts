@@ -3,7 +3,7 @@ import { schemaVersion } from '@/db/schema';
 import { getNeonDb } from '@/db/neon';
 import { schemaVersion as neonSchemaVersion } from '@/db/neon-schema';
 import { requireAdminApi } from '@/lib/admin-auth';
-import { checkNeonStorage } from '@/lib/neon-storage';
+import { checkNeonStorage, privateStorageProvider } from '@/lib/neon-storage';
 
 export const dynamic = 'force-dynamic';
 
@@ -26,15 +26,19 @@ export async function GET() {
     checks.database = { status: 'error', detail: error instanceof Error ? error.message : 'D1 check failed' };
   }
   if (process.env.DATABASE_URL) {
-    if (process.env.AWS_ACCESS_KEY_ID && process.env.AWS_SECRET_ACCESS_KEY && process.env.AWS_ENDPOINT_URL_S3) {
+    const r2 = process.env.DJYS_STORAGE_PROVIDER === 'r2';
+    const configured = r2
+      ? process.env.DJYS_R2_ACCOUNT_ID && process.env.DJYS_R2_ACCESS_KEY_ID && process.env.DJYS_R2_SECRET_ACCESS_KEY
+      : process.env.AWS_ACCESS_KEY_ID && process.env.AWS_SECRET_ACCESS_KEY && process.env.AWS_ENDPOINT_URL_S3;
+    if (configured) {
       try {
         await checkNeonStorage();
-        checks.storage = { status: 'healthy', detail: 'Neon private object storage is reachable and authorized.' };
+        checks.storage = { status: 'healthy', detail: (privateStorageProvider() === 'r2' ? 'Cloudflare R2' : 'Neon object storage') + ' responded to a private read-only check.' };
       } catch (error) {
         checks.storage = { status: 'error', detail: error instanceof Error ? error.name : 'Neon storage check failed' };
       }
     } else {
-      checks.storage = { status: 'warning', detail: 'Private Neon bucket exists; S3 runtime credentials still need configuration.' };
+      checks.storage = { status: 'warning', detail: r2 ? 'DJ YS R2 is selected but bucket-scoped credentials are missing.' : 'Private object storage is not configured.' };
     }
   } else {
     try {
