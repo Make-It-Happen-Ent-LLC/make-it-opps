@@ -180,3 +180,17 @@
 @media(max-width:760px){
  .event-world .px-key-corporate-events .px-hero-media img { scale:1.48; transform-origin:52% 70%; }
 }
+
+/* Constrain intrinsic form tracks on the narrow wedding page, not by clipping controls. */
+@media (max-width: 380px) {
+  .public-site[data-public-route="weddings"] #availability {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .public-site[data-public-route="weddings"] #availability :is(.booking-form-shell, form, .form-step, fieldset, .event-choice) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+  .public-site[data-public-route="weddings"] #availability .event-choice {
+    overflow-wrap: anywhere;
+  }
+}
