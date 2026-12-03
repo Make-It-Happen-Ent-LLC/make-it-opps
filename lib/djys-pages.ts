@@ -224,6 +224,31 @@ export const djYsPages: Record<string, DjYsPage> = {
     "ctaHref": "/booking",
     "theme": "editorial"
   },
+  "make-it-happen": {
+    "title": "Make It Happen Entertainment",
+    "description": "Meet the Twin Cities company behind DJ YS’s wedding and corporate event services. Plan music, sound, emcee cues and venue handoffs with one point of contact.",
+    "label": "THE COMPANY / TWIN CITIES",
+    "headline": "Make It Happen Entertainment",
+    "intro": "DJ and emcee services for weddings and company events. We plan the music, sound and handoffs with the people running your event, so Jordan can read the room when it’s time to play.",
+    "proof": "From the first brief to the final cue, you know who’s handling the music and what happens next.",
+    "sections": [
+      {
+        "title": "Start with the room",
+        "body": "Tell us the date, venue, audience and what the music needs to do. We review fit and availability before discussing scope."
+      },
+      {
+        "title": "Build a timeline together",
+        "body": "Agree on the music direction, names and microphone moments. Coordinate sound, setup, announcements and handoffs with your planner, venue or production contact."
+      },
+      {
+        "title": "Give the live set room to move",
+        "body": "Jordan handles the music and microphone on the day. The timeline keeps the key moments in place while the live set follows your guests."
+      }
+    ],
+    "cta": "Start your event brief",
+    "ctaHref": "/booking",
+    "theme": "editorial"
+  },
   "press": {
     "title": "Press and Booking Information",
     "description": "Find the DJ YS biography, published career sources and the right contact for current press materials, event information and bookings in the Twin Cities.",

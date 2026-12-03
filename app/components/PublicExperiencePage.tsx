@@ -6,10 +6,12 @@ import { ScrollVideo } from './ScrollVideo';
 import Image from 'next/image';
 import { WeddingExperience } from './WeddingExperience';
 import Link from 'next/link';
-import { ArrowDownRight, ArrowRight, Check } from 'lucide-react';
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import { AvailabilityForm } from '@/app/components/AvailabilityForm';
 import { HeroVideo } from '@/app/components/HeroVideo';
 import type { DjYsPage } from '@/lib/djys-pages';
+import { ExperienceLinks } from './ExperienceLinks';
+import styles from './PublicJourney.module.css';
 
 type Visual = {
   kind?: 'image' | 'video';
@@ -25,7 +27,7 @@ type RouteArt = {
   heroAlt: string;
   heroVideo?: string;
   mark?: string;
-  layout: 'wedding' | 'corporate' | 'live' | 'music' | 'about' | 'press' | 'planning';
+  layout: 'wedding' | 'corporate' | 'live' | 'music' | 'about' | 'press' | 'planning' | 'company';
   proofLabel: string;
   proofTitle: string;
   detailKicker: string;
@@ -166,6 +168,21 @@ const routeArt: Record<string, RouteArt> = {
       { kind: 'video', src: '/media/archive/reel-17.mp4', poster: '/media/archive/poster-17.webp', alt: 'DJ YS smiling and gesturing beside the controller', label: 'Jordan / room connection' },
     ],
   },
+  'make-it-happen': {
+    hero: '/media/reference/turntables.jpg',
+    heroAlt: 'DJ YS’s turntables and laptop set up for an event',
+    layout: 'company',
+    proofLabel: 'THE WORK BEFORE SHOWTIME',
+    proofTitle: '',
+    detailKicker: 'How we work',
+    convictionEyebrow: 'ONE POINT OF CONTACT',
+    convictionTitle: 'Plan the moments.',
+    convictionAccent: 'Leave room for the night.',
+    convictionBody: 'For weddings and company events, the people running the room know the next cue. The guests just get to enjoy it.',
+    finalEyebrow: 'WEDDINGS + COMPANY EVENTS',
+    finalTitle: 'Tell us what you’re planning.',
+    visuals: [],
+  },
   press: {
     hero: '',
     heroAlt: '',
@@ -197,13 +214,14 @@ function ContactExperience({ initialEventType = '' }: { initialEventType?: strin
   </main>;
 }
 
-function ExperienceRail({ routeKey }: { routeKey: string }) {
-  return <nav className="px-route-rail" aria-label="Choose an event experience">
-    <Link className={routeKey === 'weddings' ? 'is-active' : ''} aria-current={routeKey === 'weddings' ? 'page' : undefined} href="/weddings"><span>01</span>Weddings</Link>
-    <Link className={routeKey === 'corporate-events' ? 'is-active' : ''} aria-current={routeKey === 'corporate-events' ? 'page' : undefined} href="/corporate-events"><span>02</span>Corporate</Link>
-    <Link className={routeKey === 'live' ? 'is-active' : ''} aria-current={routeKey === 'live' ? 'page' : undefined} href="/live"><span>03</span>Live</Link>
-  </nav>;
-}
+const destinationLinks: Record<string, { href: string; label: string }> = {
+  'corporate-events': { href: '/make-it-happen', label: 'How we work' },
+  'live-music': { href: '/live', label: 'Explore nightlife' },
+  live: { href: '/live-music', label: 'Explore artist bookings' },
+  sports: { href: '/corporate-events', label: 'Explore brand events' },
+  about: { href: '/#career', label: 'See career highlights' },
+  'make-it-happen': { href: '#experience-intro', label: 'See how we work' },
+};
 
 function ProofBoard({ art, routeKey }: { art: RouteArt; routeKey:string }) {
   return <section className={`px-proof-board px-proof-${art.layout}`} aria-labelledby="proof-board-title">
@@ -231,32 +249,41 @@ export function PublicExperiencePage({ routeKey, page, initialEventType = '' }: 
     proofLabel:'ON STAGE',proofTitle:'A microphone. A crowd. A live connection.',detailKicker:'Artist and festival appearances',convictionEyebrow:'LIVE PERFORMANCE',convictionTitle:'From the first entrance',convictionAccent:'to the final handoff.',convictionBody:'On-stage work follows the artist, the audience and the production around them.',finalEyebrow:'ARTISTS + FESTIVALS',finalTitle:'Build the live set.',
     visuals:[{src:'/media/field-notes/first-avenue-clean.webp',alt:'DJ YS on the microphone at First Avenue under blue and yellow lighting',label:'First Avenue / from the source archive'},{src:'/media/field-notes/soundset-close-clean.webp',alt:'DJ YS on the microphone in the supplied Soundset archive',label:'Soundset / on the microphone'}]
   } : routeArt[routeKey] ?? {...routeArt.about,hero:'',visuals:[]};
-  const isPrimaryExperience = routeKey === 'weddings' || routeKey === 'corporate-events' || routeKey === 'live';
-  const kicker = routeKey === 'weddings' ? 'The wedding should sound like your people' : page.label;
+  const nextDestination = destinationLinks[routeKey];
+  const splitHero = routeKey === 'make-it-happen' || routeKey === 'about';
 
-  return <main id="main" className={`px-page px-theme-${page.theme} px-route-${art.layout} px-key-${routeKey.replaceAll("/", "-")}`}>
+  return <main id="main" className={`px-page px-theme-${page.theme} px-route-${art.layout} px-key-${routeKey.replaceAll("/", "-")}${nextDestination ? ` ${styles.journey}` : ''}${splitHero ? ` ${styles.splitJourney}` : ''}`}>
     <section data-media-slot={`${routeKey}-hero`} className={`px-hero ${!art.hero?'px-hero-type':''}`} aria-labelledby="px-title">
       <div className="px-hero-media">
-        {!art.hero ? null : art.heroVideo ? <HeroVideo src={art.heroVideo} poster={art.hero} /> : <Image src={art.hero} alt={art.heroAlt} fill priority unoptimized sizes="100vw" />}
+        {!art.hero ? null : art.heroVideo ? <HeroVideo src={art.heroVideo} poster={art.hero} /> : <Image src={art.hero} alt={art.heroAlt} fill priority unoptimized sizes={splitHero ? '(max-width: 820px) 100vw, 50vw' : '100vw'} />}
         <div className="px-hero-wash" aria-hidden="true" />
       </div>
-      {art.mark ? <Image className="px-hero-mark" src={art.mark} alt="" width={1024} height={1536} unoptimized aria-hidden="true" /> : null}
+      {art.mark && !splitHero ? <Image className="px-hero-mark" src={art.mark} alt="" width={1024} height={1536} unoptimized aria-hidden="true" /> : null}
       <div className="px-hero-copy">
-        <p>{kicker}</p>
-        <h1 id="px-title">{page.headline}</h1>
-        <div><span>{page.intro}</span><Link href={page.ctaHref}>{page.cta}<ArrowDownRight aria-hidden="true" /></Link></div>
+        <p>{page.label}</p>
+        <h1 id="px-title">{routeKey === 'make-it-happen' ? <>Make It Happen <em>Entertainment</em></> : page.headline}</h1>
+        {nextDestination ? <div className={styles.heroBrief}>
+          <span>{page.intro}</span>
+          <div className={styles.heroActions}>
+            <Link className={styles.bookAction} href={page.ctaHref}>{page.cta}<ArrowUpRight aria-hidden="true" /></Link>
+            <Link className={styles.nextAction} href={nextDestination.href}>{nextDestination.label}<ArrowUpRight aria-hidden="true" /></Link>
+          </div>
+        </div> : <div><span>{page.intro}</span><Link href={page.ctaHref}>{page.cta}<ArrowDownRight aria-hidden="true" /></Link></div>}
       </div>
-      <span className="px-scroll-cue">{'See the proof'} <ArrowDownRight aria-hidden="true" /></span>
     </section>
 
-    {isPrimaryExperience ? <ExperienceRail routeKey={routeKey} /> : null}
     {art.layout === 'planning' ? <nav className="px-subroute-nav" aria-label="Wedding experience"><Link aria-current={routeKey === 'weddings' ? 'page' : undefined} href="/weddings">Wedding experience</Link><Link aria-current={routeKey === 'weddings/planning-process' ? 'page' : undefined} href="/weddings/planning-process">Planning process</Link><Link aria-current={routeKey === 'weddings/planners-and-venues' ? 'page' : undefined} href="/weddings/planners-and-venues">Planners + venues</Link></nav> : null}
 
     {routeKey==='music'&&<><OfficialVideoSelections kind="mix"/><MediaArchive/></>}
-    <section className="px-manifesto">
+    <section id="experience-intro" className="px-manifesto">
       <p>{art.proofLabel}</p>
       <h2>{page.proof}</h2>
     </section>
+
+    {routeKey === 'make-it-happen' && <nav className={styles.companyServices} aria-label="Make It Happen services">
+      <Link href="/weddings">Weddings<ArrowUpRight aria-hidden="true" /></Link>
+      <Link href="/corporate-events">Company events<ArrowUpRight aria-hidden="true" /></Link>
+    </nav>}
 
     {art.visuals.length>0&&<div data-media-slot={`${routeKey}-proof`}><ProofBoard art={art} routeKey={routeKey} /></div>}
 
@@ -290,5 +317,6 @@ export function PublicExperiencePage({ routeKey, page, initialEventType = '' }: 
       <div><p>{art.finalEyebrow}</p><h2>{art.finalTitle}</h2></div>
       <Link href={page.ctaHref}>{page.cta}<ArrowRight aria-hidden="true" /></Link>
     </section>
+    {nextDestination && <ExperienceLinks routeKey={routeKey} />}
   </main>;
 }

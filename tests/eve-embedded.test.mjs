@@ -24,9 +24,10 @@ test("embedded Eve never fakes chat when runtime is disabled",()=>{
  assert.match(launch,/EveChatPanel/);
  assert.match(launch,/Booking inquiry/);
  assert.match(launch,/not yet available/);
- assert.match(launch,/aria-expanded/);
- assert.match(launch,/Escape/);
- assert.match(launch,/role="dialog"/);
+ assert.match(launch,/<Dialog open=\{open\} onOpenChange=\{setOpen\} modal="trap-focus">/);
+ assert.match(launch,/<DialogTrigger/);
+ assert.match(launch,/<DialogContent/);
+ assert.match(launch,/<DialogClose/);
  assert.match(launch,/aria-label/);
  assert.doesNotMatch(launch,/fetch\(['"]\/api\/inquiries/);
 });

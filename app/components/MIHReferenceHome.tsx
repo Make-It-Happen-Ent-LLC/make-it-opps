@@ -10,7 +10,7 @@ import { SiteHeader } from './SiteHeader';
 import { HeroScenePicker } from './HeroScenePicker';
 import { heroScenes, heroBookingHref, heroSceneEyebrow, type HeroScene } from '@/lib/djys-hero-scenes';
 
-const anchors = [['About','about'],['Private events','rooms'],['Reels','reels'],['Mission','mission'],['Reviews','reviews'],['Contact','contact']];
+const anchors = [['About','about'],['Experiences','experiences'],['Reels','reels'],['Mission','mission'],['Reviews','reviews'],['Contact','contact']];
 const socials = [['Instagram','https://www.instagram.com/dj_ys/'],['TikTok','https://www.tiktok.com/@dj_ys'],['YouTube','https://www.youtube.com/djyoungstar651'],['Facebook','https://www.facebook.com/YoungStar651']];
 const socialHandles = ['@dj_ys','@dj_ys','djyoungstar651','YoungStar651'];
 const socialIcons = [Camera,Music2,Video,Users];
@@ -30,7 +30,11 @@ export function MIHReferenceHome({showCredentialAssets,editorialCopy,hasFieldNot
  const [paused,setPaused]=useState(false);
  const [muted,setMuted]=useState(true);
  const [captions,setCaptions]=useState(false);
+ const [captionText,setCaptionText]=useState('');
  const [requested,setRequested]=useState(false);
+ const [filmError,setFilmError]=useState(false);
+ const [duration,setDuration]=useState(0);
+ const [playhead,setPlayhead]=useState(0);
  const [sceneChoice,setSceneChoice]=useState<HeroScene|null>(null);
  const [failedScene,setFailedScene]=useState<HeroScene|null>(null);
  const scene=heroScenes.find(s=>s.id===sceneChoice)??heroScenes[0];
@@ -40,6 +44,7 @@ export function MIHReferenceHome({showCredentialAssets,editorialCopy,hasFieldNot
   if(id!==scene.id) {
    heroVideo.current?.pause();
    setRequested(false);setPaused(false);setMuted(true);setCaptions(false);
+   setFilmError(false);setDuration(0);setPlayhead(0);setCaptionText('');
   }
   setFailedScene(null);setSceneChoice(id);
  }
@@ -61,6 +66,17 @@ export function MIHReferenceHome({showCredentialAssets,editorialCopy,hasFieldNot
   observer.observe(section);document.addEventListener('visibilitychange',sync);
   return()=>{observer.disconnect();document.removeEventListener('visibilitychange',sync);video.pause()};
  },[effectivePaused,scene.id]);
+ useEffect(()=>{
+  const track=heroVideo.current?.textTracks[0];
+  if(!track)return;
+  const syncCaption=()=>setCaptionText(Array.from(track.activeCues??[]).map(cue=>(cue as VTTCue).text).join(' '));
+  // TextTrack is a browser media API whose mode is intentionally mutable.
+  // eslint-disable-next-line react-hooks/immutability
+  track.mode=captions&&requested&&!filmError?'hidden':'disabled';
+  track.addEventListener('cuechange',syncCaption);
+  syncCaption();
+  return()=>track.removeEventListener('cuechange',syncCaption);
+ },[captions,requested,filmError,scene.id]);
  useEffect(()=>{
   const elements=root.current?.querySelectorAll<HTMLElement>('[data-mh-reveal]');
   if(!elements||prefersStatic)return;
@@ -85,20 +101,62 @@ export function MIHReferenceHome({showCredentialAssets,editorialCopy,hasFieldNot
   <SiteHeader />
   <main id="main">
    <section id="hero" tabIndex={-1} className="mh-hero" ref={hero} aria-labelledby="mh-title">
-    <div className="mh-hero-media"><Image key={still.id} src={still.poster} alt={still.alt} fill priority={still.id==="arena"} unoptimized sizes="100vw" style={{objectPosition:still.position}} onError={()=>{if(scene.id!=="arena")setFailedScene(scene.id)}}/>{scene.id==="arena"&&<video ref={heroVideo} poster="/media/arena-hero-poster.jpg" muted={muted} loop playsInline preload="none" aria-label="DJ YS arena performance film"><source src="/media/arena-hero-original-720.mp4" type="video/mp4" media="(max-width: 767px)"/><source src="/media/arena-hero-original-1080.mp4" type="video/mp4"/><track kind="captions" src="/media/dj-ys-arena-captions.vtt" srcLang="en" label="English"/></video>}</div>
+    <div className="mh-hero-media">
+     <Image key={still.id} src={still.poster} alt={still.alt} fill priority={still.id==="arena"} unoptimized sizes="100vw" style={{objectPosition:still.position}} onError={()=>{if(scene.id!=="arena")setFailedScene(scene.id)}}/>
+     {scene.id==="arena"&&<video
+      ref={heroVideo} poster="/media/arena-hero-poster.jpg" muted={muted} loop playsInline preload="none"
+      hidden={!requested||filmError} aria-label="DJ YS arena performance film"
+      onLoadedMetadata={({currentTarget})=>setDuration(Number.isFinite(currentTarget.duration)?currentTarget.duration:0)}
+      onTimeUpdate={({currentTarget})=>setPlayhead(currentTarget.currentTime)}
+      onError={()=>{if(requested){setFilmError(true);setPaused(true)}}}>
+      <source src="/media/arena-hero-original-720.mp4" type="video/mp4" media="(max-width: 767px)"/>
+      <source src="/media/arena-hero-original-1080.mp4" type="video/mp4"/>
+      <track kind="captions" src="/media/dj-ys-arena-captions.vtt" srcLang="en" label="English"/>
+     </video>}
+    </div>
     <div className="mh-hero-wash" aria-hidden="true"/>
     <div className="mh-hero-content">
-     <div className="mh-hero-meta mh-mono"><p>{heroSceneEyebrow(sceneChoice)}</p><p><i/>Available for travel</p></div>
-     <h1 id="mh-title" className="mh-hero-title">DJ YS</h1>
-     <p className="mh-fixed-line">{editorialCopy?.tagline ?? "I play the room, not the playlist."}</p>
-     <div className="mh-hero-journey"><Action href={heroBookingHref(sceneChoice)}>Check your date</Action><a className="mh-secondary" href={sceneChoice ? scene.explore : "#experiences"}>{sceneChoice ? "Explore " + scene.label : "Find your fit"}</a></div>
-     <HeroScenePicker active={scene.id} onPick={chooseScene} />
-     <p className="mh-hero-credit"><span aria-hidden="true" /> Jordan Townsend <span className="mh-hero-credit-divider" aria-hidden="true">/</span> Minnesota Frost Unity Game DJ</p>
-     <div className="mh-hero-bottom"><div className="mh-identity"><p>Make It Happen Entertainment</p><span className="mh-mono">Formerly DJ YoungStar</span></div><p className="mh-hero-summary">{editorialCopy?.intro ?? "Ceremony cues to the last dance. Live mixing and emcee support from Jordan."}</p><div className="mh-hero-actions" hidden={scene.id!=="arena"}><div className="mh-hero-film" role="group" aria-label="Arena film controls"><p id="mh-hero-captions" className="mh-hero-captions" hidden={!captions}>[Arena music and crowd ambience]</p><button className="mh-caption-toggle" type="button" aria-label={captions?'Hide arena captions':'Show arena captions'} aria-pressed={captions} aria-controls="mh-hero-captions" onClick={()=>setCaptions(value=>!value)}>CC</button><button className="mh-sound" type="button" aria-label={muted?'Turn arena film sound on':'Turn arena film sound off'} aria-pressed={!muted} onClick={()=>{setMuted(!muted);setRequested(true);if(heroVideo.current)heroVideo.current.dataset.userPlayIntent='true'}}>{muted?<VolumeX aria-hidden="true"/>:<Volume2 aria-hidden="true"/>}<span>{muted?'Sound off':'Sound on'}</span></button><button className="mh-motion" type="button" aria-label={effectivePaused?'Play hero motion':'Pause hero motion'} aria-pressed={effectivePaused} onClick={()=>{setRequested(true);setPaused(!effectivePaused)}}>{effectivePaused?<Play aria-hidden="true"/>:<Pause aria-hidden="true"/>}</button></div></div></div>
+     <div className="mh-hero-main">
+      <p className="mh-hero-meta mh-mono">{heroSceneEyebrow(sceneChoice)}</p>
+      <h1 id="mh-title" className="mh-hero-title">DJ YS</h1>
+      <p className="mh-fixed-line">{editorialCopy?.tagline ?? "I play the room, not the playlist."}</p>
+      <p className="mh-hero-credit"><span aria-hidden="true" /> Jordan Townsend <span className="mh-hero-credit-divider" aria-hidden="true">/</span> Minnesota Frost Unity Game DJ</p>
+      <div className="mh-hero-journey"><Action href={heroBookingHref(sceneChoice)}>Check your date</Action><a className="mh-secondary" href={sceneChoice ? scene.explore : "#experiences"}>{sceneChoice ? "Explore " + scene.label : "Find your fit"}<ArrowDown aria-hidden="true"/></a></div>
+     </div>
+     <div className="mh-hero-bottom">
+      <HeroScenePicker active={scene.id} onPick={chooseScene} />
+      <div className="mh-hero-actions" hidden={scene.id!=="arena"}>
+       <div className="mh-hero-film" role="group" aria-label="Arena film controls">
+        <p id="mh-hero-captions" className="mh-hero-captions" hidden={!captions||!requested||!captionText}>{captionText}</p>
+        {filmError ? <div className="mh-film-error"><p role="status">Arena film unavailable.</p><button type="button" className="mh-film-retry" onClick={()=>{
+         heroVideo.current?.load();setFilmError(false);setPaused(false);setRequested(true);
+        }}>Retry film</button></div> : <>
+         <p className="mh-film-label mh-mono">Arena film</p>
+         <button className="mh-motion" type="button" aria-label={effectivePaused?'Play hero motion':'Pause hero motion'} aria-pressed={!effectivePaused} onClick={()=>{setRequested(true);setPaused(!effectivePaused)}}>{effectivePaused?<Play aria-hidden="true"/>:<Pause aria-hidden="true"/>}</button>
+         <button className="mh-sound" type="button" aria-label={muted?'Turn arena film sound on':'Turn arena film sound off'} aria-pressed={!muted} onClick={()=>{
+          setMuted(!muted);setRequested(true);
+          if(heroVideo.current){
+           heroVideo.current.dataset.userPlayIntent='true';
+           heroVideo.current.muted=!muted;
+           if(muted){setPaused(false);void heroVideo.current.play().catch(()=>setPaused(true));}
+          }
+         }}>{muted?<VolumeX aria-hidden="true"/>:<Volume2 aria-hidden="true"/>}<span>{muted?'Sound off':'Sound on'}</span></button>
+         <button className="mh-caption-toggle" type="button" aria-label={captions?'Hide arena captions':'Show arena captions'} aria-pressed={captions} aria-controls="mh-hero-captions" onClick={()=>setCaptions(value=>!value)}>CC</button>
+         {duration>0&&<input className="mh-film-progress" type="range" aria-label="Seek arena film" min={0} max={duration} step={0.1} value={Math.min(playhead,duration)} onChange={event=>{
+          const time=event.currentTarget.valueAsNumber;
+          if(heroVideo.current){heroVideo.current.currentTime=time;setPlayhead(time);}
+         }}/>}
+        </>}
+       </div>
+      </div>
+     </div>
     </div>
    </section>
 
-   <section id="intro" className="mh-intro mh-wrap"><div className="mh-intro-identity"><Image src="/media/reference/dj-ys-logo.png" alt="DJ YS" width={1920} height={1080} unoptimized/><p className="mh-mono">DJ, emcee, music and entertainment.<br/>Twin Cities & beyond.</p></div><div><p className="mh-intro-statement" data-mh-reveal>The home of DJ YS, formerly known as DJ YoungStar. Music for weddings, company celebrations, live stages and the people you bring together. Personal in the planning. <em>Alive</em> in the moment.</p><div className="mh-intro-links"><a href="#about"><span><ArrowDown aria-hidden="true"/></span>Meet DJ YS</a><a href="#experiences">Explore experiences</a>{hasFieldNotes&&<a href="/blog">Field Notes</a>}</div></div></section>
+   <section id="intro" className="mh-intro mh-wrap">
+    <div className="mh-intro-identity"><p className="mh-mono">Jordan Townsend<br/>Formerly DJ YoungStar<br/>Twin Cities &amp; beyond</p></div>
+    <div><p className="mh-intro-statement" data-mh-reveal>{editorialCopy?.intro ?? <>From the arena booth to the first dance, I build the set around <em>the people in the room.</em></>}</p><div className="mh-intro-links"><a href="/about">Meet DJ YS <ArrowUpRight aria-hidden="true"/></a><a href="/make-it-happen">Make It Happen Entertainment <ArrowUpRight aria-hidden="true"/></a>{hasFieldNotes&&<a href="/blog">Field Notes <ArrowUpRight aria-hidden="true"/></a>}</div></div>
+   </section>
 
    <DjysExperienceIndex />
 
@@ -127,6 +185,6 @@ export function MIHReferenceHome({showCredentialAssets,editorialCopy,hasFieldNot
    <DjysCareerTimeline />
    <section id="contact" tabIndex={-1} className="mh-contact mh-section"><div className="mh-wrap"><Label number="06">Let’s talk about your event</Label><h2 className="mh-contact-title mh-display" data-mh-reveal><span>Let’s make</span><span>it happen.</span></h2><div className="mh-contact-grid"><aside><p className="mh-lead">Tell us about your date, your venue and your crowd. The details can still be taking shape.</p><p className="mh-contact-note">Every inquiry is reviewed personally. Sending your details does not reserve a date or set a price.</p><div className="mh-contact-links"><p className="mh-mono">Explore the experience</p><a href="/weddings">Weddings <ArrowUpRight aria-hidden="true"/></a><a href="/corporate-events">Corporate events <ArrowUpRight aria-hidden="true"/></a><a href="/booking">Open the booking page <ArrowUpRight aria-hidden="true"/></a></div><p className="mh-mono">Follow DJ YS</p><nav className="mh-socials" aria-label="Official DJ YS social channels">{socials.map(([name,href])=><a key={name} href={href} target="_blank" rel="noopener noreferrer">{name} <ArrowUpRight aria-hidden="true"/></a>)}</nav><p className="mh-mono mh-location">Serving Twin Cities · Available for travel</p></aside><div className="mh-contact-form"><AvailabilityForm presentation="continuous" showCredentialAssets={showCredentialAssets}/></div></div></div></section>
   </main>
-  <footer className="mh-footer"><div className="mh-wrap"><div className="mh-footer-grid"><div><Image className="mh-footer-logo" src="/media/mih-demo-logo.png" alt="Make It Happen Entertainment" width={1658} height={1425} unoptimized/><p>Home of DJ YS, formerly DJ YoungStar. Music, emcee presence and personal planning for your next room.</p></div><nav aria-label="Explore this page"><p className="mh-mono">Explore</p>{anchors.map(([name,id])=><a key={id} href={`#${id}`}>{name}</a>)}</nav><nav aria-label="Event experiences"><p className="mh-mono">Your occasion</p>{[['Sports','/sports'],['Weddings','/weddings'],['Corporate','/corporate-events'],['Live','/live'],['Music','/music'],['Press','/press']].map(([name,href])=><a key={href} href={href}>{name}</a>)}</nav><nav aria-label="Follow DJ YS"><p className="mh-mono">Follow</p>{socials.map(([name,href])=><a key={name} href={href} target="_blank" rel="noopener noreferrer">{name} <ArrowUpRight aria-hidden="true"/></a>)}</nav></div><p className="mh-footer-title" aria-label="Two worlds. One standard.">TWO WORLDS. ONE STANDARD.</p><div className="mh-footer-bottom"><p>© {new Date().getFullYear()} Make It Happen Entertainment</p><nav aria-label="Legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/accessibility">Accessibility</a></nav><a href="#hero">Back to top <ArrowUp aria-hidden="true"/></a></div></div></footer>
+  <footer className="mh-footer"><div className="mh-wrap"><div className="mh-footer-grid"><div><Image className="mh-footer-logo" src="/media/mih-demo-logo.png" alt="Make It Happen Entertainment" width={1658} height={1425} unoptimized/><p>Home of DJ YS, formerly DJ YoungStar. Music, emcee presence and personal planning for your next room.</p></div><nav aria-label="Explore this page"><p className="mh-mono">Explore</p>{anchors.map(([name,id])=><a key={id} href={`#${id}`}>{name}</a>)}</nav><nav aria-label="Event experiences"><p className="mh-mono">Your occasion</p>{[['Sports','/sports'],['Weddings','/weddings'],['Corporate','/corporate-events'],['Live','/live'],['Music','/music'],['Press','/press'],['Make It Happen','/make-it-happen']].map(([name,href])=><a key={href} href={href}>{name}</a>)}</nav><nav aria-label="Follow DJ YS"><p className="mh-mono">Follow</p>{socials.map(([name,href])=><a key={name} href={href} target="_blank" rel="noopener noreferrer">{name} <ArrowUpRight aria-hidden="true"/></a>)}</nav></div><p className="mh-footer-title" aria-label="Two worlds. One standard.">TWO WORLDS. ONE STANDARD.</p><div className="mh-footer-bottom"><p>© {new Date().getFullYear()} Make It Happen Entertainment</p><nav aria-label="Legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/accessibility">Accessibility</a></nav><a href="#hero">Back to top <ArrowUp aria-hidden="true"/></a></div></div></footer>
  </div>;
 }

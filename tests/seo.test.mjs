@@ -13,15 +13,23 @@ test('service metadata distinguishes MIH from DJ YS and matches sharing metadata
   }
   assert.match(metadataForPage('sports', {title:'Sports',description:'Sports'}).title.absolute, /DJ YS/);
 });
-test('only the verified identical booking alias is consolidated without redirects', () => {
-  assert.equal(canonicalPath('booking'), '/contact');
+test('the contact alias resolves to the public booking page without a redirect', () => {
+  assert.equal(canonicalPath('contact'), '/booking');
   assert.equal(canonicalPath('live-music'), '/live-music');
-  assert(!canonicalPublicPaths.includes('/booking'));
+  assert(canonicalPublicPaths.includes('/booking'));
+  assert(!canonicalPublicPaths.includes('/contact'));
   assert(!canonicalPublicPaths.some(path => /^\/(admin|portal|proposal|api|unauthorized)/.test(path)));
+});
+test('Make It Happen’s company experience has its own canonical URL', () => {
+  const companyPath = '/make-it-happen';
+  assert(canonicalPublicPaths.includes(companyPath));
+  assert.equal(metadataForPage('make-it-happen', { title: 'Company', description: 'Company' }).alternates.canonical, companyPath);
+  const company = publicIdentityGraph()['@graph'].find(item => item['@id'] === `${publicSiteUrl()}/#make-it-happen`);
+  assert.equal(company?.url, `${publicSiteUrl()}${companyPath}`);
 });
 test('identity and service graphs use stable IDs with no fabricated local claims', () => {
   const graph = publicIdentityGraph()['@graph'];
-  assert.deepEqual(graph.map(item => item['@type']), ['Person', 'Organization']);
+  assert.deepEqual(graph.map(item => item['@type']), ['Person', 'EntertainmentBusiness']);
   const service = serviceGraph('weddings');
   assert.equal(service.provider['@id'], `${publicSiteUrl()}/#make-it-happen`);
   assert.equal(service['@type'], 'Service');

@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import { AvailabilityForm } from './AvailabilityForm';
 import { ScrollVideo } from './ScrollVideo';
+import { ExperienceLinks } from './ExperienceLinks';
 const weddingPromises = ['One accountable DJ', 'Planning built around your room', 'Personal availability review'];
 export function WeddingExperience(){return <main id="main" className="restored-wedding"><div className="setlist-home rh-wedding-world">
     <section data-media-slot="wedding-hero" className="sl-opening" aria-labelledby="gateway-title">
@@ -44,4 +45,4 @@ export function WeddingExperience(){return <main id="main" className="restored-w
 <section className="wedding-documentary" aria-labelledby="ceremony-heading"><header><p className="sl-eyebrow">THE CEREMONY</p><h2 id="ceremony-heading">Make space<br/><em>for the moment.</em></h2><p>From the ceremony setup to the people gathered around you.</p></header><figure data-media-slot="wedding-ceremony"><ScrollVideo src="/media/selected/wedding-ceremony.mp4" poster="/media/selected/wedding-ceremony-poster.jpg" label="Outdoor wedding ceremony beneath a white floral arch"/><figcaption>Outdoor ceremony / supplied event footage</figcaption></figure></section>
 <section className="wedding-documentary wedding-documentary-reverse" aria-labelledby="reception-heading"><header><p className="sl-eyebrow">AFTER DARK</p><h2 id="reception-heading">When the room<br/><em>joins in.</em></h2><p>String lights, a disco ball, and an outdoor dance floor in motion.</p></header><figure data-media-slot="wedding-reception"><ScrollVideo src="/media/selected/outdoor-dance-floor.mp4" poster="/media/selected/outdoor-dance-floor-poster.jpg" label="Guests dancing outdoors beneath string lights and a disco ball"/><figcaption>Outdoor evening dance floor / supplied event footage</figcaption></figure></section>
 <section className="wedding-jordan"><div><p className="sl-eyebrow">THE PERSON BEHIND THE PARTY</p><h2>A big-room instinct.<br /><em>A personal touch.</em></h2><p>Jordan brings the same attention to your first dance that he brings to a building full of people. Listening comes first. The right record follows.</p><a className="sl-text-link" href="/about">Meet DJ YS <ArrowUpRight aria-hidden="true" /></a><a className="sl-text-link" href="/weddings/planning-process">Explore the planning process <ArrowUpRight aria-hidden="true" /></a></div></section>
-</div><MIHServicesReviews context="wedding"/><AvailabilityForm initialEventType="Wedding" /></main>}
+</div><MIHServicesReviews context="wedding"/><AvailabilityForm initialEventType="Wedding" /><ExperienceLinks routeKey="weddings" /></main>}
