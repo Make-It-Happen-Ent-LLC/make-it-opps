@@ -41,3 +41,6 @@ This repository is a unified public website and private operating system. Do not
 - Protected mutations require authentication, authorization, validation, and audit events.
 - Private files require role checks and R2 authorization.
 - Claims, credentials, logos, testimonials, pricing, and relationship marks remain evidence/rights gated.
+
+## UI SDK
+Use the official UI SDK skill and installed React package docs before changing its primitives. Keep agent transport and authorization separate; do not expose unrestricted agent actions on public pages.

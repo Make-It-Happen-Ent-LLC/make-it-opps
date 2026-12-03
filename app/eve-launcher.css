@@ -64,7 +64,7 @@
   flex-shrink: 0;
   background: #1d281e;
 }
-.djys-eve-window-bar p {
+.djys-eve-window-heading {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -73,7 +73,7 @@
   font-weight: 730;
   margin: 0;
 }
-.djys-eve-window-bar p svg { color: #e4bf7a; }
+.djys-eve-window-heading svg { color: #e4bf7a; }
 .djys-eve-window-status {
   color: #c9c3ac;
   font-size: 10px;
@@ -160,3 +160,6 @@
     transition-duration: .01ms !important;
   }
 }
+
+.djys-eve-window { position:absolute; right:0; bottom:100%; left:auto; top:auto; color:#f3f1e9; }
+.djys-eve-direct-booking { padding:9px 16px; color:#f3deac; text-underline-offset:3px; font-size:13px; }
