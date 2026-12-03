@@ -154,3 +154,16 @@
 .djys-booking-routing :is(select,button) { min-height:44px; max-width:100%; }
 .djys-booking-routing button { padding:8px 14px; border:1px solid currentColor; border-radius:999px; }
 .djys-booking-routing button:disabled { opacity:.65; }
+
+/* Field Notes and owner editor are typographic; the owner never edits layout. */
+.djys-blog,.djys-editor { max-width:880px; margin:auto; padding:clamp(110px,14vh,156px) 22px 80px; }
+.djys-blog h1,.djys-editor h1 { font:400 clamp(2.3rem,8vw,5rem)/1.02 'MIH Anton',Impact,sans-serif; margin:14px 0 18px; }
+.djys-blog-text { white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.65; }
+.djys-blog li { margin-block:20px; }
+.djys-blog a,.djys-editor>a { text-decoration:underline; text-underline-offset:4px; }
+.djys-blog-book { display:inline-block; margin-top:28px; }
+.djys-editor label { display:grid; gap:6px; margin:12px 0; }
+.djys-editor :is(input,select,textarea) { width:100%; padding:10px; border:1px solid #847d72; border-radius:8px; }
+.djys-editor button,.djys-site-editor-nav { min-height:44px; padding:8px 16px; border:1px solid currentColor; border-radius:12px; }
+.djys-editor-actions { display:flex; flex-wrap:wrap; gap:9px; margin-block:18px; }
+.djys-site-editor-nav { position:relative; display:inline-flex; align-items:center; margin:12px 18px; }
