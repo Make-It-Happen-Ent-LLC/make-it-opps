@@ -1,32 +1,17 @@
 import styles from './PerformanceHighlight.module.css';
 
-const highlights = {
-  sports: {
-    label: 'DJ YS / SPORTS & ARENAS',
-    title: 'Inside the arena.',
-    description: 'DJ YS behind the decks, with the energy of the building around him.',
-    src: '/media/highlights/djys-arena-promo.mp4',
-    poster: '/media/arena-hero-poster.jpg',
-    duration: '0:28',
-  },
-  'corporate-events': {
-    label: 'MAKE IT HAPPEN / BRAND EVENTS',
-    title: 'The TCL activation.',
-    description: 'A look inside the blue-lit TCL exhibition booth and the live DJ setup.',
-    src: '/media/highlights/djys-tcl-activation.mp4',
-    poster: '/media/redesign/corporate-ces-wide-1280.webp',
-    duration: '0:13',
-  },
-} as const;
+import { highlights, highlightPath } from '@/lib/performance-highlights';
+import Link from 'next/link';
 
-export function PerformanceHighlight({ route }: { route: keyof typeof highlights }) {
-  const clip = highlights[route];
+export function PerformanceHighlight({ route }: { route: 'sports' | 'corporate-events' }) {
+  const clip = highlights[route === 'sports' ? 'arena-promo' : 'tcl-activation'];
   return (
     <section className={styles.section} aria-labelledby="performance-highlight-title" data-media-slot={route + '-supplied-highlight'}>
       <header className={styles.header}>
         <p>{clip.label} / FILM</p>
         <h2 id="performance-highlight-title">{clip.title}</h2>
         <span>{clip.description}</span>
+        <Link className={styles.watchLink} href={highlightPath(clip)}>Watch the film on its own page</Link>
       </header>
       <figure className={styles.figure}>
         <video controls playsInline preload="none" poster={clip.poster} aria-label={clip.title} data-video-source={clip.src}>

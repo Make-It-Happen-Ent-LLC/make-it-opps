@@ -23,3 +23,9 @@ Post-deploy verification: check authenticated admin storage health, read a
 known approved object through its authenticated application path, and verify
 the same path denies an unauthorized browser. A healthy bucket check alone
 does not prove that expected object keys are present.
+
+## Public marketing media
+
+The December 4 inventory contains 237 public media and social-sharing objects, including both newly supplied films and their individual frame-captured posters. The dedicated bucket remains private; the delivery Worker exposes only exact catalog paths. Canonical site URLs remain unchanged through Next.js rewrites. Keep source backups until the hosted Worker and preview have passed full checksum, byte-range, and browser playback verification. Do not expose private client documents or design-source originals through this route.
+
+For video SEO, each new film has its own watch page, verified duration and dimensions, unique poster, canonical URL, and social metadata. Set DJYS_ARENA_VIDEO_FIRST_PUBLISHED_AT and DJYS_TCL_VIDEO_FIRST_PUBLISHED_AT only to independently confirmed first-publication timestamps (ISO 8601 with timezone). The app intentionally omits VideoObject and video sitemap entries before these dates are verified, and preview routes remain noindex. Confirm footage and audio publication rights before production promotion. Set PUBLIC_SITE_URL to the approved final domain; the verified Vercel alias is the temporary fallback, not an automatically chosen preview hostname.

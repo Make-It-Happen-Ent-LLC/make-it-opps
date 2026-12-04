@@ -1,4 +1,4 @@
-import { publicMediaAssets } from '../../lib/public-media.mjs';
+import { publicMediaAssets, publicMediaObjectKey } from '../../lib/public-media.mjs';
 
 function byteRange(value, size) {
   const match = /^bytes=(\d*)-(\d*)$/i.exec(value);
@@ -22,7 +22,7 @@ export default {
     if (request.method !== 'GET' && request.method !== 'HEAD') {
       return new Response(null, { status: 405, headers: { allow: 'GET, HEAD', 'cache-control': 'no-store' } });
     }
-    const key = 'djys/site-media/' + pathname.slice('/media/'.length);
+    const key = publicMediaObjectKey(pathname);
     const meta = await env.MEDIA.head(key);
     if (!meta) return missing();
     const video = publicMediaAssets[pathname] === 'video/mp4';

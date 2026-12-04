@@ -22,19 +22,19 @@ function fixture() {
 }
 function req(uri = path, options) { return new Request(origin + uri, options); }
 
-test('only six exact archives and four Arena assets can rewrite, for one exact origin only', () => {
+test('all verified public assets rewrite to one exact origin only', () => {
   assert.deepEqual(publicMediaRewrites(undefined), []);
   const rewrites = publicMediaRewrites(origin);
-  assert.equal(rewrites.length, 10);
+  assert.equal(rewrites.length, 237);
   assert.deepEqual(rewrites.map(x => x.source), Object.keys(publicMediaAssets));
-  assert.ok(rewrites.every(x => x.source.startsWith('/media/') && x.destination === origin + x.source));
-  assert.ok(!rewrites.some(x => x.source.includes('-07.')));
+  assert.ok(rewrites.every(x => (x.source.startsWith('/media/') || x.source.startsWith('/og')) && x.destination === origin + x.source));
+  assert.ok(rewrites.some(x => x.source.includes('-07.')));
   for (const invalid of ['http://dj-ys-media.johnnyc.workers.dev', origin+'/other', origin+'?x=1', origin+'.invalid', 'https://dj-ys-media.other.workers.dev', 'https://user@dj-ys-media.johnnyc.workers.dev', origin+':444'])
     assert.throws(() => publicMediaRewrites(invalid), /dedicated HTTPS/);
 });
 test('no listing, selected methods only and no R2 touches for unknown pathname or mutation', async () => {
   const f = fixture();
-  for (const p of ['/', '/archive', '/media/archive/reel-07.mp4', '/media/archive/reel-%30%31.mp4', '/media/private/a', path + '/'])
+  for (const p of ['/', '/archive', '/media/archive/reel-999.mp4', '/media/archive/reel-%30%31.mp4', '/media/private/a', path + '/'])
     assert.equal((await worker.fetch(req(p), f)).status, 404);
   for (const method of ['POST', 'PUT', 'DELETE', 'OPTIONS'])
     assert.equal((await worker.fetch(req(path, {method}), f)).status, 405);
@@ -117,4 +117,22 @@ test('Arena uses exact keys and types; never share-cache MP4 ranges', async () =
   }});
   assert.equal(missing.status, 404);
   assert.equal(missing.headers.get('cache-control'), 'no-store');
+});
+
+test('the verified R2 catalog covers new videos, their unique posters and social images', () => {
+  for (const [key, mime] of [
+    ['/media/highlights/djys-arena-promo.mp4','video/mp4'],
+    ['/media/highlights/djys-tcl-activation.mp4','video/mp4'],
+    ['/media/highlights/djys-arena-promo-poster.jpg','image/jpeg'],
+    ['/media/highlights/djys-tcl-activation-poster.jpg','image/jpeg'],
+    ['/og-sports.jpg','image/jpeg'], ['/og.png','image/png'],
+  ]) assert.equal(publicMediaAssets[key],mime,key);
+});
+
+test('social preview images map to the dedicated R2 social prefix', async () => {
+  const f=fixture();
+  const r=await worker.fetch(req('/og-sports.jpg',{method:'HEAD'}),f);
+  assert.equal(r.status,200);
+  assert.equal(r.headers.get('content-type'),'image/jpeg');
+  assert.deepEqual(f.calls,[['head','djys/site-media/social/og-sports.jpg']]);
 });

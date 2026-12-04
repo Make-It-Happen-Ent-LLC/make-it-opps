@@ -15,7 +15,7 @@ const nextConfig: NextConfig = {
     return rules;
   },
   async rewrites() {
-    // Intercept only the pinned entries before local files, leaving other paths untouched.
+    // Preserve canonical media and social image paths; never rewrite private keys.
     return { beforeFiles: publicMediaRewrites(process.env.DJYS_PUBLIC_MEDIA_ORIGIN), afterFiles: [], fallback: [] };
   },
   async redirects() {

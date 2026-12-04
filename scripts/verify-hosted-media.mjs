@@ -54,7 +54,7 @@ for (const {path, mime, source} of inputs) {
   assert.equal(invalid.headers.get('content-range'), `bytes */${source.length}`, path);
   console.log('PASS', path);
 }
-for (const path of ['/', '/media/archive/reel-07.mp4', '/media/archive/reel-%30%31.mp4', '/media/private-object.mp4']) {
+for (const path of ['/', '/media/archive/reel-999.mp4', '/media/archive/reel-%30%31.mp4', '/media/private-object.mp4']) {
   assert.equal((await request(path)).status, 404, path + ' must not be public');
 }
 

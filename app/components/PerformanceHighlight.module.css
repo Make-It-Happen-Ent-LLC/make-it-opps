@@ -8,3 +8,9 @@
 .figure figcaption{display:flex;justify-content:space-between;gap:12px;padding:13px 16px}
 .figure video:focus-visible{outline:3px solid #e8be6a;outline-offset:4px}
 @media(max-width:760px){.section{grid-template-columns:minmax(0,1fr)}}
+
+.watchLink{display:inline-block;color:#e8be6a;font:14px/1.5 'MIH Instrument Sans',Arial,sans-serif;margin-top:20px;text-decoration:underline;text-underline-offset:4px}
+.watchPage{background:#151310;color:#f3ede3;padding:clamp(100px,12vw,160px) clamp(22px,5vw,80px) 72px;min-height:75vh}
+.watchInner{max-width:1000px;margin:auto}
+.watchInner h1{font:400 clamp(40px,5vw,68px)/1.05 'MIH Anton',Impact,sans-serif;margin:0 0 24px}
+.watchInner p{font:16px/1.65 'MIH Instrument Sans',Arial,sans-serif;max-width:68ch;margin:24px 0}

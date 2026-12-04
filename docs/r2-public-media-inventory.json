@@ -1,0 +1,1664 @@
+{
+  "bucket": "dj-ys-media",
+  "objects": {
+    "djys/site-media/archive/poster-01.webp": {
+      "md5": "370b7eb9517c2c8a8a4df24c7a98a058",
+      "path": "public/media/archive/poster-01.webp",
+      "sha256": "d76398be36c5cb93e4475bc4e35f5fa71003a1e04b2aa3ded98fdc81d54a2882",
+      "size": 125610,
+      "type": "image/webp"
+    },
+    "djys/site-media/archive/poster-07.webp": {
+      "md5": "e38360a35d13883192ae4911409faa92",
+      "path": "public/media/archive/poster-07.webp",
+      "sha256": "d11cb8c44fa96a7370f91e2d62aa06bc240be72485fa5d849b13f17bc9bc70f6",
+      "size": 30664,
+      "type": "image/webp"
+    },
+    "djys/site-media/archive/poster-14-crowd.jpg": {
+      "md5": "5a3aa805bcb40adaf678831aab966f21",
+      "path": "public/media/archive/poster-14-crowd.jpg",
+      "sha256": "4f8bc3fa5e5a27fc5b12dc63f4d0625fe7d7b44d5635f698ef824ed9fbaa5cfd",
+      "size": 50099,
+      "type": "image/jpeg"
+    },
+    "djys/site-media/archive/poster-14.webp": {
+      "md5": "7d366ce45f6c1aa9a2f744b717515e4a",
+      "path": "public/media/archive/poster-14.webp",
+      "sha256": "44d80919f2d3f17fb2eaa0629124dc4231c83355870e682fdbbda4ab68c88e33",
+      "size": 48280,
+      "type": "image/webp"
+    },
+    "djys/site-media/archive/poster-17.webp": {
+      "md5": "4f2e3ffaf615774a2f93618583218f84",
+      "path": "public/media/archive/poster-17.webp",
+      "sha256": "deb469621798660890ec277168cda19c7b9f6d18ad88fbaf17264913feef73f6",
+      "size": 63698,
+      "type": "image/webp"
+    },
+    "djys/site-media/archive/reel-01.mp4": {
+      "md5": "ac7ef5aa2bfcfc9164fa16a4f0a1e3b3",
+      "path": "public/media/archive/reel-01.mp4",
+      "sha256": "7d4a905ed0b3fed447aa8a03f79f68054c12463a477fc7d9900c6ccd33eb5bed",
+      "size": 3015964,
+      "type": "video/mp4"
+    },
+    "djys/site-media/archive/reel-07.mp4": {
+      "md5": "cd9678511264ea7e937c7f277f79497d",
+      "path": "public/media/archive/reel-07.mp4",
+      "sha256": "e3d94d19aeb03e79a3cabdff8b7d22a25caaae7b019982c9e4dcaff9d6828065",
+      "size": 6177163,
+      "type": "video/mp4"
+    },
+    "djys/site-media/archive/reel-14.mp4": {
+      "md5": "f8389d7a533cd4fbd814c3729b02a31a",
+      "path": "public/media/archive/reel-14.mp4",
+      "sha256": "4af80dd1599f80d2388a79cd35dceae2592dfd415c2c9106c279be62e2e34404",
+      "size": 3278134,
+      "type": "video/mp4"
+    },
+    "djys/site-media/archive/reel-17.mp4": {
+      "md5": "efeb3b3051064232195b6b529b5e3cf3",
+      "path": "public/media/archive/reel-17.mp4",
+      "sha256": "c75eb219b63d40898f0727f23a8846aac5d258eaecc1f6063b76774bfa33e71a",
+      "size": 5177947,
+      "type": "video/mp4"
+    },
+    "djys/site-media/archive/ys-booth-closeup.webp": {
+      "md5": "37cb24f66f1d33f1f1b166f8089eb4ae",
+      "path": "public/media/archive/ys-booth-closeup.webp",
+      "sha256": "333bb84e6161c8c66ccdae321062544999a76fb57efb2d6963b610de168f1b88",
+      "size": 204738,
+      "type": "image/webp"
+    },
+    "djys/site-media/archive/ys-booth-loop.mp4": {
+      "md5": "00a04d7f1896cf4965b6456b278f6aab",
+      "path": "public/media/archive/ys-booth-loop.mp4",
+      "sha256": "670b8e1528210380a645ac81cf55a980c2721411ab050b1a6f14502c928c2f57",
+      "size": 1824149,
+      "type": "video/mp4"
+    },
+    "djys/site-media/archive/ys-club-hero.mp4": {
+      "md5": "87bb33d4f16aac57b3dcdd25961dda7d",
+      "path": "public/media/archive/ys-club-hero.mp4",
+      "sha256": "7fb4ed5641a6def6e554c8a90966448badac8f89521a08048c5e9a2f624efb2d",
+      "size": 3508676,
+      "type": "video/mp4"
+    },
+    "djys/site-media/archive/ys-live-stage.webp": {
+      "md5": "a7e87cfb1226a2d0054fccfe6e455230",
+      "path": "public/media/archive/ys-live-stage.webp",
+      "sha256": "5b0b249192789a36316e96a881cd281b19753f33816f91b50c7e576f6f87e32c",
+      "size": 166316,
+      "type": "image/webp"
+    },
+    "djys/site-media/archive/ys-night-loop.mp4": {
+      "md5": "78b92c6568037edf42276e7ac0f718fa",
+      "path": "public/media/archive/ys-night-loop.mp4",
+      "sha256": "8e958c23860ec96133d28d16fb0a7b2eb54b997f17afe88b5f71f83c327fa06b",
+      "size": 3356057,
+      "type": "video/mp4"
+    },
+    "djys/site-media/archive/ys-packed-room.webp": {
+      "md5": "54b6fd23ae75c7188d787927a94510d3",
+      "path": "public/media/archive/ys-packed-room.webp",
+      "sha256": "ddca3c17093f5613deb917a99c2f5c388269e167a44dcd6082c76d33693b66ee",
+      "size": 332840,
+      "type": "image/webp"
+    },
+    "djys/site-media/archive/ys-private-event.webp": {
+      "md5": "42c1f32847567ca097a21859c007c3c6",
+      "path": "public/media/archive/ys-private-event.webp",
+      "sha256": "01908c08600dfba7ae193b5d1b3bffa937bb841b64e381c0f261942df87a8f32",
+      "size": 84832,
+      "type": "image/webp"
+    },
+    "djys/site-media/archive/ys-purple-stage.webp": {
+      "md5": "889f0b6412777d4b5698147124dd8f87",
+      "path": "public/media/archive/ys-purple-stage.webp",
+      "sha256": "8022ffadfe61f721f091ffadeeaf04e9cf3eafa1ea618aecd90bb9ea0f83bca1",
+      "size": 103520,
+      "type": "image/webp"
+    },
+    "djys/site-media/archive/ys-wild-night.webp": {
+      "md5": "401a6a683e0f3ea9575d8589a3a0b217",
+      "path": "public/media/archive/ys-wild-night.webp",
+      "sha256": "92dc4262f9dad19be439ddf2a4275033cd814b2b0e71b5d8abeab65967e41c02",
+      "size": 79266,
+      "type": "image/webp"
+    },
+    "djys/site-media/arena-cinematic.png": {
+      "md5": "4f263e2daa1ec438584a250abfa0388f",
+      "path": "public/media/arena-cinematic.png",
+      "sha256": "8ecc9b89b26f1f2f80ec5885101f291785739480c235cbb9b542a88b4d674f88",
+      "size": 1884965,
+      "type": "image/png"
+    },
+    "djys/site-media/arena-hero-original-1080.mp4": {
+      "md5": "415e8d717b092b62ed186eaf50786cbb",
+      "path": "public/media/arena-hero-original-1080.mp4",
+      "sha256": "f41f8121a57cb5b8370ef2f83d0a6de63122804effbed4ad742949674f643998",
+      "size": 17135510,
+      "type": "video/mp4"
+    },
+    "djys/site-media/arena-hero-original-720.mp4": {
+      "md5": "0657c50d50e65a1140bd471b1d7eb1eb",
+      "path": "public/media/arena-hero-original-720.mp4",
+      "sha256": "4ead0eb76ce95c2872c4059f168b0c873707f881ca368081462a5c8faccf9714",
+      "size": 7083721,
+      "type": "video/mp4"
+    },
+    "djys/site-media/arena-hero-poster.jpg": {
+      "md5": "08940c4ce9ac2f868d7548342d71e4eb",
+      "path": "public/media/arena-hero-poster.jpg",
+      "sha256": "22c6125ebf4d6b4ebe1f9255fa066170c797425f6f4ec238adaa14c1986df7d5",
+      "size": 144009,
+      "type": "image/jpeg"
+    },
+    "djys/site-media/creative/djys-performance-composite.webp": {
+      "md5": "c9a137c0e55922e2fc83469ec92bc218",
+      "path": "public/media/creative/djys-performance-composite.webp",
+      "sha256": "7a428d94d354e7e54435497d998dab44729088fd3fa9397d8170d097ac4632e5",
+      "size": 106796,
+      "type": "image/webp"
+    },
+    "djys/site-media/creative/djys-stage-isolation.webp": {
+      "md5": "03930617db366b6c63bb5fda09463f7c",
+      "path": "public/media/creative/djys-stage-isolation.webp",
+      "sha256": "4018b2493c2dbc7ecf6ccde662494354870e81708591f800dc58516dcc65203b",
+      "size": 62088,
+      "type": "image/webp"
+    },
+    "djys/site-media/dj-ys-arena-captions.vtt": {
+      "md5": "0929f88ca01cbb6e53cc80de361f3919",
+      "path": "public/media/dj-ys-arena-captions.vtt",
+      "sha256": "93e61ab8c5739bb8787f3ff6f625d5d9dd9bb04027de2537a1e3be2feb52512b",
+      "size": 65,
+      "type": "text/vtt; charset=utf-8"
+    },
+    "djys/site-media/dj-ys-arena-loop.mp4": {
+      "md5": "e3b6d12399b0dd5b9d085c31f38d6df6",
+      "path": "public/media/dj-ys-arena-loop.mp4",
+      "sha256": "b56ef898eb0d3838f6272c5c0c640293f5629db7b7f515c275fe620996b5ca65",
+      "size": 5458037,
+      "type": "video/mp4"
+    },
+    "djys/site-media/dj-ys-arena-poster.jpg": {
+      "md5": "e706dae283929f685c44d1945d9ea103",
+      "path": "public/media/dj-ys-arena-poster.jpg",
+      "sha256": "2f63c8261cb2b672dce72be978115c9c1e279b07b6eeca399414c1a997809851",
+      "size": 94102,
+      "type": "image/jpeg"
+    },
+    "djys/site-media/dj-ys-event-01.jpg": {
+      "md5": "40761ab714a679e4a705e2c75ecd8a68",
+      "path": "public/media/dj-ys-event-01.jpg",
+      "sha256": "0200639776358f61eec99d6dfb4bb231b97d545d616b3548061408f6b60bd293",
+      "size": 245059,
+      "type": "image/jpeg"
+    },
+    "djys/site-media/dj-ys-event-02.jpg": {
+      "md5": "c67bb2f4fc9d9a0d6a84789d9abf6471",
+      "path": "public/media/dj-ys-event-02.jpg",
+      "sha256": "f8a9ea0f2329aa974bf9ab82ae134359679c95ecab2605e44bd6469be351754a",
+      "size": 247552,
+      "type": "image/jpeg"
+    },
+    "djys/site-media/dj-ys-live-smile.jpeg": {
+      "md5": "9932504cf25dab9962a94381eefc9c13",
+      "path": "public/media/dj-ys-live-smile.jpeg",
+      "sha256": "f1bbdda41e329fbbbef01e1624e4e845d4bd9d9d7c0d064a14e218f1c50f06cd",
+      "size": 199728,
+      "type": "image/jpeg"
+    },
+    "djys/site-media/dj-ys-performance-captions.vtt": {
+      "md5": "faffc2a5d19918cc94f3dcbe1afdfe65",
+      "path": "public/media/dj-ys-performance-captions.vtt",
+      "sha256": "65aef087d27175e8274c7d6be161bb6aa7e20d51aab02bef3d253c455098220f",
+      "size": 65,
+      "type": "text/vtt; charset=utf-8"
+    },
+    "djys/site-media/dj-ys-portrait.jpeg": {
+      "md5": "92672a6057546e8cf79d14a575a8e642",
+      "path": "public/media/dj-ys-portrait.jpeg",
+      "sha256": "57dcd21652b3e6822dd368d8ded417d14bd13af8325ca7688f900fd20ecd4810",
+      "size": 210207,
+      "type": "image/jpeg"
+    },
+    "djys/site-media/dj-ys-radio.jpeg": {
+      "md5": "f80de1bdc80550bc9708b031e0ac6bc8",
+      "path": "public/media/dj-ys-radio.jpeg",
+      "sha256": "4baeb3e6bf65a7a57f8730f667ad8fa54e04e42c3a4a30a8cea5f1157d94f3e3",
+      "size": 586025,
+      "type": "image/jpeg"
+    },
+    "djys/site-media/dj-ys-wild-on-ice.jpeg": {
+      "md5": "a20939809fa475d3addd5348e652a157",
+      "path": "public/media/dj-ys-wild-on-ice.jpeg",
+      "sha256": "9fcf3cb7785933b8d4a3321550e7e3e40036db733e4d4ac0710de460d2bbbe98",
+      "size": 399177,
+      "type": "image/jpeg"
+    },
+    "djys/site-media/djys-controller-studio-1600.webp": {
+      "md5": "290d3942e63f91aaa07627cfd8759244",
+      "path": "public/media/djys-controller-studio-1600.webp",
+      "sha256": "aeae6958bef2a35656896775efcee97cd1f49d6584bd25ab0d0e5b8eda7cff61",
+      "size": 350130,
+      "type": "image/webp"
+    },
+    "djys/site-media/djys-controller-studio-800.webp": {
+      "md5": "1fdb44bf6a5e555c3dcc7f19f7378881",
+      "path": "public/media/djys-controller-studio-800.webp",
+      "sha256": "9fb4ea6e66835b0a1f1340537e22e77f27163dec100d07e838213f50cf675d6f",
+      "size": 78466,
+      "type": "image/webp"
+    },
+    "djys/site-media/djys-flx10-poster.png": {
+      "md5": "2864e1d439a1972e81594219146a5eca",
+      "path": "public/media/djys-flx10-poster.png",
+      "sha256": "a658c06cbe74f55389af38c4523b4c5deb3780e8651c974fdb1a864985c71c40",
+      "size": 1569427,
+      "type": "image/png"
+    },
+    "djys/site-media/djys-monogram-front.png": {
+      "md5": "128e28f6d8c486cbd722c84bbb56ad7d",
+      "path": "public/media/djys-monogram-front.png",
+      "sha256": "ec0d121c8e82a90936003903532ca398df02f01ff608fb14537b96ee7cb75bcb",
+      "size": 875296,
+      "type": "image/png"
+    },
+    "djys/site-media/djys-monogram-silhouette.svg": {
+      "md5": "0cecd58ddbbacf96fc887fa10802d68a",
+      "path": "public/media/djys-monogram-silhouette.svg",
+      "sha256": "72b3bf0feb280f1c9777b07444406f3f776bd4c53a54a26826345c1c4619edac",
+      "size": 6140,
+      "type": "image/svg+xml"
+    },
+    "djys/site-media/djys-monogram-studio.png": {
+      "md5": "bcd316e61cbcf213efb4ff1597deb59a",
+      "path": "public/media/djys-monogram-studio.png",
+      "sha256": "e7244b0c5183b1708288d26da772e45ed408f8f7e9af6de9ad821e4212f38bf4",
+      "size": 1505459,
+      "type": "image/png"
+    },
+    "djys/site-media/drive/corporate-verizon-1280.webp": {
+      "md5": "d3630bb6959f1805aed100d92f4831b7",
+      "path": "public/media/drive/corporate-verizon-1280.webp",
+      "sha256": "afdaf882e4b3605b18e28cb5e423fa0977f2477891e9f3f759fba51e1c8c9bc0",
+      "size": 128736,
+      "type": "image/webp"
+    },
+    "djys/site-media/drive/corporate-verizon-480.webp": {
+      "md5": "7603267be9234046110d2dd098fab9e6",
+      "path": "public/media/drive/corporate-verizon-480.webp",
+      "sha256": "9dbbe24f541699cd232c267cf259512b94d3724a98d19e5d0187a9015d93fe75",
+      "size": 39212,
+      "type": "image/webp"
+    },
+    "djys/site-media/drive/corporate-verizon-768.webp": {
+      "md5": "8d6fa4c977b51f859e28c832b89b16fe",
+      "path": "public/media/drive/corporate-verizon-768.webp",
+      "sha256": "79955597b6e1b28493000fefc99156d4ae945e29c389c2e5adc5f6e4633dc57a",
+      "size": 69342,
+      "type": "image/webp"
+    },
+    "djys/site-media/drive/corporate-verizon.jpg": {
+      "md5": "0826b0a5602c606a6d9ddb2e32f8c4ad",
+      "path": "public/media/drive/corporate-verizon.jpg",
+      "sha256": "96336516d43ba1d2579b7d176e2b5cd36af5fc724191e6de75f1a277c7d3d0b4",
+      "size": 1580794,
+      "type": "image/jpeg"
+    },
+    "djys/site-media/drive/corporate-yahoo-1280.webp": {
+      "md5": "b5c0e48703e049949c824ebac9353987",
+      "path": "public/media/drive/corporate-yahoo-1280.webp",
+      "sha256": "7d39f7824db96c474271f1cd424cc70bf04e9384fca0d9add02d2837bae220c0",
+      "size": 170184,
+      "type": "image/webp"
+    },
+    "djys/site-media/drive/corporate-yahoo-480.webp": {
+      "md5": "bfbb648205d70d583cba654dc7b6e216",
+      "path": "public/media/drive/corporate-yahoo-480.webp",
+      "sha256": "e838c31759c2a70f078b60d3d262929fc9321c09766e07be0d1ac2362507df9f",
+      "size": 37022,
+      "type": "image/webp"
+    },
+    "djys/site-media/drive/corporate-yahoo-768.webp": {
+      "md5": "da613e1914d3f32202a6ff9dae7dc454",
+      "path": "public/media/drive/corporate-yahoo-768.webp",
+      "sha256": "91e9c1d0a30fa1120eba39c8640cfcd68a84effa2cb8999fd7f1a9d91ee90c27",
+      "size": 79268,
+      "type": "image/webp"
+    },
+    "djys/site-media/drive/corporate-yahoo.jpg": {
+      "md5": "2e5eba58f182c98468234532292ce71c",
+      "path": "public/media/drive/corporate-yahoo.jpg",
+      "sha256": "3db1a8fb67bb5eeaf1ee880ab1751716aed5d83b84c5a365b1048c0688106a24",
+      "size": 1190677,
+      "type": "image/jpeg"
+    },
+    "djys/site-media/drive/redbull.png": {
+      "md5": "49730a8d799cd26ed187408119f5f76b",
+      "path": "public/media/drive/redbull.png",
+      "sha256": "0e84feb4f5a642653a7898359ccc5dcb2990e9406a045374ff7267f1483f390f",
+      "size": 3144350,
+      "type": "image/png"
+    },
+    "djys/site-media/drive/us-bank-stadium-poster.jpg": {
+      "md5": "79913277a7902729a77cc2031288f80d",
+      "path": "public/media/drive/us-bank-stadium-poster.jpg",
+      "sha256": "9e87917b484ba058b5267a77f3eecf856d87df30f59f1590bc36aca3c979f1b0",
+      "size": 73166,
+      "type": "image/jpeg"
+    },
+    "djys/site-media/drive/us-bank-stadium.mp4": {
+      "md5": "e55f94d0c87cb1e3775bb65f1ce0eb85",
+      "path": "public/media/drive/us-bank-stadium.mp4",
+      "sha256": "b3b40438586e7d552d55ec06034f210ce9318e3be8f2c1af512a46ada3160387",
+      "size": 3652696,
+      "type": "video/mp4"
+    },
+    "djys/site-media/field-notes/arena-booth.webp": {
+      "md5": "cadbd6e0cbb15671ff213017069e1028",
+      "path": "public/media/field-notes/arena-booth.webp",
+      "sha256": "130b2a17fee69362c9e9df6d00662cce10c1e9c043e51033f72ed7458b1026e6",
+      "size": 121604,
+      "type": "image/webp"
+    },
+    "djys/site-media/field-notes/club-booth.webp": {
+      "md5": "10815839f2655446c85bc89dcc6c4e19",
+      "path": "public/media/field-notes/club-booth.webp",
+      "sha256": "9e132a765f4a4d02113b082af33871d47605b39589d466a8b32f41b75b229bc7",
+      "size": 89428,
+      "type": "image/webp"
+    },
+    "djys/site-media/field-notes/first-avenue-clean.webp": {
+      "md5": "c008406a34196862cc7d48260d9dbc32",
+      "path": "public/media/field-notes/first-avenue-clean.webp",
+      "sha256": "a915dd4dc594aa472faff1643ec6dfab29d626d0195b22ee2c3e67895b22922a",
+      "size": 28072,
+      "type": "image/webp"
+    },
+    "djys/site-media/field-notes/first-avenue.webp": {
+      "md5": "8da28acddc6dae4c092c7a226f3fab41",
+      "path": "public/media/field-notes/first-avenue.webp",
+      "sha256": "bf49355541b5b6bde0fb326b17ba38fe7902280c6eafac0c024bd684cfdff1b8",
+      "size": 30672,
+      "type": "image/webp"
+    },
+    "djys/site-media/field-notes/packed-club.webp": {
+      "md5": "54b6fd23ae75c7188d787927a94510d3",
+      "path": "public/media/field-notes/packed-club.webp",
+      "sha256": "ddca3c17093f5613deb917a99c2f5c388269e167a44dcd6082c76d33693b66ee",
+      "size": 332840,
+      "type": "image/webp"
+    },
+    "djys/site-media/field-notes/soundset-close-clean.webp": {
+      "md5": "8d257011130e41f31fb5c46442223ebb",
+      "path": "public/media/field-notes/soundset-close-clean.webp",
+      "sha256": "801fba21aacdad8122241164ccbb529e61ee981ea26920f9d52c0be69990f874",
+      "size": 37740,
+      "type": "image/webp"
+    },
+    "djys/site-media/field-notes/soundset-close.webp": {
+      "md5": "6cbbbca814af04f81741ffdf089eed8e",
+      "path": "public/media/field-notes/soundset-close.webp",
+      "sha256": "cd10f152a623898192069e90b5daa386307dd4c377fc976b4a2cbcb62e827312",
+      "size": 49350,
+      "type": "image/webp"
+    },
+    "djys/site-media/field-notes/soundset-stage.webp": {
+      "md5": "a7e87cfb1226a2d0054fccfe6e455230",
+      "path": "public/media/field-notes/soundset-stage.webp",
+      "sha256": "5b0b249192789a36316e96a881cd281b19753f33816f91b50c7e576f6f87e32c",
+      "size": 166316,
+      "type": "image/webp"
+    },
+    "djys/site-media/generated-wedding/illustrative-wedding-couple-and-room-1280.webp": {
+      "md5": "1197215086a1d7753f66968d917d7c1f",
+      "path": "public/media/generated-wedding/illustrative-wedding-couple-and-room-1280.webp",
+      "sha256": "83ff3ca4254d47136d4c3a8c6cf907cc08a077025bfdb36b6dfc6925d04590b0",
+      "size": 139410,
+      "type": "image/webp"
+    },
+    "djys/site-media/generated-wedding/illustrative-wedding-couple-and-room-640.webp": {
+      "md5": "3b8a0918e5121aa1d47715ac0fb2540e",
+      "path": "public/media/generated-wedding/illustrative-wedding-couple-and-room-640.webp",
+      "sha256": "5c776aaf91d395d8666319815146a0a1fdae7e3c49b13c73a14b945d59c2e49f",
+      "size": 54452,
+      "type": "image/webp"
+    },
+    "djys/site-media/generated-wedding/illustrative-wedding-couple-portrait-1280.webp": {
+      "md5": "79b82a8883849d3f9755cdabae84cb62",
+      "path": "public/media/generated-wedding/illustrative-wedding-couple-portrait-1280.webp",
+      "sha256": "34e547131163b66082ba302adcef333ab74e0f925f074c87b0b3df880ab0cb54",
+      "size": 181128,
+      "type": "image/webp"
+    },
+    "djys/site-media/generated-wedding/illustrative-wedding-couple-portrait-640.webp": {
+      "md5": "9a2b469e45faf6f330b99163cd31980b",
+      "path": "public/media/generated-wedding/illustrative-wedding-couple-portrait-640.webp",
+      "sha256": "fe8a98b66a3295b9e72d6d99f9ca8bf785b237903df896cba6a4634d61c0f90b",
+      "size": 72592,
+      "type": "image/webp"
+    },
+    "djys/site-media/generated-wedding/illustrative-wedding-dance-floor-1280.webp": {
+      "md5": "2be53cd5e7559642a7e7d19cad1cda6e",
+      "path": "public/media/generated-wedding/illustrative-wedding-dance-floor-1280.webp",
+      "sha256": "574b1aeff4ed479472eb2987f573e4c5cc6e293ca2a7c760884df04b6cb28d34",
+      "size": 138154,
+      "type": "image/webp"
+    },
+    "djys/site-media/generated-wedding/illustrative-wedding-dance-floor-640.webp": {
+      "md5": "cf5be0e18905af74a6e6a94681ff4c87",
+      "path": "public/media/generated-wedding/illustrative-wedding-dance-floor-640.webp",
+      "sha256": "e514412578eb993aef5e7e4fb7340f760a70ca15e956d97b66933cd68b6d935e",
+      "size": 51448,
+      "type": "image/webp"
+    },
+    "djys/site-media/grand-casino-arena-exterior.webp": {
+      "md5": "7977c789568aabeada27b9ae35a7f4aa",
+      "path": "public/media/grand-casino-arena-exterior.webp",
+      "sha256": "2b4c553fc57ee44295850aac63606237b93a5bea39406f49d4b9255c647ae7cd",
+      "size": 18574,
+      "type": "image/webp"
+    },
+    "djys/site-media/highlights/djys-arena-promo-poster.jpg": {
+      "md5": "07db17712f4d6b0baf208b547ba12ee1",
+      "path": "public/media/highlights/djys-arena-promo-poster.jpg",
+      "sha256": "ce38d0774342b0410a1fbe691191520fd0f7efd99bd6532e42d088fd0bd90d81",
+      "size": 75624,
+      "type": "image/jpeg"
+    },
+    "djys/site-media/highlights/djys-arena-promo.mp4": {
+      "md5": "cb007326c419f0ca9937e6ea90753172",
+      "path": "public/media/highlights/djys-arena-promo.mp4",
+      "sha256": "1204bd5c3a29929fc449e410394460e11e416aa416dd05fa4da1bac87645b436",
+      "size": 16397874,
+      "type": "video/mp4"
+    },
+    "djys/site-media/highlights/djys-tcl-activation-poster.jpg": {
+      "md5": "d52a175d11cd73c59ef443a3ed371515",
+      "path": "public/media/highlights/djys-tcl-activation-poster.jpg",
+      "sha256": "f960cbcea97a0b5fef3ae89f53b79dd93cfa2371c6d19b2f0950e401200571b8",
+      "size": 96993,
+      "type": "image/jpeg"
+    },
+    "djys/site-media/highlights/djys-tcl-activation.mp4": {
+      "md5": "70dc74f69f90ef7d1069fb72a1a2abee",
+      "path": "public/media/highlights/djys-tcl-activation.mp4",
+      "sha256": "c9e4fbaa089d333f8664829e80467a4e8e0080391503e83bc3453d1255acb529",
+      "size": 7882530,
+      "type": "video/mp4"
+    },
+    "djys/site-media/make-it-happen-chrome.webp": {
+      "md5": "a91977252ac625e108a6d58df2d7d9f9",
+      "path": "public/media/make-it-happen-chrome.webp",
+      "sha256": "433e05cdfd39f2e96134f42270bbcbb4780c1330e3fc352519bbde2f36892e26",
+      "size": 129378,
+      "type": "image/webp"
+    },
+    "djys/site-media/make-it-happen-gold.webp": {
+      "md5": "970c1a23eb5b5295e8aa0480fac294fc",
+      "path": "public/media/make-it-happen-gold.webp",
+      "sha256": "8713c78f0cb2bd00f111e9bde097cd54386298d423a2da073ac871f6248378eb",
+      "size": 119924,
+      "type": "image/webp"
+    },
+    "djys/site-media/make-it-happen-hero.jpg": {
+      "md5": "40761ab714a679e4a705e2c75ecd8a68",
+      "path": "public/media/make-it-happen-hero.jpg",
+      "sha256": "0200639776358f61eec99d6dfb4bb231b97d545d616b3548061408f6b60bd293",
+      "size": 245059,
+      "type": "image/jpeg"
+    },
+    "djys/site-media/make-it-happen-wedding-real-v2.webp": {
+      "md5": "bedc4ca8dff5592c487d4674cb1e1c71",
+      "path": "public/media/make-it-happen-wedding-real-v2.webp",
+      "sha256": "31660ca601654a70545243428746ac7215d337e0cf2ca62332c8d1472d0e5029",
+      "size": 117050,
+      "type": "image/webp"
+    },
+    "djys/site-media/mih-demo-logo.png": {
+      "md5": "9ef86d991cd5186c6e12edb7f10738e7",
+      "path": "public/media/mih-demo-logo.png",
+      "sha256": "ed8ea47700c5b843cddabd564dc1c3a1b375484305adeee21984f16c65ac80e5",
+      "size": 150585,
+      "type": "image/png"
+    },
+    "djys/site-media/redesign/artist-smile-1280.webp": {
+      "md5": "2893ed1a7cdd36663053b7c2055cebb8",
+      "path": "public/media/redesign/artist-smile-1280.webp",
+      "sha256": "fb9441a522db223b799ced9fa53fffe287bcd779ad2c8407d5805a90a1cc3950",
+      "size": 328966,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/artist-smile-1600.webp": {
+      "md5": "032777336ca59c31b89d31811b7a9ffe",
+      "path": "public/media/redesign/artist-smile-1600.webp",
+      "sha256": "4822335b47d1c8ed549a30af442be385d584a8b8b8e5db08e64f733964186164",
+      "size": 430632,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/artist-smile-480.webp": {
+      "md5": "3cde579981a9d9133f46397bc8412474",
+      "path": "public/media/redesign/artist-smile-480.webp",
+      "sha256": "4e25bbb28e528dd0e6767730fb2d6649000cccfc6dc98edc8ed5183fd6ebe2a6",
+      "size": 81034,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/artist-smile-768.webp": {
+      "md5": "4df2f9608829c44fd109c2e29dbad275",
+      "path": "public/media/redesign/artist-smile-768.webp",
+      "sha256": "2b877ac8f8dd26780dd6fa45da99143a6c38d27ba67f96c409849a250f87a0fa",
+      "size": 162888,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/corporate-ces-portrait-1280.webp": {
+      "md5": "b5cca10074d4cd14aeafc2a79adc03bf",
+      "path": "public/media/redesign/corporate-ces-portrait-1280.webp",
+      "sha256": "db72e13eafb5227063ebeeca04460d36505326d5dc76a70a827406b96aab3e84",
+      "size": 213568,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/corporate-ces-portrait-1600.webp": {
+      "md5": "43c51cd192c0361056f5de792584770e",
+      "path": "public/media/redesign/corporate-ces-portrait-1600.webp",
+      "sha256": "3862ecf57349aab065e3dca4f146dffff1c1a2c2318ccb250983ed746bf756b9",
+      "size": 282622,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/corporate-ces-portrait-480.webp": {
+      "md5": "d747d60636cd8185c6ffce05a0e41286",
+      "path": "public/media/redesign/corporate-ces-portrait-480.webp",
+      "sha256": "467536695e7f7559fce0cd5915a70885db1b45f60d9866b4787346588fa964ab",
+      "size": 49886,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/corporate-ces-portrait-768.webp": {
+      "md5": "5a580c038a73526f8af0102d29c0bacb",
+      "path": "public/media/redesign/corporate-ces-portrait-768.webp",
+      "sha256": "32af5f1fef460901bbe8c4f0386f9db8c8a12aee2e57a25e23dbd2612b9d6673",
+      "size": 102236,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/corporate-ces-wide-1280.webp": {
+      "md5": "6f8454e0594d9369e1daab088e503b4a",
+      "path": "public/media/redesign/corporate-ces-wide-1280.webp",
+      "sha256": "0dde1feeb262f527779440dddd0db048a4a18a52a609bd2e84eb69734ce2443e",
+      "size": 84330,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/corporate-ces-wide-480.webp": {
+      "md5": "b59999cc0f43496aa65928808f3bf513",
+      "path": "public/media/redesign/corporate-ces-wide-480.webp",
+      "sha256": "220156a1e8e451b30d7d05d19d92156dcafbeb43e4f2d7938b8436e75b3eaddc",
+      "size": 27498,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/corporate-ces-wide-768.webp": {
+      "md5": "d215838d3e46a7d1ecf90e85e5bb8b6b",
+      "path": "public/media/redesign/corporate-ces-wide-768.webp",
+      "sha256": "59660d058f68d772e86045881b96d1e7c4a3905314c28cd624aedcc3a7f78da9",
+      "size": 48944,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/corporate-ces-wide-silent.mp4": {
+      "md5": "3a72702537af9718e117d0a4b511625b",
+      "path": "public/media/redesign/corporate-ces-wide-silent.mp4",
+      "sha256": "68e85b6df60e811eb209b2f4ee9840c41ada3c96446da13d22cc16ebdc29929e",
+      "size": 3811897,
+      "type": "video/mp4"
+    },
+    "djys/site-media/redesign/live-booth-1280.webp": {
+      "md5": "d2a4b20e25756e040c7a15a8d78030b0",
+      "path": "public/media/redesign/live-booth-1280.webp",
+      "sha256": "c2fe45a50d3fda17bfbbc4bd59fa20c59f3241ba70579889915b90669bd9addd",
+      "size": 230958,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/live-booth-1600.webp": {
+      "md5": "3a6c8d3ce56d5c0e2e1fae32fa37ffc7",
+      "path": "public/media/redesign/live-booth-1600.webp",
+      "sha256": "239ffc114df0f95a761caad46650c08e56ea2fb26ef74064870d448793ba82a6",
+      "size": 318912,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/live-booth-480.webp": {
+      "md5": "5df40d720bb42f939562b1ec331f7698",
+      "path": "public/media/redesign/live-booth-480.webp",
+      "sha256": "fb9fe986eaf193e59d5231af867daefa4496b6bfa0d5ea798baf21288120aa44",
+      "size": 44558,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/live-booth-768.webp": {
+      "md5": "611cdbb8cafd4b0d99f9bb0eb59950a8",
+      "path": "public/media/redesign/live-booth-768.webp",
+      "sha256": "87bc0550a2ff32d32c033947f7b5a43710b7904aa80f742e317107809471cf75",
+      "size": 104030,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/live-crowd-wide-1280.webp": {
+      "md5": "7e78667a9fb213f3063f61aeb03f9ab7",
+      "path": "public/media/redesign/live-crowd-wide-1280.webp",
+      "sha256": "49fcbf67531f6db54c519e2a2c67bc4678fbd46013acbfb560aeec754dba04fa",
+      "size": 49074,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/live-crowd-wide-1600.webp": {
+      "md5": "8ab6823575a5ad80c846c114c71b86d5",
+      "path": "public/media/redesign/live-crowd-wide-1600.webp",
+      "sha256": "62437ac75e1e16a82d24108287500c112cac50e01582363675dcbfb44c3a5d78",
+      "size": 64860,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/live-crowd-wide-480.webp": {
+      "md5": "094673ac8fc39807b09fbe9600ad583e",
+      "path": "public/media/redesign/live-crowd-wide-480.webp",
+      "sha256": "891dcc5e68eea4473220a1327f28ed4bfefd676ac1dd883be60953ecaa4f5f04",
+      "size": 16244,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/live-crowd-wide-768.webp": {
+      "md5": "734c89b9dacf78a767daea1d59769f69",
+      "path": "public/media/redesign/live-crowd-wide-768.webp",
+      "sha256": "a485e9784aaa29fe4f92707f8c8614c68c6f52a17019fea4a3507ac321b1f943",
+      "size": 27012,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/live-crowd-wide-silent.mp4": {
+      "md5": "3807b6032bd8f0549f85d20820b1bff4",
+      "path": "public/media/redesign/live-crowd-wide-silent.mp4",
+      "sha256": "42b604b5e76892447f28662ba583e03218b9458af64b98787eabfc82cb2b8ff4",
+      "size": 3011093,
+      "type": "video/mp4"
+    },
+    "djys/site-media/redesign/live-microphone-1280.webp": {
+      "md5": "e4caa666c97c01ef2436d3a7a0f69f6d",
+      "path": "public/media/redesign/live-microphone-1280.webp",
+      "sha256": "4088d2c1742b3600b9b7bc2e7addc515dd237c9d68b14d4a0595d55e4582754e",
+      "size": 135680,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/live-microphone-1600.webp": {
+      "md5": "4b15b7a679eb685b8e61b49e6b9519a6",
+      "path": "public/media/redesign/live-microphone-1600.webp",
+      "sha256": "42e57901b405e1e1e1b3811de14ea33cb0876507396cc451760d70a29d1c3c5d",
+      "size": 185784,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/live-microphone-480.webp": {
+      "md5": "9247a8b26b213b349c89c1c30e2c2256",
+      "path": "public/media/redesign/live-microphone-480.webp",
+      "sha256": "c60e9294e7bceebfa85397c64899fc6fee533711b6ca7bfb888aebd9e8954914",
+      "size": 36676,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/live-microphone-768.webp": {
+      "md5": "33ce2cb2511ea1588ec0a125df1370df",
+      "path": "public/media/redesign/live-microphone-768.webp",
+      "sha256": "ba0e72e5b0b7dbe2d6862d4052ca0fadae0464fb2fef32ebce85bb99a9967bd0",
+      "size": 66600,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/live-stage-wide-1280.webp": {
+      "md5": "ae4d95e5a08fae05278fcd46f2635d8b",
+      "path": "public/media/redesign/live-stage-wide-1280.webp",
+      "sha256": "5fe7145b477d8ba58cdc8b19bd6089155ff2063eb494cbbec4f9fd59975e4d1c",
+      "size": 105466,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/live-stage-wide-1600.webp": {
+      "md5": "43e1b2e6a799a58693f8b5249d8d841f",
+      "path": "public/media/redesign/live-stage-wide-1600.webp",
+      "sha256": "592d7490361fb7ec03041ae0facb37d00bace07965cd33ea533bfe7de688b04f",
+      "size": 137210,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/live-stage-wide-480.webp": {
+      "md5": "648c3598fe184c6bb8ad714aa628422c",
+      "path": "public/media/redesign/live-stage-wide-480.webp",
+      "sha256": "7090e102add9263e9a43256d8a28e8c6de8e886493a1ee6ff6b40a7a087ec8af",
+      "size": 28588,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/live-stage-wide-768.webp": {
+      "md5": "1d4fad85d2c9dc3737e87ffad822cef5",
+      "path": "public/media/redesign/live-stage-wide-768.webp",
+      "sha256": "b6c176daa92fbd09ffce072da4b07a02595e15327aab87a14deda2d4dc4f96b5",
+      "size": 52738,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/nightclub-decks-crowd-1280.webp": {
+      "md5": "a0b652a62b52dbfa0a4cc04ff2e889bb",
+      "path": "public/media/redesign/nightclub-decks-crowd-1280.webp",
+      "sha256": "e1f26567f68007266135e03e33615a565df03f05be68f14be8409c6c81b0a392",
+      "size": 150376,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/nightclub-decks-crowd-1600.webp": {
+      "md5": "e25f96ab440a6c87ad616bc1c546ba36",
+      "path": "public/media/redesign/nightclub-decks-crowd-1600.webp",
+      "sha256": "b4b1da0242d62e481cf9f78bed2e3140387506dc3dc1190fa9bedcfd45dbfad3",
+      "size": 189658,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/nightclub-decks-crowd-480.webp": {
+      "md5": "061ab2cd9efc990774849bff365d341b",
+      "path": "public/media/redesign/nightclub-decks-crowd-480.webp",
+      "sha256": "9307f260d7b9130021be5758ca40fb9d36a390a8f5dfe356e56fc0b156030689",
+      "size": 47574,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/nightclub-decks-crowd-768.webp": {
+      "md5": "0b6c74f50f81be7deb52a5e517306bc7",
+      "path": "public/media/redesign/nightclub-decks-crowd-768.webp",
+      "sha256": "6e1b95532648aaf05eb370e4b7b10e699ec93a59fdabb96a4d3f753ab5d69e43",
+      "size": 81418,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/performance-teal-1280.webp": {
+      "md5": "ba80378ecc513c8d4be2a0714b07a5ff",
+      "path": "public/media/redesign/performance-teal-1280.webp",
+      "sha256": "0955cb114d72be1eaee3a4e671c464f5313a9576b42f7b534508457ca490e8ee",
+      "size": 95370,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/performance-teal-1600.webp": {
+      "md5": "070d1a3da21f5b6612e2622f247faed3",
+      "path": "public/media/redesign/performance-teal-1600.webp",
+      "sha256": "02a74a7ef2971642007be7fc361a946a26f2245e43ba4abf5789f37976210e91",
+      "size": 146500,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/performance-teal-480.webp": {
+      "md5": "c3498f1ddf1ff341bdf3e1baa3df8de4",
+      "path": "public/media/redesign/performance-teal-480.webp",
+      "sha256": "a094c60896b0ccc2355d2b62ec3d8be78345e29f1c6813d483030f2c16ef2e89",
+      "size": 20032,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/performance-teal-768.webp": {
+      "md5": "603188d76b9f2d5672182d00af81dde9",
+      "path": "public/media/redesign/performance-teal-768.webp",
+      "sha256": "9edada83c3fd389474e4e2c2c515082e24989281cfe1b4e1dd04629fb2504eea",
+      "size": 37510,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/planning-decks-1280.webp": {
+      "md5": "32433b35df627c395da3ee5aa1c99674",
+      "path": "public/media/redesign/planning-decks-1280.webp",
+      "sha256": "4a86b17f5a571b230644ff3fac2993b975b3abddcad5ce5dfe916a4963815be2",
+      "size": 425828,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/planning-decks-1600.webp": {
+      "md5": "4d92efc855af7029d461d2776ecca46e",
+      "path": "public/media/redesign/planning-decks-1600.webp",
+      "sha256": "86143f3f6f798f9d5386333db7c2675cf9d896655e216a492ebc947b5f961c13",
+      "size": 657810,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/planning-decks-480.webp": {
+      "md5": "56e51348280af83ee1b58140b08d029c",
+      "path": "public/media/redesign/planning-decks-480.webp",
+      "sha256": "adbf8874f089a44898bd5f89aaaecedcc1681174452102e608e9a568f0b2768d",
+      "size": 69654,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/planning-decks-768.webp": {
+      "md5": "98cb519a1101b7b244531d4abf7d7df9",
+      "path": "public/media/redesign/planning-decks-768.webp",
+      "sha256": "2366102ec854f79f9d3b547caa543234d624916b4f72162f335722bd1183f9bb",
+      "size": 147660,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/private-gala-1280.webp": {
+      "md5": "59a2fadc42d2929155ac93fd5e8712a0",
+      "path": "public/media/redesign/private-gala-1280.webp",
+      "sha256": "d927d6b89bb4b35b3137ed5e53b4f339f229a40f6861c9715ceabfd7b6ef0677",
+      "size": 120896,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/private-gala-1600.webp": {
+      "md5": "e704b434f47dc37cdb21381e90c628f7",
+      "path": "public/media/redesign/private-gala-1600.webp",
+      "sha256": "bf3e4c871699e28f250076d3834f18e896b58a26b081c59f2f61bbd705987bf3",
+      "size": 160350,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/private-gala-480.webp": {
+      "md5": "e8a3a4b40e75cd7af17765cb027cb35f",
+      "path": "public/media/redesign/private-gala-480.webp",
+      "sha256": "df479f32f2e768030169f0ee01399e48ae2811e134706f3b6f5bc46d6e1b9659",
+      "size": 30576,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/private-gala-768.webp": {
+      "md5": "ff07611b1e8d360f8a813d61e445fd5a",
+      "path": "public/media/redesign/private-gala-768.webp",
+      "sha256": "3e86c2d1c2080d0a43bbf9102aa3aba75dbee9321c88b24b0bd36d1e94887ee6",
+      "size": 62338,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/sports-frozen-fest-1280.webp": {
+      "md5": "359fd38225fad67da20505c550331978",
+      "path": "public/media/redesign/sports-frozen-fest-1280.webp",
+      "sha256": "31a971c3744ee0f918ee80d6cb7f7895f3f017e1ff39ca7e92c90a8d9e2d9874",
+      "size": 88540,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/sports-frozen-fest-480.webp": {
+      "md5": "e922974d29be8eb8932881db7ecd9f55",
+      "path": "public/media/redesign/sports-frozen-fest-480.webp",
+      "sha256": "6ef5a38f6d7e45e01f56436d0f1c417988b57d00ee59144e8ec021a4359afc2a",
+      "size": 30184,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/sports-frozen-fest-768.webp": {
+      "md5": "85cdfacc85f0a50cb25eae0121034dcf",
+      "path": "public/media/redesign/sports-frozen-fest-768.webp",
+      "sha256": "4d73c605b95b4728e58be491ef08353c98d820f7a81f64543339a917f9a4861b",
+      "size": 50742,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/sports-xgames-action-1280.webp": {
+      "md5": "882e9ab4f39bf2b662d569ec9a8f007f",
+      "path": "public/media/redesign/sports-xgames-action-1280.webp",
+      "sha256": "f02ff7f1a39268013fb601ca278361babe33bb224a8012e01eb834da3730fd7c",
+      "size": 79520,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/sports-xgames-action-480.webp": {
+      "md5": "1f511e38135c70581cb821382b361567",
+      "path": "public/media/redesign/sports-xgames-action-480.webp",
+      "sha256": "54858ac1300bb090098182cc9ad969c35d1feb4d6e3f87c699fc298fd854e3f2",
+      "size": 23462,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/sports-xgames-action-768.webp": {
+      "md5": "f2a1f3508c26d34e57acebd2acc172f3",
+      "path": "public/media/redesign/sports-xgames-action-768.webp",
+      "sha256": "7ad2b98bc2b19d530de3389a4ba85fddeb1e2094a9aab94c8f8ad96241a4ee9c",
+      "size": 44118,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/wedding-couple-proof-1280.webp": {
+      "md5": "2c9f911f42366bfee9bbfa3e43ab2167",
+      "path": "public/media/redesign/wedding-couple-proof-1280.webp",
+      "sha256": "cd21fb655c442af0d92e1b4b82e5f12516e4aa11337cdb04d3ab6755d95c990f",
+      "size": 367092,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/wedding-couple-proof-1600.webp": {
+      "md5": "40267873ae43917ed511896a54cfac17",
+      "path": "public/media/redesign/wedding-couple-proof-1600.webp",
+      "sha256": "b31011f282f28affa14ab42605933ebdf9dea3c02ce23b77223ec14911f9f9f7",
+      "size": 517060,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/wedding-couple-proof-480.webp": {
+      "md5": "d11c189a7610970c85237cee7d218ce2",
+      "path": "public/media/redesign/wedding-couple-proof-480.webp",
+      "sha256": "d3ec5090aabfa93bbc323814bc4457fa364d367251afd54a30ce67be90cd1239",
+      "size": 63654,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/wedding-couple-proof-768.webp": {
+      "md5": "995628c7bcbab70c6e85e4cc2af075bb",
+      "path": "public/media/redesign/wedding-couple-proof-768.webp",
+      "sha256": "ef6f480d5cd62188cf46476f36edb2e1603498be367cdf2d80b2e3e92f42e4fc",
+      "size": 149924,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/wedding-dance-floor-1280.webp": {
+      "md5": "2277a5b31197413b26befb60713a698a",
+      "path": "public/media/redesign/wedding-dance-floor-1280.webp",
+      "sha256": "cda7f0e1f875e7d385272469cbc07b853f2858715785cd17f4790178a8cba12b",
+      "size": 141642,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/wedding-dance-floor-1600.webp": {
+      "md5": "3d459478a59454bbcc300294512079f3",
+      "path": "public/media/redesign/wedding-dance-floor-1600.webp",
+      "sha256": "d7de62b17c34fb5585f141ba9702442256f81ae5c30d90a9ee74453d19acaddd",
+      "size": 187532,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/wedding-dance-floor-480.webp": {
+      "md5": "5f95e4e057ae92a48f92f9ddddc15b10",
+      "path": "public/media/redesign/wedding-dance-floor-480.webp",
+      "sha256": "7443e466b450a20798877d17d8c59321d453cc82d532eb3a763ba4a209850fb9",
+      "size": 43128,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/wedding-dance-floor-768.webp": {
+      "md5": "3dab9a00cd41730e45689cd3d72e30b6",
+      "path": "public/media/redesign/wedding-dance-floor-768.webp",
+      "sha256": "ec7fcb2c25ae9c5c208ef8eed0cca4e0fb336a58d92cc90087d2405da7c04ecc",
+      "size": 76074,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/wedding-dance-floor-silent.mp4": {
+      "md5": "ca6b8d481f21115aec2f0d82be43ff87",
+      "path": "public/media/redesign/wedding-dance-floor-silent.mp4",
+      "sha256": "ff1c569b26ae7de2eb6cf62f30481f4c8a938e908edac3c8435b49569ee2e499",
+      "size": 3984478,
+      "type": "video/mp4"
+    },
+    "djys/site-media/redesign/wedding-dj-prep-1280.webp": {
+      "md5": "0486551b2023a39a20b06d2d30369c87",
+      "path": "public/media/redesign/wedding-dj-prep-1280.webp",
+      "sha256": "0d97bce6d543156a8900e9565b418698b43412453c1523300751739c24ce7e2c",
+      "size": 180234,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/wedding-dj-prep-1600.webp": {
+      "md5": "9015aa7aa24ff4edbadc7da60d4f74c6",
+      "path": "public/media/redesign/wedding-dj-prep-1600.webp",
+      "sha256": "7067712b16e56f8d8f80c019ea97bb492f9459a0eef8ea56c81991d7ccf0bf69",
+      "size": 245208,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/wedding-dj-prep-480.webp": {
+      "md5": "5e4e38fde215aae0f1617ed73682cb2a",
+      "path": "public/media/redesign/wedding-dj-prep-480.webp",
+      "sha256": "1673d968fbdc9863bf6084e54f82d65751104a7e07a23d3568461d7462371846",
+      "size": 45402,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/wedding-dj-prep-768.webp": {
+      "md5": "b12f8e0b701041423e76de97e4ea441d",
+      "path": "public/media/redesign/wedding-dj-prep-768.webp",
+      "sha256": "fd6c38207dd0e6ab0555169db4a41eb10945a9ced646262282dc3be27ee08f6c",
+      "size": 89582,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/wedding-dj-smile-1280.webp": {
+      "md5": "d50dc858945809b8fa4c1a17cd36f34e",
+      "path": "public/media/redesign/wedding-dj-smile-1280.webp",
+      "sha256": "69ecb819368ed793ae9bbe83701ae746ecaa858a9347d9e16d83b05cfb701604",
+      "size": 155064,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/wedding-dj-smile-1600.webp": {
+      "md5": "0a653a8a41b1470d09618b836a649e84",
+      "path": "public/media/redesign/wedding-dj-smile-1600.webp",
+      "sha256": "7d6953ad8442c8a50fc38ee7d9aecf95b60d72cb7e72b6c8d9334311c3b33d57",
+      "size": 208276,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/wedding-dj-smile-480.webp": {
+      "md5": "6f5c3f2dfcf05f1a000d442e7c443a7d",
+      "path": "public/media/redesign/wedding-dj-smile-480.webp",
+      "sha256": "77139bc76045fa47e63ecc16058c414efc708bbd6ba7ce75f0a17771e2023295",
+      "size": 40230,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/wedding-dj-smile-768.webp": {
+      "md5": "78380ea4ab124fa0de27745517e13275",
+      "path": "public/media/redesign/wedding-dj-smile-768.webp",
+      "sha256": "73a8fc6289b5bb8c947b74e62539bded1f6a9b7e5bdb7f728787b308b776ad2d",
+      "size": 76584,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/wedding-dj-smile-adobe-portrait-1280.jpg": {
+      "md5": "440b29e693efca623819dfc42d46aeea",
+      "path": "public/media/redesign/wedding-dj-smile-adobe-portrait-1280.jpg",
+      "sha256": "b7518b149384a9188f8421b992a2f168ce05c710eb2e8bf41836123ca7501deb",
+      "size": 181038,
+      "type": "image/jpeg"
+    },
+    "djys/site-media/redesign/wedding-first-dance-1280.webp": {
+      "md5": "43b0b8158e7bad4e27f1d89c4623b967",
+      "path": "public/media/redesign/wedding-first-dance-1280.webp",
+      "sha256": "362153ac73089e59b9df8b2af53b38a9244a4b8ec3855ad91412f0811ee306c1",
+      "size": 142014,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/wedding-first-dance-1600.webp": {
+      "md5": "406b496904797fad13c4dd54c8a5b5d7",
+      "path": "public/media/redesign/wedding-first-dance-1600.webp",
+      "sha256": "773f29657285dc0a7fe65a8e2e4193dec999e1e2d8c0241a26e57b2bfcb1448c",
+      "size": 186612,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/wedding-first-dance-480.webp": {
+      "md5": "4f7e8a9a29db1df3a81f5e86f81b0c44",
+      "path": "public/media/redesign/wedding-first-dance-480.webp",
+      "sha256": "0bcc98effa89e349e148f808828a8fdef8e919cbefcf7f2fd66c0e79a1b2accc",
+      "size": 48348,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/wedding-first-dance-768.webp": {
+      "md5": "b6c982aa338277a3cd98dadc7bef4875",
+      "path": "public/media/redesign/wedding-first-dance-768.webp",
+      "sha256": "e86440007a81ffbbc0b261468d283c8aaf1a9e3fa83142f0ce0dd1a901cb2468",
+      "size": 80640,
+      "type": "image/webp"
+    },
+    "djys/site-media/redesign/wedding-first-dance-silent.mp4": {
+      "md5": "0f18f3197bff71bddf368f70bd26508e",
+      "path": "public/media/redesign/wedding-first-dance-silent.mp4",
+      "sha256": "19a228b8260f15bd4e19f757bd5a0832042b841072f7b3b0fe38bf10e71a088a",
+      "size": 2662368,
+      "type": "video/mp4"
+    },
+    "djys/site-media/reference/arena-booth.jpg": {
+      "md5": "e6966b9502c6171576a433a2477ff606",
+      "path": "public/media/reference/arena-booth.jpg",
+      "sha256": "fd73f6d74e55b0fe81de6c3e9cc6941e49ab42ea38309783c34fea108899d615",
+      "size": 1534857,
+      "type": "image/jpeg"
+    },
+    "djys/site-media/reference/dj-ys-arena.jpg": {
+      "md5": "cebb30e325098bc9bde43454c534e3f4",
+      "path": "public/media/reference/dj-ys-arena.jpg",
+      "sha256": "8ed593bc418e9d43f0d966131f0ffeb2f993d257085cd0a4a6460824c213bbdd",
+      "size": 1314600,
+      "type": "image/jpeg"
+    },
+    "djys/site-media/reference/dj-ys-logo.png": {
+      "md5": "7a83cc41a406bc47f3cb68ff10c33fac",
+      "path": "public/media/reference/dj-ys-logo.png",
+      "sha256": "13b851e7d93dfb9c4e9f2f800f5af279b0f9cdf5e9fc8395cdb6e9c1a44e11b5",
+      "size": 29706,
+      "type": "image/png"
+    },
+    "djys/site-media/reference/turntables.jpg": {
+      "md5": "fb112ad313ed3b29885916d7901c0518",
+      "path": "public/media/reference/turntables.jpg",
+      "sha256": "07afd18969604932791d31f6a82c251b938a96dabaecfd791f483990b58b29c1",
+      "size": 1457482,
+      "type": "image/jpeg"
+    },
+    "djys/site-media/selected/arena-jersey-20.jpeg": {
+      "md5": "a7718e0b0a724f93f2fa6bf9d46e28d2",
+      "path": "public/media/selected/arena-jersey-20.jpeg",
+      "sha256": "7f8f1e58ff4125e19e0156dc6d88a4b6d76f07a57890df8087513c6e4c7096ff",
+      "size": 333526,
+      "type": "image/jpeg"
+    },
+    "djys/site-media/selected/ces-audiocu-portrait.mp4": {
+      "md5": "d10d967d01ecaab80b8d3df9f7d32cf0",
+      "path": "public/media/selected/ces-audiocu-portrait.mp4",
+      "sha256": "3edfe752a456c2dda6f05395dff7470ec7bcd8243d71eb252a1b1cb8494e77cd",
+      "size": 16181823,
+      "type": "video/mp4"
+    },
+    "djys/site-media/selected/ces-audiocu-poster.jpg": {
+      "md5": "1dbba7e3bfcd27eb1130816d55e74d50",
+      "path": "public/media/selected/ces-audiocu-poster.jpg",
+      "sha256": "9102af051500c856ecfbf05276b92d7fb25ddbe77e32b1482dd2db204c02eb43",
+      "size": 53937,
+      "type": "image/jpeg"
+    },
+    "djys/site-media/selected/corporate-namm-booth-poster.jpg": {
+      "md5": "32b0cf331f63720bdb16a98f9e917c91",
+      "path": "public/media/selected/corporate-namm-booth-poster.jpg",
+      "sha256": "71313546928d5df0841d63877cbd0a5825dd36ab0851746bf74ccc007f49b60d",
+      "size": 99322,
+      "type": "image/jpeg"
+    },
+    "djys/site-media/selected/corporate-namm-booth.mp4": {
+      "md5": "3f039f46e5d33daf26c2c31c929966f8",
+      "path": "public/media/selected/corporate-namm-booth.mp4",
+      "sha256": "0c446e0ae580f757abc97ff8615244402f65047e65fa0f93f1d571bf117b5308",
+      "size": 1462921,
+      "type": "video/mp4"
+    },
+    "djys/site-media/selected/live-palace-opening-set-poster.jpg": {
+      "md5": "4d20525b872bc09f94200d881e2280de",
+      "path": "public/media/selected/live-palace-opening-set-poster.jpg",
+      "sha256": "7497ce98bea0e9e05410e2cc5a17d046c2151fc12cf3ffe1dda20425f9a04ff4",
+      "size": 86489,
+      "type": "image/jpeg"
+    },
+    "djys/site-media/selected/live-palace-opening-set.mp4": {
+      "md5": "c449d8456b8b958ec99c07a741d49a65",
+      "path": "public/media/selected/live-palace-opening-set.mp4",
+      "sha256": "4c75a89e7b69572c1c428c3c2b6417cf23ba4f2d9b48d4ee804e0f612ecac508",
+      "size": 2190611,
+      "type": "video/mp4"
+    },
+    "djys/site-media/selected/outdoor-dance-floor-poster.jpg": {
+      "md5": "b7d768323f1b0fe36ca5814325a4ab86",
+      "path": "public/media/selected/outdoor-dance-floor-poster.jpg",
+      "sha256": "11ef54faab4defdbadd553052ebf9dd4b5960d4bcd01ee66e536ddd8f860fd85",
+      "size": 57611,
+      "type": "image/jpeg"
+    },
+    "djys/site-media/selected/outdoor-dance-floor.mp4": {
+      "md5": "95ea9565fccf07c54feaa7763b106e3c",
+      "path": "public/media/selected/outdoor-dance-floor.mp4",
+      "sha256": "cd93c7fa882d3adc5c3f7bf2544edff519aed9a3a419b36d2988efd852af1b92",
+      "size": 7628095,
+      "type": "video/mp4"
+    },
+    "djys/site-media/selected/private-party-packed-room-poster.jpg": {
+      "md5": "4055dd8515ce9ceee592d0196b069696",
+      "path": "public/media/selected/private-party-packed-room-poster.jpg",
+      "sha256": "b5c18fa53f0c1b42b967d2bfdcfff049dbb3210786654fe7a606b034570a51a3",
+      "size": 81506,
+      "type": "image/jpeg"
+    },
+    "djys/site-media/selected/private-party-packed-room.mp4": {
+      "md5": "8e4af160bb1cedabbb9144bab3531670",
+      "path": "public/media/selected/private-party-packed-room.mp4",
+      "sha256": "3236fbeb436e72bc175f33447df4bffe17d48b367192dce02283cf677cdb8e6a",
+      "size": 3103274,
+      "type": "video/mp4"
+    },
+    "djys/site-media/selected/redbull-vehicle-original.jpeg": {
+      "md5": "bd03433fc71cf1515a5fef4ceebfe5a0",
+      "path": "public/media/selected/redbull-vehicle-original.jpeg",
+      "sha256": "ffbaa50e99a078972cfc2b5d88418bf87ae4562607cfedb83dacc1c164c55bfd",
+      "size": 335173,
+      "type": "image/jpeg"
+    },
+    "djys/site-media/selected/wedding-ceremony-poster.jpg": {
+      "md5": "5b839a1ab30146bfbc592279a65866a7",
+      "path": "public/media/selected/wedding-ceremony-poster.jpg",
+      "sha256": "9976f22bd222a76e9a32f41819198631972558939b1c89a9148292d7aeea79d2",
+      "size": 243974,
+      "type": "image/jpeg"
+    },
+    "djys/site-media/selected/wedding-ceremony.mp4": {
+      "md5": "beeb33ee1bedc7606d02120ac2cc7944",
+      "path": "public/media/selected/wedding-ceremony.mp4",
+      "sha256": "de9f687270a8487122a14d65ce2455588c82de8c2ab306adca98bb142ce5427b",
+      "size": 12317497,
+      "type": "video/mp4"
+    },
+    "djys/site-media/selected/wedding-loft-first-dance-poster.jpg": {
+      "md5": "498d90866721f17e3b937c1fe2f1d199",
+      "path": "public/media/selected/wedding-loft-first-dance-poster.jpg",
+      "sha256": "1fefc9c37b3d487c994f5bd2ae07978909b27d26074d28f39271614169cdde7b",
+      "size": 155526,
+      "type": "image/jpeg"
+    },
+    "djys/site-media/selected/wedding-loft-first-dance.mp4": {
+      "md5": "42e07c7c19c7b852d4cc6f138831e1ab",
+      "path": "public/media/selected/wedding-loft-first-dance.mp4",
+      "sha256": "127a6ba827dca061e2d9033ff0be46e8a5a2c9982b96b4beb4202d67c4892289",
+      "size": 1307322,
+      "type": "video/mp4"
+    },
+    "djys/site-media/social/og-about.jpg": {
+      "md5": "efb8070cf2bc489bc8d17e17ad723ee7",
+      "path": "public/og-about.jpg",
+      "sha256": "17aeb1efbd67e70006109e624fd3a8526e45edc16c2b4d77e17c4a4864469b04",
+      "size": 55714,
+      "type": "image/jpeg"
+    },
+    "djys/site-media/social/og-booking.jpg": {
+      "md5": "b50681e252aadae1663cbabe356c0b88",
+      "path": "public/og-booking.jpg",
+      "sha256": "b62fff5f97816aa010c7c53070dd369d0620f6cdcbed0193589e222b189d40ad",
+      "size": 78738,
+      "type": "image/jpeg"
+    },
+    "djys/site-media/social/og-corporate-events.jpg": {
+      "md5": "f6e4af9e2975960f27f08fa4afe81f21",
+      "path": "public/og-corporate-events.jpg",
+      "sha256": "dcfd2fb77d5988039432170dce5c87fa1a6caad8c2df21e1bc6ff700ef3c6dbc",
+      "size": 95702,
+      "type": "image/jpeg"
+    },
+    "djys/site-media/social/og-home.jpg": {
+      "md5": "e82edbcd41bc5678b33a53e47fc95714",
+      "path": "public/og-home.jpg",
+      "sha256": "8a0b13844ea7dfd480c23d8b880bdcabe62ac99c8bba045d61ca3facc13366dc",
+      "size": 78270,
+      "type": "image/jpeg"
+    },
+    "djys/site-media/social/og-live.jpg": {
+      "md5": "e114436d7e8b01a389aac22206ab207b",
+      "path": "public/og-live.jpg",
+      "sha256": "4ee2f0d4435fd0fea502fa0c486056d6eb6bdc974a89faf96b2002edcfb79344",
+      "size": 90434,
+      "type": "image/jpeg"
+    },
+    "djys/site-media/social/og-music.jpg": {
+      "md5": "3b439d1b22e3679674f57d196d7fb770",
+      "path": "public/og-music.jpg",
+      "sha256": "65217878e2f8f8bf23cce8bc6a58ca3f4879bdc2c9eb194c92b85886c7e23bab",
+      "size": 68819,
+      "type": "image/jpeg"
+    },
+    "djys/site-media/social/og-press.jpg": {
+      "md5": "df4989d1741a58b24f520a5455e8e313",
+      "path": "public/og-press.jpg",
+      "sha256": "a1d18db43fdce0aa5f595c6cb29e3107c3c97ea9098cb23e2ba790c4f12798a7",
+      "size": 55786,
+      "type": "image/jpeg"
+    },
+    "djys/site-media/social/og-sports.jpg": {
+      "md5": "32408e4b2ba10b9a40bc9a5b41c5d065",
+      "path": "public/og-sports.jpg",
+      "sha256": "012040aead0a8b78b71889b5ba0c5de5fccea7562d221e8098329fc23d396f3b",
+      "size": 97801,
+      "type": "image/jpeg"
+    },
+    "djys/site-media/social/og-weddings.jpg": {
+      "md5": "912d93c100974ea429c791a1650aa6c7",
+      "path": "public/og-weddings.jpg",
+      "sha256": "2dc6c70deeb35512be145beb7ba7c9ec47bd52189a396bd1042f712c08ea1b2d",
+      "size": 65425,
+      "type": "image/jpeg"
+    },
+    "djys/site-media/social/og.png": {
+      "md5": "090762cb8a01a4c26300f10b35a1ed7e",
+      "path": "public/og.png",
+      "sha256": "b6a7d5aeda0b6ba72370ea645f4d851f17a52a2aaa4dd85e4088d9fb942bdf1c",
+      "size": 831313,
+      "type": "image/png"
+    },
+    "djys/site-media/wedding-atmosphere-2026.webp": {
+      "md5": "f8f84d6d8168ecda1887bd6bd4ef6721",
+      "path": "public/media/wedding-atmosphere-2026.webp",
+      "sha256": "77705e32922f6fd711e3b4d50ee65c09bfebe8d1fadf1c6a7049ea682837f049",
+      "size": 199966,
+      "type": "image/webp"
+    },
+    "djys/site-media/wedding-celebration-2026.webp": {
+      "md5": "c4909ff3c024696b32b767b9d7a4be1f",
+      "path": "public/media/wedding-celebration-2026.webp",
+      "sha256": "aeac4ae5642b661a1b4d244f01bec66ad4291f171dbbe1d8e68a0575c482b397",
+      "size": 203744,
+      "type": "image/webp"
+    },
+    "djys/site-media/wedding-cinematic.png": {
+      "md5": "26f0d29a16ca622b21cd67957667f4a3",
+      "path": "public/media/wedding-cinematic.png",
+      "sha256": "e46ed9977611dd691278a8854dbe804077346d0e223022d0384db237a6f47678",
+      "size": 1639248,
+      "type": "image/png"
+    },
+    "djys/site-media/wedding-first-dance-2026.webp": {
+      "md5": "eee54cac5e02be1c557de51c8fbf5488",
+      "path": "public/media/wedding-first-dance-2026.webp",
+      "sha256": "66d7679a260a3474d05f3806b044ec84e3d6d76d0e9d04ad6a186b2875537880",
+      "size": 199460,
+      "type": "image/webp"
+    },
+    "djys/site-media/weddings/creative/01-first-dance-1280.webp": {
+      "md5": "cadb0448d6ce3a241b267e0110b95609",
+      "path": "public/media/weddings/creative/01-first-dance-1280.webp",
+      "sha256": "a5db440c3367e2bb6de13a1530b18fd8c1906d8f3b7cc7fe8521292e85679134",
+      "size": 83440,
+      "type": "image/webp"
+    },
+    "djys/site-media/weddings/creative/01-first-dance-640.webp": {
+      "md5": "e2cbe6aa20a81164d46076e5e34d1cf8",
+      "path": "public/media/weddings/creative/01-first-dance-640.webp",
+      "sha256": "452e35015ad375ae0dda764d071ad73f3f7038527320ae45cd85b92166418eb2",
+      "size": 34014,
+      "type": "image/webp"
+    },
+    "djys/site-media/weddings/creative/02-couple-entrance-1280.webp": {
+      "md5": "2b2c4f80e9314d708ef73c2e325f2eda",
+      "path": "public/media/weddings/creative/02-couple-entrance-1280.webp",
+      "sha256": "6918dde840e99f759a3f84192d882f7fa4f66f4fa9feb1e9d67b01b8365bef1a",
+      "size": 131278,
+      "type": "image/webp"
+    },
+    "djys/site-media/weddings/creative/02-couple-entrance-640.webp": {
+      "md5": "a6a0ef702ef0a1ead3b175e620e2a450",
+      "path": "public/media/weddings/creative/02-couple-entrance-640.webp",
+      "sha256": "93e8e463b15122a7d1b6f14cba9c76974a0b88ae1f107fbddf69f7aad5f9f378",
+      "size": 51086,
+      "type": "image/webp"
+    },
+    "djys/site-media/weddings/creative/03-parent-dance-1280.webp": {
+      "md5": "820d29fd046aedec73eba5b131ccbf47",
+      "path": "public/media/weddings/creative/03-parent-dance-1280.webp",
+      "sha256": "d3a9f99c6a9ee57111ff6806e15511bd497caaf5debde5d2f90ee7b41a402d18",
+      "size": 79460,
+      "type": "image/webp"
+    },
+    "djys/site-media/weddings/creative/03-parent-dance-640.webp": {
+      "md5": "d0fcde08753ed1c96daa005efbacfcdd",
+      "path": "public/media/weddings/creative/03-parent-dance-640.webp",
+      "sha256": "6de89de12decff5fc3f8977702c50cb3c36be7a858e4983b6a808e8a08912faa",
+      "size": 31822,
+      "type": "image/webp"
+    },
+    "djys/site-media/weddings/creative/04-reception-reveal-1280.webp": {
+      "md5": "9badda381cd94301dbf32eee9f31c2b9",
+      "path": "public/media/weddings/creative/04-reception-reveal-1280.webp",
+      "sha256": "4374b25395751562ca124cf03360d2989c13b977d0cb98c90449fb037d3fb261",
+      "size": 161234,
+      "type": "image/webp"
+    },
+    "djys/site-media/weddings/creative/04-reception-reveal-640.webp": {
+      "md5": "dc34b39a769178a91459d8256c53869c",
+      "path": "public/media/weddings/creative/04-reception-reveal-640.webp",
+      "sha256": "7acd5d24ade36abd84ce19727d71f56061c5855af35757e5a39fbe22f6e3ef5d",
+      "size": 58884,
+      "type": "image/webp"
+    },
+    "djys/site-media/weddings/creative/05-packed-floor-1280.webp": {
+      "md5": "689bc04ca0a7c50d751473880255759b",
+      "path": "public/media/weddings/creative/05-packed-floor-1280.webp",
+      "sha256": "a01e61d214179366a4b83a29aaf9c4ef07be31b165304ac787caed83276a9ef8",
+      "size": 174718,
+      "type": "image/webp"
+    },
+    "djys/site-media/weddings/creative/05-packed-floor-640.webp": {
+      "md5": "56dc420b5e4dbb29ab4c15677697cc55",
+      "path": "public/media/weddings/creative/05-packed-floor-640.webp",
+      "sha256": "11f83facbde06d63ba09277efdfb9a8d71a3b62d395807edea08ebba7af4f268",
+      "size": 66616,
+      "type": "image/webp"
+    },
+    "djys/site-media/weddings/creative/06-hands-up-peak-1280.webp": {
+      "md5": "1a3bb7f7063ac39088d19e056d73d8f1",
+      "path": "public/media/weddings/creative/06-hands-up-peak-1280.webp",
+      "sha256": "2952bdae4a2500da5e44f9381b0ce62f7fb39675ecf3dad175182dc8a63647ca",
+      "size": 106976,
+      "type": "image/webp"
+    },
+    "djys/site-media/weddings/creative/06-hands-up-peak-640.webp": {
+      "md5": "7a1279dfc48b6895891f0504e71113f2",
+      "path": "public/media/weddings/creative/06-hands-up-peak-640.webp",
+      "sha256": "ad7d91383ee2ac8238dc448cce06051700f8c905d16fab61047107952f92a495",
+      "size": 43088,
+      "type": "image/webp"
+    },
+    "djys/site-media/weddings/creative/07-multigenerational-dance-1280.webp": {
+      "md5": "f5ed1a063f4071be1d8db05ff7a07e48",
+      "path": "public/media/weddings/creative/07-multigenerational-dance-1280.webp",
+      "sha256": "354665b57564927ddf11f7a697339261a1cd132b7c4a2cd616668f05068f0b58",
+      "size": 96234,
+      "type": "image/webp"
+    },
+    "djys/site-media/weddings/creative/07-multigenerational-dance-640.webp": {
+      "md5": "99edc343abfba3924cb69af52c8ffffd",
+      "path": "public/media/weddings/creative/07-multigenerational-dance-640.webp",
+      "sha256": "29afe1832350f4803cbdb807e297ced0798a2ea55b7d6b6fdd5885713c1180b4",
+      "size": 41826,
+      "type": "image/webp"
+    },
+    "djys/site-media/weddings/creative/08-late-night-party-1280.webp": {
+      "md5": "7f0bf96e427afb46c3e6fd94d50c8199",
+      "path": "public/media/weddings/creative/08-late-night-party-1280.webp",
+      "sha256": "2a989a94a48cd0133a7af6fa9756392fa03eab0569c8c5c7870659c5f99d5639",
+      "size": 80080,
+      "type": "image/webp"
+    },
+    "djys/site-media/weddings/creative/08-late-night-party-640.webp": {
+      "md5": "b317b832b91cc6fcf38ad96b337ff1f8",
+      "path": "public/media/weddings/creative/08-late-night-party-640.webp",
+      "sha256": "f96b4d94bf764d9aa57eab8450fce2f79ca47c25bd9f68c1ec58f31b3abec494",
+      "size": 34350,
+      "type": "image/webp"
+    },
+    "djys/site-media/weddings/creative/09-dj-perspective-1280.webp": {
+      "md5": "0aee7ff0e965648cf0c7e8e6f82da681",
+      "path": "public/media/weddings/creative/09-dj-perspective-1280.webp",
+      "sha256": "727942f7117737ec4f554000b73ee38f62c556a5f9522dc63b9e1eff09143fdf",
+      "size": 113812,
+      "type": "image/webp"
+    },
+    "djys/site-media/weddings/creative/09-dj-perspective-640.webp": {
+      "md5": "27829ea65c02dab34abe3281efbc4eec",
+      "path": "public/media/weddings/creative/09-dj-perspective-640.webp",
+      "sha256": "163bc2e558828209c126ed4650393bc9a9cdd18c1d30c49f73ceb464b0e2f30b",
+      "size": 46390,
+      "type": "image/webp"
+    },
+    "djys/site-media/weddings/creative/10-modern-downtown-1280.webp": {
+      "md5": "360678e8885b23bc5a752fe6576ea39b",
+      "path": "public/media/weddings/creative/10-modern-downtown-1280.webp",
+      "sha256": "6e9a002a9ea0d8639916aba6487fad5168ac223084af6139de4a98c7e0f977d7",
+      "size": 124598,
+      "type": "image/webp"
+    },
+    "djys/site-media/weddings/creative/10-modern-downtown-640.webp": {
+      "md5": "458f43f74fb8f24cc78270f689b9afcb",
+      "path": "public/media/weddings/creative/10-modern-downtown-640.webp",
+      "sha256": "cc2f010eab0ace836f958134dc181f164a4433faab866e38c6b47dff631b7a64",
+      "size": 49388,
+      "type": "image/webp"
+    },
+    "djys/site-media/weddings/creative/11-upscale-ballroom-1280.webp": {
+      "md5": "c73906adbca7b0bd32f0e2b7ff43608b",
+      "path": "public/media/weddings/creative/11-upscale-ballroom-1280.webp",
+      "sha256": "4d706950b11707cdf5ffb785cb919cec05d9cfc674967071699bcca84d941ac3",
+      "size": 175064,
+      "type": "image/webp"
+    },
+    "djys/site-media/weddings/creative/11-upscale-ballroom-640.webp": {
+      "md5": "60a0f10974119613f4b02da2a755017b",
+      "path": "public/media/weddings/creative/11-upscale-ballroom-640.webp",
+      "sha256": "146510a151454a2c3d499369c31ddd2f778431b819e83a55c4da898cf67358e4",
+      "size": 57070,
+      "type": "image/webp"
+    },
+    "djys/site-media/weddings/creative/12-industrial-venue-1280.webp": {
+      "md5": "231ce985872d0c090c08d0ad5bffd89b",
+      "path": "public/media/weddings/creative/12-industrial-venue-1280.webp",
+      "sha256": "d50bc46508c6ce68486eaec3cbaa5702ce1de1ed44917ce70ec8e97adcc5b44b",
+      "size": 201154,
+      "type": "image/webp"
+    },
+    "djys/site-media/weddings/creative/12-industrial-venue-640.webp": {
+      "md5": "3f549bd1106f691bbfb0f00c12b8fee0",
+      "path": "public/media/weddings/creative/12-industrial-venue-640.webp",
+      "sha256": "c33f72da1bb5fd85331cad0abd48d5bc18ff235a0fc45e51daa0de4f671fc8d0",
+      "size": 72916,
+      "type": "image/webp"
+    },
+    "djys/site-media/weddings/creative/13-outdoor-tent-1280.webp": {
+      "md5": "8bba158f632f9e9f76e65c2d8cf1022b",
+      "path": "public/media/weddings/creative/13-outdoor-tent-1280.webp",
+      "sha256": "0fb39c84b41f195ca590d2ec630964aa6f19aa28630ab8a86e8956d729f41052",
+      "size": 183766,
+      "type": "image/webp"
+    },
+    "djys/site-media/weddings/creative/13-outdoor-tent-640.webp": {
+      "md5": "b87d47ef181b5acc04b5830f1f33b933",
+      "path": "public/media/weddings/creative/13-outdoor-tent-640.webp",
+      "sha256": "0be52050e95daaff903f5221562246337c514a00636f50291d8d3b18ced8435d",
+      "size": 62328,
+      "type": "image/webp"
+    },
+    "djys/site-media/weddings/creative/14-contemporary-reception-1280.webp": {
+      "md5": "d43692ba96b554715f3f5dd7f04c9fb2",
+      "path": "public/media/weddings/creative/14-contemporary-reception-1280.webp",
+      "sha256": "1a10c64bbb93709a4103348a78cd097278e4522fe28f6ae0303569823a466b89",
+      "size": 120852,
+      "type": "image/webp"
+    },
+    "djys/site-media/weddings/creative/14-contemporary-reception-640.webp": {
+      "md5": "888da2cce847feeb181625dd115b978f",
+      "path": "public/media/weddings/creative/14-contemporary-reception-640.webp",
+      "sha256": "fa35fba0309a5c003f21f9b8443933010ea0417343201879505f2f4384d25385",
+      "size": 41932,
+      "type": "image/webp"
+    },
+    "djys/site-media/weddings/creative/15-integrated-dj-booth-1280.webp": {
+      "md5": "22bec9932407d4d6931f4847b3a3be51",
+      "path": "public/media/weddings/creative/15-integrated-dj-booth-1280.webp",
+      "sha256": "629f9bf63b32de1ef7d2eef641154ed195f8b8731d08d375e59a8fc8e108611b",
+      "size": 95012,
+      "type": "image/webp"
+    },
+    "djys/site-media/weddings/creative/15-integrated-dj-booth-640.webp": {
+      "md5": "fc9bde31ad366e7452fe20045bb18262",
+      "path": "public/media/weddings/creative/15-integrated-dj-booth-640.webp",
+      "sha256": "778268166452d7447092dded181c09c7f512b68bef94526988024fcc41a0136b",
+      "size": 34470,
+      "type": "image/webp"
+    },
+    "djys/site-media/weddings/creative/16-lighting-sound-detail-1280.webp": {
+      "md5": "0a907ae130f871643206c958559e0fec",
+      "path": "public/media/weddings/creative/16-lighting-sound-detail-1280.webp",
+      "sha256": "c2d1223ff95f89a4ae98c72c1793ee660b81d43318412a76de1eed219642174f",
+      "size": 115060,
+      "type": "image/webp"
+    },
+    "djys/site-media/weddings/creative/16-lighting-sound-detail-640.webp": {
+      "md5": "e380195af0e69699c632ad492a759888",
+      "path": "public/media/weddings/creative/16-lighting-sound-detail-640.webp",
+      "sha256": "b972006f942576d90bc4389ca0adbf49d15c12941862141ef8e4e3e4c6e63fb0",
+      "size": 39126,
+      "type": "image/webp"
+    },
+    "djys/site-media/weddings/creative/17-tables-environment-1280.webp": {
+      "md5": "a1701efb67db2ed9b5911fedebf0eb84",
+      "path": "public/media/weddings/creative/17-tables-environment-1280.webp",
+      "sha256": "7d71ab59234a39faf70a09d23bdace89845354b74af6ac042b578f2698f2ce28",
+      "size": 132090,
+      "type": "image/webp"
+    },
+    "djys/site-media/weddings/creative/17-tables-environment-640.webp": {
+      "md5": "c4d01f490972362f3abaf39561b7318c",
+      "path": "public/media/weddings/creative/17-tables-environment-640.webp",
+      "sha256": "6cb3b2218386545619fab29834bfdc7ab572780b1ba1aca8366bd22ad1944c63",
+      "size": 52906,
+      "type": "image/webp"
+    },
+    "djys/site-media/weddings/creative/18-crowd-silhouettes-1280.webp": {
+      "md5": "74e02051b536d1de54c98dc12d6b590a",
+      "path": "public/media/weddings/creative/18-crowd-silhouettes-1280.webp",
+      "sha256": "ce930b2f54ab482277c9bfcaba626045cea39fafb3f1c9f00e1065559a1735af",
+      "size": 44962,
+      "type": "image/webp"
+    },
+    "djys/site-media/weddings/creative/18-crowd-silhouettes-640.webp": {
+      "md5": "b0cc6936120732749d6a3b12c246563d",
+      "path": "public/media/weddings/creative/18-crowd-silhouettes-640.webp",
+      "sha256": "4b5fb44a37d7c1fb161cb9130af5a840ab9fb1d4a4bded4ae287d6621d99fc2f",
+      "size": 17762,
+      "type": "image/webp"
+    },
+    "djys/site-media/weddings/first-dance-embrace.webp": {
+      "md5": "1369a12b09b95721d0a8ba00113bc870",
+      "path": "public/media/weddings/first-dance-embrace.webp",
+      "sha256": "e292e04c62e1364948f854de4f98494dac4fbec6cf32b27ad696722bf520f8ef",
+      "size": 130242,
+      "type": "image/webp"
+    },
+    "djys/site-media/weddings/website-select-couple-moment-poster.webp": {
+      "md5": "80623aaed1aeae575ca9a11b502a5a77",
+      "path": "public/media/weddings/website-select-couple-moment-poster.webp",
+      "sha256": "bd21bb0f6a0dd471ef8d7741c47bbe703cbaca94096ad5d5677f3539f0b72ac1",
+      "size": 164300,
+      "type": "image/webp"
+    },
+    "djys/site-media/weddings/website-select-couple-moment.mp4": {
+      "md5": "bbb9ec88bfd1779944baf3b90b3062ca",
+      "path": "public/media/weddings/website-select-couple-moment.mp4",
+      "sha256": "278c3f27aefb6e7a73c96bbbdf93a314faf171c9b6795d89a6b6a2c57170acfb",
+      "size": 7755035,
+      "type": "video/mp4"
+    },
+    "djys/site-media/weddings/website-select-first-dance-poster.webp": {
+      "md5": "84dcb414691ce1c304a1978d60d4944d",
+      "path": "public/media/weddings/website-select-first-dance-poster.webp",
+      "sha256": "44a2a451291fc48b0eeaf5cbd1b1b81b640b8f7f8ed2623b9be96990d4e9499c",
+      "size": 100692,
+      "type": "image/webp"
+    },
+    "djys/site-media/weddings/website-select-first-dance.mp4": {
+      "md5": "57f45532e910c12cd3a28913424ade59",
+      "path": "public/media/weddings/website-select-first-dance.mp4",
+      "sha256": "88a42e03ce6e5223da73f86086b50952f147bc2f96366eff5a8956ca6c05c0ae",
+      "size": 12361713,
+      "type": "video/mp4"
+    },
+    "djys/site-media/worlds/arena-1536.webp": {
+      "md5": "ada365e4e5c2f86b4b30b166696b37ec",
+      "path": "public/media/worlds/arena-1536.webp",
+      "sha256": "e6c4a0097fcec87f1676e33a2393c6478fe507db3f643298c2dfeade36cabcd7",
+      "size": 162254,
+      "type": "image/webp"
+    },
+    "djys/site-media/worlds/arena-640.webp": {
+      "md5": "a3fb3547b87fb1a0e585215f4606f016",
+      "path": "public/media/worlds/arena-640.webp",
+      "sha256": "9241ae483d72537d8a2aaea234775e08fb1d37e5fe49c024326cb692e83b83da",
+      "size": 35156,
+      "type": "image/webp"
+    },
+    "djys/site-media/worlds/corporate-1536.webp": {
+      "md5": "b514a8a470f3c2b04aa957d9cd8475c0",
+      "path": "public/media/worlds/corporate-1536.webp",
+      "sha256": "595cd23d32acbe7a0ce40bf8098ec3982831659ec073a85417d9e92b949ee69a",
+      "size": 113914,
+      "type": "image/webp"
+    },
+    "djys/site-media/worlds/corporate-640.webp": {
+      "md5": "915dbc895aad929d930a6ad69365ca9f",
+      "path": "public/media/worlds/corporate-640.webp",
+      "sha256": "df0c76d0117e3864b1957848ee064b1e9068cef5f41907dcb6a06382b2a3a8ad",
+      "size": 26326,
+      "type": "image/webp"
+    },
+    "djys/site-media/worlds/nightlife-1536.webp": {
+      "md5": "37a7c2c5a466537f5f25cbab081360d9",
+      "path": "public/media/worlds/nightlife-1536.webp",
+      "sha256": "73f8ba7dee5263da2f9b20087cb4eb5af678fb010855db60d3e6691d4e386820",
+      "size": 116890,
+      "type": "image/webp"
+    },
+    "djys/site-media/worlds/nightlife-640.webp": {
+      "md5": "fd5268c16071936e702b0f4352905358",
+      "path": "public/media/worlds/nightlife-640.webp",
+      "sha256": "9923dae162613ba519c9b4c1bef55ffcfbf7844eac009d08e93da8b5083cdec2",
+      "size": 22048,
+      "type": "image/webp"
+    },
+    "djys/site-media/worlds/private-1536.webp": {
+      "md5": "9ac1e462b634623c31893505f4dd9451",
+      "path": "public/media/worlds/private-1536.webp",
+      "sha256": "f92a125f414f6077bf8416b10e793cb7735a5c0027407378eb8f8def65a24629",
+      "size": 193420,
+      "type": "image/webp"
+    },
+    "djys/site-media/worlds/private-640.webp": {
+      "md5": "aa86d32906589bd562413d145fb86bf5",
+      "path": "public/media/worlds/private-640.webp",
+      "sha256": "9cc3cfde7854ca3977e35b4995972ee864ae0d2a03129f8c0ed98f7166dd177b",
+      "size": 40502,
+      "type": "image/webp"
+    },
+    "djys/site-media/worlds/weddings-1536.webp": {
+      "md5": "94e03b6f2936500e66ea8505612459ba",
+      "path": "public/media/worlds/weddings-1536.webp",
+      "sha256": "50656fcf02b1ccaf417b8ee73c95b10b5982c73296e791a7253883a1f1ed81e9",
+      "size": 208330,
+      "type": "image/webp"
+    },
+    "djys/site-media/worlds/weddings-640.webp": {
+      "md5": "261953f0a0935d98cc34d488b7cb7953",
+      "path": "public/media/worlds/weddings-640.webp",
+      "sha256": "e3030b74e979c96ea61be11ca395c8e85388608f0928288045701f6ca3fa888d",
+      "size": 49422,
+      "type": "image/webp"
+    },
+    "djys/site-media/ys-monogram-black.webp": {
+      "md5": "600d776edfd379059de966e92e3b13cc",
+      "path": "public/media/ys-monogram-black.webp",
+      "sha256": "ecb485051e1e4ca0fe266a704901d67fd565bcae5bdc1c0445fe55ee4d58d234",
+      "size": 96636,
+      "type": "image/webp"
+    },
+    "djys/site-media/ys-monogram-gold-trim.webp": {
+      "md5": "37404ca4dfa2028437b25421b8d5c4d5",
+      "path": "public/media/ys-monogram-gold-trim.webp",
+      "sha256": "aa1ff0f4e4238f816ec8a6e7609ef7a4bdb1ef9c88488486bc9ca32d9508dffc",
+      "size": 40976,
+      "type": "image/webp"
+    },
+    "djys/site-media/ys-monogram-gold.webp": {
+      "md5": "dc2972278a15f0f48f4036ec1a5e4325",
+      "path": "public/media/ys-monogram-gold.webp",
+      "sha256": "0f6a12e1b5a08d08fb63521022d3596642b951112618ab4d4dff75681474f90f",
+      "size": 128112,
+      "type": "image/webp"
+    }
+  }
+}

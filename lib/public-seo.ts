@@ -1,8 +1,11 @@
 import type { Metadata } from 'next';
 
-export const isPrivatePreview = () => process.env.DJYS_PRIVATE_PREVIEW === 'true' || process.env.VERCEL_ENV === 'preview';
+export const isPrivatePreview = (env: Record<string, string | undefined> = process.env) => env.DJYS_PRIVATE_PREVIEW === 'true' || env.VERCEL_ENV === 'preview';
 
-export const publicSiteUrl = () => (process.env.PUBLIC_SITE_URL || 'https://dj-ys-official.mplsjohnnycage.chatgpt.site').replace(/\/$/, '');
+export const publicSiteUrl = (env: Record<string, string | undefined> = process.env) =>
+  (env.PUBLIC_SITE_URL || (env.VERCEL === '1' || env.VERCEL_ENV
+    ? 'https://dj-ys-sites-migration.vercel.app'
+    : 'https://dj-ys-official.mplsjohnnycage.chatgpt.site')).replace(/\/$/, '');
 // /booking uses exactly the same ContactExperience as /contact; preserve both URLs.
 export const canonicalPath = (key: string) => key === 'contact' ? '/booking' : key === 'media' ? '/music' : key ? `/${key}` : '/';
 export const canonicalPublicPaths = ['/', '/weddings', '/weddings/planning-process', '/weddings/planners-and-venues', '/corporate-events', '/live', '/music', '/about', '/make-it-happen', '/press', '/booking', '/sports', '/live-music', '/privacy', '/terms', '/accessibility'];
@@ -29,13 +32,24 @@ export function metadataForPage(key: string, page: { title: string; description:
   const title = seo?.title ?? `${page.title} | DJ YS`;
   const description = seo?.description ?? page.description;
   const canonical = canonicalPath(key);
-  const imageKey=key.startsWith('weddings')?'weddings':key==='contact'?'booking':['corporate-events','sports','live','music','about','press','booking'].includes(key)?key:'home';
+  const imageKey=key.startsWith('weddings')?'weddings':key==='contact'?'booking':key==='live-music'?'live':key==='media'?'music':['corporate-events','sports','live','music','about','press','booking'].includes(key)?key:'home';
   const image=`/og-${imageKey}.jpg`;
+  const imageAlt: Record<string,string> = {
+    home: 'DJ YS and Make It Happen Entertainment in the Twin Cities',
+    weddings: 'Make It Happen Entertainment wedding DJ services',
+    'corporate-events': 'Make It Happen Entertainment corporate event DJ services',
+    sports: 'DJ YS sports and arena DJ services',
+    live: 'DJ YS live performance and nightlife',
+    music: 'DJ YS music and performance archive',
+    about: 'About DJ YS, Jordan Townsend',
+    press: 'DJ YS press and media information',
+    booking: 'DJ YS and Make It Happen Entertainment event bookings',
+  };
   return {
     title: { absolute: title }, description, alternates: { canonical },
-    robots: page.noindex ? { index: false, follow: false } : undefined,
-    openGraph: { type: 'website', siteName: 'DJ YS + Make It Happen Entertainment', title, description, url: canonical, images: [{ url: image, width: 1200, height: 630, alt: 'DJ YS performing for a live outdoor crowd' }] },
-    twitter: { card: 'summary_large_image', title, description, images: [image] },
+    robots: page.noindex || isPrivatePreview() ? { index: false, follow: false } : { index: true, follow: true, 'max-image-preview': 'large' },
+    openGraph: { type: 'website', siteName: 'DJ YS + Make It Happen Entertainment', locale: 'en_US', title, description, url: canonical, images: [{ url: image, width: 1200, height: 630, alt: imageAlt[imageKey] }] },
+    twitter: { card: 'summary_large_image', title, description, images: [{ url: image, alt: imageAlt[imageKey] }] },
   };
 }
 
