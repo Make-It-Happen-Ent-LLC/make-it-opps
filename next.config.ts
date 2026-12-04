@@ -27,4 +27,8 @@ const nextConfig: NextConfig = {
 // Eve services are gated until the preview has signed JWT auth, a configured
 // model, and complete owner/browser verification. The main site still builds
 // and deploys independently without starting an unauthenticated agent.
-export default process.env.DJYS_EVE_ENABLED === "true" ? withEve(nextConfig) : nextConfig;
+const hostedEvePreview = process.env.VERCEL_ENV === "preview" && (
+  process.env.DJYS_EVE_CUSTOMER_PREVIEW === "true" ||
+  process.env.DJYS_EVE_STAFF_PREVIEW === "true"
+);
+export default hostedEvePreview ? withEve(nextConfig) : nextConfig;

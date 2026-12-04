@@ -126,3 +126,26 @@ test('hero routes four audiences while retaining two distinct arena films',()=>{
  assert.match(picker,/heroEntryScenes\.map/);
  assert.match(picker,/heroEntryForFilm\(active\)/);
 });
+
+test('hero decisions use shared Jev-enabled booking help without removing manual routing',async()=>{
+ const home=fs.readFileSync('app/components/MIHReferenceHome.tsx','utf8');
+ const assist=fs.readFileSync('app/components/BookingDecisionAssist.tsx','utf8');
+ const api=fs.readFileSync('app/api/booking-decision/route.ts','utf8');
+ assert.match(home,/<HeroDecisionAssist variant="hero" onRoute=\{chooseRoutingEvent\}/);
+ assert.match(home,/routingEvent \? bookingPath\(routingEvent\) : heroBookingHref\(sceneChoice\)/);
+ assert.match(assist,/fetch\('\/api\/booking-decision'/);
+ assert.match(api,/typesafe-ai\/jev/);
+ const {eventHeroScene}=await import('../lib/voice-booking-actions.ts');
+ assert.deepEqual(['wedding','corporate','sports','nightlife','private','live','gala'].map(eventHeroScene),
+   ['wedding','corporate','arena','nightlife',null,'nightlife','corporate']);
+});
+
+test('nightlife and artist intakes are distinct, and planners can start a scoped booking',()=>{
+ assert.equal(heroEntryScenes.find(s=>s.id==='nightlife').explore,'/live');
+ const pages=fs.readFileSync('lib/djys-pages.ts','utf8');
+ assert.match(pages.split('  "live": {')[1].split('  "music": {')[0],/\/booking\?event=nightlife/);
+ assert.match(pages.split('  "live-music": {')[1].split('  "sports": {')[0],/\/booking\?event=live/);
+ const experience=fs.readFileSync('app/components/PublicExperiencePage.tsx','utf8');
+ assert.match(experience,/booking\?event=wedding">Plan a wedding/);
+ assert.match(experience,/booking\?event=corporate">Plan a company event/);
+});

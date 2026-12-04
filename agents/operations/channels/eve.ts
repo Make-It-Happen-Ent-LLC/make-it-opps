@@ -3,13 +3,14 @@ import type { AuthFn } from "eve/channels/auth";
 import { verifyDJYSEveToken } from "../../../lib/eve-tokens";
 import { resolveEveStaffIdentity } from "../../../lib/eve-access";
 import { getNeonDb } from "../../../db/neon";
+import { staffEvePreviewEnabled } from "../../../lib/staff-eve-preview";
 import {
   claimEveSessionOwner, eveSessionIdFromRequest, isEveSessionOwner,
 } from "../../../lib/eve-session-ownership";
 
 function staffToken(): AuthFn<Request> {
   return async (request) => {
-    if (process.env.DJYS_EVE_ENABLED !== "true") return null;
+    if (!staffEvePreviewEnabled()) return null;
     const identity = await verifyDJYSEveToken(request.headers.get("authorization"), "operations");
     if (!identity?.email) return null;
     // Verify active Clerk-bound permissions on every request, including streams.

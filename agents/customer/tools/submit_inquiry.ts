@@ -20,6 +20,7 @@ export default defineTool({
   approval: always(),
   async execute(input, ctx) {
     const visitor = requireEveCustomer(ctx);
+    if (process.env.VERCEL_ENV === "preview") throw new Error("Use the standard booking form. Eve cannot create inquiries in this preview.");
     const db = getNeonDb();
     const windowMs = 24 * 60 * 60 * 1000;
     const windowId = Math.floor(Date.now() / windowMs);

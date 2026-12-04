@@ -1,18 +1,15 @@
 import { defineAgent } from "eve";
-import { createOmniRouteModel, resolveOmniRouteConfig } from "../../lib/omniroute-model";
-
-const omni = resolveOmniRouteConfig();
 
 export default defineAgent({
-  description: "DJ YS verified back-office assistant executing authorized and audited CRM tasks.",
+  description: "DJ YS staff preview: inspect authorized sales inquiries and suggest next steps without changing CRM records.",
   tool: false,
   defaultTools: false,
-  model: createOmniRouteModel(omni),
-  modelContextWindowTokens: omni.contextTokens,
+  // Eve resolves provider/model slugs through Vercel AI Gateway (project OIDC on Vercel).
+  model: "openai/gpt-5.4-mini",
   limits: {
-    sessionTimeoutMs: 60 * 60 * 1000,
+    sessionTimeoutMs: 20 * 60 * 1000,
     sessionUsage: ({ window }) =>
-      window.inputTokens - window.cacheReadTokens >= 100000 ||
-      window.outputTokens >= 16000,
+      window.inputTokens - window.cacheReadTokens >= 20000 ||
+      window.outputTokens >= 4000,
   },
 });

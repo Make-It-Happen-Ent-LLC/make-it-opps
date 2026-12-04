@@ -3,6 +3,7 @@ import { and, eq } from "drizzle-orm";
 import { getNeonDb } from "../db/neon.ts";
 import { staffMembers } from "../db/neon-schema.ts";
 import { hasStaffCapability, type StaffCapability } from "./authorization.ts";
+import { canUseStaffPreviewCapability, staffEvePreviewEnabled } from "./staff-eve-preview.ts";
 
 function currentCaller(ctx: SessionContext, channel: "customer" | "operations") {
   const current = ctx.session.auth.current;
@@ -49,6 +50,9 @@ export async function requireEveStaff(
   ctx: SessionContext,
   capability: StaffCapability,
 ): Promise<{ subject: string; role: string; email: string }> {
+  if (!staffEvePreviewEnabled() || !canUseStaffPreviewCapability(capability)) {
+    throw new Error("Eve staff preview does not allow this CRM action.");
+  }
   const caller = currentCaller(ctx, "operations");
   const email = caller.attributes?.email;
   if (typeof email !== "string") throw new Error("A verified Clerk staff identity is required.");

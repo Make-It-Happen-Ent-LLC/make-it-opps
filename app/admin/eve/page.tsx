@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { requireAdminPage } from "@/lib/admin-auth";
+import { staffEvePreviewEnabled } from "@/lib/staff-eve-preview";
 import { EveChatPanel } from "@/app/components/eve/EveChatPanel";
 
 export const dynamic = "force-dynamic";
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 
 export default async function OperationsEvePage() {
   await requireAdminPage("/admin/eve");
-  const enabled = process.env.DJYS_EVE_ENABLED === "true";
+  const enabled = staffEvePreviewEnabled();
   return (
     <main className="djys-workspace">
       <div className="djys-workspace-shell" style={{ maxWidth: 1100 }}>
@@ -25,7 +26,7 @@ export default async function OperationsEvePage() {
           <p className="djys-workspace-kicker">DJ YS / Authorized operations</p>
           <h1 className="djys-workspace-title">Eve <span className="text-primary">Back Office.</span></h1>
           <p className="djys-workspace-lead">
-            Ask Eve to inspect the CRM, create real follow-up tasks, and prepare reviewed proposal drafts. Every tool enforces verified staff capabilities.
+            Review sales inquiries and plan next steps in the protected staff preview. Eve cannot create tasks, save proposals, or send messages.
           </p>
         </section>
         {enabled ? <EveChatPanel channel="operations" /> : (

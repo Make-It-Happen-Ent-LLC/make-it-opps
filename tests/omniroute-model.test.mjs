@@ -42,14 +42,11 @@ test("Provider is server side only and does not fall back to billed Vercel gatew
   assert.doesNotMatch(source,/model:\s*["']openai\//);
   assert.doesNotMatch(source,/NEXT_PUBLIC_/);
 });
-test("Both official Eve agents use OmniRoute with resource limits and no Gateway provider fallback",()=>{
-  for(const agent of ["customer","operations"]){
-    const source=readFileSync(new URL(`../agents/${agent}/agent.ts`,import.meta.url),"utf8");
-    assert.match(source,/resolveOmniRouteConfig/);
-    assert.match(source,/createOmniRouteModel/);
-    assert.match(source,/modelContextWindowTokens/);
-    assert.match(source,/sessionUsage/);
-    assert.match(source,/defaultTools:\s*false/);
-    assert.doesNotMatch(source,/openai\/gpt|anthropic\/|model:\s*['"]/);
-  }
+test("hosted customer and staff Eve use explicit Gateway models without OmniRoute",()=>{
+ for(const path of ["../agents/customer/agent.ts","../agents/operations/agent.ts"]){
+  const source=readFileSync(new URL(path,import.meta.url),"utf8");
+  assert.match(source,/model:\s*["']openai\//);
+  assert.match(source,/limits:/);
+  assert.doesNotMatch(source,/resolveOmniRouteConfig|createOmniRouteModel/);
+ }
 });

@@ -1,10 +1,11 @@
 import { requireAdminApi } from "../../../../lib/admin-auth";
 import { issueDJYSEveToken } from "../../../../lib/eve-tokens";
+import { staffEvePreviewEnabled } from "../../../../lib/staff-eve-preview";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
-  if (process.env.DJYS_EVE_ENABLED !== "true") {
+  if (!staffEvePreviewEnabled()) {
     return Response.json({ error: "Eve staff operations are not enabled yet." }, { status: 503 });
   }
   if (request.headers.get("origin") !== new URL(request.url).origin) {

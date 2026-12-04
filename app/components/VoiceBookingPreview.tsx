@@ -79,7 +79,7 @@ export function VoiceBookingPreview({ onScene }: { onScene: (scene: HeroScene) =
   }
   if (!open) return <Button type="button" onClick={() => setOpen(true)}>Try voice booking</Button>;
   return <div className="mh-voice-preview" aria-label="Voice booking preview">
-    <p>AI voice preview. Your short clip is sent to OpenAI for processing. Don’t say contact or payment details.</p>
+    <p>AI voice preview. Your short clip is processed through Vercel AI Gateway. Don’t say contact or payment details.</p>
     {state === 'recording'
       ? <Button type="button" onClick={() => recorder.current?.stop()}>Stop and send clip</Button>
       : <Button type="button" disabled={state !== 'idle'} onClick={() => void start()}>Record a request</Button>}

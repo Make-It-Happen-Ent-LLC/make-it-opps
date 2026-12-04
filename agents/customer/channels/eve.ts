@@ -1,3 +1,4 @@
+import { customerEveEnabled } from "../../../lib/customer-eve-preview";
 import { eveChannel, defaultEveAuth } from "eve/channels/eve";
 import type { AuthFn } from "eve/channels/auth";
 import { verifyDJYSEveToken } from "../../../lib/eve-tokens";
@@ -8,7 +9,7 @@ import {
 
 function customerToken(): AuthFn<Request> {
   return async (request) => {
-    if (process.env.DJYS_EVE_ENABLED !== "true") return null;
+    if (!customerEveEnabled()) return null;
     const identity = await verifyDJYSEveToken(request.headers.get("authorization"), "customer");
     if (!identity) return null;
     const sessionId = eveSessionIdFromRequest(request);

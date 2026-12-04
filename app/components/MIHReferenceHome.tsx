@@ -10,8 +10,12 @@ import { AvailabilityForm } from './AvailabilityForm';
 import { SiteHeader } from './SiteHeader';
 import { HeroScenePicker } from './HeroScenePicker';
 import { RoomCutTransition } from './RoomCutTransition';
+import { bookingKindLabels, type BookingKind } from '@/lib/booking-decision';
+import { bookingPath, eventHeroScene } from '@/lib/voice-booking-actions';
 import { heroScenes, heroBookingHref, heroSceneEyebrow, nextHeroScene, type HeroScene } from '@/lib/djys-hero-scenes';
 
+const HeroDecisionAssist = dynamic(() => import('./BookingDecisionAssist').then(module => module.BookingDecisionAssist));
+const EveHeroConcierge = dynamic(() => import('./eve/EveHeroConcierge').then(module => module.EveHeroConcierge), { ssr: false });
 const VoiceBookingPreview = dynamic(() => import('./VoiceBookingPreview').then(module => module.VoiceBookingPreview), { ssr: false });
 
 const anchors = [['About','about'],['Experiences','experiences'],['Reels','reels'],['Mission','mission'],['Reviews','reviews'],['Contact','contact']];
@@ -27,7 +31,7 @@ function Action({href,children,dark=false}:{href:string;children:React.ReactNode
 function staticPreference(){return window.matchMedia('(prefers-reduced-motion: reduce)').matches||Boolean((navigator as Navigator & {connection?:{saveData?:boolean}}).connection?.saveData)}
 function subscribePreference(update:()=>void){const media=window.matchMedia('(prefers-reduced-motion: reduce)');media.addEventListener('change',update);return()=>media.removeEventListener('change',update)}
 
-export function MIHReferenceHome({showCredentialAssets,editorialCopy,hasFieldNotes,voicePreview}:{showCredentialAssets:boolean;editorialCopy?:{tagline:string;intro:string};hasFieldNotes?:boolean;voicePreview?:boolean}){
+export function MIHReferenceHome({showCredentialAssets,editorialCopy,hasFieldNotes,voicePreview,evePreview}:{showCredentialAssets:boolean;editorialCopy?:{tagline:string;intro:string};hasFieldNotes?:boolean;voicePreview?:boolean;evePreview?:boolean}){
  const heroVideo=useRef<HTMLVideoElement>(null);
  const hero=useRef<HTMLElement>(null);
  const root=useRef<HTMLDivElement>(null);
@@ -40,6 +44,7 @@ export function MIHReferenceHome({showCredentialAssets,editorialCopy,hasFieldNot
  const [duration,setDuration]=useState(0);
  const [playhead,setPlayhead]=useState(0);
  const [sceneChoice,setSceneChoice]=useState<HeroScene|null>(null);
+ const [routingEvent,setRoutingEvent]=useState<BookingKind|null>(null);
  const [activeScene,setActiveScene]=useState<HeroScene>(heroScenes[0].id);
  const [failedScene,setFailedScene]=useState<HeroScene|null>(null);
  const [cut,setCut]=useState<{id:number; poster:string; position:string}|null>(null);
@@ -54,7 +59,12 @@ export function MIHReferenceHome({showCredentialAssets,editorialCopy,hasFieldNot
   setActiveScene(id);
  }
  function chooseScene(id:HeroScene) {
-  switchScene(id);setSceneChoice(id);
+  switchScene(id);setSceneChoice(id);setRoutingEvent(null);
+ }
+ function chooseRoutingEvent(kind:BookingKind) {
+  const next=eventHeroScene(kind);
+  if(next) chooseScene(next);
+  setRoutingEvent(kind);
  }
  function advanceScene() {
   if(effectivePaused||sceneChoice!==null)return;
@@ -144,11 +154,16 @@ export function MIHReferenceHome({showCredentialAssets,editorialCopy,hasFieldNot
       <h1 id="mh-title" className="mh-hero-title">DJ YS</h1>
       <p className="mh-fixed-line">{editorialCopy?.tagline ?? "I play the room, not the playlist."}</p>
       <p className="mh-hero-credit"><span aria-hidden="true" /> Jordan Townsend <span className="mh-hero-credit-divider" aria-hidden="true">/</span> Minnesota Frost Unity Game DJ</p>
-      <div className="mh-hero-journey"><Action href={heroBookingHref(sceneChoice)}>Check your date</Action><a className="mh-secondary" href={sceneChoice ? scene.explore : "#experiences"}>{sceneChoice ? "Explore " + scene.label : "Find your fit"}<ArrowDown aria-hidden="true"/></a></div>
+      <div className="mh-hero-journey"><Action href={routingEvent ? bookingPath(routingEvent) : heroBookingHref(sceneChoice)}>Check your date</Action><a className="mh-secondary" href={sceneChoice ? scene.explore : "#experiences"}>{sceneChoice ? "Explore " + scene.label : "Find your fit"}<ArrowDown aria-hidden="true"/></a></div>
      </div>
      <div className="mh-hero-bottom">
       <HeroScenePicker active={scene.id} onPick={chooseScene} />
-      {voicePreview&&<VoiceBookingPreview onScene={chooseScene} />}
+      <div className="mh-hero-guide">
+       <HeroDecisionAssist variant="hero" onRoute={chooseRoutingEvent} />
+       {evePreview&&<EveHeroConcierge onScene={chooseScene} />}
+       {voicePreview&&<VoiceBookingPreview onScene={chooseScene} />}
+       <p className="mh-hero-route-status" aria-live="polite">{routingEvent ? 'Booking path: '+bookingKindLabels[routingEvent] : ''}</p>
+      </div>
       <div className="mh-hero-actions" >
        <div className="mh-hero-film" role="group" aria-label="Hero film controls">
         <p id="mh-hero-captions" className="mh-hero-captions" hidden={!captions||effectivePaused||!captionText}>{captionText}</p>

@@ -160,7 +160,7 @@ export const djYsPages: Record<string, DjYsPage> = {
     "title": "DJ YS Live",
     "description": "Watch DJ YS in live rooms and send a booking brief for club, stage, artist support or nightlife dates.",
     "label": "LIVE + NIGHTLIFE",
-    "headline": "See DJ YS live.",
+    "headline": "When the room comes alive.",
     "intro": "Live footage, room instincts and a clear route for promoters and talent buyers. Send the date, venue and production context to start the conversation.",
     "proof": "Live rooms move fast. The audience, production, timing, and recovery plan all have to move together.",
     "sections": [
@@ -179,7 +179,7 @@ export const djYsPages: Record<string, DjYsPage> = {
       }
     ],
     "cta": "Send an event brief",
-    "ctaHref": "/booking?event=live",
+    "ctaHref": "/booking?event=nightlife",
     "theme": "live"
   },
   "music": {
@@ -203,7 +203,7 @@ export const djYsPages: Record<string, DjYsPage> = {
     "title": "About DJ YS",
     "description": "Meet Jordan Townsend, formerly DJ YoungStar and now DJ YS, a Twin Cities DJ working across arenas, live stages, weddings and corporate events.",
     "label": "JORDAN TOWNSEND / DJ YS",
-    "headline": "One instinct. Every room.",
+    "headline": "Jordan Townsend.",
     "intro": "Jordan Townsend first performed as DJ YoungStar and now performs as DJ YS. Based in the Twin Cities, his work moves between arena nights, live stages, nightlife and personal celebrations.",
     "proof": "The scale changes from room to room. The discipline does not: prepare deeply, listen closely, and make the next decision count.",
     "sections": [
@@ -425,7 +425,7 @@ export const djYsPages: Record<string, DjYsPage> = {
       }
     ],
     "cta": "Discuss a live appearance",
-    "ctaHref": "/booking?event=artist",
+    "ctaHref": "/booking?event=live",
     "theme": "live"
   },
   "sports": {

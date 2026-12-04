@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { bookingKinds } from './booking-decision.ts';
+import { bookingKinds, type BookingKind } from './booking-decision.ts';
 import { heroEntryScenes } from './djys-hero-scenes.ts';
 
 const sceneIds = heroEntryScenes.map(({id}) => id);
@@ -13,4 +13,9 @@ export type VoiceBookingAction = z.infer<typeof voiceBookingAction>;
 
 export function bookingPath(event: z.infer<typeof voiceBookingInput>['event']) {
   return '/booking?event=' + event;
+}
+
+export function eventHeroScene(event: BookingKind) {
+  return ({ wedding:'wedding', corporate:'corporate', gala:'corporate', sports:'arena',
+    nightlife:'nightlife', live:'nightlife', private:null } as const)[event];
 }

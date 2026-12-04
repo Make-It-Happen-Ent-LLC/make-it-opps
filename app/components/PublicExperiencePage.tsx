@@ -244,7 +244,7 @@ export function PublicExperiencePage({ routeKey, page, initialEventType = '' }: 
   const art: RouteArt = routeKey === 'sports' ? { ...routeArt.live,
     hero:'/media/arena-hero-poster.jpg',heroVideo:'/media/arena-hero-original-1080.mp4',heroAlt:'DJ YS performing from an arena booth',
     proofLabel:'INSIDE THE BUILDING',proofTitle:'Behind the decks. Part of the night.',detailKicker:'Sports and arena production',convictionEyebrow:'THE WHOLE BUILDING',convictionTitle:'Every cue.',convictionAccent:'Every reaction.',convictionBody:'Arena work brings music, live timing and crowd response into the same moment.',finalEyebrow:'SPORTS + ARENAS',finalTitle:'Check your date.',
-    visuals:[{src:'/media/selected/arena-jersey-20.jpeg',alt:'Back view of a DJ YS number 20 jersey overlooking an ice arena',label:'A view of the whole building'},{src:'/media/dj-ys-wild-on-ice.jpeg',alt:'DJ YS on the ice at a Minnesota Wild arena',label:'On the ice / DJ YS'},{src:'/media/field-notes/arena-booth.webp',alt:'DJ YS beside the decks inside an arena',label:'Behind the cues'}]
+    visuals:[{src:'/media/selected/arena-jersey-20.jpeg',alt:'Back view of a DJ YS number 20 jersey overlooking an ice arena',label:'A view of the whole building'},{src:'/media/dj-ys-wild-on-ice.jpeg',alt:'DJ YS on the ice at a Minnesota Wild arena',label:'On the ice / DJ YS'},{src:'/media/reference/dj-ys-arena.jpg',alt:'DJ YS working at the booth overlooking the arena',label:'Behind the cues'}]
   } : routeKey === 'live-music' ? {...routeArt.live,
     hero:'/media/field-notes/soundset-stage.webp',heroAlt:'DJ YS on an outdoor festival stage',
     proofLabel:'ON STAGE',proofTitle:'A microphone. A crowd. A live connection.',detailKicker:'Artist and festival appearances',convictionEyebrow:'LIVE PERFORMANCE',convictionTitle:'From the first entrance',convictionAccent:'to the final handoff.',convictionBody:'On-stage work follows the artist, the audience and the production around them.',finalEyebrow:'ARTISTS + FESTIVALS',finalTitle:'Build the live set.',
@@ -282,8 +282,8 @@ export function PublicExperiencePage({ routeKey, page, initialEventType = '' }: 
     </section>
 
     {routeKey === 'make-it-happen' && <nav className={styles.companyServices} aria-label="Make It Happen services">
-      <Link href="/weddings">Weddings<ArrowUpRight aria-hidden="true" /></Link>
-      <Link href="/corporate-events">Company events<ArrowUpRight aria-hidden="true" /></Link>
+      <Link href="/booking?event=wedding">Plan a wedding<ArrowUpRight aria-hidden="true" /></Link>
+      <Link href="/booking?event=corporate">Plan a company event<ArrowUpRight aria-hidden="true" /></Link>
     </nav>}
 
     {art.visuals.length>0&&<div data-media-slot={`${routeKey}-proof`}><ProofBoard art={art} routeKey={routeKey} /></div>}

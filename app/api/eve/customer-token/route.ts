@@ -1,3 +1,4 @@
+import { customerEveEnabled } from "../../../../lib/customer-eve-preview";
 import { cookies } from "next/headers";
 import { getNeonDb } from "../../../../db/neon";
 import { enforceNeonPublicRateLimit } from "../../../../lib/neon-public-limit";
@@ -6,7 +7,7 @@ import { issueDJYSEveToken, verifyDJYSEveToken } from "../../../../lib/eve-token
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
-  if (process.env.DJYS_EVE_ENABLED !== "true") {
+  if (!customerEveEnabled()) {
     return Response.json({ error: "Eve concierge is not enabled yet." }, { status: 503 });
   }
   if (request.headers.get("origin") !== new URL(request.url).origin) {
@@ -15,7 +16,7 @@ export async function POST(request: Request) {
   try {
     const db = getNeonDb();
     const limit = await enforceNeonPublicRateLimit(db, request, "eve-token", {
-      limit: 60, windowMs: 60 * 60 * 1000,
+      limit: 12, windowMs: 60 * 60 * 1000,
     });
     if (limit) return limit;
 

@@ -3,20 +3,23 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 const read = p => readFileSync(new URL(p, import.meta.url), "utf8");
 
-test("customer Eve launcher is embedded on public homepage and service pages", () => {
+test("customer Eve conversation is integrated into the homepage and service paths", () => {
  const home=read("../app/page.tsx"), publicRoute=read("../app/[...slug]/page.tsx");
- for(const page of [home,publicRoute]){
-  assert.match(page,/EveLauncher/);
-  assert.match(page,/channel="customer"/);
-  assert.match(page,/DJYS_EVE_ENABLED/);
- }
+ const hero=read("../app/components/MIHReferenceHome.tsx");
+ const inline=read("../app/components/eve/EveHeroConcierge.tsx");
+ assert.match(home,/evePreview=\{customerEveEnabled\(\)\}/);
+ assert.match(hero,/<EveHeroConcierge onScene=\{chooseScene\}/);
+ assert.match(publicRoute,/customerEveEnabled\(\).*<EveHeroConcierge/);
+ assert.match(inline,/@ui-sdk\/react\/button/);
+ assert.match(inline,/<EveChatPanel channel="customer"/);
+ assert.doesNotMatch(inline,/EveLauncher/);
 });
 test("back-office Eve launcher is inside the authenticated Admin route",()=>{
  const admin=read("../app/admin/page.tsx");
  assert.match(admin,/requireAdminPage/);
  assert.match(admin,/EveLauncher/);
  assert.match(admin,/channel="operations"/);
- assert.match(admin,/DJYS_EVE_ENABLED/);
+ assert.match(admin,/staffEvePreviewEnabled/);
 });
 test("embedded Eve never fakes chat when runtime is disabled",()=>{
  const launch=read("../app/components/eve/EveLauncher.tsx");
@@ -30,4 +33,20 @@ test("embedded Eve never fakes chat when runtime is disabled",()=>{
  assert.match(launch,/<DialogClose/);
  assert.match(launch,/aria-label/);
  assert.doesNotMatch(launch,/fetch\(['"]\/api\/inquiries/);
+});
+
+test("customer hosted preview fails closed and does not submit real inquiries", async()=>{
+ const {customerEveEnabled}=await import("../lib/customer-eve-preview.ts");
+ const fake={
+   VERCEL_ENV:'preview', DJYS_EVE_CUSTOMER_PREVIEW:'true', VERCEL_OIDC_TOKEN:'fake-test',
+   DATABASE_URL:'postgresql://example.invalid/test',
+   DJYS_EVE_SESSION_SECRET:'x'.repeat(32), RATE_LIMIT_SALT:'s'.repeat(32),
+ };
+ assert.equal(customerEveEnabled(fake),true);
+ assert.equal(customerEveEnabled({...fake,VERCEL_ENV:'production'}),false);
+ assert.equal(customerEveEnabled({...fake,VERCEL_OIDC_TOKEN:''}),false);
+ const next=read("../next.config.ts");
+ assert.match(next,/hostedEvePreview \? withEve\(nextConfig\) : nextConfig/);
+ const save=read("../agents/customer/tools/submit_inquiry.ts");
+ assert.match(save,/VERCEL_ENV === "preview".*cannot create inquiries/);
 });

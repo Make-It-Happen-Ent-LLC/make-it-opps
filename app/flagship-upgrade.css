@@ -262,3 +262,17 @@
 .mih-standard .djys-scene-options button[aria-pressed="true"] { box-shadow:inset 0 -2px 0 var(--mh-gold); }
 @media (prefers-reduced-motion: reduce) { .mih-standard .mh-room-cut-layer { display:none; } }
 .mih-standard .djys-room-label { margin:0 0 6px; font-size:11px; letter-spacing:.11em; color:#f3ecdf; }
+
+/* Advice and voice use the scene controls, without a persistent form over the film. */
+.mih-standard .mh-hero-guide { grid-column:1/-1; display:flex; flex-wrap:wrap; align-items:flex-start; gap:0 12px; }
+.mih-standard .mh-hero-guide > .djys-hero-router { flex:0 1 355px; margin:0; }
+.mih-standard .mh-hero-guide button { color:var(--mh-ivory,#f6eee3); min-height:44px; text-underline-offset:3px; }
+.mih-standard .djys-hero-routing-panel:not([hidden]) { padding:12px; background:#171518; border-left:2px solid var(--mh-gold,#e4bb62); color:#f6eee3; }
+.mih-standard .djys-hero-routing-panel select { width:100%; color:#171518; background:#f6eee3; min-height:44px; }
+.mih-standard .mh-hero-route-status:empty { display:none; }
+.mih-standard .mh-eve-inline { flex:0 1 auto; }
+.mih-standard .mh-eve-inline:has(.mh-eve-conversation:not([hidden])) { flex:1 1 100%; }
+.mih-standard .mh-eve-conversation:not([hidden]) { width:min(100%,36rem); background:#151317; color:#f3ede3; border-left:2px solid var(--mh-gold,#e4bb62); }
+.mih-standard .mh-eve-conversation [role=log] { min-height:10rem; max-height:42svh; }
+.mih-standard .mh-eve-room-links { display:flex; flex-wrap:wrap; gap:0 12px; padding-inline:14px; }
+.public-site .px-eve-brief { width:min(68rem,calc(100% - 32px)); margin:24px auto; }

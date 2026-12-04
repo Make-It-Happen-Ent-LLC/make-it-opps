@@ -4,7 +4,8 @@ import { notFound, permanentRedirect } from 'next/navigation';
 import { PublicExperiencePage } from '@/app/components/PublicExperiencePage';
 import { SiteFooter } from '@/app/components/SiteFooter';
 import { SiteHeader } from '@/app/components/SiteHeader';
-import { EveLauncher } from '@/app/components/eve/EveLauncher';
+import { EveHeroConcierge } from '@/app/components/eve/EveHeroConcierge';
+import { customerEveEnabled } from '@/lib/customer-eve-preview';
 import { djYsPages } from '@/lib/djys-pages';
 import { bookingEventType } from '@/lib/booking-context';
 
@@ -39,7 +40,7 @@ export default async function PublicRoute({ params, searchParams }: Props) {
     {!page.noindex && serviceGraph(key) && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(serviceGraph(key)) }} />}
     <SiteHeader />
     <PublicExperiencePage routeKey={key} page={page} initialEventType={initialEventType} />
+    {customerEveEnabled() && ['weddings', 'corporate-events', 'sports', 'live', 'live-music', 'make-it-happen'].includes(key) && <aside className="px-eve-brief" aria-label="Questions about this experience"><EveHeroConcierge /></aside>}
     <SiteFooter />
-    {!['privacy', 'terms', 'accessibility'].includes(key) && <EveLauncher channel="customer" enabled={process.env.DJYS_EVE_ENABLED === 'true'} />}
   </div>;
 }

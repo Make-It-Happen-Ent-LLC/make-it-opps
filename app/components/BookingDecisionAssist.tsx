@@ -3,11 +3,14 @@ import { useId, useState } from 'react';
 import { Button } from '@ui-sdk/react/button';
 import { bookingKindLabels, type BookingKind } from '@/lib/booking-decision';
 
-export function BookingDecisionAssist({onSelect}: {onSelect: (label:string)=>void}) {
+type Props = ({ onSelect:(label:string)=>void; onRoute?:never } | { onRoute:(kind:BookingKind)=>void; onSelect?:never }) & { variant?:'form'|'hero' };
+
+export function BookingDecisionAssist({ onSelect, onRoute, variant='form' }: Props) {
   const prefix=useId();
   const [audience,setAudience]=useState('unsure');
   const [format,setFormat]=useState('unsure');
   const [busy,setBusy]=useState(false);
+  const [expanded,setExpanded]=useState(false);
   const [result,setResult]=useState<BookingKind|null|undefined>(undefined);
   async function suggest() {
     if(busy||audience==='unsure'||format==='unsure') return;
@@ -20,8 +23,7 @@ export function BookingDecisionAssist({onSelect}: {onSelect: (label:string)=>voi
     } catch { setResult(null); }
     finally { setBusy(false); }
   }
-  return <details className="djys-booking-routing">
-    <summary>Not sure which option fits?</summary>
+  const content = <>
     <div className="djys-booking-routing-fields">
       <label htmlFor={prefix+'-audience'}>Who is it for?</label>
       <select id={prefix+'-audience'} value={audience} disabled={busy} onChange={e=>{setAudience(e.target.value);setResult(undefined);}}>
@@ -34,7 +36,15 @@ export function BookingDecisionAssist({onSelect}: {onSelect: (label:string)=>voi
       <Button type="button" pendingAnnouncement="Checking event type" disabled={busy||audience==='unsure'||format==='unsure'} onClick={suggest}>{busy?'Checking…':'Suggest an event type'}</Button>
     </div>
     <div aria-live="polite">
-      {result===null?<p>Pick the closest event type above, or choose Other.</p>:result?<button type="button" onClick={()=>onSelect(bookingKindLabels[result])}>Use {bookingKindLabels[result]}</button>:null}
+      {result===null?<p>{variant==='hero'?'Choose a room above or go straight to the booking form.':'Pick the closest event type above, or choose Other.'}</p>:result?<Button type="button" onClick={()=>{
+        if(onRoute){onRoute(result);setExpanded(false);}
+        else onSelect?.(bookingKindLabels[result]);
+      }}>Use {bookingKindLabels[result]}</Button>:null}
     </div>
-  </details>;
+  </>;
+  if(variant==='hero') return <div className="djys-booking-routing djys-hero-router">
+    <Button type="button" aria-expanded={expanded} aria-controls={prefix+'-help'} onClick={()=>setExpanded(value=>!value)}>{expanded?'Close event help':'Help me choose'}</Button>
+    <div id={prefix+'-help'} className="djys-hero-routing-panel" hidden={!expanded}>{content}</div>
+  </div>;
+  return <details className="djys-booking-routing"><summary>Not sure which option fits?</summary>{content}</details>;
 }

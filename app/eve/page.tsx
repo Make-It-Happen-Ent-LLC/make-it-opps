@@ -1,3 +1,4 @@
+import { customerEveEnabled } from "@/lib/customer-eve-preview";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { EveChatPanel } from "@/app/components/eve/EveChatPanel";
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default function CustomerEvePage() {
-  const enabled = process.env.DJYS_EVE_ENABLED === "true";
+  const enabled = customerEveEnabled();
   return (
     <main className="djys-workspace">
       <div className="djys-workspace-shell" style={{ maxWidth: 940 }}>
