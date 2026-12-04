@@ -6,20 +6,22 @@ import { ScrollVideo } from './ScrollVideo';
 import { ExperienceLinks } from './ExperienceLinks';
 import './wedding-editorial.css';
 export function WeddingExperience(){return <main id="main" className="restored-wedding djys-editorial-wedding"><div className="setlist-home rh-wedding-world">
-    <section data-media-slot="wedding-hero" className="sl-opening" aria-labelledby="gateway-title">
-      <div className="sl-opening-copy">
-        <p className="sl-eyebrow"><span>02 / WEDDINGS · MAKE IT HAPPEN</span></p>
-        <h1 id="gateway-title"><span>THE FIRST</span><span>DANCE.</span><em>Make it sound like you.</em></h1>
-        <div className="sl-opening-bottom"><p>Twin Cities wedding DJ &amp; emcee. From the ceremony cues to the last song, we plan what matters. Then I read the room and mix live.</p></div>
-        <a className="sl-text-link djys-hero-cta" href="#availability">Check my date <ArrowRight aria-hidden="true" /></a>
+    <section data-media-slot="wedding-hero" className="dw-cover" aria-labelledby="gateway-title">
+      <Image className="dw-cover-image" src="/media/selected/wedding-ceremony-poster.jpg"
+        alt="Newlyweds facing one another beneath a white floral arch at their outdoor ceremony"
+        fill priority unoptimized sizes="100vw" />
+      <div className="dw-cover-light" aria-hidden="true" />
+      <div className="dw-cover-layout">
+        <div className="dw-cover-headline">
+          <p className="dw-cover-kicker">02 / Weddings · Minneapolis &amp; Saint Paul</p>
+          <h1 id="gateway-title">The first dance.<em>Make it sound like you.</em></h1>
+        </div>
+        <div className="dw-cover-action">
+          <a href="#availability">Check my date <ArrowRight aria-hidden="true" /></a>
+          <small>DJ &amp; emcee · Make It Happen Entertainment</small>
+        </div>
       </div>
-      <figure className="sl-opening-photo">
-        <Image src="/media/selected/wedding-ceremony-poster.jpg" alt="An outdoor wedding ceremony beneath a white floral arch" fill priority unoptimized sizes="(max-width:760px) 100vw, 50vw" />
-
-      </figure>
-      <div className="sl-opening-strip"><span>WEDDINGS / PRIVATE EVENTS / TWIN CITIES & BEYOND</span></div>
     </section>
-
 
     <div className="dw-story" id="wedding-story">
       <section className="dw-program" aria-labelledby="wedding-story-title">
