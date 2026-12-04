@@ -1,10 +1,15 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import fs from 'node:fs';
-import {heroScenes,heroBookingHref} from '../lib/djys-hero-scenes.ts';
-test('the original Arena opening is neutral until a visitor explicitly picks one of four scenes',()=>{
- assert.deepEqual(heroScenes.map(x=>x.id),['arena','wedding','corporate','nightlife']);
- assert.equal(heroScenes[0].poster,'/media/arena-hero-poster.jpg');
+import {heroScenes,heroBookingHref,nextHeroScene} from '../lib/djys-hero-scenes.ts';
+test('the supplied promo opens a five-scene film sequence with neutral booking until explicit selection',()=>{
+ assert.deepEqual(heroScenes.map(x=>x.id),['arena-promo','arena','wedding','corporate','nightlife']);
+ assert.equal(heroScenes[0].video,'/media/highlights/djys-arena-promo.mp4');
+ assert.equal(heroScenes[1].video,'/media/arena-hero-original-1080.mp4');
+ assert.equal(heroScenes[3].video,'/media/highlights/djys-tcl-activation.mp4');
+ assert.equal(nextHeroScene('arena-promo'),'arena');
+ assert.equal(nextHeroScene('nightlife'),'arena-promo');
+ for(const s of heroScenes) assert(fs.existsSync('public'+s.video));
  assert.equal(heroBookingHref(null),'/booking');
  assert.equal(heroBookingHref('nightlife'),'/booking?event=nightlife');
  for(const s of heroScenes) assert(fs.existsSync('public'+s.poster));
@@ -15,7 +20,8 @@ test('selector buttons are manually activated without changing route or storing 
  assert.doesNotMatch(s,/onFocus|onPointerEnter|sessionStorage|setInterval|router\.push/);
  const home=fs.readFileSync('app/components/MIHReferenceHome.tsx','utf8');
  assert.match(home,/heroVideo\.current\?\.pause\(\)/);
- assert.match(home,/scene\.id==="arena"&&<video/);
+ assert.match(home,/onEnded=\{advanceScene\}/);
+ assert.match(home,/key=\{scene.id\}/);
 });
 
 test('the static hero keeps one booking action and names a sourced event credit',()=>{
@@ -28,7 +34,7 @@ test('the static hero keeps one booking action and names a sourced event credit'
  assert.match(timeline,/https:\/\/www\.thepwhl\.com\//);
 });
 
-test('the five editorial destinations are separate from the four hero scenes',()=>{
+test('the five editorial destinations are separate from the five hero scenes',()=>{
  const index=fs.readFileSync('app/components/DjysExperienceIndex.tsx','utf8');
  assert.equal((index.match(/title: '/g)??[]).length,5);
  for(const title of ['Weddings & corporate','Artists & nightlife','Sports & major brands','DJ YS','Make It Happen Entertainment']) assert(index.includes("title: '"+title+"'"));
@@ -36,7 +42,7 @@ test('the five editorial destinations are separate from the four hero scenes',()
  const home=fs.readFileSync('app/components/MIHReferenceHome.tsx','utf8');
  assert.match(home,/<DjysExperienceIndex \/>/);
  assert.match(home,/id="make-it-happen"/);
- assert.equal(heroScenes.length,4);
+ assert.equal(heroScenes.length,5);
 });
 
 test('the company journey explains delivery for both weddings and company events',()=>{

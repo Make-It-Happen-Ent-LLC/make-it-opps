@@ -13,13 +13,13 @@ const pkg = process.env.DJYS_PLAYWRIGHT_MODULE || 'playwright';
 const { chromium } = await import(pkg);
 const browser = await chromium.launch();
 const scenes = [
-  ['Arena', 'sports', '/sports'], ['Weddings', 'wedding', '/weddings'],
+  ['Arena promo', 'sports', '/sports'], ['Arena', 'sports', '/sports'], ['Weddings', 'wedding', '/weddings'],
   ['Corporate', 'corporate', '/corporate-events'], ['Nightlife', 'nightlife', '/live-music'],
 ];
 
 try {
   for (const width of [390, 1440]) {
-    const page = await browser.newPage({ viewport: { width, height: 900 } });
+    const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion:'reduce' });
     try {
       const response = await page.goto(target.href, { waitUntil: 'domcontentloaded' });
       assert.equal(response?.status(), 200, 'Homepage status');
@@ -32,9 +32,10 @@ try {
       const group = page.locator('.djys-scene-picker').getByRole('group', { name: 'Choose an event scene', exact: true });
       await group.waitFor({ state: 'visible', timeout: 10000 });
       assert.ok(await group.evaluate(node => node.matches('.djys-scene-options')));
-      assert.equal(await group.getByRole('button').count(), 4);
+      assert.equal(await group.getByRole('button').count(), 5);
+      assert.equal(await page.locator('video[data-hero-scene]').getAttribute('data-hero-scene'),'arena-promo');
       assert.equal(await group.getByRole('button', { pressed:true }).getAttribute('aria-pressed'), 'true');
-      assert.equal(await group.getByRole('button',{ name:'Arena', pressed:true, exact:true }).count(), 1);
+      assert.equal(await group.getByRole('button',{ name:'Arena promo', pressed:true, exact:true }).count(), 1);
       const cta = page.locator('.mh-hero-journey').getByRole('link', { name:'Check your date', exact:true });
       assert.equal(await cta.getAttribute('href'), '/booking');
 
@@ -48,7 +49,7 @@ try {
         assert.equal(await cta.getAttribute('href'), '/booking?event=' + event);
         assert.equal(await page.locator('.mh-hero-journey').getByRole('link',{name:'Explore ' + name,exact:true}).getAttribute('href'), explore);
       }
-      console.log('PASS Chromium ' + width + 'px: four scene buttons, unique pressed state, eight correct scene links.');
+      console.log('PASS Chromium ' + width + 'px: five scene buttons, unique pressed state, ten correct scene links.');
     } finally { await page.close(); }
   }
 } finally { await browser.close(); }

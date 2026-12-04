@@ -8,7 +8,7 @@ import { ArrowUpRight, ArrowRight, ArrowLeft, ArrowDown, ArrowUp, Pause, Play, V
 import { AvailabilityForm } from './AvailabilityForm';
 import { SiteHeader } from './SiteHeader';
 import { HeroScenePicker } from './HeroScenePicker';
-import { heroScenes, heroBookingHref, heroSceneEyebrow, type HeroScene } from '@/lib/djys-hero-scenes';
+import { heroScenes, heroBookingHref, heroSceneEyebrow, nextHeroScene, type HeroScene } from '@/lib/djys-hero-scenes';
 
 const anchors = [['About','about'],['Experiences','experiences'],['Reels','reels'],['Mission','mission'],['Reviews','reviews'],['Contact','contact']];
 const socials = [['Instagram','https://www.instagram.com/dj_ys/'],['TikTok','https://www.tiktok.com/@dj_ys'],['YouTube','https://www.youtube.com/djyoungstar651'],['Facebook','https://www.facebook.com/YoungStar651']];
@@ -36,21 +36,25 @@ export function MIHReferenceHome({showCredentialAssets,editorialCopy,hasFieldNot
  const [duration,setDuration]=useState(0);
  const [playhead,setPlayhead]=useState(0);
  const [sceneChoice,setSceneChoice]=useState<HeroScene|null>(null);
+ const [activeScene,setActiveScene]=useState<HeroScene>(heroScenes[0].id);
  const [failedScene,setFailedScene]=useState<HeroScene|null>(null);
- const scene=heroScenes.find(s=>s.id===sceneChoice)??heroScenes[0];
- const still=failedScene===scene.id ? heroScenes[0] : scene;
- function chooseScene(id:HeroScene) {
-  if(id===sceneChoice) return;
-  if(id!==scene.id) {
-   heroVideo.current?.pause();
-   setRequested(false);setPaused(false);setMuted(true);setCaptions(false);
-   setFilmError(false);setDuration(0);setPlayhead(0);setCaptionText('');
-  }
-  setFailedScene(null);setSceneChoice(id);
+ const scene=heroScenes.find(s=>s.id===activeScene)??heroScenes[0];
+ const still=failedScene===scene.id ? heroScenes[1] : scene;
+ function switchScene(id:HeroScene) {
+  if(id===activeScene)return;
+  heroVideo.current?.pause();
+  setFailedScene(null);setFilmError(false);setDuration(0);setPlayhead(0);setCaptionText('');
+  setActiveScene(id);
  }
-
+ function chooseScene(id:HeroScene) {
+  switchScene(id);setSceneChoice(id);
+ }
+ function advanceScene() {
+  if(effectivePaused)return;
+  setSceneChoice(null);switchScene(nextHeroScene(activeScene));
+ }
  const prefersStatic=useSyncExternalStore(subscribePreference,staticPreference,()=>true);
- const effectivePaused=paused||!requested;
+ const effectivePaused=paused||(prefersStatic&&!requested);
  const [tickerPaused,setTickerPaused]=useState(false);
  const [review,setReview]=useState(0);
  const [reviewPaused,setReviewPaused]=useState(false);
@@ -72,11 +76,11 @@ export function MIHReferenceHome({showCredentialAssets,editorialCopy,hasFieldNot
   const syncCaption=()=>setCaptionText(Array.from(track.activeCues??[]).map(cue=>(cue as VTTCue).text).join(' '));
   // TextTrack is a browser media API whose mode is intentionally mutable.
   // eslint-disable-next-line react-hooks/immutability
-  track.mode=captions&&requested&&!filmError?'hidden':'disabled';
+  track.mode=captions&&!effectivePaused&&!filmError?'hidden':'disabled';
   track.addEventListener('cuechange',syncCaption);
   syncCaption();
   return()=>track.removeEventListener('cuechange',syncCaption);
- },[captions,requested,filmError,scene.id]);
+ },[captions,effectivePaused,filmError,scene.id]);
  useEffect(()=>{
   const elements=root.current?.querySelectorAll<HTMLElement>('[data-mh-reveal]');
   if(!elements||prefersStatic)return;
@@ -102,17 +106,19 @@ export function MIHReferenceHome({showCredentialAssets,editorialCopy,hasFieldNot
   <main id="main">
    <section id="hero" tabIndex={-1} className="mh-hero" ref={hero} aria-labelledby="mh-title">
     <div className="mh-hero-media">
-     <Image key={still.id} src={still.poster} alt={still.alt} fill priority={still.id==="arena"} unoptimized sizes="100vw" style={{objectPosition:still.position}} onError={()=>{if(scene.id!=="arena")setFailedScene(scene.id)}}/>
-     {scene.id==="arena"&&<video
-      ref={heroVideo} poster="/media/arena-hero-poster.jpg" muted={muted} loop playsInline preload="none"
-      hidden={!requested||filmError} aria-label="DJ YS arena performance film"
+     <Image key={still.id} src={still.poster} alt={still.alt} fill priority={still.id==="arena-promo"} unoptimized sizes="100vw" style={{objectPosition:still.position}} onError={()=>{if(scene.id!=="arena")setFailedScene(scene.id)}}/>
+     <video key={scene.id}
+      ref={heroVideo} poster={scene.poster} muted={muted} playsInline preload={effectivePaused?'none':'metadata'}
+      hidden={(prefersStatic&&!requested)||filmError} aria-label={scene.label+' performance film'}
+      data-hero-scene={scene.id} style={{objectPosition:scene.position}}
       onLoadedMetadata={({currentTarget})=>setDuration(Number.isFinite(currentTarget.duration)?currentTarget.duration:0)}
       onTimeUpdate={({currentTarget})=>setPlayhead(currentTarget.currentTime)}
-      onError={()=>{if(requested){setFilmError(true);setPaused(true)}}}>
-      <source src="/media/arena-hero-original-720.mp4" type="video/mp4" media="(max-width: 767px)"/>
-      <source src="/media/arena-hero-original-1080.mp4" type="video/mp4"/>
-      <track kind="captions" src="/media/dj-ys-arena-captions.vtt" srcLang="en" label="English"/>
-     </video>}
+      onEnded={advanceScene}
+      onError={()=>{setFilmError(true);setPaused(true)}}>
+      {'mobileVideo' in scene&&<source src={scene.mobileVideo} type="video/mp4" media="(max-width: 767px)"/>}
+      <source src={scene.video} type="video/mp4"/>
+      {'captions' in scene&&<track kind="captions" src={scene.captions} srcLang="en" label="English"/>}
+     </video>
     </div>
     <div className="mh-hero-wash" aria-hidden="true"/>
     <div className="mh-hero-content">
@@ -125,15 +131,15 @@ export function MIHReferenceHome({showCredentialAssets,editorialCopy,hasFieldNot
      </div>
      <div className="mh-hero-bottom">
       <HeroScenePicker active={scene.id} onPick={chooseScene} />
-      <div className="mh-hero-actions" hidden={scene.id!=="arena"}>
-       <div className="mh-hero-film" role="group" aria-label="Arena film controls">
-        <p id="mh-hero-captions" className="mh-hero-captions" hidden={!captions||!requested||!captionText}>{captionText}</p>
-        {filmError ? <div className="mh-film-error"><p role="status">Arena film unavailable.</p><button type="button" className="mh-film-retry" onClick={()=>{
+      <div className="mh-hero-actions" >
+       <div className="mh-hero-film" role="group" aria-label="Hero film controls">
+        <p id="mh-hero-captions" className="mh-hero-captions" hidden={!captions||effectivePaused||!captionText}>{captionText}</p>
+        {filmError ? <div className="mh-film-error"><p role="status">Film unavailable.</p><button type="button" className="mh-film-retry" onClick={()=>{
          heroVideo.current?.load();setFilmError(false);setPaused(false);setRequested(true);
         }}>Retry film</button></div> : <>
-         <p className="mh-film-label mh-mono">Arena film</p>
+         <p className="mh-film-label mh-mono">{scene.label} · {heroScenes.findIndex(s=>s.id===scene.id)+1}/{heroScenes.length}</p>
          <button className="mh-motion" type="button" aria-label={effectivePaused?'Play hero motion':'Pause hero motion'} aria-pressed={!effectivePaused} onClick={()=>{setRequested(true);setPaused(!effectivePaused)}}>{effectivePaused?<Play aria-hidden="true"/>:<Pause aria-hidden="true"/>}</button>
-         <button className="mh-sound" type="button" aria-label={muted?'Turn arena film sound on':'Turn arena film sound off'} aria-pressed={!muted} onClick={()=>{
+         <button className="mh-sound" type="button" aria-label={muted?'Turn hero film sound on':'Turn hero film sound off'} aria-pressed={!muted} onClick={()=>{
           setMuted(!muted);setRequested(true);
           if(heroVideo.current){
            heroVideo.current.dataset.userPlayIntent='true';
@@ -141,8 +147,8 @@ export function MIHReferenceHome({showCredentialAssets,editorialCopy,hasFieldNot
            if(muted){setPaused(false);void heroVideo.current.play().catch(()=>setPaused(true));}
           }
          }}>{muted?<VolumeX aria-hidden="true"/>:<Volume2 aria-hidden="true"/>}<span>{muted?'Sound off':'Sound on'}</span></button>
-         <button className="mh-caption-toggle" type="button" aria-label={captions?'Hide arena captions':'Show arena captions'} aria-pressed={captions} aria-controls="mh-hero-captions" onClick={()=>setCaptions(value=>!value)}>CC</button>
-         {duration>0&&<input className="mh-film-progress" type="range" aria-label="Seek arena film" min={0} max={duration} step={0.1} value={Math.min(playhead,duration)} onChange={event=>{
+         {'captions' in scene&&<button className="mh-caption-toggle" type="button" aria-label={captions?'Hide arena captions':'Show arena captions'} aria-pressed={captions} aria-controls="mh-hero-captions" onClick={()=>setCaptions(value=>!value)}>CC</button>}
+         {duration>0&&<input className="mh-film-progress" type="range" aria-label="Seek hero film" min={0} max={duration} step={0.1} value={Math.min(playhead,duration)} onChange={event=>{
           const time=event.currentTarget.valueAsNumber;
           if(heroVideo.current){heroVideo.current.currentTime=time;setPlayhead(time);}
          }}/>}

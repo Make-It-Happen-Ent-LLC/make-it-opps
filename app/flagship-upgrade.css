@@ -177,3 +177,11 @@
   .mih-standard .mh-hero-journey .mh-secondary svg { transition: none; }
 }
 .mih-standard .mh-hero-media video[hidden] { display: none; }
+
+/* A continuous, muted cinematic sequence; the promo typography stays inside the frame on phones. */
+.mih-standard .mh-hero-media video[data-hero-scene="arena-promo"] { object-position:center; }
+@media(max-width:767px) {
+ .mih-standard .mh-hero-media video[data-hero-scene="arena-promo"],
+ .mih-standard .mh-hero-media video[data-hero-scene="corporate"] { object-fit:contain; object-position:center 25%; background:#0b0a08; }
+ .mih-standard .djys-scene-options { gap:6px 16px; }
+}
