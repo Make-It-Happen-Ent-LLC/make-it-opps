@@ -276,3 +276,85 @@
 .mih-standard .mh-eve-conversation [role=log] { min-height:10rem; max-height:42svh; }
 .mih-standard .mh-eve-room-links { display:flex; flex-wrap:wrap; gap:0 12px; padding-inline:14px; }
 .public-site .px-eve-brief { width:min(68rem,calc(100% - 32px)); margin:24px auto; }
+
+/* Private review: one mobile stage, not a film card above a stack of UI. */
+.mih-standard .mh-hero-guide {
+ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+ gap:32px; align-items:start; padding:clamp(24px,5vw,68px) clamp(18px,5.5vw,88px);
+ background:#13120f; border-bottom:1px solid #f3ede323;
+}
+.mih-standard .mh-guide-intro > p { color:#e7bd75; font-size:.69rem; letter-spacing:.14em; }
+.mih-standard .mh-guide-intro > h2 {
+ margin:.4em 0 0; color:#f6eee3; font:italic 400 clamp(1.9rem,4vw,3.3rem)/1.02 var(--mh-serif);
+}
+.mih-standard .mh-guide-controls { min-width:0; }
+.mih-standard .mh-guide-controls > * { max-width:100%; }
+.mih-standard .mh-hero-guide .mh-eve-inline > button,
+.mih-standard .mh-guide-controls .djys-hero-router > button {
+ border:1px solid #ead3a67d; border-radius:100px; padding:0 18px;
+}
+.mih-standard .mh-hero-guide .mh-eve-inline > button { background:#e9be76; color:#16120b; }
+.mih-standard .mh-guide-controls .mh-voice-preview { padding:6px 0 0; background:transparent; }
+.mih-standard .mh-guide-controls .mh-eve-conversation:not([hidden]) { margin-top:12px; }
+@media (max-width:767px) {
+ .mih-standard .mh-hero[data-hero-room] {
+  --stage-gutter:clamp(15px,5vw,30px);
+  display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:1fr auto;
+  align-items:end; gap:18px; padding:clamp(132px,32svh,290px) var(--stage-gutter) 18px;
+  min-height:100svh; margin:0; position:relative; isolation:isolate;
+ }
+ .mih-standard .mh-hero[data-hero-room] .mh-hero-media {
+  position:absolute; grid-area:auto; inset:0; width:auto; aspect-ratio:auto; border:0;
+  z-index:0; pointer-events:none;
+ }
+ .mih-standard .mh-hero[data-hero-room] .mh-hero-media > :is(img,video) {
+  object-fit:cover; object-position:var(--mobile-cut-focus,60% center)!important;
+ }
+ .mih-standard .mh-hero:is([data-hero-room="arena-promo"],[data-hero-room="arena"]) { --mobile-cut-focus: 66% 43%; }
+ .mih-standard .mh-hero[data-hero-room="wedding"] { --mobile-cut-focus: 49% 36%; }
+ .mih-standard .mh-hero[data-hero-room="corporate"] { --mobile-cut-focus: 60% 37%; }
+ .mih-standard .mh-hero[data-hero-room="nightlife"] { --mobile-cut-focus: 51% 43%; }
+ .mih-standard .mh-hero[data-hero-room] .mh-hero-wash {
+  display:block; position:absolute; inset:0; z-index:0; pointer-events:none;
+  background:linear-gradient(180deg,#080807a6 0%,#08080708 22%,#08080718 34%,#0808079c 49%,#080807ed 76%,#080807 100%);
+ }
+ .mih-standard .mh-hero[data-hero-room] .mh-hero-main {
+  grid-area:1/1; align-self:end; min-width:0; z-index:1; position:relative; text-shadow:0 2px 16px #0009;
+ }
+ .mih-standard .mh-hero[data-hero-room] .mh-hero-title {
+  font-size:clamp(4.25rem,22vw,9rem); line-height:.81; margin:9px 0 0; letter-spacing:-.028em;
+ }
+ .mih-standard .mh-hero[data-hero-room] .mh-fixed-line {
+  font-size:clamp(1.37rem,5.6vw,2.7rem); max-width:none; margin-block-start:9px;
+ }
+ .mih-standard .mh-hero[data-hero-room] .mh-hero-credit { font-size:.77rem; line-height:1.35; margin-block-start:8px; }
+ .mih-standard .mh-hero[data-hero-room] .mh-hero-journey { gap:6px 16px; margin-block-start:11px; }
+ .mih-standard .mh-hero[data-hero-room] .mh-hero-journey .mh-action { min-height:44px; text-shadow:none; }
+ .mih-standard .mh-hero[data-hero-room] .mh-secondary { min-height:44px; font-size:.79rem; }
+ .mih-standard .mh-hero[data-hero-room] .mh-hero-bottom {
+  grid-area:2/1; z-index:1; min-width:0; position:relative; grid-template-columns:minmax(0,1fr); gap:2px; padding-top:6px;
+ }
+ .mih-standard .mh-hero[data-hero-room] .djys-room-label { font-size:10px; margin:0 0 3px; }
+ .mih-standard .mh-hero[data-hero-room] .djys-scene-options {
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px;
+ }
+ .mih-standard .mh-hero[data-hero-room] .djys-scene-options button {
+  display:grid; grid-template-rows:auto 1fr; justify-items:start; width:100%; min-width:0;
+  padding:0 0 4px; text-align:start; color:#f8eee0; font-size:clamp(.55rem,2.25vw,.73rem);
+  border:1px solid #fff4; border-radius:3px; background:#18150fce; overflow:hidden;
+ }
+ .mih-standard .mh-hero[data-hero-room] .djys-scene-options button > span { padding-inline:4px; }
+ .mih-standard .mh-hero[data-hero-room] .djys-scene-options button[aria-pressed="true"] { color:#ffdb95; border-color:#e9be76; }
+ .mih-standard .mh-hero[data-hero-room] .djys-scene-still {
+  display:block; width:100%; height:clamp(21px,4.4svh,43px); object-fit:cover; margin:0 0 3px;
+ }
+ .mih-standard .mh-hero[data-hero-room] .djys-scene-caption { margin:5px 0 0; color:#ebe0cf; }
+ .mih-standard .mh-hero-bottom .mh-hero-film { gap:0 4px; }
+ .mih-standard .mh-hero-bottom .mh-film-label { font-size:.6rem; color:#efe1cb; }
+ .mih-standard .mh-hero-guide { grid-template-columns:minmax(0,1fr); gap:15px; }
+}
+@media(max-width:767px) and (max-height:640px) {
+ .mih-standard .mh-hero[data-hero-room] { gap:11px; padding-top:clamp(84px,23svh,160px); }
+}
+.mih-standard .mh-guide-fallback > summary { cursor:pointer; color:#dfd2bf; padding-block:12px; min-height:44px; }
+.mih-standard .mh-guide-controls .djys-hero-routing-panel select { color:#f6eee3; background:#25211c; color-scheme:dark; }

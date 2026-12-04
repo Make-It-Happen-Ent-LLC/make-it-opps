@@ -129,7 +129,7 @@ export function MIHReferenceHome({showCredentialAssets,editorialCopy,hasFieldNot
  return <div className="mh-home" ref={root}>
   <SiteHeader />
   <main id="main">
-   <section id="hero" tabIndex={-1} className="mh-hero" ref={hero} aria-labelledby="mh-title">
+   <section id="hero" tabIndex={-1} className="mh-hero" data-hero-room={scene.id} ref={hero} aria-labelledby="mh-title">
     <div className="mh-hero-media">
      <Image key={still.id} src={still.poster} alt={still.alt} fill priority={still.id==="arena-promo"} unoptimized sizes="100vw" style={{objectPosition:still.position}} onError={()=>{if(scene.id!=="arena")setFailedScene(scene.id)}}/>
      <video key={scene.id}
@@ -154,16 +154,10 @@ export function MIHReferenceHome({showCredentialAssets,editorialCopy,hasFieldNot
       <h1 id="mh-title" className="mh-hero-title">DJ YS</h1>
       <p className="mh-fixed-line">{editorialCopy?.tagline ?? "I play the room, not the playlist."}</p>
       <p className="mh-hero-credit"><span aria-hidden="true" /> Jordan Townsend <span className="mh-hero-credit-divider" aria-hidden="true">/</span> Minnesota Frost Unity Game DJ</p>
-      <div className="mh-hero-journey"><Action href={routingEvent ? bookingPath(routingEvent) : heroBookingHref(sceneChoice)}>Check your date</Action><a className="mh-secondary" href={sceneChoice ? scene.explore : "#experiences"}>{sceneChoice ? "Explore " + scene.label : "Find your fit"}<ArrowDown aria-hidden="true"/></a></div>
+      <div className="mh-hero-journey"><Action href={routingEvent ? bookingPath(routingEvent) : heroBookingHref(sceneChoice)}>Check your date</Action><a className="mh-secondary" href={sceneChoice ? scene.explore : "#experiences"}>{sceneChoice ? "Explore " + scene.label : "Explore DJ YS"}<ArrowDown aria-hidden="true"/></a></div>
      </div>
      <div className="mh-hero-bottom">
       <HeroScenePicker active={scene.id} onPick={chooseScene} />
-      <div className="mh-hero-guide">
-       <HeroDecisionAssist variant="hero" onRoute={chooseRoutingEvent} />
-       {evePreview&&<EveHeroConcierge onScene={chooseScene} />}
-       {voicePreview&&<VoiceBookingPreview onScene={chooseScene} />}
-       <p className="mh-hero-route-status" aria-live="polite">{routingEvent ? 'Booking path: '+bookingKindLabels[routingEvent] : ''}</p>
-      </div>
       <div className="mh-hero-actions" >
        <div className="mh-hero-film" role="group" aria-label="Hero film controls">
         <p id="mh-hero-captions" className="mh-hero-captions" hidden={!captions||effectivePaused||!captionText}>{captionText}</p>
@@ -190,6 +184,21 @@ export function MIHReferenceHome({showCredentialAssets,editorialCopy,hasFieldNot
       {sceneChoice!==null&&<button className="mh-film-retry mh-mono" type="button" onClick={()=>setSceneChoice(null)}>Resume sequence</button>}
       </div>
      </div>
+    </div>
+   </section>
+
+   <section className="mh-hero-guide" aria-label="Event planning help">
+    <div className="mh-guide-intro">
+     <p className="mh-mono">THE RIGHT ROOM</p>
+     <h2>Tell us what you’re planning.</h2>
+    </div>
+    <div className="mh-guide-controls">
+       {evePreview&&<EveHeroConcierge onScene={chooseScene} />}
+       {evePreview
+        ? <details className="mh-guide-fallback"><summary>Find a booking path without chat</summary><HeroDecisionAssist variant="hero" onRoute={chooseRoutingEvent} /></details>
+        : <HeroDecisionAssist variant="hero" onRoute={chooseRoutingEvent} />}
+       {voicePreview&&<VoiceBookingPreview onScene={chooseScene} />}
+       <p className="mh-hero-route-status" aria-live="polite">{routingEvent ? 'Booking path: '+bookingKindLabels[routingEvent] : ''}</p>
     </div>
    </section>
 
