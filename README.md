@@ -113,3 +113,4 @@ The package contains supplied DJ YS credentials for presentation. Before public 
 - `DESIGN.md`
 - `.agents/product-marketing.md`
 - `PACKAGE_MANIFEST.json`
+Flagship release: PR #26 + PR #27 merged 2026-12-03.
