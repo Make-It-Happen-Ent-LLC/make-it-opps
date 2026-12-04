@@ -9,34 +9,27 @@
 !.yarn/plugins
 !.yarn/releases
 !.yarn/versions
-
 # testing
 /coverage
 /.audit/
 /.playwright-cli/
 /output/
-
 # next.js
 /.next/
 /out/
-
 # misc
 .DS_Store
 *.pem
-
 # debug
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
-
 # env files (can opt-in for committing if needed)
 .env*
 !.env.example
-
 # vercel
 .vercel
-
 # typescript
 next-env.d.ts
 /tsconfig.tsbuildinfo
@@ -46,16 +39,12 @@ next-env.d.ts
 /outputs/
 /work/
 /dj-ys-launch-film/
-
 # Rights-review media is kept out of Git and the public site bundle.
 # Production copies live in the private R2 bucket and are served only through
 # authenticated admin routes. See private-assets/README.md for reseeding.
 /private-assets/archive/
 .clerk/
-
 # Eve agent generated runtime, compile caches and local credentials
 **/.eve/
 **/.output/
-
 /.turbo/
-/.sites-runtime/
