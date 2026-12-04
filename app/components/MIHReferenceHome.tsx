@@ -3,12 +3,15 @@ import { DjysCareerTimeline } from "./DjysCareerTimeline";
 import { DjysExperienceIndex } from "./DjysExperienceIndex";
 /* eslint-disable @next/next/no-html-link-for-pages -- public Vinext journeys use full-document links. */
 import Image from 'next/image';
+import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { ArrowUpRight, ArrowRight, ArrowLeft, ArrowDown, ArrowUp, Pause, Play, Volume2, VolumeX, Camera, Video, Users, Music2 } from 'lucide-react';
 import { AvailabilityForm } from './AvailabilityForm';
 import { SiteHeader } from './SiteHeader';
 import { HeroScenePicker } from './HeroScenePicker';
 import { heroScenes, heroBookingHref, heroSceneEyebrow, nextHeroScene, type HeroScene } from '@/lib/djys-hero-scenes';
+
+const VoiceBookingPreview = dynamic(() => import('./VoiceBookingPreview').then(module => module.VoiceBookingPreview), { ssr: false });
 
 const anchors = [['About','about'],['Experiences','experiences'],['Reels','reels'],['Mission','mission'],['Reviews','reviews'],['Contact','contact']];
 const socials = [['Instagram','https://www.instagram.com/dj_ys/'],['TikTok','https://www.tiktok.com/@dj_ys'],['YouTube','https://www.youtube.com/djyoungstar651'],['Facebook','https://www.facebook.com/YoungStar651']];
@@ -23,7 +26,7 @@ function Action({href,children,dark=false}:{href:string;children:React.ReactNode
 function staticPreference(){return window.matchMedia('(prefers-reduced-motion: reduce)').matches||Boolean((navigator as Navigator & {connection?:{saveData?:boolean}}).connection?.saveData)}
 function subscribePreference(update:()=>void){const media=window.matchMedia('(prefers-reduced-motion: reduce)');media.addEventListener('change',update);return()=>media.removeEventListener('change',update)}
 
-export function MIHReferenceHome({showCredentialAssets,editorialCopy,hasFieldNotes}:{showCredentialAssets:boolean;editorialCopy?:{tagline:string;intro:string};hasFieldNotes?:boolean}){
+export function MIHReferenceHome({showCredentialAssets,editorialCopy,hasFieldNotes,voicePreview}:{showCredentialAssets:boolean;editorialCopy?:{tagline:string;intro:string};hasFieldNotes?:boolean;voicePreview?:boolean}){
  const heroVideo=useRef<HTMLVideoElement>(null);
  const hero=useRef<HTMLElement>(null);
  const root=useRef<HTMLDivElement>(null);
@@ -50,7 +53,7 @@ export function MIHReferenceHome({showCredentialAssets,editorialCopy,hasFieldNot
   switchScene(id);setSceneChoice(id);
  }
  function advanceScene() {
-  if(effectivePaused)return;
+  if(effectivePaused||sceneChoice!==null)return;
   setSceneChoice(null);switchScene(nextHeroScene(activeScene));
  }
  const prefersStatic=useSyncExternalStore(subscribePreference,staticPreference,()=>true);
@@ -116,7 +119,7 @@ export function MIHReferenceHome({showCredentialAssets,editorialCopy,hasFieldNot
     <div className="mh-hero-media">
      <Image key={still.id} src={still.poster} alt={still.alt} fill priority={still.id==="arena-promo"} unoptimized sizes="100vw" style={{objectPosition:still.position}} onError={()=>{if(scene.id!=="arena")setFailedScene(scene.id)}}/>
      <video key={scene.id}
-      ref={heroVideo} poster={scene.poster} muted={muted} playsInline preload={effectivePaused?'none':'metadata'}
+      ref={heroVideo} poster={scene.poster} muted={muted} playsInline loop={sceneChoice!==null} preload={effectivePaused?'none':'metadata'}
       hidden={(prefersStatic&&!requested)||filmError} aria-label={scene.label+' performance film'}
       data-hero-scene={scene.id} style={{objectPosition:scene.position}}
       onLoadedMetadata={({currentTarget})=>setDuration(Number.isFinite(currentTarget.duration)?currentTarget.duration:0)}
@@ -140,6 +143,7 @@ export function MIHReferenceHome({showCredentialAssets,editorialCopy,hasFieldNot
      </div>
      <div className="mh-hero-bottom">
       <HeroScenePicker active={scene.id} onPick={chooseScene} />
+      {voicePreview&&<VoiceBookingPreview onScene={chooseScene} />}
       <div className="mh-hero-actions" >
        <div className="mh-hero-film" role="group" aria-label="Hero film controls">
         <p id="mh-hero-captions" className="mh-hero-captions" hidden={!captions||effectivePaused||!captionText}>{captionText}</p>
@@ -163,6 +167,7 @@ export function MIHReferenceHome({showCredentialAssets,editorialCopy,hasFieldNot
          }}/>}
         </>}
        </div>
+      {sceneChoice!==null&&<button className="mh-film-retry mh-mono" type="button" onClick={()=>setSceneChoice(null)}>Resume sequence</button>}
       </div>
      </div>
     </div>

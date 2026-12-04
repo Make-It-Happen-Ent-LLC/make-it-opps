@@ -1,4 +1,4 @@
-import { publicMediaAssets, publicMediaObjectKey } from '../../lib/public-media.mjs';
+import { publicMediaAssets, publicMediaObjectKey, isServedMediaPath } from '../../lib/public-media.mjs';
 
 function byteRange(value, size) {
   const match = /^bytes=(\d*)-(\d*)$/i.exec(value);
@@ -18,7 +18,7 @@ function missing() {
 const mediaWorker = {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
-    if (!Object.hasOwn(publicMediaAssets, pathname)) return missing();
+    if (!isServedMediaPath(pathname)) return missing();
     if (request.method !== 'GET' && request.method !== 'HEAD') {
       return new Response(null, { status: 405, headers: { allow: 'GET, HEAD', 'cache-control': 'no-store' } });
     }

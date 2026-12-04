@@ -9,3 +9,7 @@ Do not delete source media or branches until hosted delivery, rights boundaries,
 ### Hosted verification and GitHub identity
 
 The first authenticated preview build completed successfully on Vercel at commit a2c89f2. Vercel CI was enabled for the repository, but the initial agent-authored push was skipped as not_team_member. Use the actual authenticated, linked GitHub account for repository changes and verify the resulting CI invocation; never forge author metadata. A repository administrator must configure required checks on preview and main if they are not already enforced. Keep the deployment build gate in place even when Vercel CI is skipped.
+
+### R2 readiness
+
+Storage inventory (237 objects) and the origin delivery allowlist (10 live-verified paths) are separate. A stored key does not authorize public reads or imply a working Worker URL. Keep other existing website media app-bundled until the exact public asset and music rights are confirmed. After approval, expand the dedicated Worker allowlist, verify the exact origin with scripts/verify-hosted-media.mjs including byte ranges and excluded paths, then release the matching Next.js rewrite. Prove all selected hero films in the exact signed-in preview. Never replace the private bucket with a public bucket, republish rights-pending media, or delete fallback copies before hosted proof.

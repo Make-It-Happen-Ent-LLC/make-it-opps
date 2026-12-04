@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { setTimeout as sleep } from 'node:timers/promises';
-import { publicMediaAssets } from '../lib/public-media.mjs';
+import { publicMediaAssets, servedMediaPaths } from '../lib/public-media.mjs';
 
 const url = new URL(process.argv[2] ?? 'invalid');
 const fixture = url.protocol === 'http:' && ['127.0.0.1', '[::1]'].includes(url.hostname) && Boolean(url.port);
@@ -12,8 +12,8 @@ assert.ok((hosted || fixture) && url.pathname === '/' && !url.username && !url.p
 const request = (path, options) => fetch(url.origin + path, {
   ...options, redirect: 'manual', signal: AbortSignal.timeout(15_000),
 });
-const inputs = await Promise.all(Object.entries(publicMediaAssets).map(async ([path, mime]) => ({
-  path, mime, source: await readFile(new URL('../public' + path, import.meta.url)),
+const inputs = await Promise.all(servedMediaPaths.map(async path => ({
+  path, mime: publicMediaAssets[path], source: await readFile(new URL('../public' + path, import.meta.url)),
 })));
 const bytes = async (res) => Buffer.from(await res.arrayBuffer());
 const digest = (data) => createHash('sha256').update(data).digest('hex');

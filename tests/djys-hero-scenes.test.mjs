@@ -74,3 +74,27 @@ test('stale video errors cannot disable the next film',()=>{
  assert.match(home,/error.name==='AbortError'/);
  assert.match(home,/currentTarget.error/);
 });
+
+test('user-selected film loops in place until the user resumes the sequence',()=>{
+ const home=fs.readFileSync('app/components/MIHReferenceHome.tsx','utf8');
+ assert.match(home,/function advanceScene\(\) \{\s*if\(effectivePaused\|\|sceneChoice!==null\)return;/);
+ assert.match(home,/loop=\{sceneChoice!==null\}/);
+ assert.match(home,/onClick=\{\(\)=>setSceneChoice\(null\)\}>Resume sequence/);
+});
+
+test('preview voice actions only accept the same public scene and event options', async()=>{
+ const { voiceBookingAction, bookingPath } = await import('../lib/voice-booking-actions.ts');
+ for (const s of heroScenes) {
+  assert.equal(voiceBookingAction.safeParse({type:'choose_scene',scene:s.id}).success,true);
+  assert.equal(bookingPath(s.event),heroBookingHref(s.id));
+ }
+ for (const rejected of [
+  {type:'choose_scene',scene:'https://evil.invalid'},
+  {type:'open_booking',event:'../admin'},
+  {type:'open_booking',event:'wedding',url:'/admin'},
+  {type:'submit_inquiry',event:'wedding'},
+ ]) assert.equal(voiceBookingAction.safeParse(rejected).success,false);
+ const home=fs.readFileSync('app/components/MIHReferenceHome.tsx','utf8');
+ assert.match(home,/<HeroScenePicker .*onPick=\{chooseScene\}/);
+ assert.match(home,/<VoiceBookingPreview onScene=\{chooseScene\}/);
+});

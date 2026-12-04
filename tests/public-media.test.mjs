@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { publicMediaAssets, publicMediaRewrites } from '../lib/public-media.mjs';
+import { publicMediaAssets, publicMediaRewrites, servedMediaPaths, publicMediaObjectKey } from '../lib/public-media.mjs';
 import worker from '../workers/public-media/worker.mjs';
 
 const origin = 'https://dj-ys-media.johnnyc.workers.dev';
@@ -25,16 +25,17 @@ function req(uri = path, options) { return new Request(origin + uri, options); }
 test('all verified public assets rewrite to one exact origin only', () => {
   assert.deepEqual(publicMediaRewrites(undefined), []);
   const rewrites = publicMediaRewrites(origin);
-  assert.equal(rewrites.length, 237);
-  assert.deepEqual(rewrites.map(x => x.source), Object.keys(publicMediaAssets));
+  assert.equal(Object.keys(publicMediaAssets).length, 237);
+  assert.equal(rewrites.length, 10);
+  assert.deepEqual(rewrites.map(x => x.source), servedMediaPaths);
   assert.ok(rewrites.every(x => (x.source.startsWith('/media/') || x.source.startsWith('/og')) && x.destination === origin + x.source));
-  assert.ok(rewrites.some(x => x.source.includes('-07.')));
+  assert.ok(rewrites.every(x => !x.source.includes('-07.') && !x.source.includes('/highlights/') && !x.source.includes('/generated-wedding/')));
   for (const invalid of ['http://dj-ys-media.johnnyc.workers.dev', origin+'/other', origin+'?x=1', origin+'.invalid', 'https://dj-ys-media.other.workers.dev', 'https://user@dj-ys-media.johnnyc.workers.dev', origin+':444'])
     assert.throws(() => publicMediaRewrites(invalid), /dedicated HTTPS/);
 });
 test('no listing, selected methods only and no R2 touches for unknown pathname or mutation', async () => {
   const f = fixture();
-  for (const p of ['/', '/archive', '/media/archive/reel-999.mp4', '/media/archive/reel-%30%31.mp4', '/media/private/a', path + '/'])
+  for (const p of ['/', '/archive', '/media/archive/reel-999.mp4', '/media/archive/reel-%30%31.mp4', '/media/private/a', '/media/highlights/djys-arena-promo.mp4', path + '/'])
     assert.equal((await worker.fetch(req(p), f)).status, 404);
   for (const method of ['POST', 'PUT', 'DELETE', 'OPTIONS'])
     assert.equal((await worker.fetch(req(path, {method}), f)).status, 405);
@@ -129,10 +130,10 @@ test('the verified R2 catalog covers new videos, their unique posters and social
   ]) assert.equal(publicMediaAssets[key],mime,key);
 });
 
-test('social preview images map to the dedicated R2 social prefix', async () => {
+test('social assets retain the R2 key but stay app-served until the origin permit is verified', async () => {
   const f=fixture();
+  assert.equal(publicMediaObjectKey('/og-sports.jpg'),'djys/site-media/social/og-sports.jpg');
   const r=await worker.fetch(req('/og-sports.jpg',{method:'HEAD'}),f);
-  assert.equal(r.status,200);
-  assert.equal(r.headers.get('content-type'),'image/jpeg');
-  assert.deepEqual(f.calls,[['head','djys/site-media/social/og-sports.jpg']]);
+  assert.equal(r.status,404);
+  assert.deepEqual(f.calls,[]);
 });

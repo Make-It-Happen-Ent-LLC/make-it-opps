@@ -244,3 +244,14 @@
 .mih-standard .mh-hero-bottom .mh-film-progress {flex:1 0 100%;width:100%;max-width:none}
 .mih-standard .mh-hero-bottom .mh-hero-captions {flex:1 0 100%;position:static;inset:auto}
 .mih-standard .mh-hero-bottom [hidden] {display:none!important}
+
+/* Room Cut: genuine scene stills support, rather than replace, text labels. */
+.mih-standard .djys-scene-options button { min-height: 44px; }
+.mih-standard .djys-scene-still { display:none; }
+@media(min-width:1060px) {
+  .mih-standard .djys-scene-options button { display:inline-flex; align-items:center; gap:8px; }
+  .mih-standard .djys-scene-still { display:block; width:44px; height:27px; object-fit:cover; }
+}
+.mih-standard .mh-voice-preview { grid-column:1 / -1; padding:12px; color:#f3ecdf; background:#18161a; }
+.mih-standard .mh-voice-preview button { min-height:44px; margin-right:8px; text-decoration:underline; text-underline-offset:3px; }
+.mih-standard .mh-voice-preview audio { max-width:100%; }
