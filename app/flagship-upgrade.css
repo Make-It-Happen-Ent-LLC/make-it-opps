@@ -461,3 +461,13 @@
  .public-site .djys-editorial-wedding .sl-opening-photo { margin:0 20px 22px; min-height:0; width:auto; aspect-ratio:4/5; transform:none; }
  .public-site .djys-editorial-wedding .sl-opening-photo > img { object-position:52% 64%; }
 }
+
+/* One desktop-scale film, not a grid of competing miniature players. */
+.mih-standard .djys-single-screening .mh-reels-heading{align-items:end}
+.mih-standard .djys-single-screening .mh-reels-heading>p{max-width:21ch}
+.mih-standard .djys-screening-film{margin:24px 0 0}
+.mih-standard .djys-screening-film video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#141110}
+.mih-standard .djys-screening-film figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;padding:4px 0;border-bottom:1px solid #e5d8c45a}
+.mih-standard .djys-screening-film figcaption>span{margin-right:auto;min-height:44px;display:flex;align-items:center}
+.mih-standard .djys-screening-film figcaption>a{min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:680px){.mih-standard .djys-screening-film video{width:calc(100% + 40px);margin-inline:-20px}.mih-standard .djys-screening-film figcaption>span{flex-basis:100%;min-height:34px}}

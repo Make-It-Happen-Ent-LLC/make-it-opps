@@ -5,7 +5,7 @@ import { DjysExperienceIndex } from "./DjysExperienceIndex";
 import Image from 'next/image';
 import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { ArrowUpRight, ArrowRight, ArrowLeft, ArrowDown, ArrowUp, Pause, Play, Volume2, VolumeX, Camera, Video, Users, Music2 } from 'lucide-react';
+import { ArrowUpRight, ArrowRight, ArrowLeft, ArrowDown, ArrowUp, Pause, Play, Volume2, VolumeX } from 'lucide-react';
 import { AvailabilityForm } from './AvailabilityForm';
 import { SiteHeader } from './SiteHeader';
 import { HeroScenePicker } from './HeroScenePicker';
@@ -20,8 +20,6 @@ const VoiceBookingPreview = dynamic(() => import('./VoiceBookingPreview').then(m
 
 const anchors = [['About','about'],['Experiences','experiences'],['Reels','reels'],['Mission','mission'],['Reviews','reviews'],['Contact','contact']];
 const socials = [['Instagram','https://www.instagram.com/dj_ys/'],['TikTok','https://www.tiktok.com/@dj_ys'],['YouTube','https://www.youtube.com/djyoungstar651'],['Facebook','https://www.facebook.com/YoungStar651']];
-const socialHandles = ['@dj_ys','@dj_ys','djyoungstar651','YoungStar651'];
-const socialIcons = [Camera,Music2,Video,Users];
 const reviews = [
  {heading:'“A great thought partner”',summary:'Leila K. highlighted the planning conversations, music for guests of different ages and tastes, and an energetic dance floor to close the gala.',event:'MN Opera gala',detail:'Leila K. · July 11, 2022',source:'https://www.thebash.com/eventdj/djyoungstar',label:'Read the published review',kind:'Published review'},
 ];
@@ -71,7 +69,6 @@ export function MIHReferenceHome({showCredentialAssets,editorialCopy,hasFieldNot
  }
  const prefersStatic=useSyncExternalStore(subscribePreference,staticPreference,()=>true);
  const effectivePaused=paused||(prefersStatic&&!requested);
- const [tickerPaused,setTickerPaused]=useState(false);
  const [review,setReview]=useState(0);
  const [reviewPaused,setReviewPaused]=useState(false);
  const [reviewMotionRequested,setReviewMotionRequested]=useState(false);
@@ -124,7 +121,6 @@ export function MIHReferenceHome({showCredentialAssets,editorialCopy,hasFieldNot
  },[effectiveReviewPaused]);
  const chooseReview=(index:number)=>{setReview(index);setReviewPaused(true)};
  const selectedReview=reviews[review];
- const tickerTop=showCredentialAssets?['Minnesota Wild game-night experience','Fox 9 at the State Fair','Live stages']:['Live stages','Personal celebrations','Twin Cities roots'];
  return <div className="mh-home" ref={root}>
   <SiteHeader bookingOverride={routingEvent ? bookingPath(routingEvent) : heroBookingHref(sceneChoice)} />
   <main id="main">
@@ -208,11 +204,6 @@ export function MIHReferenceHome({showCredentialAssets,editorialCopy,hasFieldNot
 
    <DjysExperienceIndex />
 
-   <section className="mh-tickers" aria-label="DJ YS experience and event formats" data-paused={tickerPaused||prefersStatic}>
-    {[tickerTop,['Weddings','Corporate events','Private celebrations','Music & emcee']].map((items,row)=><div className={`mh-ticker mh-ticker-${row}`} key={row}><div className="mh-ticker-track">{[0,1].map(copy=><ul key={copy} aria-hidden={copy===1||undefined}>{items.map(item=><li key={item}>{item}<span aria-hidden="true">◉</span></li>)}</ul>)}</div></div>)}
-    {!prefersStatic&&<button type="button" className="mh-ticker-control mh-mono" aria-pressed={tickerPaused} onClick={()=>setTickerPaused(value=>!value)}>{tickerPaused?'Play moving text':'Pause moving text'}</button>}
-   </section>
-
    <section id="about" tabIndex={-1} className="mh-about mh-paper mh-section"><div className="mh-wrap">
     <div className="mh-section-kicker"><Label number="01">About</Label><Image src="/media/reference/dj-ys-logo.png" alt="DJ YS" width={1920} height={1080} unoptimized/></div>
     <h2 className="mh-about-title mh-display" data-mh-reveal><span>Worry less,</span><span>dance more<i>.</i></span></h2>
@@ -224,7 +215,14 @@ export function MIHReferenceHome({showCredentialAssets,editorialCopy,hasFieldNot
     <div className="mh-services-heading"><h2 className="mh-display" data-mh-reveal>Private celebrations<i>.</i></h2><div><p>Birthdays, family parties, school dances and proms. Tell us what you want the room to feel like, and we’ll talk through the music and timing.</p><a className="mh-text-link" href="/booking?event=private">Plan a private event <ArrowUpRight aria-hidden="true"/></a></div></div>
    </div></section>
 
-   <section id="reels" tabIndex={-1} className="mh-reels mh-wrap"><Label number="03">Reels</Label><div className="mh-reels-heading"><h2 className="mh-display" data-mh-reveal>Live from<br/>the booth</h2><p className="mh-serif">A few real moments.<br/>A feeling you can hear.</p></div><div className="mh-reel-grid"><figure className="mh-reel-wide"><span className="mh-clip-label mh-mono">Clip 01</span><video controls playsInline preload="none" poster="/media/archive/poster-07.webp" aria-label="DJ YS live nightclub performance"><source src="/media/archive/reel-07.mp4" type="video/mp4"/><track kind="captions" src="/media/dj-ys-performance-captions.vtt" srcLang="en" label="English" default/></video><figcaption><span className="mh-mono">Inside the room / live footage</span><a href="/live">Explore live <ArrowUpRight aria-hidden="true"/></a></figcaption><nav className="mh-reel-socials" aria-label="More DJ YS on social media">{socials.map(([name,href],index)=>{const Icon=socialIcons[index];return <a key={name} href={href} target="_blank" rel="noopener noreferrer"><span className="mh-social-icons"><Icon aria-hidden="true"/><ArrowUpRight aria-hidden="true"/></span><span className="mh-social-name">{name}</span><span className="mh-mono">{socialHandles[index]}</span></a>})}</nav></figure><figure className="mh-reel-tall"><span className="mh-clip-label mh-mono">Clip 02</span><video controls playsInline preload="none" poster="/media/weddings/website-select-first-dance-poster.webp" aria-label="A real wedding first dance"><source src="/media/weddings/website-select-first-dance.mp4" type="video/mp4"/></video><figcaption><span className="mh-mono">A wedding moment / supplied footage</span><a href="/weddings">Explore weddings <ArrowUpRight aria-hidden="true"/></a></figcaption></figure></div><div className="mh-reels-footer"><p className="mh-mono">More from DJ YS</p><a className="mh-text-link" href="/music">Watch the archive <ArrowUpRight aria-hidden="true"/></a></div></section>
+   <section id="reels" tabIndex={-1} className="mh-reels mh-wrap djys-single-screening">
+    <Label number="03">From the floor</Label>
+    <header className="mh-reels-heading"><h2 className="mh-display" data-mh-reveal>Hear the<br/>room change.</h2><p className="mh-serif">No demo reel can tell you what the crowd will do. Watch this one.</p></header>
+    <figure className="djys-screening-film">
+     <video controls playsInline preload="none" poster="/media/redesign/nightclub-decks-crowd-1280.webp" aria-label="DJ YS live nightclub performance"><source src="/media/archive/reel-07.mp4" type="video/mp4"/><track kind="captions" src="/media/dj-ys-performance-captions.vtt" srcLang="en" label="English" default/></video>
+     <figcaption><span className="mh-mono">DJ YS / LIVE SET</span><a className="mh-text-link" href="/live">Explore nightlife <ArrowUpRight aria-hidden="true"/></a><a className="mh-text-link" href="/music">Watch the archive <ArrowUpRight aria-hidden="true"/></a></figcaption>
+    </figure>
+   </section>
 
    <section id="mission" tabIndex={-1} className="mh-mission mh-paper mh-section"><div className="mh-wrap"><Label number="04">Our mission</Label><div className="mh-mission-grid" id="make-it-happen"><p className="mh-mono djys-company-identifier">Make It Happen Entertainment / The company</p><div><h2 className="mh-display" data-mh-reveal>The plan behind the<br/>party<i>.</i></h2><p className="mh-mission-statement mh-serif">Make It Happen Entertainment coordinates DJ and emcee services for weddings and company events. Before the event, we work through the timeline, sound and DJ setup, and handoffs with your venue or planner. On the day, Jordan handles the music and microphone cues, with room to respond to your guests.</p><div className="mh-signature"><Image src="/media/reference/dj-ys-logo.png" alt="" width={1920} height={1080} unoptimized/><div><strong>DJ YS</strong><p className="mh-mono">Make It Happen Entertainment</p></div></div></div><figure><Image src="/media/reference/arena-booth.jpg" alt="The view from the DJ booth over a green-lit arena" width={1284} height={1288} unoptimized/><figcaption className="mh-mono">The view from the booth</figcaption></figure></div><div className="mh-principles">{[['Personality','A set shaped around your audience, your music and the moments that matter. The room leads the way.'],['Preparation','Talk through the timeline, important cues and production details before the first track.'],['Presence','The plan sets the foundation. Live timing, music and emcee presence bring the event together.']].map(([title,copy],index)=><article key={title}><span className="mh-mono">(0{index+1})</span><h3>{title}</h3><p>{copy}</p></article>)}</div></div></section>
 

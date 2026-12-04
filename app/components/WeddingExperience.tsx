@@ -1,11 +1,10 @@
-import { MIHServicesReviews } from './MIHServicesReviews';
 /* eslint-disable @next/next/no-html-link-for-pages -- full-document navigation on public routes. */
 import Image from 'next/image';
-import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { AvailabilityForm } from './AvailabilityForm';
 import { ScrollVideo } from './ScrollVideo';
 import { ExperienceLinks } from './ExperienceLinks';
-const weddingPromises = ['One accountable DJ', 'Planning built around your room', 'Personal availability review'];
+import './wedding-editorial.css';
 export function WeddingExperience(){return <main id="main" className="restored-wedding djys-editorial-wedding"><div className="setlist-home rh-wedding-world">
     <section data-media-slot="wedding-hero" className="sl-opening" aria-labelledby="gateway-title">
       <div className="sl-opening-copy">
@@ -21,28 +20,52 @@ export function WeddingExperience(){return <main id="main" className="restored-w
       <div className="sl-opening-strip"><span>WEDDINGS / PRIVATE EVENTS / TWIN CITIES & BEYOND</span></div>
     </section>
 
-    <section data-media-slot="wedding-first-dance" className="sl-night" id="the-night" aria-labelledby="night-title">
-      <ScrollVideo src="/media/weddings/website-select-first-dance.mp4" poster="/media/weddings/website-select-first-dance-poster.webp" label="Newlyweds share a close moment on the dance floor" />
-      <div className="sl-night-shade" aria-hidden="true" />
-      <div className="sl-night-top"><p className="sl-eyebrow">02 / THE MOMENT</p><span>WHEN THE ROOM MAKES SPACE FOR YOU.</span></div>
-      <h2 id="night-title">YOUR<br /><em>FIRST</em><br />DANCE.</h2>
-      <div className="sl-night-bottom"><p>Your song.<br />Your people.<br />The right moment.</p><a href="#availability">Check your date <ArrowUpRight aria-hidden="true" /></a><small>First dance · selected wedding footage</small></div>
-    </section>
 
+    <div className="dw-story" id="wedding-story">
+      <section className="dw-program" aria-labelledby="wedding-story-title">
+        <header><p className="dw-kicker">The wedding in three acts</p><h2 id="wedding-story-title">The day has <em>its own rhythm.</em></h2></header>
+        <nav aria-label="Wedding film chapters"><ol>
+          <li><a href="#the-ceremony"><span>01</span>The ceremony<ArrowUpRight size={16} aria-hidden="true" /></a></li>
+          <li><a href="#the-night"><span>02</span>The first dance<ArrowUpRight size={16} aria-hidden="true" /></a></li>
+          <li><a href="#the-celebration"><span>03</span>The open dance floor<ArrowUpRight size={16} aria-hidden="true" /></a></li>
+        </ol></nav>
+      </section>
 
-    <section className="sl-overture" id="make-it-happen" aria-labelledby="mih-title">
-      <p className="sl-eyebrow">THE WEDDING EXPERIENCE</p>
-      <h2 id="mih-title">Enjoy your special day.<br /><em>We’ll read the room.</em></h2>
-      <div className="sl-overture-footer"><p>From your entrance to the final dance, the music follows your people. Plan the songs and the moments with DJ YS, then leave room for the live energy that makes a celebration yours.</p><a className="sl-text-link" href="#availability">Check your date <ArrowUpRight aria-hidden="true" /></a></div>
-    </section>
+      <section id="the-ceremony" className="dw-chapter" aria-labelledby="ceremony-heading">
+        <header><p className="dw-kicker">01 / The ceremony</p><h3 id="ceremony-heading">The right cue. <em>Then quiet.</em></h3><p>We plan the processional, the mic handoff and the exit with your coordinator, so the sound supports the vows without drawing attention to itself.</p></header>
+        <figure className="dw-screen" data-media-slot="wedding-ceremony">
+          <div className="dw-image"><ScrollVideo src="/media/selected/wedding-ceremony.mp4" poster="/media/selected/wedding-ceremony-poster.jpg" label="outdoor wedding ceremony beneath a white floral arch" /></div>
+          <figcaption>Wedding footage / Outdoor ceremony</figcaption>
+        </figure>
+      </section>
 
+      <section data-media-slot="wedding-first-dance" id="the-night" className="dw-chapter dw-feature" aria-labelledby="night-title">
+        <figure className="dw-screen">
+          <div className="dw-image"><ScrollVideo src="/media/weddings/website-select-first-dance.mp4" poster="/media/weddings/website-select-first-dance-poster.webp" label="newlyweds sharing their first dance" /></div>
+          <figcaption>Wedding footage / First dance</figcaption>
+        </figure>
+        <header><p className="dw-kicker">02 / The first dance</p><h3 id="night-title">Your song. <em>Your people.</em></h3><p>Pick the version you love and how long you want the spotlight. We’ll work out where to start, when to fade, and when you want everyone else to join you.</p></header>
+      </section>
 
-    <section className="sl-craft" aria-labelledby="craft-title">
-      <header><p className="sl-eyebrow">THE CARE BEHIND THE ENERGY</p><h2 id="craft-title">Personality. Professionalism.<br /><em>Peace of mind.</em></h2></header>
-      <div className="sl-craft-body"><div><p>Start with your must-plays, your do-not-plays and how you want the night to feel. Plan entrances, names and microphone moments with Jordan, then let the dance floor take its own shape.</p><div className="sl-promises">{weddingPromises.map((promise, index) => <div key={promise}><span>0{index + 1}</span><strong>{promise}</strong><Check aria-hidden="true" /></div>)}</div><a className="sl-text-link" href="/weddings/planning-process">Behind the scenes <ArrowUpRight aria-hidden="true" /></a><a className="sl-text-link" href="/weddings/planners-and-venues">For your planner &amp; venue <ArrowUpRight aria-hidden="true" /></a></div></div>
-    </section>
+      <section id="the-celebration" className="dw-chapter dw-outro" aria-labelledby="reception-heading">
+        <header><p className="dw-kicker">03 / The open dance floor</p><h3 id="reception-heading">When the room <em>joins in.</em></h3><p>Give Jordan your must-plays and hard no’s. He mixes live from there, listening for the record that gets another generation onto the floor.</p></header>
+        <figure className="dw-screen" data-media-slot="wedding-reception">
+          <div className="dw-image"><ScrollVideo src="/media/selected/outdoor-dance-floor.mp4" poster="/media/selected/outdoor-dance-floor-poster.jpg" label="guests dancing outdoors under string lights" /></div>
+          <figcaption>Wedding footage / Outdoor reception</figcaption>
+        </figure>
+      </section>
 
-<section className="wedding-documentary" aria-labelledby="ceremony-heading"><header><p className="sl-eyebrow">THE CEREMONY</p><h2 id="ceremony-heading">Make space<br/><em>for the moment.</em></h2><p>From the ceremony setup to the people gathered around you.</p></header><figure data-media-slot="wedding-ceremony"><ScrollVideo src="/media/selected/wedding-ceremony.mp4" poster="/media/selected/wedding-ceremony-poster.jpg" label="Outdoor wedding ceremony beneath a white floral arch"/><figcaption>Outdoor ceremony / supplied event footage</figcaption></figure></section>
-<section className="wedding-documentary wedding-documentary-reverse" aria-labelledby="reception-heading"><header><p className="sl-eyebrow">AFTER DARK</p><h2 id="reception-heading">When the room<br/><em>joins in.</em></h2><p>String lights, a disco ball, and an outdoor dance floor in motion.</p></header><figure data-media-slot="wedding-reception"><ScrollVideo src="/media/selected/outdoor-dance-floor.mp4" poster="/media/selected/outdoor-dance-floor-poster.jpg" label="Guests dancing outdoors beneath string lights and a disco ball"/><figcaption>Outdoor evening dance floor / supplied event footage</figcaption></figure></section>
-<section className="wedding-jordan"><div><p className="sl-eyebrow">THE PERSON BEHIND THE PARTY</p><h2>A big-room instinct.<br /><em>A personal touch.</em></h2><p>Jordan brings the same attention to your first dance that he brings to a building full of people. Listening comes first. The right record follows.</p><a className="sl-text-link" href="/about">Meet DJ YS <ArrowUpRight aria-hidden="true" /></a><a className="sl-text-link" href="/weddings/planning-process">Explore the planning process <ArrowUpRight aria-hidden="true" /></a></div></section>
-</div><MIHServicesReviews context="wedding"/><AvailabilityForm initialEventType="Wedding" /><ExperienceLinks routeKey="weddings" /></main>}
+      <section className="dw-production" id="make-it-happen" aria-labelledby="mih-title">
+        <header><p className="dw-kicker">The plan behind the party</p><h2 id="mih-title">One timeline. <em>No guessing.</em></h2><p>Jordan handles music and the mic. Make It Happen coordinates the handoffs with the people running your day.</p><a className="dw-link" href="#availability">Check my date <ArrowRight size={16} aria-hidden="true" /></a></header>
+        <div>
+          <ol>
+            <li><span aria-hidden="true">01</span><div><strong>With you</strong><p>Map entrances, confirm name pronunciations, and decide what belongs on your must-play and do-not-play lists.</p></div></li>
+            <li><span aria-hidden="true">02</span><div><strong>With your planner</strong><p>Work from one run of show: entrances, toasts, first dance and who gives the cue if dinner runs long.</p></div></li>
+            <li><span aria-hidden="true">03</span><div><strong>With your venue</strong><p>Confirm load-in, ceremony and reception setup, microphone locations, and the room’s sound limits.</p></div></li>
+          </ol>
+          <a className="dw-link" href="/weddings/planning-process">See the planning process <ArrowUpRight size={16} aria-hidden="true" /></a>
+          <a className="dw-link" href="/weddings/planners-and-venues">Details for planners and venues <ArrowUpRight size={16} aria-hidden="true" /></a>
+        </div>
+      </section>
+    </div>
+</div><AvailabilityForm initialEventType="Wedding" /><ExperienceLinks routeKey="weddings" /></main>}

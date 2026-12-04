@@ -1,0 +1,38 @@
+.page{--paper:#f4ecdf;--ink:#181712;--accent:#f3cc6e;background:var(--paper);color:var(--ink);isolation:isolate}
+.hero{position:relative;display:grid;align-items:end;min-height:min(820px,100svh);isolation:isolate;background:#191813;color:var(--paper);overflow:hidden}
+.picture,.wash{position:absolute;inset:0;z-index:-1}
+.picture img{object-fit:cover;object-position:50% 45%}
+.sports .picture img{object-position:50% center}
+.wash{background:linear-gradient(0deg,#12110ef2 0%,#12110eb5 34%,#12110e14 76%),linear-gradient(90deg,#18150d9e,transparent 78%)}
+.sports .wash{background:linear-gradient(0deg,#100f0ef7 0%,#100f0e9e 48%,#100f0e16 90%),linear-gradient(90deg,#071015a6,transparent 77%)}
+.opening{position:relative;width:min(100% - 2 * clamp(20px,6vw,108px),1440px);margin-inline:auto;padding-block:132px 82px}
+.eyebrow,.frameCredit,.stepIndex,.stepLabel{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase}
+.eyebrow{margin:0 0 18px}
+.hero h1{font-size:clamp(3.3rem,9vw,9.5rem);font-family:var(--font-barlow,'DJ YS Display','Arial Narrow',sans-serif);text-transform:uppercase;line-height:.86;letter-spacing:-.06em;margin:0}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.intro{max-width:39ch;margin:25px 0;font-size:clamp(1rem,1.6vw,1.25rem);line-height:1.45}
+.actions{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+.primary,.secondary{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:46px;width:fit-content;font-size:.92rem;font-weight:700;text-decoration:none;line-height:1.1}
+.primary{background:var(--accent);color:#1b170d;border:1px solid var(--accent);padding:12px 17px}
+.primary:hover{background:#ffe6a5;color:#16130d}
+.secondary{color:var(--paper);border-bottom:1px solid currentColor}
+.primary:focus-visible,.secondary:focus-visible{outline:3px solid #ffd967;outline-offset:5px}
+.frameCredit{position:absolute;right:clamp(20px,6vw,108px);bottom:22px;margin:0}
+.chapter,.film,.close{padding:clamp(50px,8vw,110px) clamp(20px,8vw,150px)}
+.chapter{scroll-margin-top:80px}
+.chapterHead{display:grid;grid-template-columns:minmax(120px,.8fr) 2fr;gap:20px;align-items:start;margin-bottom:30px}
+.chapter h2,.film h2,.close h2{font-family:var(--font-barlow,'DJ YS Display','Arial Narrow',sans-serif);text-transform:uppercase;font-size:clamp(2.3rem,5.7vw,6rem);line-height:.94;letter-spacing:-.04em;margin:0}
+.steps{list-style:none;padding:0;margin:0}
+.steps li{display:grid;grid-template-columns:55px minmax(0,1fr) minmax(120px,.34fr);gap:15px;align-items:baseline;padding:20px 0;border-top:1px solid #18171247}
+.steps li:last-child{border-bottom:1px solid #18171247}
+.steps h3{margin:0;font-size:clamp(1.15rem,2.2vw,1.9rem);line-height:1.1}
+.steps p{margin:7px 0 0;max-width:57ch;line-height:1.5}
+.stepLabel{color:#5d4b32;text-align:right}
+.film{background:#1b1b17;color:var(--paper);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:32px;align-items:center}
+.film p:not(.eyebrow){max-width:36ch;line-height:1.5}
+.film video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#090908}
+.close{display:grid;gap:17px;border-bottom:1px solid #18171247}
+@media(max-width:700px){.hero{min-height: min(780px,100svh)}.opening{padding-top:105px;padding-bottom:65px}.corporate .picture img{object-position:49% 32%}.sports .picture img{object-position:48% center}.hero h1{font-size:clamp(2.7rem,11.2vw,5rem)}.intro{margin:18px 0}.frameCredit{right:20px;bottom:15px}.chapterHead,.film{grid-template-columns:1fr}.steps li{grid-template-columns:30px minmax(0,1fr);gap:10px}.stepLabel{grid-column:2;text-align:left}.film{gap:24px}}
+@media(prefers-reduced-motion:reduce){.page *{scroll-behavior:auto}}
+@media(min-width:950px){.corporate .hero{min-height:min(710px,94svh)}.corporate .picture{left:27%}.corporate .wash{background:linear-gradient(90deg,#191813 0%,#191813 23%,#191813aa 43%,#19181310 79%),linear-gradient(0deg,#191813c9,transparent 64%)}.corporate .opening{padding-bottom:72px}.sports .hero{min-height:min(880px,100svh)}.sports .opening{padding-bottom:88px}}
+

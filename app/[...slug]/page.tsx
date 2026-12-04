@@ -2,6 +2,7 @@ import { DemoEntrance } from '@/app/components/DemoEntrance';
 import type { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { PublicExperiencePage } from '@/app/components/PublicExperiencePage';
+import { DjysAboutPage, DjysCompanyPage } from '@/app/components/DjysIdentityPages';
 import { SiteFooter } from '@/app/components/SiteFooter';
 import { SiteHeader } from '@/app/components/SiteHeader';
 import { EveHeroConcierge } from '@/app/components/eve/EveHeroConcierge';
@@ -40,7 +41,7 @@ export default async function PublicRoute({ params, searchParams }: Props) {
     {!page.noindex && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(publicIdentityGraph()) }} />}
     {!page.noindex && serviceGraph(key) && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(serviceGraph(key)) }} />}
     <SiteHeader />
-    <PublicExperiencePage routeKey={key} page={page} initialEventType={initialEventType} />
+    {key === 'about' ? <DjysAboutPage /> : key === 'make-it-happen' ? <DjysCompanyPage /> : <PublicExperiencePage routeKey={key} page={page} initialEventType={initialEventType} />}
     {customerEveEnabled(process.env, await headers()) && ['weddings', 'corporate-events', 'sports', 'live', 'live-music', 'make-it-happen'].includes(key) && <aside className="px-eve-brief" aria-label="Questions about this experience"><EveHeroConcierge /></aside>}
     <SiteFooter />
   </div>;

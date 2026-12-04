@@ -1,0 +1,46 @@
+/* Wedding editorial: a warm paper program punctuated by a full-bleed screening. */
+.djys-editorial-wedding .dw-story { --dw-ink:#151411; --dw-paper:#f3ede2; --dw-gold:#7b5521; --dw-gutter:clamp(20px,6vw,108px); color:var(--dw-ink); background:var(--dw-paper); }
+.djys-editorial-wedding .dw-program { padding:clamp(52px,8vw,124px) var(--dw-gutter) clamp(44px,6vw,86px); display:grid; grid-template-columns:1fr minmax(230px,.55fr); align-items:end; gap:38px; }
+.djys-editorial-wedding .dw-kicker { color:var(--dw-gold); font:600 11px/1.4 ui-monospace,monospace; letter-spacing:.15em; text-transform:uppercase; margin:0 0 14px; }
+.djys-editorial-wedding .dw-program h2,.djys-editorial-wedding .dw-chapter h3,.djys-editorial-wedding .dw-production h2 { color:inherit; margin:0; font-family:var(--mh-display, "MIH Anton", Impact,sans-serif); font-weight:400; font-size:clamp(46px,6.5vw,110px); letter-spacing:-.035em; line-height:.92; text-transform:uppercase; }
+.djys-editorial-wedding .dw-program h2 em,.djys-editorial-wedding .dw-chapter h3 em,.djys-editorial-wedding .dw-production h2 em { display:block; margin-top:.14em; font:italic 400 .65em/1 "MIH Instrument Serif",Georgia,serif; letter-spacing:-.03em; text-transform:none; }
+.djys-editorial-wedding .dw-program nav ol,.djys-editorial-wedding .dw-production ol { margin:0; padding:0; list-style:none; }
+.djys-editorial-wedding .dw-program nav li { border-top:1px solid #17140f35; }
+.djys-editorial-wedding .dw-program nav li:last-child { border-bottom:1px solid #17140f35; }
+.djys-editorial-wedding .dw-program nav a,.djys-editorial-wedding .dw-link { color:inherit; display:flex; gap:14px; align-items:center; min-height:48px; text-decoration:none; }
+.djys-editorial-wedding .dw-program nav a svg { margin-left:auto; }
+.djys-editorial-wedding .dw-program nav a:hover,.djys-editorial-wedding .dw-link:hover { text-decoration:underline; text-underline-offset:5px; }
+.djys-editorial-wedding .dw-program nav a:focus-visible,.djys-editorial-wedding .dw-link:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+.djys-editorial-wedding .dw-program nav a span,.djys-editorial-wedding .dw-production li span { color:var(--dw-gold); font:600 11px/1.4 ui-monospace,monospace; }
+.djys-editorial-wedding .dw-chapter { display:grid; grid-template-columns:minmax(220px,.57fr) minmax(0,1fr); gap:clamp(24px,5vw,80px); align-items:center; padding:0 var(--dw-gutter) clamp(60px,10vw,148px); scroll-margin-top:110px; }
+.djys-editorial-wedding .dw-chapter h3 { font-size:clamp(38px,5.1vw,82px); }
+.djys-editorial-wedding .dw-chapter p:last-child,.djys-editorial-wedding .dw-production p:last-child { max-width:43ch; margin:18px 0 0; line-height:1.58; }
+.djys-editorial-wedding .dw-screen { min-width:0; margin:0; }
+.djys-editorial-wedding .dw-image { position:relative; background:#231f1a; aspect-ratio:16/10; overflow:hidden; isolation:isolate; }
+.djys-editorial-wedding .dw-image .scroll-video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; }
+.djys-editorial-wedding .dw-image .scroll-video-control { position:absolute; z-index:1; right:16px; bottom:16px; top:auto; left:auto; color:#fff8ea; background:#17130ee8; min-height:44px; border:1px solid #f7eddb8c; border-radius:2px; padding:0 14px; }
+.djys-editorial-wedding .dw-image .scroll-video-control:focus-visible { outline:2px solid #fff8ea; outline-offset:3px; }
+.djys-editorial-wedding .dw-screen figcaption { color:var(--dw-gold); font:600 10px/1.4 ui-monospace,monospace; letter-spacing:.1em; text-transform:uppercase; padding-top:11px; }
+.djys-editorial-wedding .dw-feature { display:block; color:#fff8ea; background:#171714; padding:0 0 clamp(32px,5vw,78px); }
+.djys-editorial-wedding .dw-feature .dw-screen { margin:0; }
+.djys-editorial-wedding .dw-feature .dw-image { aspect-ratio:16/8; max-height:78svh; }
+.djys-editorial-wedding .dw-feature figcaption { color:#e2ba78; padding-inline:var(--dw-gutter); }
+.djys-editorial-wedding .dw-feature header { display:grid; grid-template-columns:minmax(0,1fr) minmax(200px,.52fr); column-gap:48px; align-items:end; padding:clamp(26px,4vw,56px) var(--dw-gutter) 0; }
+.djys-editorial-wedding .dw-feature header .dw-kicker { grid-column:1/-1; color:#e2ba78; }
+.djys-editorial-wedding .dw-feature header p:last-child { margin:0; }
+.djys-editorial-wedding .dw-outro { padding-top:clamp(54px,9vw,124px); grid-template-columns:minmax(0,1fr) minmax(220px,.57fr); }
+.djys-editorial-wedding .dw-outro .dw-screen { grid-area:1/1; }
+.djys-editorial-wedding .dw-outro header { grid-area:1/2; }
+.djys-editorial-wedding .dw-production { padding:clamp(40px,7vw,94px) var(--dw-gutter); border-top:1px solid #17140f35; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(30px,6vw,94px); }
+.djys-editorial-wedding .dw-production li { display:grid; grid-template-columns:32px 1fr; gap:12px; border-top:1px solid #17140f35; padding:16px 0; }
+.djys-editorial-wedding .dw-production li strong { font-size:1.08rem; }
+.djys-editorial-wedding .dw-production li p:last-child { margin:6px 0 0; }
+.djys-editorial-wedding .dw-production .dw-link { font-weight:650; }
+@media(max-width:767px) {
+ .djys-editorial-wedding .dw-program,.djys-editorial-wedding .dw-chapter,.djys-editorial-wedding .dw-production,.djys-editorial-wedding .dw-feature header { grid-template-columns:minmax(0,1fr); gap:24px; }
+ .djys-editorial-wedding .dw-program { align-items:start; }
+ .djys-editorial-wedding .dw-outro .dw-screen,.djys-editorial-wedding .dw-outro header { grid-area:auto; }
+ .djys-editorial-wedding .dw-image { aspect-ratio:4/3; }
+ .djys-editorial-wedding .dw-feature .dw-image { aspect-ratio:4/5; }
+ .djys-editorial-wedding .dw-feature .dw-image .scroll-video { object-position:53% center; }
+}

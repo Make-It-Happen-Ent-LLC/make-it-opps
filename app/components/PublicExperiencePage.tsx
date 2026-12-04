@@ -1,4 +1,5 @@
-import { MediaArchive } from './MediaArchive';
+import { CorporateSportsExperiences } from './CorporateSportsExperiences';
+import { ArtistNightlifeExperience } from './ArtistNightlifeExperience';
 import { PublishedCredentials } from './PublishedCredentials';
 import { OfficialVideoSelections } from './OfficialVideoSelections';
 import { PerformanceHighlight } from './PerformanceHighlight';
@@ -237,7 +238,9 @@ function ProofBoard({ art, routeKey }: { art: RouteArt; routeKey:string }) {
 }
 
 export function PublicExperiencePage({ routeKey, page, initialEventType = '' }: { routeKey: string; page: DjYsPage; initialEventType?: string }) {
+  if (routeKey === 'live-music' || routeKey === 'live' || routeKey === 'music') return <ArtistNightlifeExperience routeKey={routeKey} />;
   if (routeKey === 'weddings') return <WeddingExperience />;
+  if (routeKey === 'corporate-events' || routeKey === 'sports') return <CorporateSportsExperiences routeKey={routeKey} />;
   if (page.theme === 'legal') return <LegalExperience page={page} />;
   if (routeKey === 'contact' || routeKey === 'booking') return <ContactExperience key={initialEventType} initialEventType={initialEventType} />;
 
@@ -245,10 +248,6 @@ export function PublicExperiencePage({ routeKey, page, initialEventType = '' }: 
     hero:'/media/arena-hero-poster.jpg',heroVideo:'/media/arena-hero-original-1080.mp4',heroAlt:'DJ YS performing from an arena booth',
     proofLabel:'INSIDE THE BUILDING',proofTitle:'Behind the decks. Part of the night.',detailKicker:'Sports and arena production',convictionEyebrow:'THE WHOLE BUILDING',convictionTitle:'Every cue.',convictionAccent:'Every reaction.',convictionBody:'Arena work brings music, live timing and crowd response into the same moment.',finalEyebrow:'SPORTS + ARENAS',finalTitle:'Check your date.',
     visuals:[{src:'/media/selected/arena-jersey-20.jpeg',alt:'Back view of a DJ YS number 20 jersey overlooking an ice arena',label:'A view of the whole building'},{src:'/media/dj-ys-wild-on-ice.jpeg',alt:'DJ YS on the ice at a Minnesota Wild arena',label:'On the ice / DJ YS'},{src:'/media/reference/dj-ys-arena.jpg',alt:'DJ YS working at the booth overlooking the arena',label:'Behind the cues'}]
-  } : routeKey === 'live-music' ? {...routeArt.live,
-    hero:'/media/field-notes/soundset-stage.webp',heroAlt:'DJ YS on an outdoor festival stage',
-    proofLabel:'ON STAGE',proofTitle:'A microphone. A crowd. A live connection.',detailKicker:'Artist and festival appearances',convictionEyebrow:'LIVE PERFORMANCE',convictionTitle:'From the first entrance',convictionAccent:'to the final handoff.',convictionBody:'On-stage work follows the artist, the audience and the production around them.',finalEyebrow:'ARTISTS + FESTIVALS',finalTitle:'Build the live set.',
-    visuals:[{src:'/media/field-notes/first-avenue-clean.webp',alt:'DJ YS on the microphone at First Avenue under blue and yellow lighting',label:'First Avenue / from the source archive'},{src:'/media/field-notes/soundset-close-clean.webp',alt:'DJ YS on the microphone in the supplied Soundset archive',label:'Soundset / on the microphone'}]
   } : routeArt[routeKey] ?? {...routeArt.about,hero:'',visuals:[]};
   const nextDestination = destinationLinks[routeKey];
   const splitHero = routeKey === 'make-it-happen' || routeKey === 'about';
@@ -275,7 +274,6 @@ export function PublicExperiencePage({ routeKey, page, initialEventType = '' }: 
 
     {art.layout === 'planning' ? <nav className="px-subroute-nav" aria-label="Wedding experience"><Link aria-current={routeKey === 'weddings' ? 'page' : undefined} href="/weddings">Wedding experience</Link><Link aria-current={routeKey === 'weddings/planning-process' ? 'page' : undefined} href="/weddings/planning-process">Planning process</Link><Link aria-current={routeKey === 'weddings/planners-and-venues' ? 'page' : undefined} href="/weddings/planners-and-venues">Planners + venues</Link></nav> : null}
 
-    {routeKey==='music'&&<><OfficialVideoSelections kind="mix"/><MediaArchive/></>}
     <section id="experience-intro" className="px-manifesto">
       <p>{art.proofLabel}</p>
       <h2>{page.proof}</h2>
@@ -293,13 +291,6 @@ export function PublicExperiencePage({ routeKey, page, initialEventType = '' }: 
     {routeKey==='corporate-events'&&<OfficialVideoSelections kind="corporate"/>}<section className="px-detail px-detail-text">
       <div>
         <p className="px-kicker">{art.detailKicker}</p>
-        {routeKey === 'live-music' && <article aria-labelledby="one-b-different-credit">
-          <span aria-hidden="true">YS</span>
-          <div>
-            <h2 id="one-b-different-credit">1B Different</h2>
-            <p>Jordan Townsend is the lead DJ for 1B Different.</p>
-          </div>
-        </article>}
         {page.sections.map((section, index) => <article key={section.title}>
           <span>{String(index + 1).padStart(2, '0')}</span>
           <div><h2>{section.title}</h2><p>{section.body}</p>{section.points ? <ul>{section.points.map((point) => <li key={point}><Check aria-hidden="true" />{point}</li>)}</ul> : null}</div>
