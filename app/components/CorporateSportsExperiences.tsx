@@ -3,6 +3,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { ExperienceLinks } from './ExperienceLinks';
 import { MIHServicesReviews } from './MIHServicesReviews';
 import { SportsEditorialCover } from './SportsEditorialCover';
+import { ArenaScrollFilm } from './ArenaScrollFilm';
 import { CorporateEditorialCover } from './CorporateEditorialCover';
 import styles from './corporate-sports-experiences.module.css';
 
@@ -44,7 +45,10 @@ const routes = {
 export function CorporateSportsExperiences({ routeKey }: { routeKey: keyof typeof routes }) {
   const route = routes[routeKey];
   return <main id="main" className={`${styles.page} ${routeKey === 'sports' ? styles.sports : styles.corporate}`}>
-    {routeKey === 'sports' ? <SportsEditorialCover /> : <CorporateEditorialCover />}
+    {routeKey === 'sports' ? <>
+      <SportsEditorialCover />
+      <ArenaScrollFilm src={route.film} poster={route.poster} />
+    </> : <CorporateEditorialCover />}
 
     <section className={styles.chapter} id="production-cues" aria-labelledby="production-title">
       <div className={styles.chapterHead}><p className={styles.eyebrow}>01 / {route.detail}</p><h2 id="production-title">{route.second}</h2></div>
@@ -55,12 +59,12 @@ export function CorporateSportsExperiences({ routeKey }: { routeKey: keyof typeo
       </ol>
     </section>
 
-    <section className={styles.film} id={routeKey === 'sports' ? 'arena-cut' : undefined} aria-labelledby="service-film-title">
+    {routeKey === 'corporate-events' && <section className={styles.film} aria-labelledby="service-film-title">
       <div><p className={styles.eyebrow}>02 / Selected work</p><h2 id="service-film-title">{route.feature}</h2><p>{route.featureCopy}</p></div>
       <video controls playsInline preload="none" poster={route.poster} aria-labelledby="service-film-title">
         <source src={route.film} type="video/mp4"/>
       </video>
-    </section>
+    </section>}
     {routeKey === 'corporate-events' && <MIHServicesReviews context="corporate" />}
     <section className={styles.close} aria-labelledby="service-next-title">
       <p className={styles.eyebrow}>03 / Enquiries</p><h2 id="service-next-title">{route.end}</h2>

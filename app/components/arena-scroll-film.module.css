@@ -1,0 +1,10 @@
+.film{--film-top:102px;--film-scroll:clamp(245px,47svh,510px);position:relative;background:#0c0e0d;color:#f7f1e5;scroll-margin-top:var(--film-top);padding-block:0 1px}
+.stage{margin:0 auto;max-width:1500px;padding:12px clamp(16px,6vw,84px);background:#0c0e0d}
+.film[data-arena-scroll="active"]{padding-bottom:var(--film-scroll)}
+.film[data-arena-scroll="active"] .stage{position:sticky;top:var(--film-top)}
+.meta,.actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 20px;font:600 .68rem/1.4 ui-monospace,monospace;letter-spacing:.075em;text-transform:uppercase}
+.meta{padding:0 0 8px;color:#e7e1d2}.meta h2{margin:0;color:#fff5e5;font:600 clamp(1.3rem,2.8vw,2.6rem)/1 "DJ YS Display",Impact,sans-serif;letter-spacing:.025em}
+.stage video{display:block;width:100%;aspect-ratio:16/9;max-height:calc(100svh - var(--film-top) - 125px);object-fit:contain;background:#090b0a;border:0}
+.actions{min-height:48px;color:#dad5c8}.actions button{background:transparent;border:0;min-height:44px;color:#fff4dc;padding:3px 0;display:flex;align-items:center;gap:6px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.actions button:focus-visible{outline:2px solid #f9ead1;outline-offset:4px}
+@media(max-width:720px){.film{--film-top:82px}.stage{padding-inline:16px}.meta{padding-top:3px}.stage video{width:calc(100% + 32px);margin-inline:-16px}.actions,.meta{font-size:.62rem}}
+
