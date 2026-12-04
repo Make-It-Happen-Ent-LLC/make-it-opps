@@ -13,7 +13,7 @@
   overflow: hidden;
   background: #0c0e0d url('/media/generated-decor/arena-ice-film-1440.webp') center / cover no-repeat;
 }
-.film[data-arena-scroll="active"] { padding-bottom: var(--film-scroll); }
+.film[data-arena-scroll="active"] { height: calc(100vh + var(--film-scroll)); height: calc(100svh + var(--film-scroll)); }
 .film[data-arena-scroll="active"] .stage { position: sticky; top: 0; }
 .stage video {
   position: absolute;
