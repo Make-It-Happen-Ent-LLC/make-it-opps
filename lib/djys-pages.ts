@@ -123,9 +123,9 @@ export const djYsPages: Record<string, DjYsPage> = {
   "corporate-events": {
     "title": "Corporate and Special Events",
     "description": "Twin Cities DJ and emcee services for company celebrations, galas and brand events, with music shaped around the audience and run of show.",
-    "label": "MAKE IT HAPPEN ENTERTAINMENT / CORPORATE + SPECIAL EVENTS",
-    "headline": "Make the room move. Keep the program sharp.",
-    "intro": "DJ and emcee coverage for company celebrations, galas and brand events in the Twin Cities. Share the audience, program and production plan; we will shape the music around them.",
+    "label": "CORPORATE EVENTS / DJ YS",
+    "headline": "Hit every cue. Move the room.",
+    "intro": "DJ and emcee for Twin Cities galas, brand events and company celebrations. Share your run of show and I’ll plan the music and mic cues around it.",
     "proof": "High energy only works when the program, stakeholders, production team, and room stay in sync.",
     "sections": [
       {

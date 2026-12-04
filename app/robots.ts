@@ -1,7 +1,8 @@
 import type { MetadataRoute } from 'next';
-import { publicSiteUrl } from '@/lib/public-seo';
+import { isPrivatePreview, publicSiteUrl } from '@/lib/public-seo';
 
 export default function robots(): MetadataRoute.Robots {
+  if (isPrivatePreview()) return { rules: { userAgent: '*', disallow: '/' } };
   const baseUrl = publicSiteUrl();
   return {
     rules: [{

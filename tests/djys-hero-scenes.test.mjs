@@ -1,0 +1,63 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import fs from 'node:fs';
+import {heroScenes,heroBookingHref} from '../lib/djys-hero-scenes.ts';
+test('the original Arena opening is neutral until a visitor explicitly picks one of four scenes',()=>{
+ assert.deepEqual(heroScenes.map(x=>x.id),['arena','wedding','corporate','nightlife']);
+ assert.equal(heroScenes[0].poster,'/media/arena-hero-poster.jpg');
+ assert.equal(heroBookingHref(null),'/booking');
+ assert.equal(heroBookingHref('nightlife'),'/booking?event=nightlife');
+ for(const s of heroScenes) assert(fs.existsSync('public'+s.poster));
+});
+test('selector buttons are manually activated without changing route or storing an implicit category',()=>{
+ const s=fs.readFileSync('app/components/HeroScenePicker.tsx','utf8');
+ assert.match(s,/@ui-sdk\/react\/button/);assert.match(s,/aria-pressed/);
+ assert.doesNotMatch(s,/onFocus|onPointerEnter|sessionStorage|setInterval|router\.push/);
+ const home=fs.readFileSync('app/components/MIHReferenceHome.tsx','utf8');
+ assert.match(home,/heroVideo\.current\?\.pause\(\)/);
+ assert.match(home,/scene\.id==="arena"&&<video/);
+});
+
+test('the static hero keeps one booking action and names a sourced event credit',()=>{
+ const home=fs.readFileSync('app/components/MIHReferenceHome.tsx','utf8');
+ const opening=home.split('<section id="hero"')[1].split('</section>')[0];
+ assert.equal((opening.match(/Check your date/g)??[]).length,1);
+ assert.match(opening,/Jordan Townsend.*Minnesota Frost Unity Game DJ/);
+ const timeline=fs.readFileSync('app/components/DjysCareerTimeline.tsx','utf8');
+ assert.match(timeline,/2026-01-21.*Minnesota Frost Unity Game/);
+ assert.match(timeline,/https:\/\/www\.thepwhl\.com\//);
+});
+
+test('the five editorial destinations are separate from the four hero scenes',()=>{
+ const index=fs.readFileSync('app/components/DjysExperienceIndex.tsx','utf8');
+ assert.equal((index.match(/title: '/g)??[]).length,5);
+ for(const title of ['Weddings & corporate','Artists & nightlife','Sports & major brands','DJ YS','Make It Happen Entertainment']) assert(index.includes("title: '"+title+"'"));
+ for(const href of ['/weddings','/corporate-events','/live-music','/live','/sports','/about','#career','#make-it-happen','#contact']) assert(index.includes("'"+href+"'"));
+ const home=fs.readFileSync('app/components/MIHReferenceHome.tsx','utf8');
+ assert.match(home,/<DjysExperienceIndex \/>/);
+ assert.match(home,/id="make-it-happen"/);
+ assert.equal(heroScenes.length,4);
+});
+
+test('the company journey explains delivery for both weddings and company events',()=>{
+ const home=fs.readFileSync('app/components/MIHReferenceHome.tsx','utf8');
+ const company=home.split('id="make-it-happen"')[1]?.split('</section>')[0];
+ assert.match(company,/The plan behind the<br\/>party/);
+ assert.match(company,/weddings and company events/);
+ assert.match(company,/sound and DJ setup/);
+ assert.match(company,/Jordan handles the music and microphone cues/);
+ assert.doesNotMatch(company,/Enjoy your|full-service/i);
+ assert.match(home,/"#experiences"\}.*"Find your fit"/);
+});
+
+test('the hero eyebrow follows scene intent without repurposing the default, and private retains its own path',()=>{
+ const home=fs.readFileSync('app/components/MIHReferenceHome.tsx','utf8');
+ const sceneSource=fs.readFileSync('lib/djys-hero-scenes.ts','utf8');
+ assert.match(home,/heroSceneEyebrow\(sceneChoice\)/);
+ for(const label of ['Twin Cities · DJ & emcee','Twin Cities · Arena DJ','Twin Cities · Wedding DJ','Twin Cities · Corporate DJ','Twin Cities · Nightlife DJ']) assert(sceneSource.includes(label));
+ const privateSection=home.split('<section id="rooms"')[1]?.split('</section>')[0];
+ assert.match(privateSection,/Private celebrations/);
+ assert.match(privateSection,/\/booking\?event=private/);
+ assert.doesNotMatch(privateSection,/services\.map|href="\/(?:weddings|corporate-events|sports|live)"/);
+ assert.match(home,/href="\/music"/);
+});

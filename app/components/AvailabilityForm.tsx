@@ -1,5 +1,6 @@
 'use client';
 
+import { BookingDecisionAssist } from './BookingDecisionAssist';
 import { trackConversion } from './ConversionEvents';
 import { ArrowLeft, ArrowRight, CheckCircle2, CircleAlert, Send, ArrowUpRight, Heart, Building2, Trophy, Mic2, Disc3, Sparkles, Users, Plus } from 'lucide-react';
 import Link from 'next/link';
@@ -23,7 +24,7 @@ export function AvailabilityForm({ initialEventType = '', headingAs: Heading = '
 
 
   useEffect(() => {
-    try { const room=sessionStorage.getItem('djys-room'); const mapped:Record<string,string>={wedding:'Wedding',corporate:'Corporate event',arena:'Sports / Arena',live:'Artist / Live Performance',private:'Private event'}; if(!initialEventType && room && mapped[room]) { const timer=window.setTimeout(()=>setEventType(mapped[room]),0); return ()=>window.clearTimeout(timer) } } catch {/* Storage is optional. */}
+    try { const room=sessionStorage.getItem('djys-room'); const mapped:Record<string,string>={wedding:'Wedding',corporate:'Corporate event',arena:'Sports / Arena',live:'Artist / Live Performance',private:'Private event'}; if(!initialEventType && room && Object.hasOwn(mapped, room)) { const timer=window.setTimeout(()=>setEventType(current=>current||mapped[room]),0); return ()=>window.clearTimeout(timer) } } catch {/* Storage is optional. */}
   },[initialEventType]);
 
   useEffect(() => {
@@ -139,6 +140,7 @@ export function AvailabilityForm({ initialEventType = '', headingAs: Heading = '
       <div className="mh-input-row"><label>First name <span aria-hidden="true">*</span><input required name="firstName" autoComplete="given-name" maxLength={80} placeholder="Your first name"/></label><label>Email <span aria-hidden="true">*</span><input required type="email" name="email" autoComplete="email" maxLength={200} placeholder="you@example.com"/></label></div>
       <div className="mh-input-row"><label>Phone <span>(optional)</span><input name="phone" type="tel" autoComplete="tel" maxLength={50} placeholder="Your phone number"/></label><label>Event date <span>(optional)</span><input type="date" name="eventDate"/></label></div>
       <fieldset className="mh-inquiry-choices"><legend>What are you planning? <span aria-hidden="true">*</span></legend>{eventChoices.map(choice=><label key={choice}><input required type="radio" name="eventType" value={choice} checked={eventType===choice} onChange={()=>{setEventType(choice);trackConversion('booking_started')}}/><span>{choice}</span></label>)}</fieldset>
+      {!eventType && <BookingDecisionAssist onSelect={label=>setEventType(current=>current||label)} />}
       <div className="mh-input-row"><label>City <span>(optional)</span><input name="city" maxLength={160} autoComplete="address-level2" placeholder="Where are we celebrating?"/></label><label>Venue <span>(optional)</span><input name="venue" maxLength={240} placeholder="Your venue, if chosen"/></label></div>
       <div className="mh-input-row"><label>Estimated guests <span>(optional)</span><input type="number" name="guestCount" min="1" max="100000" inputMode="numeric" placeholder="About how many?"/></label><label>Budget range <span>(optional)</span><input name="budgetRange" maxLength={120} placeholder="Your budget, or let’s discuss"/></label></div>
       <label>Tell us about it <span>(optional)</span><textarea name="details" rows={3} maxLength={4500} placeholder={isOrganizationEvent?'Your audience, program, DJ / emcee scope and proposal deadline. Share what you know.':'The people, the music, the feeling. Tell us what matters.'}/></label>
@@ -169,6 +171,7 @@ export function AvailabilityForm({ initialEventType = '', headingAs: Heading = '
               const Icon = choiceIcons[index];
               return <label className="event-choice" key={choice}><input required type="radio" name="eventType" value={choice} checked={eventType === choice} onChange={() => {setEventType(choice);trackConversion('booking_started');}} /><Icon aria-hidden="true" /><span>{choice}</span><span className="choice-indicator" aria-hidden="true">{eventType === choice ? <CheckCircle2 /> : <ArrowUpRight />}</span></label>;
             })}</fieldset>
+            {!eventType && step===0 && <BookingDecisionAssist onSelect={label=>setEventType(current=>current||label)} />}
             <p className="form-step-note">Every inquiry is reviewed. Sending this form does not reserve a date or set a price.</p>
           </div>
           <div className="form-step" data-form-step="1" hidden={step !== 1}>

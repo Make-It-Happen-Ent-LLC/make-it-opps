@@ -599,3 +599,22 @@ export const eveSessionOwners = pgTable(
   },
   (table) => [index("eve_session_owners_principal_idx").on(table.channel, table.principalId)],
 );
+
+export const siteEditorDocuments = pgTable("site_editor_documents", {
+ key: text("key").primaryKey(),
+ version: integer("version").notNull(),
+ draftJson: text("draft_json").notNull(),
+ publishedJson: text("published_json"),
+ publishedAt: text("published_at"),
+ updatedAt,
+});
+export const siteEditorHistory = pgTable("site_editor_history", {
+ id: serial("id").primaryKey(),
+ key: text("key").notNull().references(()=>siteEditorDocuments.key),
+ version: integer("version").notNull(),
+ action: text("action").notNull(),
+ actorSubject: text("actor_subject").notNull(),
+ draftJson: text("draft_json").notNull(),
+ publishedJson: text("published_json"),
+ createdAt,
+}, table=>[uniqueIndex("site_editor_history_version_unique").on(table.key,table.version)]);

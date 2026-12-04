@@ -264,6 +264,13 @@ export function PublicExperiencePage({ routeKey, page, initialEventType = '' }: 
     {routeKey==='corporate-events'&&<OfficialVideoSelections kind="corporate"/>}<section className="px-detail px-detail-text">
       <div>
         <p className="px-kicker">{art.detailKicker}</p>
+        {routeKey === 'live-music' && <article aria-labelledby="one-b-different-credit">
+          <span aria-hidden="true">YS</span>
+          <div>
+            <h2 id="one-b-different-credit">1B Different</h2>
+            <p>Jordan Townsend is the lead DJ for 1B Different.</p>
+          </div>
+        </article>}
         {page.sections.map((section, index) => <article key={section.title}>
           <span>{String(index + 1).padStart(2, '0')}</span>
           <div><h2>{section.title}</h2><p>{section.body}</p>{section.points ? <ul>{section.points.map((point) => <li key={point}><Check aria-hidden="true" />{point}</li>)}</ul> : null}</div>

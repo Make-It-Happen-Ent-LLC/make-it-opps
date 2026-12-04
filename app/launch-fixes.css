@@ -80,3 +80,204 @@
 
 /* Homepage: the header "Check your date" button had cream text on gold (about 1.6:1); match every other page */
 .mih-standard .nm-header a.nm-header-cta{color:#0b0a08}
+
+/* Clip decorative art while this mobile page loads, without creating a scroll container. */
+@media(max-width:560px){.public-site[data-public-route="weddings/planning-process"]{overflow-x:clip}}
+
+/* DJ YS / house rules: one primary action treatment across performance and editorial layouts. */
+.public-site {
+  --djys-action-gold: #e8be6a;
+  --djys-action-ink: #120f0b;
+  --djys-action-type: 'MIH Instrument Sans', Arial, sans-serif;
+}
+.public-site .nm-header a.nm-header-cta,
+.public-site .mh-hero-journey .mh-action,
+.public-site .restored-wedding .sl-opening .djys-hero-cta,
+.public-site .px-key-corporate-events .px-hero-copy > div > a {
+  background: var(--djys-action-gold);
+  color: var(--djys-action-ink);
+  border-color: var(--djys-action-gold);
+  border-radius: 100vw;
+  letter-spacing: .01em;
+  text-transform: none;
+  font-family: var(--djys-action-type);
+  font-weight: 700;
+}
+.public-site .nm-header a.nm-header-cta:hover,
+.public-site .mh-hero-journey .mh-action:hover,
+.public-site .restored-wedding .sl-opening .djys-hero-cta:hover,
+.public-site .px-key-corporate-events .px-hero-copy > div > a:hover { background: #f2d28f; color: var(--djys-action-ink); }
+.public-site .restored-wedding .sl-opening .djys-hero-cta,
+.public-site .px-key-corporate-events .px-hero-copy > div > a {
+  display: inline-flex; width: fit-content; min-height: 50px; align-items: center;
+  padding: 10px 19px; font-size: 16px; text-decoration: none; max-width: 100%;
+}
+.mih-standard .mh-hero-journey { display:flex; flex-wrap:wrap; align-items:center; gap:8px 18px; margin-top:16px; }
+.mih-standard .mh-hero-journey .mh-action { flex-shrink:0; }
+.mih-standard .mh-hero-journey .mh-secondary { display:inline-flex; align-items:center; min-height:44px; color:#f3ede3; }
+.mih-standard .mh-hero-actions { display:flex; }
+.mih-standard .mh-hero-film { position:relative; display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.mih-standard .mh-hero-film :is(.mh-sound,.mh-motion,.mh-caption-toggle) {
+  position:static; height:44px; min-height:44px; width:44px; padding:0; margin:0; order:0; background:#0b0a08b3;
+}
+.mih-standard .mh-hero-film .mh-sound > span { display:none; }
+.mih-standard .mh-hero-film .mh-hero-captions { position:absolute; inset:auto 0 calc(100% + 8px) auto; width:max-content; }
+.public-site :is(.mh-hero-journey a,.mh-hero-film button,.djys-hero-cta):focus-visible {
+  outline:2px solid #fff6db; outline-offset:4px; box-shadow:0 0 0 4px #17120b;
+}
+@media(max-width:760px){
+  .mih-standard .mh-hero-bottom { gap:16px; }
+  .mih-standard .mh-hero-journey .mh-action { width:auto; min-width:0; margin:0; }
+  .mih-standard .mh-hero-film .mh-hero-captions { inset:auto auto calc(100% + 8px) 0; }
+}
+@media(max-width:900px){
+  .event-world .px-key-corporate-events .px-hero { display:flex; flex-direction:column; align-items:stretch; justify-content:flex-start; min-height:0; padding:0; background:#0c0e13; }
+  .event-world .px-key-corporate-events .px-hero-media { position:relative; inset:auto; width:100%; height:clamp(220px,31svh,310px); min-height:0; opacity:1; overflow:hidden; }
+  .event-world .px-key-corporate-events .px-hero-media img { object-fit:cover; object-position:50% 38%; filter:brightness(.96); }
+  .event-world .px-key-corporate-events .px-hero-wash { background:linear-gradient(180deg,#05060955,transparent 40%,#0c0e13 100%); }
+  .event-world .px-key-corporate-events .px-hero-copy { position:relative; z-index:2; width:100%; max-width:none; margin-top:-28px; padding:0 20px 38px; }
+  .event-world .px-key-corporate-events .px-hero-copy > p { margin-bottom:13px; color:#e8be6a; font-size:12px; }
+  .event-world .px-key-corporate-events .px-hero-copy h1 { max-width:10ch; font-size:clamp(42px,11.2vw,62px); line-height:.98; text-wrap:balance; }
+  .event-world .px-key-corporate-events .px-hero-copy > div { display:grid; gap:15px; margin-top:16px; }
+  .event-world .px-key-corporate-events .px-hero-copy > div > span { color:#f3ede3; max-width:32ch; font-size:16px; line-height:1.55; }
+  .event-world .px-key-corporate-events .px-scroll-cue { display:none; }
+}
+@media(min-width:1101px) and (max-height:960px){
+  .public-site .restored-wedding .sl-opening-copy { min-height:0; padding-block:24px; }
+  .public-site .restored-wedding .sl-opening h1 { font-size:clamp(82px,8.2vw,126px); }
+  .public-site .restored-wedding .sl-opening-copy > .sl-eyebrow { margin-bottom:22px; }
+  .public-site .restored-wedding .sl-opening-bottom { margin-top:24px; }
+  .public-site .restored-wedding .sl-opening-photo { min-height:clamp(460px,64svh,630px); }
+}
+
+.djys-booking-routing { margin:0 0 16px; padding:14px; border:1px solid currentColor; border-radius:12px; }
+.djys-booking-routing summary { cursor:pointer; font-weight:650; }
+.djys-booking-routing-fields { display:grid; gap:8px; margin-top:12px; }
+.djys-booking-routing :is(select,button) { min-height:44px; max-width:100%; }
+.djys-booking-routing button { padding:8px 14px; border:1px solid currentColor; border-radius:999px; }
+.djys-booking-routing button:disabled { opacity:.65; }
+
+/* Field Notes and owner editor are typographic; the owner never edits layout. */
+.djys-blog,.djys-editor { max-width:880px; margin:auto; padding:clamp(110px,14vh,156px) 22px 80px; }
+.djys-blog h1,.djys-editor h1 { font:400 clamp(2.3rem,8vw,5rem)/1.02 'MIH Anton',Impact,sans-serif; margin:14px 0 18px; }
+.djys-blog-text { white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.65; }
+.djys-blog li { margin-block:20px; }
+.djys-blog a,.djys-editor>a { text-decoration:underline; text-underline-offset:4px; }
+.djys-blog-book { display:inline-block; margin-top:28px; }
+.djys-editor label { display:grid; gap:6px; margin:12px 0; }
+.djys-editor :is(input,select,textarea) { width:100%; padding:10px; border:1px solid #847d72; border-radius:8px; }
+.djys-editor button,.djys-site-editor-nav { min-height:44px; padding:8px 16px; border:1px solid currentColor; border-radius:12px; }
+.djys-editor-actions { display:flex; flex-wrap:wrap; gap:9px; margin-block:18px; }
+.djys-site-editor-nav { position:relative; display:inline-flex; align-items:center; margin:12px 18px; }
+/* Round two: the masthead is navigation, not a second identical call to action. */
+.public-site:is(.mih-standard,[data-public-route="weddings"],[data-public-route="corporate-events"]) .nm-header a.nm-header-cta {
+  background: #100e0ab3; color: #f5e5bd; border: 1px solid #d8b56b;
+}
+.public-site:is(.mih-standard,[data-public-route="weddings"],[data-public-route="corporate-events"]) .nm-header a.nm-header-cta:hover {
+  background: #2b2316; color: #fff0ce;
+}
+@media(min-width:1101px) and (max-height:960px){
+ .public-site .restored-wedding .sl-opening-copy { justify-content:flex-start; padding-top:clamp(44px,7svh,75px); }
+}
+@media(max-width:900px){
+ .event-world .px-key-corporate-events .px-hero-media img { scale:1.48; transform-origin:52% 70%; }
+}
+
+/* Constrain intrinsic form tracks on the narrow wedding page, not by clipping controls. */
+@media (max-width: 380px) {
+  .public-site[data-public-route="weddings"] #availability {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .public-site[data-public-route="weddings"] #availability :is(.booking-form-shell, form, .form-step, fieldset, .event-choice) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+  .public-site[data-public-route="weddings"] #availability .event-choice {
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Keep the corporate headline readable without burying the performer in a full-screen tint. */
+@media(min-width:901px){
+  .event-world .px-key-corporate-events .px-hero-media{overflow:hidden;}
+  .event-world .px-key-corporate-events .px-hero-media img{
+    scale:1.23; transform-origin:66% 70%; filter:brightness(1.04) saturate(.9);
+  }
+  .event-world .px-key-corporate-events .px-hero-wash{
+    background:linear-gradient(90deg,#0c0e13fa 0%,#0c0e13e8 30%,#0c0e1370 59%,#0c0e130a 82%),
+      linear-gradient(0deg,#0c0e139e 0%,transparent 44%);
+  }
+}
+
+/* A short portrait of the artist, not a carousel or badge wall. */
+.djys-career { padding-block:clamp(44px,7vw,94px); }
+.djys-career header { margin-bottom:26px; }
+.djys-career header h2 { font-size:clamp(2rem,5vw,4.8rem); line-height:1; margin:10px 0 0; }
+.djys-career ol { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; list-style:none; margin:0; padding:0; }
+.djys-career li { min-inline-size:0; border-top:1px solid #d3b16b55; padding:14px 3px 0; overflow-wrap:anywhere; }
+.djys-career li time { color:#d3b16b; font-size:.85rem; }
+.djys-career li h3 { margin:9px 0; font-size:1.18rem; }
+.djys-career li p { margin:0; }
+.djys-career li a { display:inline-flex; align-items:center; min-height:44px; text-decoration:underline; text-underline-offset:4px; }
+@media (max-width:700px){.djys-career ol{grid-template-columns:minmax(0,1fr);}}
+
+/* One stage and one booking action, with four explicit manual scene controls. */
+.djys-scene-options{display:flex;flex-wrap:wrap;gap:7px;}
+.djys-scene-options button{
+  min-height:44px;min-width:68px;padding:8px 13px;border:1px solid #f5e5bd65;
+  color:#f5e5bd;background:#11100de6;border-radius:999px;font:600 .81rem/1.15 var(--public-body,sans-serif);
+}
+.djys-scene-options button[aria-pressed="true"]{color:#fff6d9;border-color:#e8be6a;box-shadow:inset 0 -2px 0 #e8be6a;}
+.djys-scene-options button:focus-visible{outline:2px solid #fff6db;outline-offset:3px;}
+.mih-standard .mh-hero-actions[hidden]{display:none;}
+@media(max-width:400px){.djys-scene-options button{min-width:0;padding-inline:8px;}.djys-scene-options{gap:5px;}}
+
+/* Credibility and scene choice stay in the existing hero, without a second CTA. */
+.mih-standard .mh-hero-credit {
+  display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; max-inline-size:100%;
+  margin-block:8px 0; color:#f3ede3; font:500 .81rem/1.4 var(--mh-body);
+  text-shadow:0 1px 5px #060504;
+}
+.mih-standard .mh-hero-credit > span:first-child {
+  inline-size:5px; block-size:5px; flex:none; border-radius:50%; background:#e8be6a;
+}
+.mih-standard .mh-hero-credit-divider { color:#e8be6a; }
+.mih-standard .djys-scene-picker .djys-scene-caption { margin-block:6px 0; min-block-size:1.5em; }
+.mih-standard .djys-scene-options button { transition:none; }
+.mih-standard .djys-career { padding-block:clamp(36px,5vw,68px); }
+.mih-standard .djys-career header>p:last-child { margin-top:10px; max-inline-size:68ch; }
+@media(max-width:350px) {
+  .mih-standard .djys-scene-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+
+/* Five destinations, as an editorial index rather than a second scene selector. */
+.mih-standard .djys-experience-index { padding-block:clamp(36px,6vw,86px); }
+.mih-standard .djys-experience-index header { margin-bottom:22px; }
+.mih-standard .djys-experience-index header>p { color:#e8be6a; margin-bottom:10px; }
+.mih-standard .djys-experience-index h2 { font-size:clamp(2.5rem,6vw,5.5rem); line-height:1; }
+.mih-standard .djys-experience-index ol { list-style:none; padding:0; margin:0; border-bottom:1px solid #f3ede335; }
+.mih-standard .djys-experience-index li {
+  display:grid; grid-template-columns:2rem minmax(0,1fr) minmax(12rem,.6fr);
+  gap:12px 22px; align-items:center; padding:13px 0; border-top:1px solid #f3ede335;
+}
+.mih-standard .djys-experience-index li>span { color:#e8be6a; }
+.mih-standard .djys-experience-index h3 {
+  font:700 clamp(1.12rem,2.3vw,1.65rem)/1.2 var(--mh-body); text-transform:none; margin:0 0 3px;
+}
+.mih-standard .djys-experience-index li p { color:#d5cbbd; font-size:.92rem; line-height:1.5; max-width:62ch; }
+.mih-standard .djys-experience-links { display:flex; flex-wrap:wrap; gap:0 16px; justify-content:flex-end; }
+.mih-standard .djys-experience-links a {
+  display:inline-flex; gap:5px; align-items:center; min-height:44px; font-size:.9rem;
+  text-decoration:underline; text-underline-offset:4px;
+}
+.mih-standard .djys-experience-links a>span { color:#e8be6a; }
+.mih-standard .djys-company-identifier { grid-column:1/-1; scroll-margin-top:104px; }
+@media(max-width:700px) {
+  .mih-standard .djys-experience-index li { grid-template-columns:1.35rem minmax(0,1fr); gap:4px 12px; }
+  .mih-standard .djys-experience-links { grid-column:2; justify-content:flex-start; }
+}
+@media(max-width:350px) { .mih-standard .djys-scene-picker .djys-scene-caption { min-block-size:3em; } }
+
+.mih-standard .djys-private-events { padding-bottom:clamp(50px,8vw,110px); }
+.mih-standard .djys-private-events .mh-services-heading { margin-bottom:0; }
+.mih-standard .djys-private-events .mh-text-link { min-height:44px; align-items:center; margin-top:10px; }
