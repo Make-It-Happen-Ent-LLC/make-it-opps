@@ -448,3 +448,16 @@
 @media(max-width:767px) and (max-height:640px) {
  .mih-standard .djys-editorial-stage[data-hero-room] { padding-top:clamp(100px,25svh,175px); }
 }
+
+/* On phones, show the couple in the first screen without hiding the booking action. */
+@media (max-width: 767px) {
+ .public-site .djys-editorial-wedding .sl-opening { gap:0; }
+ .public-site .djys-editorial-wedding .sl-opening-copy { padding:24px 20px 16px; min-height:0; }
+ .public-site .djys-editorial-wedding .sl-opening #gateway-title { font-size:clamp(58px,18.2vw,112px)!important; line-height:.86; }
+ .public-site .djys-editorial-wedding .sl-opening #gateway-title em { margin-top:.17em; }
+ .public-site .djys-editorial-wedding .sl-opening-bottom { margin-top:18px; }
+ .public-site .djys-editorial-wedding .sl-opening-bottom > p { margin:0; font-size:.91rem; line-height:1.43; max-width:36ch; }
+ .public-site .djys-editorial-wedding .sl-opening .djys-hero-cta { margin-top:14px; }
+ .public-site .djys-editorial-wedding .sl-opening-photo { margin:0 20px 22px; min-height:0; width:auto; aspect-ratio:4/5; transform:none; }
+ .public-site .djys-editorial-wedding .sl-opening-photo > img { object-position:52% 64%; }
+}
