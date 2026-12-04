@@ -471,3 +471,9 @@
 .mih-standard .djys-screening-film figcaption>span{margin-right:auto;min-height:44px;display:flex;align-items:center}
 .mih-standard .djys-screening-film figcaption>a{min-height:44px;display:inline-flex;align-items:center}
 @media(max-width:680px){.mih-standard .djys-screening-film video{width:calc(100% + 40px);margin-inline:-20px}.mih-standard .djys-screening-film figcaption>span{flex-basis:100%;min-height:34px}}
+
+/* Preserve the white identity mark over bright artist and company openings. */
+.public-site:is([data-public-route="live-music"],[data-public-route="make-it-happen"]) .nm-header {
+ background:#171510 !important;
+ border-bottom:1px solid #e2d7c334 !important;
+}
