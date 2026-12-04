@@ -1,6 +1,7 @@
 import { MediaArchive } from './MediaArchive';
 import { PublishedCredentials } from './PublishedCredentials';
 import { OfficialVideoSelections } from './OfficialVideoSelections';
+import { PerformanceHighlight } from './PerformanceHighlight';
 import { MIHServicesReviews } from './MIHServicesReviews';
 import { ScrollVideo } from './ScrollVideo';
 import Image from 'next/image';
@@ -288,6 +289,7 @@ export function PublicExperiencePage({ routeKey, page, initialEventType = '' }: 
     {art.visuals.length>0&&<div data-media-slot={`${routeKey}-proof`}><ProofBoard art={art} routeKey={routeKey} /></div>}
 
 
+    {(routeKey === 'sports' || routeKey === 'corporate-events') && <PerformanceHighlight route={routeKey} />}
     {routeKey==='corporate-events'&&<OfficialVideoSelections kind="corporate"/>}<section className="px-detail px-detail-text">
       <div>
         <p className="px-kicker">{art.detailKicker}</p>
