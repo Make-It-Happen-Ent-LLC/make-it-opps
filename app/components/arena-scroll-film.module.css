@@ -8,3 +8,7 @@
 .actions{min-height:48px;color:#dad5c8}.actions button{background:transparent;border:0;min-height:44px;color:#fff4dc;padding:3px 0;display:flex;align-items:center;gap:6px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.actions button:focus-visible{outline:2px solid #f9ead1;outline-offset:4px}
 @media(max-width:720px){.film{--film-top:82px}.stage{padding-inline:16px}.meta{padding-top:3px}.stage video{width:calc(100% + 32px);margin-inline:-16px}.actions,.meta{font-size:.62rem}}
 
+
+/* Generated rink texture replaces the flat player surround; the film and poster remain original. */
+.stage{background:#0c0e0d url('/media/generated-decor/arena-ice-film-1440.webp') 52% 64%/cover no-repeat}
+@media(max-width:720px){.stage{background-image:url('/media/generated-decor/arena-ice-film-640.webp');background-position:70% 67%}}
