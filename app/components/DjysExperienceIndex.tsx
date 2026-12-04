@@ -1,4 +1,3 @@
-/* eslint-disable @next/next/no-html-link-for-pages -- public journeys use full-document navigation. */
 import { ArrowUpRight } from 'lucide-react';
 import styles from './DjysExperienceIndex.module.css';
 
