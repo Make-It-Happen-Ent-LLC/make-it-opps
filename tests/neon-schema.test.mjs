@@ -7,12 +7,13 @@ import * as neon from '../db/neon-schema.ts';
 
 const tableNames = (schema) => Object.entries(schema).filter(([, value]) => isTable(value)).map(([, table]) => getTableName(table)).sort();
 
-test('Neon schema preserves every DJ YS application table and adds isolated Eve ownership', () => {
+test('Neon schema preserves every DJ YS application table and adds isolated Eve and site editor tables', () => {
   const legacyNames = tableNames(legacy);
   const nativeNames = tableNames(neon);
-  assert.deepEqual(nativeNames.filter((name) => name !== 'eve_session_owners'), legacyNames);
-  assert.ok(nativeNames.includes('eve_session_owners'));
-  assert.equal(nativeNames.length, legacyNames.length + 1);
+  const additions = ['eve_session_owners', 'site_editor_documents', 'site_editor_history'];
+  assert.deepEqual(nativeNames.filter((name) => !additions.includes(name)), legacyNames);
+  for (const name of additions) assert.ok(nativeNames.includes(name));
+  assert.equal(nativeNames.length, legacyNames.length + additions.length);
   assert.ok(nativeNames.length >= 30);
 });
 

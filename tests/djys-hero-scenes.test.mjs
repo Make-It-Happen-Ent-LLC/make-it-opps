@@ -32,7 +32,7 @@ test('the five editorial destinations are separate from the four hero scenes',()
  const index=fs.readFileSync('app/components/DjysExperienceIndex.tsx','utf8');
  assert.equal((index.match(/title: '/g)??[]).length,5);
  for(const title of ['Weddings & corporate','Artists & nightlife','Sports & major brands','DJ YS','Make It Happen Entertainment']) assert(index.includes("title: '"+title+"'"));
- for(const href of ['/weddings','/corporate-events','/live-music','/live','/sports','/about','#career','#make-it-happen','#contact']) assert(index.includes("'"+href+"'"));
+ for(const href of ['/weddings','/corporate-events','/live-music','/live','/sports','/about','#career','#make-it-happen','/make-it-happen']) assert(index.includes("'"+href+"'"));
  const home=fs.readFileSync('app/components/MIHReferenceHome.tsx','utf8');
  assert.match(home,/<DjysExperienceIndex \/>/);
  assert.match(home,/id="make-it-happen"/);
