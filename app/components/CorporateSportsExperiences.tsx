@@ -1,8 +1,9 @@
-import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { ExperienceLinks } from './ExperienceLinks';
 import { MIHServicesReviews } from './MIHServicesReviews';
+import { SportsEditorialCover } from './SportsEditorialCover';
+import { CorporateEditorialCover } from './CorporateEditorialCover';
 import styles from './corporate-sports-experiences.module.css';
 
 const routes = {
@@ -43,23 +44,7 @@ const routes = {
 export function CorporateSportsExperiences({ routeKey }: { routeKey: keyof typeof routes }) {
   const route = routes[routeKey];
   return <main id="main" className={`${styles.page} ${routeKey === 'sports' ? styles.sports : styles.corporate}`}>
-    <section className={styles.hero} aria-labelledby="service-heading" data-media-slot={`${routeKey}-hero`}>
-      <picture className={styles.picture} data-service-frame={routeKey}>
-        <source media="(max-width: 700px)" srcSet={route.mobile} />
-        <Image alt={route.alt} src={route.image} fill fetchPriority="high" unoptimized sizes="100vw" />
-      </picture>
-      <div className={styles.wash} aria-hidden="true"/>
-      <div className={styles.opening}>
-        <p className={styles.eyebrow}>{route.label}</p>
-        <h1 id="service-heading">{route.headline}</h1>
-        <p className={styles.intro}>{route.intro}</p>
-        <div className={styles.actions}>
-          <Link className={styles.primary} href={route.href}>{route.cta}<ArrowUpRight size={17} aria-hidden="true"/></Link>
-          <a className={styles.secondary} href="#production-cues">{route.detail}<ArrowDown size={16} aria-hidden="true"/></a>
-        </div>
-      </div>
-      <p className={styles.frameCredit}>{route.credit}</p>
-    </section>
+    {routeKey === 'sports' ? <SportsEditorialCover /> : <CorporateEditorialCover />}
 
     <section className={styles.chapter} id="production-cues" aria-labelledby="production-title">
       <div className={styles.chapterHead}><p className={styles.eyebrow}>01 / {route.detail}</p><h2 id="production-title">{route.second}</h2></div>
@@ -70,7 +55,7 @@ export function CorporateSportsExperiences({ routeKey }: { routeKey: keyof typeo
       </ol>
     </section>
 
-    <section className={styles.film} aria-labelledby="service-film-title">
+    <section className={styles.film} id={routeKey === 'sports' ? 'arena-cut' : undefined} aria-labelledby="service-film-title">
       <div><p className={styles.eyebrow}>02 / Selected work</p><h2 id="service-film-title">{route.feature}</h2><p>{route.featureCopy}</p></div>
       <video controls playsInline preload="none" poster={route.poster} aria-labelledby="service-film-title">
         <source src={route.film} type="video/mp4"/>

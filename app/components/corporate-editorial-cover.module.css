@@ -1,0 +1,34 @@
+.cover{--brief-paper:#ede6d8;--brief-ink:#252019;display:grid;grid-template-columns:minmax(0, .72fr) minmax(0,1fr);background:var(--brief-paper);color:var(--brief-ink);min-height:min(920px,100svh);isolation:isolate}
+.reading{display:grid;grid-template-rows:auto 1fr auto;align-items:start;padding:clamp(100px,10vh,140px) clamp(26px,4.85vw,92px) 34px}
+.byline,.cues,.figure figcaption{font:600 .7rem/1.35 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.09em;text-transform:uppercase}
+.byline{display:grid;gap:5px;border-top:1px solid #70604e78;padding-top:12px;margin:0;color:#554738}
+.byline span:first-child{color:#252019}
+.copy{align-self:center;padding-block:33px 44px}
+.copy h1{font-family:var(--font-barlow,'DJ YS Display','Arial Narrow',sans-serif);font-size:clamp(3.15rem,5.95vw,7.85rem);font-weight:700;line-height:.89;letter-spacing:-.06em;margin:0;text-transform:none}
+.copy h1 em{display:inline-block;font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:.76em;line-height:1.06;letter-spacing:-.065em;color:#67442e;margin-top:5px}
+.lede{font-size:clamp(.98rem,1.22vw,1.21rem);line-height:1.5;max-width:37ch;margin:20px 0;color:#463b30}
+.primary{background:#302720;color:#f8f0e5;border:1px solid #302720;min-height:48px;max-width:100%;align-items:center;display:inline-flex;width:fit-content;gap:15px;padding:11px 15px;font-size:.91rem;font-weight:700;text-decoration:none}
+.primary:hover{background:#614733;color:#fff7eb}
+.primary:focus-visible,.cues:focus-visible{outline:2px solid #5b321e;outline-offset:4px}
+.cues{display:flex;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid #70604e78;padding-top:10px;min-height:44px;color:#413327;text-decoration:none;max-width:480px}
+.cues:hover{text-decoration:underline}
+.figure{position:relative;display:flex;align-items:flex-end;margin:0;min-width:0;min-height:440px;isolation:isolate;background:#2a2220;color:#fff4e1}
+.figure picture,.photo{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.photo{object-fit:cover;object-position:49% 49%}
+.figure figcaption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;width:100%;padding:40px clamp(17px,3vw,40px) 16px;margin:0;background:linear-gradient(0deg,#17110fdd,transparent)}
+@media(max-width:880px){.cover{grid-template-columns:minmax(0,1fr);min-height:0}.reading{padding:105px 22px 18px}.copy{padding-block:19px 11px}.copy h1{font-size:clamp(2.7rem,8vw,6.1rem)}.lede{margin:12px 0 14px}.cues{max-width:none}.figure{min-height:0;aspect-ratio:4/3}.figure figcaption{padding-bottom:13px}}
+@media(max-width:420px){.reading{padding-top:88px;padding-bottom:10px}.byline{gap:3px;padding-top:8px}.copy{padding-block:16px 8px}.copy h1{font-size:clamp(2.6rem,11vw,3.05rem)}.lede{margin:9px 0 12px}.figure{aspect-ratio:5/4}.photo{object-position:50% 32%}.figure figcaption{font-size:.63rem;padding-top:24px}}
+@media(prefers-reduced-motion:reduce){.cover *{animation:none;transition:none;scroll-behavior:auto}}
+/* The spread stacks as photo, headline, brief on a phone, not desktop shrunk down. */
+@media(max-width:880px){
+ .figure{grid-row:1;aspect-ratio:1.33;min-height:260px}
+ .figure::after{position:absolute;inset:0 0 auto;height:100px;z-index:-1;content:"";background:linear-gradient(#14110dbb,transparent);pointer-events:none}
+ .reading{grid-row:2;padding:19px 22px 16px}
+ .copy{padding-block:17px 13px}
+}
+@media(max-width:420px){
+ .figure{aspect-ratio:1.24}
+ .photo{object-position:49% 43%}
+ .reading{padding:16px 20px 14px}
+ .copy h1{letter-spacing:-.032em}
+}
