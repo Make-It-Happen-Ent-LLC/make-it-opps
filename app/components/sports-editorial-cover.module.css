@@ -18,3 +18,4 @@
  .cover .story h1{font-size:clamp(3.35rem,14.6vw,6.45rem)}.brandProof{font-size:.68rem;margin-top:12px}.kicker{font-size:.65rem;margin-bottom:8px}
  .rail a{font-size:.65rem;gap:6px}.rail a svg{width:13px}.rail .brief{padding-inline:8px}
 }
+.cover .story h1 em{color:#d8eee2!important}

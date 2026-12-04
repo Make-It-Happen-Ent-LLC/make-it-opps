@@ -22,11 +22,11 @@ export function CorporateEditorialCover() {
           <Image className={styles.photo} fill unoptimized
             src="/media/redesign/corporate-ces-wide-1280.webp"
             sizes="(max-width: 880px) 100vw, 59vw"
-            alt="DJ YS performing at the AudioCu booth at CES Las Vegas"
+            alt="DJ YS performing at CES Las Vegas"
             fetchPriority="high"
           />
         </picture>
-        <figcaption><span>Selected work / 01</span><span>AudioCu booth · CES Las Vegas</span></figcaption>
+        <figcaption><span>Selected work / 01</span><span>CES Las Vegas · Live activation</span></figcaption>
       </figure>
     </section>
   );
