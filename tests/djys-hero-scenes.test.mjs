@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import fs from 'node:fs';
-import {heroScenes,heroBookingHref,nextHeroScene} from '../lib/djys-hero-scenes.ts';
+import {heroScenes,heroEntryForFilm,heroEntryScenes,heroBookingHref,nextHeroScene} from '../lib/djys-hero-scenes.ts';
 test('the supplied promo opens a five-scene film sequence with neutral booking until explicit selection',()=>{
  assert.deepEqual(heroScenes.map(x=>x.id),['arena-promo','arena','wedding','corporate','nightlife']);
  assert.equal(heroScenes[0].video,'/media/highlights/djys-arena-promo.mp4');
@@ -84,12 +84,13 @@ test('user-selected film loops in place until the user resumes the sequence',()=
 
 test('preview voice actions only accept the same public scene and event options', async()=>{
  const { voiceBookingAction, bookingPath } = await import('../lib/voice-booking-actions.ts');
- for (const s of heroScenes) {
+ for (const s of heroEntryScenes) {
   assert.equal(voiceBookingAction.safeParse({type:'choose_scene',scene:s.id}).success,true);
   assert.equal(bookingPath(s.event),heroBookingHref(s.id));
  }
  for (const rejected of [
   {type:'choose_scene',scene:'https://evil.invalid'},
+  {type:'choose_scene',scene:'arena-promo'},
   {type:'open_booking',event:'../admin'},
   {type:'open_booking',event:'wedding',url:'/admin'},
   {type:'submit_inquiry',event:'wedding'},
@@ -97,4 +98,31 @@ test('preview voice actions only accept the same public scene and event options'
  const home=fs.readFileSync('app/components/MIHReferenceHome.tsx','utf8');
  assert.match(home,/<HeroScenePicker .*onPick=\{chooseScene\}/);
  assert.match(home,/<VoiceBookingPreview onScene=\{chooseScene\}/);
+});
+
+test('the signature edit uses Motion without duplicating or disabling the normal site UI',()=>{
+ const home=fs.readFileSync('app/components/MIHReferenceHome.tsx','utf8');
+ const cut=fs.readFileSync('app/components/RoomCutTransition.tsx','utf8');
+ const selectors=fs.readFileSync('app/components/HeroScenePicker.tsx','utf8');
+ assert.match(cut,/from 'motion\/react'/);
+ assert.match(cut,/clipPath/);
+ assert.doesNotMatch(cut,/<video|<button/);
+ assert.match(home,/cut&&!prefersStatic&&<RoomCutTransition/);
+ assert.equal((home.match(/<video key=\{scene.id\}/g)??[]).length,1);
+ for (const path of ['/media/selected/arena-jersey-20.jpeg','/media/selected/wedding-ceremony-poster.jpg','/media/selected/ces-audiocu-poster.jpg','/media/field-notes/first-avenue-clean.webp']) {
+  assert.ok(selectors.includes(path)); assert.ok(fs.existsSync('public'+path));
+ }
+});
+
+test('hero routes four audiences while retaining two distinct arena films',()=>{
+ assert.deepEqual(heroEntryScenes.map(s=>s.id),['arena','wedding','corporate','nightlife']);
+ assert.equal(heroEntryForFilm('arena-promo'),'arena');
+ assert.equal(nextHeroScene('arena-promo'),'arena');
+ for(const scene of heroEntryScenes) {
+  assert.equal(heroBookingHref(scene.id),'/booking?event='+scene.event);
+  assert.match(scene.explore,/^\/[a-z-]+$/);
+ }
+ const picker=fs.readFileSync('app/components/HeroScenePicker.tsx','utf8');
+ assert.match(picker,/heroEntryScenes\.map/);
+ assert.match(picker,/heroEntryForFilm\(active\)/);
 });

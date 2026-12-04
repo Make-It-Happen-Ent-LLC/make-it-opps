@@ -6,6 +6,11 @@ export const heroScenes = [
   { id:'nightlife', label:'Nightlife', eyebrow:'Twin Cities · Nightlife DJ', poster:'/media/redesign/live-crowd-wide-1280.webp', video:'/media/redesign/live-crowd-wide-silent.mp4', alt:'A packed nightclub audience', caption:'A live mix shaped by the room.', event:'nightlife', explore:'/live-music', position:'center' },
 ] as const;
 export type HeroScene = typeof heroScenes[number]['id'];
+// A film sequence and a visitor's event choice are intentionally different.
+export const heroEntryScenes = heroScenes.filter(scene => scene.id !== 'arena-promo');
+export function heroEntryForFilm(film: HeroScene) {
+ return film === 'arena-promo' ? 'arena' : film;
+}
 export function heroBookingHref(scene: HeroScene|null): string {
  const entry=heroScenes.find(s=>s.id===scene);
  return entry ? '/booking?event='+entry.event : '/booking';

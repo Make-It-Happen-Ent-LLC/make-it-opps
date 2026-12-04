@@ -255,3 +255,10 @@
 .mih-standard .mh-voice-preview { grid-column:1 / -1; padding:12px; color:#f3ecdf; background:#18161a; }
 .mih-standard .mh-voice-preview button { min-height:44px; margin-right:8px; text-decoration:underline; text-underline-offset:3px; }
 .mih-standard .mh-voice-preview audio { max-width:100%; }
+
+/* The cut sits below all text and controls, and accepts no input. */
+.mih-standard .mh-room-cut-layer { position:absolute; inset:0; z-index:2; overflow:hidden; pointer-events:none; }
+.mih-standard .mh-hero-media { isolation:isolate; }
+.mih-standard .djys-scene-options button[aria-pressed="true"] { box-shadow:inset 0 -2px 0 var(--mh-gold); }
+@media (prefers-reduced-motion: reduce) { .mih-standard .mh-room-cut-layer { display:none; } }
+.mih-standard .djys-room-label { margin:0 0 6px; font-size:11px; letter-spacing:.11em; color:#f3ecdf; }

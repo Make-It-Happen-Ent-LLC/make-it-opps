@@ -9,6 +9,7 @@ import { ArrowUpRight, ArrowRight, ArrowLeft, ArrowDown, ArrowUp, Pause, Play, V
 import { AvailabilityForm } from './AvailabilityForm';
 import { SiteHeader } from './SiteHeader';
 import { HeroScenePicker } from './HeroScenePicker';
+import { RoomCutTransition } from './RoomCutTransition';
 import { heroScenes, heroBookingHref, heroSceneEyebrow, nextHeroScene, type HeroScene } from '@/lib/djys-hero-scenes';
 
 const VoiceBookingPreview = dynamic(() => import('./VoiceBookingPreview').then(module => module.VoiceBookingPreview), { ssr: false });
@@ -41,10 +42,13 @@ export function MIHReferenceHome({showCredentialAssets,editorialCopy,hasFieldNot
  const [sceneChoice,setSceneChoice]=useState<HeroScene|null>(null);
  const [activeScene,setActiveScene]=useState<HeroScene>(heroScenes[0].id);
  const [failedScene,setFailedScene]=useState<HeroScene|null>(null);
+ const [cut,setCut]=useState<{id:number; poster:string; position:string}|null>(null);
+ const cutId=useRef(0);
  const scene=heroScenes.find(s=>s.id===activeScene)??heroScenes[0];
  const still=failedScene===scene.id ? heroScenes[1] : scene;
  function switchScene(id:HeroScene) {
   if(id===activeScene)return;
+  if(!prefersStatic) setCut({id:++cutId.current,poster:still.poster,position:still.position});
   heroVideo.current?.pause();
   setFailedScene(null);setFilmError(false);setDuration(0);setPlayhead(0);setCaptionText('');
   setActiveScene(id);
@@ -131,6 +135,7 @@ export function MIHReferenceHome({showCredentialAssets,editorialCopy,hasFieldNot
       <source src={scene.video} type="video/mp4"/>
       {'captions' in scene&&<track kind="captions" src={scene.captions} srcLang="en" label="English"/>}
      </video>
+     {cut&&!prefersStatic&&<RoomCutTransition key={cut.id} cut={cut.id} poster={cut.poster} position={cut.position} onComplete={id=>setCut(current=>current?.id===id?null:current)} />}
     </div>
     <div className="mh-hero-wash" aria-hidden="true"/>
     <div className="mh-hero-content">

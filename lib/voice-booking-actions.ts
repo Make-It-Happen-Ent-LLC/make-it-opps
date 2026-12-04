@@ -1,8 +1,8 @@
 import { z } from 'zod';
 import { bookingKinds } from './booking-decision.ts';
-import { heroScenes } from './djys-hero-scenes.ts';
+import { heroEntryScenes } from './djys-hero-scenes.ts';
 
-const sceneIds = heroScenes.map(({id}) => id);
+const sceneIds = heroEntryScenes.map(({id}) => id);
 export const voiceSceneInput = z.object({ scene: z.enum(sceneIds) }).strict();
 export const voiceBookingInput = z.object({ event: z.enum(bookingKinds) }).strict();
 export const voiceBookingAction = z.discriminatedUnion('type', [
