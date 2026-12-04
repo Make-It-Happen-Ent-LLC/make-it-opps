@@ -49,7 +49,7 @@
 .djys-editorial-wedding .dw-cover{--dw-cover-cream:#fff8ee;position:relative;isolation:isolate;display:grid;align-items:end;min-height:min(100svh,1050px);overflow:hidden;color:var(--dw-cover-cream);background:#1e211a}
 .djys-editorial-wedding .dw-cover-image{object-fit:cover;object-position:50% 56%}
 .djys-editorial-wedding .dw-cover-light{position:absolute;inset:0;background:linear-gradient(180deg,#15120b85 0%,transparent 24%,transparent 42%,#13100988 64%,#131009ed 100%);pointer-events:none}
-.djys-editorial-wedding .dw-cover-layout{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:30px;padding:128px clamp(28px,6vw,100px) clamp(30px,6svh,68px)}
+.djys-editorial-wedding .dw-cover-layout{position:absolute;inset:auto 0 0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:30px;padding:20px clamp(28px,6vw,100px) clamp(30px,6svh,68px)}
 .djys-editorial-wedding .dw-cover-kicker{font:550 .72rem/1.4 ui-monospace,monospace;letter-spacing:.11em;text-transform:uppercase;margin:0 0 14px;color:#fff7e9}
 .djys-editorial-wedding .dw-cover #gateway-title{margin:0;color:var(--dw-cover-cream);font:400 clamp(4.2rem,9.2vw,9rem)/.87 "DJ YS Display",Impact,sans-serif;letter-spacing:.004em;text-transform:uppercase}
 .djys-editorial-wedding .dw-cover #gateway-title em{display:block;color:#fbe2bc;font:italic 400 .53em/.95 "MIH Instrument Serif",Georgia,serif;text-transform:none;letter-spacing:-.022em;margin-top:.13em}
@@ -64,7 +64,7 @@
  .djys-editorial-wedding .dw-cover{min-height:100svh}
  .djys-editorial-wedding .dw-cover-image{object-position:53% 52%}
  .djys-editorial-wedding .dw-cover-light{background:linear-gradient(180deg,#18170f5c 0%,transparent 21%,transparent 40%,#14110979 60%,#141109f5 100%)}
- .djys-editorial-wedding .dw-cover-layout{grid-template-columns:minmax(0,1fr);gap:17px;padding:106px 20px 28px}
+ .djys-editorial-wedding .dw-cover-layout{grid-template-columns:minmax(0,1fr);gap:17px;padding:16px 20px 28px}
  .djys-editorial-wedding .dw-cover #gateway-title{font-size:clamp(3.1rem,11.8vw,5.25rem)}
  .djys-editorial-wedding .dw-cover #gateway-title em{font-size:.55em}
  .djys-editorial-wedding .dw-cover-kicker{font-size:.65rem;margin-bottom:9px}
