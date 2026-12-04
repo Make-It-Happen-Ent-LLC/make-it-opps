@@ -65,10 +65,18 @@ export function MIHReferenceHome({showCredentialAssets,editorialCopy,hasFieldNot
   const video=heroVideo.current,section=hero.current;
   if(!video||!section)return;
   let visible=false;
-  const sync=()=>{if(visible&&!document.hidden&&!effectivePaused)void video.play().catch(()=>setPaused(true));else video.pause()};
+  let disposed=false;
+  const sync=()=>{
+   if(visible&&!document.hidden&&!effectivePaused)void video.play().catch((error:DOMException)=>{
+    if(disposed||video!==heroVideo.current||error.name==='AbortError')return;
+    if(error.name==='NotAllowedError')setPaused(true);
+    else if(video.error)setFilmError(true);
+   });
+   else video.pause();
+  };
   const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()},{threshold:.1});
   observer.observe(section);document.addEventListener('visibilitychange',sync);
-  return()=>{observer.disconnect();document.removeEventListener('visibilitychange',sync);video.pause()};
+  return()=>{disposed=true;observer.disconnect();document.removeEventListener('visibilitychange',sync);video.pause()};
  },[effectivePaused,scene.id]);
  useEffect(()=>{
   const track=heroVideo.current?.textTracks[0];
@@ -114,7 +122,8 @@ export function MIHReferenceHome({showCredentialAssets,editorialCopy,hasFieldNot
       onLoadedMetadata={({currentTarget})=>setDuration(Number.isFinite(currentTarget.duration)?currentTarget.duration:0)}
       onTimeUpdate={({currentTarget})=>setPlayhead(currentTarget.currentTime)}
       onEnded={advanceScene}
-      onError={()=>{setFilmError(true);setPaused(true)}}>
+      onCanPlay={({currentTarget})=>{if(currentTarget===heroVideo.current)setFilmError(false)}}
+      onError={({currentTarget})=>{if(currentTarget===heroVideo.current&&currentTarget.error&&currentTarget.readyState<2){setFilmError(true);setPaused(true)}}}>
       {'mobileVideo' in scene&&<source src={scene.mobileVideo} type="video/mp4" media="(max-width: 767px)"/>}
       <source src={scene.video} type="video/mp4"/>
       {'captions' in scene&&<track kind="captions" src={scene.captions} srcLang="en" label="English"/>}

@@ -67,3 +67,10 @@ test('the hero eyebrow follows scene intent without repurposing the default, and
  assert.doesNotMatch(privateSection,/services\.map|href="\/(?:weddings|corporate-events|sports|live)"/);
  assert.match(home,/href="\/music"/);
 });
+
+test('stale video errors cannot disable the next film',()=>{
+ const home=fs.readFileSync('app/components/MIHReferenceHome.tsx','utf8');
+ assert.match(home,/video!==heroVideo.current/);
+ assert.match(home,/error.name==='AbortError'/);
+ assert.match(home,/currentTarget.error/);
+});
