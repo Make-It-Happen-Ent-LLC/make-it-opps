@@ -1,0 +1,8 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "tasks": {
+    "lint:release": { "tags": ["ci"], "outputs": [] },
+    "typecheck": { "tags": ["ci"], "outputs": [] },
+    "test:release": { "tags": ["ci"], "outputs": [] }
+  }
+}

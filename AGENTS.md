@@ -44,3 +44,6 @@ This repository is a unified public website and private operating system. Do not
 
 ## UI SDK
 Use the official UI SDK skill and installed React package docs before changing its primitives. Keep agent transport and authorization separate; do not expose unrestricted agent actions on public pages.
+
+## Native Vercel release workflow (current)
+For Vercel releases use docs/RELEASE_PIPELINE.md. Run npm run verify:release and the native Next build; all tagged Vercel CI checks must pass. Deploy to preview first and retain production approval as a separate gate. The older Sites workflow above is retained for legacy runtime maintenance, not the Vercel release gate.

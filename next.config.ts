@@ -5,6 +5,7 @@ import { isPrivatePreview } from "./lib/public-seo";
 
 const nextConfig: NextConfig = {
   images: { unoptimized: true },
+  turbopack: { resolveAlias: { "cloudflare:workers": "./lib/runtime/cloudflare-node.ts" } },
   async headers() {
     const rules = isPrivatePreview() ? [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }] : [];
     // CLI builds can supply the exact source SHA when Vercel Git metadata is unavailable.
