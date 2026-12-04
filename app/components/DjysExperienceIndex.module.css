@@ -14,3 +14,7 @@
 .category{letter-spacing:.07em}.detail{max-width:36ch;color:var(--chapter-soft);font-size:1rem;line-height:1.55;margin:15px 0 12px}
 .links{display:flex;align-items:center;flex-wrap:wrap;gap:0 18px}.index .links a{min-height:44px;display:inline-flex;align-items:center;gap:6px;border-bottom:1px solid #8a7258;color:#221b14;font-weight:650;font-size:.92rem;text-decoration:none}.index .links a:hover{text-decoration:underline;text-underline-offset:4px}.index .links a:focus-visible{outline:2px solid #41311f;outline-offset:4px}.index .links svg{width:14px;height:14px;flex:none}
 @media(max-width:680px){.index{padding-inline:20px}.heading{display:block}.heading h2{margin:12px 0}.heading>span{display:inline-block}.chapter,.chapter:nth-child(even){grid-template-columns:minmax(0,1fr);gap:21px;padding-block:27px 38px}.chapter:nth-child(even) .frame,.chapter:nth-child(even) .copy{grid-row:auto;grid-column:auto}.frame{margin-inline:-20px;aspect-ratio:1.51}.chapter:nth-child(4) .frame{aspect-ratio:1.33}.copy h3{font-size:clamp(2.8rem,11vw,4.4rem)}}
+
+/* The wider desktop display type was touching at the section's original tracking. */
+.index .heading h2,.index .copy h3{letter-spacing:.005em}
+.index .heading h2 em{color:#80521c;font-style:italic;letter-spacing:-.025em}
