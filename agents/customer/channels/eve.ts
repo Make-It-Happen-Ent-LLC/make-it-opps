@@ -9,7 +9,7 @@ import {
 
 function customerToken(): AuthFn<Request> {
   return async (request) => {
-    if (!customerEveEnabled()) return null;
+    if (!customerEveEnabled(process.env, request.headers)) return null;
     const identity = await verifyDJYSEveToken(request.headers.get("authorization"), "customer");
     if (!identity) return null;
     const sessionId = eveSessionIdFromRequest(request);

@@ -7,7 +7,7 @@ import { issueDJYSEveToken, verifyDJYSEveToken } from "../../../../lib/eve-token
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
-  if (!customerEveEnabled()) {
+  if (!customerEveEnabled(process.env, request.headers)) {
     return Response.json({ error: "Eve concierge is not enabled yet." }, { status: 503 });
   }
   if (request.headers.get("origin") !== new URL(request.url).origin) {

@@ -7,9 +7,9 @@ test("customer Eve conversation is integrated into the homepage and service path
  const home=read("../app/page.tsx"), publicRoute=read("../app/[...slug]/page.tsx");
  const hero=read("../app/components/MIHReferenceHome.tsx");
  const inline=read("../app/components/eve/EveHeroConcierge.tsx");
- assert.match(home,/evePreview=\{customerEveEnabled\(\)\}/);
+ assert.match(home,/evePreview=\{customerEveEnabled\(process\.env, requestHeaders\)\}/);
  assert.match(hero,/<EveHeroConcierge onScene=\{chooseScene\}/);
- assert.match(publicRoute,/customerEveEnabled\(\).*<EveHeroConcierge/);
+ assert.match(publicRoute,/customerEveEnabled\(process\.env, await headers\(\)\).*<EveHeroConcierge/);
  assert.match(inline,/@ui-sdk\/react\/button/);
  assert.match(inline,/<EveChatPanel channel="customer"/);
  assert.doesNotMatch(inline,/EveLauncher/);
@@ -45,6 +45,14 @@ test("customer hosted preview fails closed and does not submit real inquiries", 
  assert.equal(customerEveEnabled(fake),true);
  assert.equal(customerEveEnabled({...fake,VERCEL_ENV:'production'}),false);
  assert.equal(customerEveEnabled({...fake,VERCEL_OIDC_TOKEN:''}),false);
+ const runtimeHeaders=new Headers({'x-vercel-oidc-token':'runtime-readiness-fixture'});
+ const runtime={...fake,VERCEL_OIDC_TOKEN:''};
+ assert.equal(customerEveEnabled(runtime,runtimeHeaders),true);
+ assert.equal(customerEveEnabled({...runtime,VERCEL_ENV:'production'},runtimeHeaders),false);
+ assert.equal(customerEveEnabled({...runtime,DJYS_EVE_CUSTOMER_PREVIEW:'false'},runtimeHeaders),false);
+ assert.equal(customerEveEnabled({...runtime,DJYS_EVE_SESSION_SECRET:''},runtimeHeaders),false);
+ assert.match(read("../app/api/eve/customer-token/route.ts"),/customerEveEnabled\(process\.env, request\.headers\)/);
+ assert.match(read("../agents/customer/channels/eve.ts"),/customerEveEnabled\(process\.env, request\.headers\)/);
  const next=read("../next.config.ts");
  assert.match(next,/hostedEvePreview \? withEve\(nextConfig\) : nextConfig/);
  const save=read("../agents/customer/tools/submit_inquiry.ts");

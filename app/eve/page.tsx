@@ -1,16 +1,17 @@
 import { customerEveEnabled } from "@/lib/customer-eve-preview";
+import { headers } from 'next/headers';
 import type { Metadata } from "next";
 import Link from "next/link";
 import { EveChatPanel } from "@/app/components/eve/EveChatPanel";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
-  title: "Eve AI Booking Concierge | DJ YS",
+  title: "Eve AI Booking Concierge",
   robots: { index: false, follow: false, nocache: true },
 };
 
-export default function CustomerEvePage() {
-  const enabled = customerEveEnabled();
+export default async function CustomerEvePage() {
+  const enabled = customerEveEnabled(process.env, await headers());
   return (
     <main className="djys-workspace">
       <div className="djys-workspace-shell" style={{ maxWidth: 940 }}>

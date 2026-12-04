@@ -15,7 +15,7 @@ const mediaTypes = new Set(['audio/webm', 'audio/mp4', 'audio/ogg']);
 const error = (status: number, message: string) => Response.json({ error: message }, { status, headers });
 
 export async function POST(request: Request) {
-  if (!voiceBookingPreviewEnabled()) return error(404, 'Voice preview is unavailable.');
+  if (!voiceBookingPreviewEnabled(request.headers)) return error(404, 'Voice preview is unavailable.');
   if (request.headers.get('origin') !== new URL(request.url).origin) return error(403, 'Use the DJ YS site.');
   const type = request.headers.get('content-type')?.split(';')[0]?.toLowerCase() ?? '';
   if (!mediaTypes.has(type)) return error(415, 'Unsupported recording format.');
