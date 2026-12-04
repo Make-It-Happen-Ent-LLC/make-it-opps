@@ -154,7 +154,7 @@ export function MIHReferenceHome({showCredentialAssets,editorialCopy,hasFieldNot
       <h1 id="mh-title" className="mh-hero-title">DJ YS</h1>
       <p className="mh-fixed-line">{editorialCopy?.tagline ?? "I play the room, not the playlist."}</p>
       <p className="mh-hero-credit"><span aria-hidden="true" /> Jordan Townsend <span className="mh-hero-credit-divider" aria-hidden="true">/</span> Minnesota Frost Unity Game DJ</p>
-      <div className="mh-hero-journey"><Action href={routingEvent ? bookingPath(routingEvent) : heroBookingHref(sceneChoice)}>Check your date</Action><a className="mh-secondary" href={sceneChoice ? scene.explore : "#experiences"}>{sceneChoice ? "Explore " + scene.label : "Explore DJ YS"}<ArrowDown aria-hidden="true"/></a></div>
+      <div className="mh-hero-journey"><Action href={routingEvent ? bookingPath(routingEvent) : heroBookingHref(sceneChoice)}>Check your date</Action><a className="mh-secondary" href={sceneChoice ? scene.explore : "#experiences"}>{sceneChoice ? "Explore " + scene.label : "Find your fit"}<ArrowDown aria-hidden="true"/></a></div>
      </div>
      <div className="mh-hero-bottom">
       <HeroScenePicker active={scene.id} onPick={chooseScene} />
