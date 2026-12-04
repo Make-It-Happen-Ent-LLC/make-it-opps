@@ -50,7 +50,7 @@ export function ArenaScrollFilm({src, poster, captions}: {src:string;poster:stri
     {captions&&<track src={captions} kind="captions" srcLang="en" label="English"/>}
    </video>
    <div className={styles.actions}>
-    {scrub&&!manual&&!failed?<><span>Scroll to scrub through the film</span><button type="button" onClick={usePlayer}><Play size={15} aria-hidden="true"/> Play with sound</button></>:<span>{failed?'The film could not load.':'Use the player to watch the full film.'}</span>}
+    {scrub&&!manual&&!failed?<><span>Scroll to move through the film</span><button type="button" onClick={usePlayer}><Play size={15} aria-hidden="true"/> Play with sound</button></>:<span>{failed?'The film could not load.':'Use the player to watch the full film.'}</span>}
    </div>
   </div>
  </section>;
