@@ -12,10 +12,10 @@ const railStills: Partial<Record<HeroScene,string>> = {
 export function HeroScenePicker({active,onPick}:{active:HeroScene;onPick:(id:HeroScene)=>void}) {
   return <div className="room-picker djys-scene-picker" aria-label="DJ YS scenes">
     <p className="djys-room-label mh-mono">Choose your room</p>
-    <div className="djys-scene-options" role="group" aria-label="Choose your event">{heroEntryScenes.map(s=>
+    <div className="djys-scene-options" role="group" aria-label="Choose your event">{heroEntryScenes.map((s,index)=>
       <Button key={s.id} type="button" aria-pressed={s.id===heroEntryForFilm(active)} onClick={()=>onPick(s.id)}>
         <Image className="djys-scene-still" src={railStills[s.id] ?? s.poster} width={72} height={40} sizes="72px" alt="" />
-        <span>{s.label}</span>
+        <span><i aria-hidden="true">0{index+1}</i>{s.label}</span>
       </Button>
     )}</div>
     <p className="djys-scene-caption" aria-live="polite">{heroScenes.find(item=>item.id===active)?.caption}</p>

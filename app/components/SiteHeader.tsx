@@ -7,11 +7,11 @@ import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
 const roomForPath=(path:string)=>path.startsWith('/weddings')?'wedding':path.startsWith('/corporate-events')?'corporate':path.startsWith('/sports')?'arena':path.startsWith('/live-music')?'live':path==='/live'?'nightlife':'';
-export function SiteHeader({ surface }: { surface?: 'paper' } = {}) {
+export function SiteHeader({ surface, bookingOverride }: { surface?: 'paper'; bookingOverride?: string } = {}) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname() ?? ''; 
   const room=roomForPath(pathname);
-  const bookingHref=room?`/booking?event=${room==='arena'?'sports':room}`:'/booking';
+  const bookingHref=bookingOverride ?? (room?`/booking?event=${room==='arena'?'sports':room}`:'/booking');
   const toggleRef = useRef<HTMLButtonElement>(null);
   const current = (path: string) => pathname === path || (path === '/live' && pathname === '/live-music') || (path === '/weddings' && pathname.startsWith('/weddings/')) ? 'page' as const : undefined;
   useEffect(() => {
@@ -33,10 +33,10 @@ export function SiteHeader({ surface }: { surface?: 'paper' } = {}) {
     update();
     return()=>window.removeEventListener('scroll',update);
   },[pathname,open]);
-  return <header ref={headerRef} className="nm-header" data-surface={surface ?? (['/privacy', '/terms', '/accessibility'].includes(pathname) ? 'paper' : undefined)} onFocusCapture={() => headerRef.current?.classList.remove('is-away')}>
+  return <header ref={headerRef} className="nm-header" data-editorial={bookingOverride ? 'stage' : undefined} data-surface={surface ?? (['/privacy', '/terms', '/accessibility'].includes(pathname) ? 'paper' : undefined)} onFocusCapture={() => headerRef.current?.classList.remove('is-away')}>
     <a className="nm-wordmark nm-mih-wordmark" href="/" aria-label="Make It Happen Entertainment and DJ YS home"><Image src="/media/mih-demo-logo.png" alt="" width={1658} height={1425} unoptimized priority/><span>DJ YS</span></a>
     <button ref={toggleRef} className="nm-menu-button" type="button" aria-expanded={open} aria-controls="nm-nav" onClick={() => setOpen(v => !v)}>{open ? 'Close' : 'Menu'}{open ? <X aria-hidden="true"/> : <Menu aria-hidden="true"/>}</button>
     <nav id="nm-nav" className={`nm-nav ${open ? 'is-open' : ''}`} aria-label="Primary"><a href="/weddings" aria-current={current('/weddings')} onClick={()=>setOpen(false)}>Weddings</a><a href="/corporate-events" aria-current={current('/corporate-events')} onClick={()=>setOpen(false)}>Corporate</a><a href="/sports" aria-current={current('/sports')} onClick={()=>setOpen(false)}>Sports</a><a href="/live" aria-current={current('/live')} onClick={()=>setOpen(false)}>Live</a><a href="/music" aria-current={current('/music')} onClick={()=>setOpen(false)}>Music</a><a href="/about" aria-current={current('/about')} onClick={()=>setOpen(false)}>About</a><a href="/make-it-happen" aria-current={current('/make-it-happen')} onClick={()=>setOpen(false)}>Company</a></nav>
-    <a className="nm-header-cta" href={bookingHref} aria-current={current('/booking')} onClick={()=>setOpen(false)}><span className="nm-cta-label-desktop">{['/corporate-events','/live','/press'].includes(pathname)?'Send an event brief':'Check your date'}</span><span className="nm-cta-label-mobile">{['/corporate-events','/live','/press'].includes(pathname)?'Event brief':'Check date'}</span> <ArrowUpRight aria-hidden="true"/></a>
+    <a className="nm-header-cta" href={bookingHref} aria-current={current('/booking')} onClick={()=>setOpen(false)}><span className="nm-cta-label-desktop">{['/corporate-events','/live','/press'].includes(pathname)?'Send an event brief':bookingOverride?'Check my date':'Check your date'}</span><span className="nm-cta-label-mobile">{['/corporate-events','/live','/press'].includes(pathname)?'Event brief':bookingOverride?'Check my date':'Check date'}</span> <ArrowUpRight aria-hidden="true"/></a>
   </header>;
 }

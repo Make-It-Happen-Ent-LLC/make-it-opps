@@ -12,7 +12,7 @@ import { HeroScenePicker } from './HeroScenePicker';
 import { RoomCutTransition } from './RoomCutTransition';
 import { bookingKindLabels, type BookingKind } from '@/lib/booking-decision';
 import { bookingPath, eventHeroScene } from '@/lib/voice-booking-actions';
-import { heroScenes, heroBookingHref, heroSceneEyebrow, nextHeroScene, type HeroScene } from '@/lib/djys-hero-scenes';
+import { heroScenes, heroEntryForFilm, heroBookingHref, heroSceneEyebrow, nextHeroScene, type HeroScene } from '@/lib/djys-hero-scenes';
 
 const HeroDecisionAssist = dynamic(() => import('./BookingDecisionAssist').then(module => module.BookingDecisionAssist));
 const EveHeroConcierge = dynamic(() => import('./eve/EveHeroConcierge').then(module => module.EveHeroConcierge), { ssr: false });
@@ -27,7 +27,6 @@ const reviews = [
 ];
 
 function Label({number,children}:{number:string;children:React.ReactNode}) { return <p className="mh-label"><span>({number})</span><i aria-hidden="true"/>{children}</p>; }
-function Action({href,children,dark=false}:{href:string;children:React.ReactNode;dark?:boolean}) { return <a className={`mh-action${dark?' mh-action-dark':''}`} href={href}>{children}<span><ArrowUpRight aria-hidden="true"/></span></a>; }
 function staticPreference(){return window.matchMedia('(prefers-reduced-motion: reduce)').matches||Boolean((navigator as Navigator & {connection?:{saveData?:boolean}}).connection?.saveData)}
 function subscribePreference(update:()=>void){const media=window.matchMedia('(prefers-reduced-motion: reduce)');media.addEventListener('change',update);return()=>media.removeEventListener('change',update)}
 
@@ -45,7 +44,7 @@ export function MIHReferenceHome({showCredentialAssets,editorialCopy,hasFieldNot
  const [playhead,setPlayhead]=useState(0);
  const [sceneChoice,setSceneChoice]=useState<HeroScene|null>(null);
  const [routingEvent,setRoutingEvent]=useState<BookingKind|null>(null);
- const [activeScene,setActiveScene]=useState<HeroScene>(heroScenes[0].id);
+ const [activeScene,setActiveScene]=useState<HeroScene>('arena');
  const [failedScene,setFailedScene]=useState<HeroScene|null>(null);
  const [cut,setCut]=useState<{id:number; poster:string; position:string}|null>(null);
  const cutId=useRef(0);
@@ -127,11 +126,11 @@ export function MIHReferenceHome({showCredentialAssets,editorialCopy,hasFieldNot
  const selectedReview=reviews[review];
  const tickerTop=showCredentialAssets?['Minnesota Wild game-night experience','Fox 9 at the State Fair','Live stages']:['Live stages','Personal celebrations','Twin Cities roots'];
  return <div className="mh-home" ref={root}>
-  <SiteHeader />
+  <SiteHeader bookingOverride={routingEvent ? bookingPath(routingEvent) : heroBookingHref(sceneChoice)} />
   <main id="main">
-   <section id="hero" tabIndex={-1} className="mh-hero" data-hero-room={scene.id} ref={hero} aria-labelledby="mh-title">
+   <section id="hero" tabIndex={-1} className="mh-hero djys-editorial-stage" data-hero-room={scene.id} ref={hero} aria-labelledby="mh-title">
     <div className="mh-hero-media">
-     <Image key={still.id} src={still.poster} alt={still.alt} fill priority={still.id==="arena-promo"} unoptimized sizes="100vw" style={{objectPosition:still.position}} onError={()=>{if(scene.id!=="arena")setFailedScene(scene.id)}}/>
+     <Image key={still.id} src={still.poster} alt={still.alt} fill priority={still.id==="arena"} unoptimized sizes="100vw" style={{objectPosition:still.position}} onError={()=>{if(scene.id!=="arena")setFailedScene(scene.id)}}/>
      <video key={scene.id}
       ref={heroVideo} poster={scene.poster} muted={muted} playsInline loop={sceneChoice!==null} preload={effectivePaused?'none':'metadata'}
       hidden={(prefersStatic&&!requested)||filmError} aria-label={scene.label+' performance film'}
@@ -150,11 +149,10 @@ export function MIHReferenceHome({showCredentialAssets,editorialCopy,hasFieldNot
     <div className="mh-hero-wash" aria-hidden="true"/>
     <div className="mh-hero-content">
      <div className="mh-hero-main">
-      <p className="mh-hero-meta mh-mono">{heroSceneEyebrow(sceneChoice)}</p>
+      <p className="mh-hero-meta mh-mono"><span>{String(['arena','wedding','corporate','nightlife'].indexOf(heroEntryForFilm(scene.id))+1).padStart(2,'0')} / </span>{heroSceneEyebrow(sceneChoice ?? heroEntryForFilm(scene.id))}</p>
       <h1 id="mh-title" className="mh-hero-title">DJ YS</h1>
       <p className="mh-fixed-line">{editorialCopy?.tagline ?? "I play the room, not the playlist."}</p>
       <p className="mh-hero-credit"><span aria-hidden="true" /> Jordan Townsend <span className="mh-hero-credit-divider" aria-hidden="true">/</span> Minnesota Frost Unity Game DJ</p>
-      <div className="mh-hero-journey"><Action href={routingEvent ? bookingPath(routingEvent) : heroBookingHref(sceneChoice)}>Check your date</Action><a className="mh-secondary" href={sceneChoice ? scene.explore : "#experiences"}>{sceneChoice ? "Explore " + scene.label : "Find your fit"}<ArrowDown aria-hidden="true"/></a></div>
      </div>
      <div className="mh-hero-bottom">
       <HeroScenePicker active={scene.id} onPick={chooseScene} />
@@ -191,6 +189,7 @@ export function MIHReferenceHome({showCredentialAssets,editorialCopy,hasFieldNot
     <div className="mh-guide-intro">
      <p className="mh-mono">THE RIGHT ROOM</p>
      <h2>Tell us what you’re planning.</h2>
+     <a className="mh-secondary" href={sceneChoice ? scene.explore : "#experiences"}>{sceneChoice ? "Explore " + scene.label : "Find your fit"}<ArrowDown aria-hidden="true"/></a>
     </div>
     <div className="mh-guide-controls">
        {evePreview&&<EveHeroConcierge onScene={chooseScene} />}

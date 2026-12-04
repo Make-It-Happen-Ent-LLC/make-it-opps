@@ -11,14 +11,14 @@ const experiences = [
 
 export function DjysExperienceIndex() {
   return <section className="djys-experience-index mh-wrap" id="experiences" aria-labelledby="djys-experiences-title" tabIndex={-1}>
-    <header><p className="mh-mono">Experiences</p><h2 id="djys-experiences-title">Find your <em>fit.</em></h2></header>
+    <header><p className="mh-mono">02 / THE EXPERIENCES</p><h2 id="djys-experiences-title">The room <em>changes.</em></h2></header>
     <div className="djys-experience-layout">
       <figure className="djys-index-photo">
         <Image src="/media/reference/dj-ys-arena.jpg" alt="DJ YS at the turntables with a crowd behind him" width={1284} height={1273} sizes="(max-width: 760px) 100vw, 32vw" unoptimized />
         <figcaption className="mh-mono">DJ YS · From the booth</figcaption>
       </figure>
-      <ol>{experiences.map(experience => <li key={experience.title}>
-        <div><h3>{experience.title}</h3><p>{experience.detail}</p></div>
+      <ol>{experiences.map((experience,index) => <li key={experience.title}>
+        <div><span className="mh-mono djys-index-numeral" aria-hidden="true">0{index+1}</span><h3>{experience.title}</h3><p>{experience.detail}</p></div>
         <div className="djys-experience-links">{experience.links.map(([label,href]) => <a key={label} href={href}>{label}<ArrowUpRight aria-hidden="true"/></a>)}</div>
       </li>)}</ol>
     </div>

@@ -27,7 +27,12 @@ test('selector buttons are manually activated without changing route or storing 
 test('the static hero keeps one booking action and names a sourced event credit',()=>{
  const home=fs.readFileSync('app/components/MIHReferenceHome.tsx','utf8');
  const opening=home.split('<section id="hero"')[1].split('</section>')[0];
- assert.equal((opening.match(/Check your date/g)??[]).length,1);
+ const header=fs.readFileSync('app/components/SiteHeader.tsx','utf8');
+ assert.match(home,/SiteHeader bookingOverride=\{routingEvent \? bookingPath\(routingEvent\) : heroBookingHref\(sceneChoice\)\}/);
+ assert.match(header,/className="nm-header-cta" href=\{bookingHref\}/);
+ assert.match(header,/Check my date/);
+ assert.doesNotMatch(opening,/Check your date|Check my date/);
+ assert.match(home,/useState<HeroScene>\('arena'\)/);
  assert.match(opening,/Jordan Townsend.*Minnesota Frost Unity Game DJ/);
  const timeline=fs.readFileSync('app/components/DjysCareerTimeline.tsx','utf8');
  assert.match(timeline,/2026-01-21.*Minnesota Frost Unity Game/);
@@ -59,7 +64,7 @@ test('the company journey explains delivery for both weddings and company events
 test('the hero eyebrow follows scene intent without repurposing the default, and private retains its own path',()=>{
  const home=fs.readFileSync('app/components/MIHReferenceHome.tsx','utf8');
  const sceneSource=fs.readFileSync('lib/djys-hero-scenes.ts','utf8');
- assert.match(home,/heroSceneEyebrow\(sceneChoice\)/);
+ assert.match(home,/heroSceneEyebrow\(sceneChoice \?\? heroEntryForFilm\(scene\.id\)\)/);
  for(const label of ['Twin Cities · DJ & emcee','Twin Cities · Arena DJ','Twin Cities · Wedding DJ','Twin Cities · Corporate DJ','Twin Cities · Nightlife DJ']) assert(sceneSource.includes(label));
  const privateSection=home.split('<section id="rooms"')[1]?.split('</section>')[0];
  assert.match(privateSection,/Private celebrations/);
