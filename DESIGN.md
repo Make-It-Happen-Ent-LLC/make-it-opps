@@ -2,6 +2,13 @@
 
 ## Current public direction — 4 December 2026
 
+6 December brand correction: use the actual DJ YS and Make It Happen logo assets
+as visual authority. Neutral black, white, graphite and cool silver; sharp
+diagonals, beveled planes and controlled arcs. Bronze/amber environmental
+artwork was rejected by the owner. Natural color in authentic performance
+photography remains. The artist-section correction is documented in
+`docs/BRAND_SILVER_REVIEW.md`; older gold references below are historical.
+
 The owner requested a complete public-site redesign against Noma, Reverie and
 Northlight. This supersedes the October MIH homepage selection below. Proposed
 influences: Noma structure and interaction 50%, Reverie cinematic direction 30%,

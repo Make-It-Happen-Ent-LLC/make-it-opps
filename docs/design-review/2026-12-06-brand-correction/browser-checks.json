@@ -1,0 +1,58 @@
+[
+  {
+    "width": 1536,
+    "overflow": false,
+    "titleInBounds": true,
+    "portraitLoaded": true,
+    "fontsLoaded": true,
+    "height": 1082.3125
+  },
+  {
+    "width": 1440,
+    "overflow": false,
+    "titleInBounds": true,
+    "portraitLoaded": true,
+    "fontsLoaded": true,
+    "height": 1037.75
+  },
+  {
+    "width": 390,
+    "overflow": false,
+    "titleInBounds": true,
+    "portraitLoaded": true,
+    "fontsLoaded": true,
+    "height": 1098.84375
+  },
+  {
+    "width": 320,
+    "overflow": false,
+    "titleInBounds": true,
+    "portraitLoaded": true,
+    "fontsLoaded": true,
+    "height": 1061.84375
+  },
+  {
+    "width": 768,
+    "overflow": false,
+    "titleInBounds": true,
+    "portraitLoaded": true,
+    "fontsLoaded": true,
+    "height": 754.375
+  },
+  {
+    "meetJordanNavigates": true
+  },
+  {
+    "musicNavigates": true
+  },
+  {
+    "keyboardSkipVisible": true
+  },
+  {
+    "skipTarget": "#main"
+  },
+  {
+    "noJSArtistVisible": true,
+    "noJSLinks": 2
+  }
+]

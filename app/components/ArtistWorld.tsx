@@ -5,7 +5,7 @@ import { StudioPhoto } from './StudioPhoto';
 
 export function ArtistWorld({ showCredentialAssets = false }: { showCredentialAssets?: boolean }) {
   return <section className="aw-artist" aria-labelledby="artist-world-title" id="artist">
-    <Image className="aw-environment" src="/media/artist-world/bronze-1536.webp" alt="" fill sizes="100vw" loading="lazy" />
+    <Image className="aw-environment" src="/media/artist-world/silver-1536.webp" alt="" fill sizes="100vw" loading="lazy" />
     <p className="st-label aw-label"><span>(03)</span>The person behind the set</p>
     <h2 id="artist-world-title" className="aw-title" aria-label="Prepared with care. Played by instinct.">
       <span>Prepared</span><span>with care.</span>
