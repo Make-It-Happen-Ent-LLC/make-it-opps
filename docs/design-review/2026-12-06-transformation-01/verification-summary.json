@@ -1,0 +1,26 @@
+{
+  "baselinePassed": 112,
+  "baselineFailed": 17,
+  "transformationPassed": 112,
+  "transformationFailed": 17,
+  "newFailures": [],
+  "existingFailures": [
+    "/live renders the same labeled public navigation and working booking destination",
+    "/media announces the current destination to assistive technology",
+    "/sports renders the same labeled public navigation and working booking destination",
+    "MCP is routed by the deployed worker and owner identity is bootstrapped into D1",
+    "actual conversion effect ignores private routes and ambient replay, counting deliberate media once",
+    "ambient films preserve original playback, explicit controls and offscreen/reduced-motion safety",
+    "booking has one visible heading, privacy context and tracked query CTAs",
+    "each actual archive filter handler reveals the results, including a repeated selected filter",
+    "each public destination exposes its current-page state and booking preserves event context",
+    "event routes lead with the appropriate brand and accessible fallback stays visible",
+    "full-screen menu has explicit state, keyboard containment, Escape and scroll restoration",
+    "identity and service graphs use stable IDs with no fabricated local claims",
+    "only the verified identical booking alias is consolidated without redirects",
+    "portrait wedding photograph stays inside the original portrait opening with its contextual form",
+    "public conversion system includes authentic media, segment routes, guided booking, and a curated public archive",
+    "review corrections preserve manual motion intent, clear caption presentation and visible social roles",
+    "selected reference replaces homepage composition while keeping its archived predecessor"
+  ]
+}

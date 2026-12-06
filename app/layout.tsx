@@ -34,6 +34,7 @@ import './eve-launcher.css';
 import './launch-fixes.css';
 import './studio.css';
 import './cinema-sequence.css';
+import './artist-world.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL(publicSiteUrl()),
