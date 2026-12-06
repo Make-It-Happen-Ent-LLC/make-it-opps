@@ -284,7 +284,7 @@ test('homepage uses supplied identity and arena proof assets with credential gat
   assert.match(restoredStyles, /\.rh-wedding-door\{position:relative;left:auto;right:auto;bottom:auto/);
   assert.match(restoredStyles, /\.rh-wedding-feature\{display:grid/);
   const routeExperience = read('app/components/PublicExperiencePage.tsx');
-  assert.match(routeExperience, /music:\s*\{[\s\S]*?sports-xgames-action-1280\.webp/);
+  assert.match(routeExperience, /music:\s*\{[\s\S]*?studio-originals\/performance-2800\.webp/);
 });
 
 test('marketing, design, import, and Sites preflight contracts ship with the package', () => {

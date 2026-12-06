@@ -1,6 +1,36 @@
 # DJ YS Master Design System
 
-## Current owner-selected homepage standard — 9 October 2026
+## Current public direction — 4 December 2026
+
+The owner requested a complete public-site redesign against Noma, Reverie and
+Northlight. This supersedes the October MIH homepage selection below. Proposed
+influences: Noma structure and interaction 50%, Reverie cinematic direction 30%,
+Northlight editorial discipline 20%; these are direction, not measured scores.
+
+The 6 December presentation revision uses film-led masked word reveals, a large
+DJ YS signature and a native-scroll handoff. See `docs/STUDIO_CINEMA_REVIEW.md`
+for the active opening and actual browser motion recording.
+
+The active composition uses `studio-site` and `st-` styles in `app/studio.css`.
+`StudioHome`, `StudioScene`, and `StudioExperience` own the public experience;
+`WeddingExperience` retains a dedicated wedding narrative and contextual form.
+Near-black #10100e and ivory #f3efe6, condensed Anton display, Instrument Serif
+editorial text, italic serif accents, Instrument Sans body and DM Mono labels
+form the shared system. Public routes use original supplied media. Generated
+concept imagery is a composition reference and is not shipped as event evidence.
+
+Motion includes a named GSAP arrival timeline, automatic eight-second hero
+scenes with crossfades and manual pause, and progressive native-scroll media
+settling. Reduced motion and data saving receive static scenes. All media is
+silent by default; no essential content depends on WebGL or entrance animations.
+
+Acceptance requires desktop and mobile screenshots, critique, correction and
+retesting. The requested 9/10 design and 10/10 reliability rubric is a release
+bar, not an independently verified rating. See `docs/STUDIO_REDESIGN_REVIEW.md`
+for evidence, implementation comparisons and remaining environment limitations.
+Private operating and client surfaces keep their existing task-focused design.
+
+## Archived homepage standard — 9 October 2026
 
 Reference: https://make-it-happen-entertainment.modulify.website/
 

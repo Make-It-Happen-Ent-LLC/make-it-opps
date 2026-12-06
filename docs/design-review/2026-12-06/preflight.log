@@ -1,0 +1,11 @@
+
+> dj-ys-official@0.1.0 preflight
+> node scripts/sites-preflight.mjs
+
+{
+  "ok": true,
+  "mode": "source",
+  "checks": 61,
+  "errors": [],
+  "warnings": []
+}

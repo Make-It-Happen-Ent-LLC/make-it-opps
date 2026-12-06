@@ -1,0 +1,25 @@
+{
+  "passed": 112,
+  "failed": 17,
+  "newFailures": [],
+  "build": "passed",
+  "preflightChecks": 61,
+  "desktopViewport": [
+    1440,
+    1000
+  ],
+  "mobileViewport": [
+    390,
+    844
+  ],
+  "mobileDeviceScaleFactor": 2,
+  "glyphBoundsWidths": [
+    320,
+    390,
+    768,
+    1024,
+    1440
+  ],
+  "browserMotionRecording": "Actual Chromium CDP frames with original timing; first 1.05 seconds of blank loading trimmed.",
+  "noDeployment": true
+}

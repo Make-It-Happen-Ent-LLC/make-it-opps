@@ -1,0 +1,5 @@
+PASS footage plays and scene advances automatically
+PASS pause/resume synchronizes video and actual progress
+PASS offscreen suspension
+PASS mobile navigation and Escape
+PASS all scene words at 320, 768 and 1024 widths

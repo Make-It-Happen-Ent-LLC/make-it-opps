@@ -1,0 +1,24 @@
+{"route":"/","width":1440,"dpr":1,"media":[{"source":"performance-1600.webp","natural":[1600,2133],"rect":[1066,1000],"density":1.5009380863039399}]}
+{"route":"/corporate-events","width":1440,"dpr":1,"media":[{"source":"corporate-1600.webp","natural":[1600,2133],"rect":[1440,1000],"density":1.1111111111111112}]}
+{"route":"/sports","width":1440,"dpr":1,"media":[{"source":"performance-1600.webp","natural":[1600,2133],"rect":[1440,1000],"density":1.1111111111111112}]}
+{"route":"/live","width":1440,"dpr":1,"media":[{"source":"artist-smile-1600.webp","natural":[1600,2488],"rect":[1440,1000],"density":1.1111111111111112}]}
+{"route":"/music","width":1440,"dpr":1,"media":[{"source":"performance-1600.webp","natural":[1600,2133],"rect":[1440,1000],"density":1.1111111111111112}]}
+{"route":"/weddings","width":1440,"dpr":1,"media":[{"source":"wedding-1600.webp","natural":[1600,2133],"rect":[1440,1000],"density":1.1111111111111112}]}
+VIDEO 1440 {
+  source: 'wedding-dance-1600.mp4',
+  native: [ 1600, 2844 ],
+  display: [ 778, 1000 ],
+  time: 1.1409
+}
+{"route":"/","width":390,"dpr":2,"media":[{"source":"performance-1600.webp","natural":[1600,2133],"rect":[390,844],"density":2.5272511848341233}]}
+{"route":"/corporate-events","width":390,"dpr":2,"media":[{"source":"corporate-1600.webp","natural":[1600,2133],"rect":[390,844],"density":2.5272511848341233}]}
+{"route":"/sports","width":390,"dpr":2,"media":[{"source":"performance-1600.webp","natural":[1600,2133],"rect":[390,844],"density":2.5272511848341233}]}
+{"route":"/live","width":390,"dpr":2,"media":[{"source":"artist-smile-1600.webp","natural":[1600,2488],"rect":[390,844],"density":2.947867298578199}]}
+{"route":"/music","width":390,"dpr":2,"media":[{"source":"performance-1600.webp","natural":[1600,2133],"rect":[390,844],"density":2.5272511848341233}]}
+{"route":"/weddings","width":390,"dpr":2,"media":[{"source":"wedding-1600.webp","natural":[1600,2133],"rect":[390,844],"density":2.5272511848341233}]}
+VIDEO 390 {
+  source: 'wedding-dance-1080.mp4',
+  native: [ 1080, 1920 ],
+  display: [ 390, 760 ],
+  time: 1.8236
+}

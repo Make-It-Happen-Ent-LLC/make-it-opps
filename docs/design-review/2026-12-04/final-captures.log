@@ -1,0 +1,18 @@
+1440 /press 200 no overflow
+1440 /weddings/planning-process 200 no overflow
+1440 /weddings/planners-and-venues 200 no overflow
+1440 /live-music 200 no overflow
+1440 /terms 200 no overflow
+1440 /accessibility 200 no overflow
+1440 /thank-you 200 no overflow
+1440 /nonexistent-review-route 404 no overflow
+390 /press 200 no overflow
+390 /weddings/planning-process 200 no overflow
+390 /weddings/planners-and-venues 200 no overflow
+390 /live-music 200 no overflow
+390 /terms 200 no overflow
+390 /accessibility 200 no overflow
+390 /thank-you 200 no overflow
+390 /nonexistent-review-route 404 no overflow
+PASS WebGL-disabled content and booking
+PASS real wedding film advances and manual pause works

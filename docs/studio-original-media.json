@@ -1,0 +1,265 @@
+{
+  "reviewOnly": true,
+  "checkedAt": "2026-12-06",
+  "transformation": "EXIF orientation, proportional downsample and WebP encoding only. No upscaling, sharpening, face edits or generated details.",
+  "assets": [
+    {
+      "name": "performance",
+      "sourceId": "1cv84KLyAiQR4Pw9bcH6GuKQP9naF7148",
+      "sourceFilename": "IMG_6045.jpg",
+      "sourceDimensions": [
+        3024,
+        4032
+      ],
+      "deliveries": [
+        {
+          "path": "public/media/studio-originals/performance-768.webp",
+          "width": 768,
+          "height": 1024,
+          "bytes": 56076,
+          "sha256": "ecaeb0a2b20299f49fc287ca684ad245ac44308d9f89daf82eef59d942a8ce52"
+        },
+        {
+          "path": "public/media/studio-originals/performance-1600.webp",
+          "width": 1600,
+          "height": 2133,
+          "bytes": 246958,
+          "sha256": "d61d858262bc921d8ca2a39e5ec9f3ffd22a09821b93982b87e2dccfc603c506"
+        },
+        {
+          "path": "public/media/studio-originals/performance-2400.webp",
+          "width": 2400,
+          "height": 3200,
+          "bytes": 516088,
+          "sha256": "5b5ae149b846b5af982f9f1ebb4e1b335e921a5ae077406bca25f7410244a975"
+        },
+        {
+          "path": "public/media/studio-originals/performance-2800.webp",
+          "width": 2800,
+          "height": 3733,
+          "bytes": 661812,
+          "sha256": "61bf6dc1138b791c4c8b418a520e3dd7f536136da54b38790be1fe6fc8f21f64"
+        }
+      ],
+      "sourceUrl": "https://drive.google.com/file/d/1cv84KLyAiQR4Pw9bcH6GuKQP9naF7148/view",
+      "sourceSha256": "67264e80a2542cfd02b8a7f8096eef74f3f27d4ba154e60373de099a88b84411",
+      "rightsStatus": "Existing user-curated source material; private review only, publication rights unchanged.",
+      "privateOriginalPath": "/workspace/shared/djys-originals-2026-12-06/performance.jpg"
+    },
+    {
+      "name": "corporate",
+      "sourceId": "18r7gqYl4Z3QMD-OsxBnsogesdSDwWpPk",
+      "sourceFilename": "IMG_4142.JPG",
+      "sourceDimensions": [
+        3024,
+        4032
+      ],
+      "deliveries": [
+        {
+          "path": "public/media/studio-originals/corporate-768.webp",
+          "width": 768,
+          "height": 1024,
+          "bytes": 130406,
+          "sha256": "8bef2d02877fa32162d195862f45dbbe956b707a4ea8bf0a9085820e9d03ed95"
+        },
+        {
+          "path": "public/media/studio-originals/corporate-1600.webp",
+          "width": 1600,
+          "height": 2133,
+          "bytes": 379296,
+          "sha256": "ccbb613fea93b9c9633dcda31f632738e1a587a650986b41be7dbd3edad5d14a"
+        },
+        {
+          "path": "public/media/studio-originals/corporate-2400.webp",
+          "width": 2400,
+          "height": 3200,
+          "bytes": 658002,
+          "sha256": "f073868981afbc4a7112d96a3d16f912ec7c5c6fc499cb5b9aa2c52b1b383b1b"
+        },
+        {
+          "path": "public/media/studio-originals/corporate-2800.webp",
+          "width": 2800,
+          "height": 3733,
+          "bytes": 794952,
+          "sha256": "2d7889b1f27c84490d686864c165197a5a11478471eeda2ed872faf4bf405875"
+        }
+      ],
+      "sourceUrl": "https://drive.google.com/file/d/18r7gqYl4Z3QMD-OsxBnsogesdSDwWpPk/view",
+      "sourceSha256": "3727f35bd298cdb03f5964074123948b53a44019de8ccbd9b15e94673b692f96",
+      "rightsStatus": "Existing user-curated source material; private review only, publication rights unchanged.",
+      "privateOriginalPath": "/workspace/shared/djys-originals-2026-12-06/corporate.JPG"
+    },
+    {
+      "name": "artist-smile",
+      "sourceId": "1yI5FwuYt4IYOMP3AOVxhnNwff5WgJG6a",
+      "sourceFilename": "11B01114-EC26-4AA0-A394-64EB82AA4EF3.JPG",
+      "sourceDimensions": [
+        2727,
+        4240
+      ],
+      "deliveries": [
+        {
+          "path": "public/media/studio-originals/artist-smile-768.webp",
+          "width": 768,
+          "height": 1195,
+          "bytes": 204178,
+          "sha256": "075c0544478e83a41f8c66acf46e3267717d4c578540be84d155209f36fcdc76"
+        },
+        {
+          "path": "public/media/studio-originals/artist-smile-1600.webp",
+          "width": 1600,
+          "height": 2488,
+          "bytes": 582954,
+          "sha256": "20882edbb2a7bdfa45a018bfaf4ab0a4c7d40bb2eb40ef0f255071a6bdd36d17"
+        },
+        {
+          "path": "public/media/studio-originals/artist-smile-2400.webp",
+          "width": 2400,
+          "height": 3732,
+          "bytes": 987902,
+          "sha256": "5b84237fdc6fdd8a4208e00892c1e2ce39f74fa360a14b40e786536a7d0ed8f3"
+        }
+      ],
+      "sourceUrl": "https://drive.google.com/file/d/1yI5FwuYt4IYOMP3AOVxhnNwff5WgJG6a/view",
+      "sourceSha256": "4cac070a420859f9fe86a2b5c78ec57bf304727dc0a8c11eed92ef397bc50046",
+      "rightsStatus": "Existing user-curated source material; private review only, publication rights unchanged.",
+      "privateOriginalPath": "/workspace/shared/djys-originals-2026-12-06/artist-smile.JPG"
+    },
+    {
+      "name": "live-stage",
+      "sourceId": "1Ejb8co9P2pva-4M67JaeDvaPuwQqF1yE",
+      "sourceFilename": "IMG_6034.jpg",
+      "sourceDimensions": [
+        4032,
+        3024
+      ],
+      "deliveries": [
+        {
+          "path": "public/media/studio-originals/live-stage-768.webp",
+          "width": 768,
+          "height": 576,
+          "bytes": 69386,
+          "sha256": "4e869291f9067a828538c8ac8ec21b5cc5fb3719a20aba209f5665f8f4c4564a"
+        },
+        {
+          "path": "public/media/studio-originals/live-stage-1600.webp",
+          "width": 1600,
+          "height": 1200,
+          "bytes": 208622,
+          "sha256": "7a100e53255bd16d4d7c5952324096df9c87b2d9d9b69b15d4270e111223ac74"
+        },
+        {
+          "path": "public/media/studio-originals/live-stage-2400.webp",
+          "width": 2400,
+          "height": 1800,
+          "bytes": 381818,
+          "sha256": "af45de9a7430db422a3a865277f2bd6a3ba2299b378693121c4c327d31740b8c"
+        },
+        {
+          "path": "public/media/studio-originals/live-stage-2800.webp",
+          "width": 2800,
+          "height": 2100,
+          "bytes": 468698,
+          "sha256": "ed662df3e22635051000b14956964fc51bd86d6babb6fa4482d97b01f1ee7c73"
+        }
+      ],
+      "sourceUrl": "https://drive.google.com/file/d/1Ejb8co9P2pva-4M67JaeDvaPuwQqF1yE/view",
+      "sourceSha256": "e4935f5ffb634c03b5c7fb5463137e9cc8d94d68b1bf9343ec16a91bed251eb3",
+      "rightsStatus": "Existing user-curated source material; private review only, publication rights unchanged.",
+      "privateOriginalPath": "/workspace/shared/djys-originals-2026-12-06/live-stage.jpg"
+    },
+    {
+      "name": "wedding",
+      "sourceId": "1ILkGuQO1dG4ePAQbFsz96Fq19eMR5bbB",
+      "sourceFilename": "IMG_7845.JPG",
+      "sourceDimensions": [
+        4284,
+        5712
+      ],
+      "deliveries": [
+        {
+          "path": "public/media/studio-originals/wedding-768.webp",
+          "width": 768,
+          "height": 1024,
+          "bytes": 184952,
+          "sha256": "d632ddae40f9a87955d9482fbb181823bce9a94cd228f49786e28db5a128ef5e"
+        },
+        {
+          "path": "public/media/studio-originals/wedding-1600.webp",
+          "width": 1600,
+          "height": 2133,
+          "bytes": 700348,
+          "sha256": "38fc0b9a05d6dffb642ff5bb79ad05efa5ac40c10ddafd651218d04108d8b98e"
+        },
+        {
+          "path": "public/media/studio-originals/wedding-2400.webp",
+          "width": 2400,
+          "height": 3200,
+          "bytes": 1253600,
+          "sha256": "338d38157d4603dc32026bbdcee4dff22317125159d9531f25d3f7aac29b0082"
+        },
+        {
+          "path": "public/media/studio-originals/wedding-2800.webp",
+          "width": 2800,
+          "height": 3733,
+          "bytes": 1552756,
+          "sha256": "44dc3f9d461338d0241cf9b76793f79f89659622c33885790404382cc675a0c2"
+        }
+      ],
+      "sourceUrl": "https://drive.google.com/file/d/1ILkGuQO1dG4ePAQbFsz96Fq19eMR5bbB/view",
+      "sourceSha256": "d42f436b2db3f33b3524dba65270e4c742019b886201b76dd0d9d2c782293ea4",
+      "rightsStatus": "Existing user-curated source material; private review only, publication rights unchanged.",
+      "privateOriginalPath": "/workspace/shared/djys-originals-2026-12-06/wedding.JPG"
+    }
+  ],
+  "rejected": [
+    {
+      "name": "live-crowd",
+      "sourceId": "1p3Jzck3tu49iBqkuWlfJfC9_kkbs98J-",
+      "native": [
+        3840,
+        2160
+      ],
+      "reason": "Original is visibly out of focus despite 4K dimensions. Not used in a hero."
+    },
+    {
+      "name": "corporate-ces-wide",
+      "native": [
+        1280,
+        720
+      ],
+      "reason": "720p timelapse frame replaced in prominent placements with a 3024\u00d74032 original photograph."
+    },
+    {
+      "name": "arena-hero-original",
+      "reason": "Removed from the active home/sports hero to avoid visibly soft full-screen footage."
+    }
+  ],
+  "video": {
+    "sourceId": "1Za4zaCMiICVIKRS0AhIlpXdcIFXQBy8W",
+    "sourceDimensions": [
+      2160,
+      3840
+    ],
+    "desktop": "/media/studio-originals/wedding-dance-1600.mp4",
+    "mobile": "/media/studio-originals/wedding-dance-1080.mp4",
+    "transformation": "Eight-second excerpt, proportional downsample, silent H.264 and faststart. Desktop CRF21 with 12 Mbps rate control; mobile CRF18. No synthetic enhancement.",
+    "deliveries": [
+      {
+        "path": "public/media/studio-originals/wedding-dance-1600.mp4",
+        "width": 1600,
+        "height": 2844,
+        "bytes": 13205789,
+        "sha256": "5c01e3e204cc52616a2ed547f46afeb7c60f3b7ed90c78b8623ded54ed2e8214"
+      },
+      {
+        "path": "public/media/studio-originals/wedding-dance-1080.mp4",
+        "width": 1080,
+        "height": 1920,
+        "bytes": 14065775,
+        "sha256": "794f7898c9a41f7ae28f30a4cc96cfd3d6a43dd6f2abf6f94b19df5533f598d0"
+      }
+    ],
+    "privateOriginalPath": "/workspace/shared/djys-originals-2026-12-06/wedding-dance.mov"
+  }
+}

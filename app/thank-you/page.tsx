@@ -12,7 +12,7 @@ const nextSteps = [
 ] as const;
 
 export default function ThankYou() {
-  return <div className="public-site">
+  return <div className="public-site studio-site">
     <SiteHeader />
     <main id="main" className="thank-you">
       <div className="thank-you-inner">

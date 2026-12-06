@@ -1,0 +1,104 @@
+{
+  "reviewOnly": true,
+  "publicLaunchApproved": false,
+  "selectedAt": "2026-12-06",
+  "transformations": "Eight-second temporal selections; automatic source rotation; proportional 1080-pixel width; 30 fps H.264 CRF20 with rate control, no audio, faststart. Posters proportionally downsampled to 1600 pixels. No synthetic frames, invented scenes or retouching.",
+  "films": [
+    {
+      "scene": "mix",
+      "sourceFilename": "IMG_3035.MOV",
+      "sourceId": "1-Z4Q990W8w-B6TjxNPSoX0szo_d-db1Q",
+      "sourceUrl": "https://drive.google.com/file/d/1-Z4Q990W8w-B6TjxNPSoX0szo_d-db1Q/view",
+      "privateOriginalPath": "/workspace/shared/djys-motion-originals/IMG_3035.MOV",
+      "sourceSha256": "595ebf4a172f979248e4a211a16e373ef5a3fcba11ee18b149508d1aff86c768",
+      "sourceVideoMetadata": {
+        "width": 3840,
+        "height": 2160,
+        "side_data_list": [
+          {
+            "rotation": -90
+          }
+        ]
+      },
+      "sourceStartSeconds": 4,
+      "durationSeconds": 8,
+      "outputs": [
+        {
+          "path": "public/media/cinema/mix.mp4",
+          "bytes": 8757384,
+          "sha256": "d8d1f190647dc0529e2a4e896755c1f810fbead128b315083b05bdf31726fdd0"
+        },
+        {
+          "path": "public/media/cinema/mix-poster.webp",
+          "bytes": 374330,
+          "sha256": "c422bd0dea14f8dbd3ff54674a4228811044a6edbe3333f6babe774d6660d296"
+        }
+      ],
+      "rights": "User-curated original source; publication rights remain subject to existing review."
+    },
+    {
+      "scene": "stage",
+      "sourceFilename": "IMG_3539.MOV",
+      "sourceId": "1LkWn5klaf0lXbGXUANQJvDS-Qa_Th6yv",
+      "sourceUrl": "https://drive.google.com/file/d/1LkWn5klaf0lXbGXUANQJvDS-Qa_Th6yv/view",
+      "privateOriginalPath": "/workspace/shared/djys-motion-originals/IMG_3539.MOV",
+      "sourceSha256": "e7470c61df697404b5e5af9dc4e5470e56b4cb74a361beb955654f8f47911bfb",
+      "sourceVideoMetadata": {
+        "width": 3840,
+        "height": 2160,
+        "side_data_list": [
+          {
+            "rotation": -90
+          }
+        ]
+      },
+      "sourceStartSeconds": 3,
+      "durationSeconds": 8,
+      "outputs": [
+        {
+          "path": "public/media/cinema/stage.mp4",
+          "bytes": 8770450,
+          "sha256": "0ef0f497300d26e7d4a017795f1fe8ca9b4a899c6a438bcb38861aea23789e87"
+        },
+        {
+          "path": "public/media/cinema/stage-poster.webp",
+          "bytes": 215580,
+          "sha256": "7f94d153bbd6e2f1094952a53854b7071127a493277f113a73c4b4fb4add1073"
+        }
+      ],
+      "rights": "User-curated original source; publication rights remain subject to existing review."
+    },
+    {
+      "scene": "corporate",
+      "sourceFilename": "IMG_4130.mov",
+      "sourceId": "1rgl3hokm4aJj1oEbDlyggW7skGIZajCQ",
+      "sourceUrl": "https://drive.google.com/file/d/1rgl3hokm4aJj1oEbDlyggW7skGIZajCQ/view",
+      "privateOriginalPath": "/workspace/shared/djys-motion-originals/IMG_4130.mov",
+      "sourceSha256": "23f4e6cca8a1e2dc5f025ea4803dae339f14e68175e265647974e5abce42c2f3",
+      "sourceVideoMetadata": {
+        "width": 3840,
+        "height": 2160,
+        "side_data_list": [
+          {
+            "rotation": -90
+          }
+        ]
+      },
+      "sourceStartSeconds": 4,
+      "durationSeconds": 8,
+      "outputs": [
+        {
+          "path": "public/media/cinema/corporate.mp4",
+          "bytes": 8430313,
+          "sha256": "680c923ce1af1b9f5ae1b7536dfced14364763c7cf61c2d1ae39c95e4536fcd7"
+        },
+        {
+          "path": "public/media/cinema/corporate-poster.webp",
+          "bytes": 153804,
+          "sha256": "44666cebe584bf96e6d875dff360c43914a334938dacc2ba2567fd124170b903"
+        }
+      ],
+      "rights": "User-curated original source; publication rights remain subject to existing review."
+    }
+  ]
+}

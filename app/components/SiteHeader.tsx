@@ -1,7 +1,6 @@
 'use client';
 /* eslint-disable @next/next/no-html-link-for-pages -- vinext public routes use full-document navigation for reliability. */
 
-import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
@@ -21,6 +20,20 @@ export function SiteHeader({ surface }: { surface?: 'paper' } = {}) {
     document.addEventListener('keydown', closeOnEscape);
     return () => document.removeEventListener('keydown', closeOnEscape);
   }, [open]);
+  useEffect(() => {
+    if(!open)return;
+    const previous=document.body.style.overflow;
+    document.body.style.overflow='hidden';
+    const contain=(event:KeyboardEvent)=>{
+      if(event.key!=='Tab')return;
+      const nodes=Array.from(headerRef.current?.querySelectorAll<HTMLElement>('a,button')??[]).filter(node=>node.getClientRects().length>0);
+      const first=nodes[0],last=nodes[nodes.length-1];
+      if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus()}
+      else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus()}
+    };
+    document.addEventListener('keydown',contain);
+    return()=>{document.body.style.overflow=previous;document.removeEventListener('keydown',contain)};
+  },[open]);
   const headerRef = useRef<HTMLElement>(null);
   useEffect(() => {
     let last=window.scrollY;
@@ -34,7 +47,7 @@ export function SiteHeader({ surface }: { surface?: 'paper' } = {}) {
     return()=>window.removeEventListener('scroll',update);
   },[pathname,open]);
   return <header ref={headerRef} className="nm-header" data-surface={surface ?? (['/privacy', '/terms', '/accessibility'].includes(pathname) ? 'paper' : undefined)} onFocusCapture={() => headerRef.current?.classList.remove('is-away')}>
-    <a className="nm-wordmark nm-mih-wordmark" href="/" aria-label="Make It Happen Entertainment and DJ YS home"><Image src="/media/mih-demo-logo.png" alt="" width={1658} height={1425} unoptimized priority/><span>DJ YS</span></a>
+    <a className="nm-wordmark st-wordmark" href="/" aria-label="Make It Happen Entertainment and DJ YS home">DJ YS</a>
     <button ref={toggleRef} className="nm-menu-button" type="button" aria-expanded={open} aria-controls="nm-nav" onClick={() => setOpen(v => !v)}>{open ? 'Close' : 'Menu'}{open ? <X aria-hidden="true"/> : <Menu aria-hidden="true"/>}</button>
     <nav id="nm-nav" className={`nm-nav ${open ? 'is-open' : ''}`} aria-label="Primary"><a href="/weddings" aria-current={current('/weddings')} onClick={()=>setOpen(false)}>Weddings</a><a href="/corporate-events" aria-current={current('/corporate-events')} onClick={()=>setOpen(false)}>Corporate</a><a href="/sports" aria-current={current('/sports')} onClick={()=>setOpen(false)}>Sports</a><a href="/live" aria-current={current('/live')} onClick={()=>setOpen(false)}>Live</a><a href="/music" aria-current={current('/music')} onClick={()=>setOpen(false)}>Music</a><a href="/about" aria-current={current('/about')} onClick={()=>setOpen(false)}>About</a></nav>
     <a className="nm-header-cta" href={bookingHref} aria-current={current('/booking')} onClick={()=>setOpen(false)}><span className="nm-cta-label-desktop">{['/corporate-events','/live','/press'].includes(pathname)?'Send an event brief':'Check your date'}</span><span className="nm-cta-label-mobile">{['/corporate-events','/live','/press'].includes(pathname)?'Event brief':'Check date'}</span> <ArrowUpRight aria-hidden="true"/></a>

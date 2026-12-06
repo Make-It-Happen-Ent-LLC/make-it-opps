@@ -1,0 +1,7 @@
+PASS scene autoplay, pause, manual selection, route link, offscreen pause
+PASS mobile menu, focus containment, Escape and scroll restoration
+PASS booking context, all steps, back navigation, retained fields, required-field validation, privacy link; no inquiry submitted
+PASS reduced motion static hero and stopped media
+PASS 320, 768, 1024 responsive overflow sweep
+PASS no-JavaScript hero content and booking path
+PASS no client exceptions

@@ -1,0 +1,70 @@
+
+> dj-ys-official@0.1.0 build
+> next build
+
+▲ Next.js 16.4.5 (Turbopack)
+✓ Running next.config.ts took 80ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 2.9s
+  Running TypeScript ...
+  Finished TypeScript in 4.0s ...
+  Collecting page data using 2 workers ...
+  Generating static pages using 2 workers (0/20) ...
+  Generating static pages using 2 workers (5/20) 
+  Generating static pages using 2 workers (10/20) 
+  Generating static pages using 2 workers (15/20) 
+✓ Generating static pages using 2 workers (20/20) in 355ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /[...slug]
+├ ƒ /account
+├ ƒ /admin
+├ ƒ /admin/[view]
+├ ƒ /admin/eve
+├ ƒ /admin/realtime
+├ ƒ /api/admin/assets
+├ ƒ /api/admin/assets/[name]
+├ ƒ /api/admin/command
+├ ƒ /api/admin/export
+├ ƒ /api/admin/health
+├ ƒ /api/admin/live-inquiries
+├ ƒ /api/admin/snapshot
+├ ƒ /api/analytics
+├ ƒ /api/calendar/ics
+├ ƒ /api/eve/customer-token
+├ ƒ /api/eve/operations-token
+├ ƒ /api/files/download
+├ ƒ /api/files/upload
+├ ƒ /api/guest-list
+├ ƒ /api/inquiries
+├ ƒ /api/mcp
+├ ƒ /api/mcp/tokens
+├ ƒ /api/portal/command
+├ ƒ /api/portal/snapshot
+├ ƒ /api/proposals/respond
+├ ƒ /api/webhooks/contracts
+├ ƒ /api/webhooks/stripe
+├ ƒ /eve
+├ ƒ /live/[id]
+├ ○ /login
+├ ○ /media
+├ ƒ /portal
+├ ƒ /proposal/[token]
+├ ○ /robots.txt
+├ ƒ /sign-in/[[...sign-in]]
+├ ○ /sign-out
+├ ƒ /sign-up/[[...sign-up]]
+├ ○ /sitemap.xml
+├ ○ /thank-you
+└ ○ /unauthorized
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

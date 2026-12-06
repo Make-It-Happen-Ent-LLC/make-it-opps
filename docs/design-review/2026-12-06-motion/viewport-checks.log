@@ -1,0 +1,12 @@
+1440 { playing: true, width: 1080, height: 1920, time: 2.4389 }
+SCENE 1440 Your night { x: 60.46875, y: 140, width: 643.5, height: 514.703125 }
+SCENE 1440 On stage { x: 60.46875, y: 140, width: 646.21875, height: 622.71875 }
+SCENE 1440 Corporate { x: 60.46875, y: 140, width: 629.828125, height: 514.703125 }
+SCROLL 1440 matrix(0.9612, 0, 0, 0.9612, -24.1095, -48.2844)
+PASS reduced motion 1440
+390 { playing: true, width: 1080, height: 1920, time: 2.4719 }
+SCENE 390 Your night { x: 22, y: 235, width: 317.109375, height: 297.625 }
+SCENE 390 On stage { x: 22, y: 235, width: 346, height: 345.5 }
+SCENE 390 Corporate { x: 22, y: 235, width: 309.40625, height: 297.625 }
+SCROLL 390 matrix(0.94, 0, 0, 0.94, -22.6125, -43.4081)
+PASS reduced motion 390

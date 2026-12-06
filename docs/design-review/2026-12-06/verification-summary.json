@@ -1,0 +1,10 @@
+{
+  "passed": 112,
+  "failed": 17,
+  "newFailures": [],
+  "originalPhotoDimensionsVerified": true,
+  "photoUpscaling": false,
+  "mobileDpr": 2,
+  "productionBuild": "passed",
+  "preflightChecks": 61
+}

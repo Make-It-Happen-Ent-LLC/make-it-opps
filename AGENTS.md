@@ -24,7 +24,7 @@ This repository is a unified public website and private operating system. Do not
 
 ## Marketing and UX rules
 
-- The owner's 9 October 2026 selection of the Make It Happen Entertainment reference supersedes the earlier homepage composition: MIH leads the homepage, with DJ YS explicitly introduced in the opening identity strip. Weddings, corporate and live retain their dedicated experiences.
+- The owner's 4 December 2026 instruction supersedes the October homepage selection: redesign the full public site using Noma structure/interaction, Reverie cinematic direction and Northlight editorial discipline. Use the scoped studio-site / st- system. Preserve Make It Happen Entertainment identity and dedicated wedding, corporate, sports and live experiences.
 - Verified arena, corporate and live credentials establish the master brand; wedding creative is explicitly non-documentary.
 - Corporate and Live remain one action away.
 - Use process clarity, proof, objection handling, and risk reduction. No fake urgency or fabricated metrics.
@@ -41,3 +41,13 @@ This repository is a unified public website and private operating system. Do not
 - Protected mutations require authentication, authorization, validation, and audit events.
 - Private files require role checks and R2 authorization.
 - Claims, credentials, logos, testimonials, pricing, and relationship marks remain evidence/rights gated.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

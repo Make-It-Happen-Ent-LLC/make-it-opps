@@ -1,0 +1,53 @@
+/* DJ YS — film titles, native scrolling, continuous scene language. */
+.studio-site .cn-sequence{position:relative;height:165svh;background:#10100e;color:#f3efe6;isolation:isolate}
+.cn-stage{position:sticky;top:0;height:100svh;min-height:780px;max-height:1250px;overflow:hidden;background:#10100e}
+.cn-grid{position:absolute;z-index:5;inset:100px var(--st-pad) 28px;pointer-events:none;border-left:1px solid #f3efe61c;border-top:1px solid #f3efe61c}
+.cn-frame{position:absolute;inset:0;visibility:hidden;opacity:0;transition:opacity .6s,visibility .6s}
+.cn-frame[data-active=true]{visibility:visible;opacity:1;z-index:1}
+.cn-film-field{position:absolute;right:0;top:0;bottom:0;width:65%;transform-origin:right center}
+.cn-film{position:absolute;inset:0;overflow:hidden;background:#171714;mask-image:linear-gradient(90deg,transparent,#000 27%)}
+.cn-film:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#10100ef0,transparent 35%,#10100e45)}
+.cn-film :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cn-headline{position:absolute;left:var(--st-pad);top:140px;z-index:3;transform-origin:left center;max-width:55%}
+.cn-word{overflow:hidden;min-height:1.04em;font:400 clamp(100px,11.8vw,188px)/1.04 'MIH Anton',Impact,sans-serif;letter-spacing:-.035em;text-transform:uppercase;padding-right:.14em}
+.cn-word-inner{display:block;transform-origin:left bottom;will-change:transform}
+.cn-word-1{margin-left:5.7vw}
+.cn-word-2{font-size:clamp(100px,12.1vw,194px);line-height:1.08;margin-left:7.5vw;margin-top:-.025em;padding-bottom:.14em;letter-spacing:-.045em}
+.cn-word em{font-family:'Studio Serif',Georgia,serif;font-weight:400;font-style:italic;color:inherit;text-transform:none;line-height:1}
+.cn-frame[data-scene='1'] .cn-word,.cn-frame[data-scene='3'] .cn-word{font-size:clamp(80px,9.4vw,150px)}
+.cn-frame[data-scene='1'] .cn-word-2,.cn-frame[data-scene='3'] .cn-word-2{font-size:clamp(84px,10.1vw,160px)}
+.cn-links{display:flex;align-items:center;gap:30px;margin-top:5px;max-width:640px}
+.cn-date{display:flex;align-items:center;justify-content:space-between;gap:35px;border:1px solid #f3efe680;min-height:48px;padding:13px 18px;font:400 11px/1.4 'MIH Instrument Sans',Arial,sans-serif;white-space:nowrap}
+.cn-date:hover{background:#f3efe6;color:#10100e}
+.cn-scene-link{display:flex;align-items:center;gap:20px;font:400 11px/1.4 'MIH Instrument Sans',Arial,sans-serif;max-width:220px;min-height:48px}
+.cn-scene-link svg{width:16px;height:16px}.cn-date svg{width:16px;height:16px}
+.cn-bottom{position:absolute;inset:auto var(--st-pad) 34px;z-index:8;display:grid;grid-template-columns:1fr 1.35fr;align-items:end;gap:60px}
+.cn-identity{min-width:0}.studio-site .cn-signature{font:400 clamp(90px,12.5vw,200px)/1 'MIH Anton',Impact,sans-serif;letter-spacing:-.04em;white-space:nowrap;max-width:max-content}
+.cn-identity p{font:400 8px/1.5 'MIH DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase;padding-top:10px}
+.cn-controls{padding-bottom:8px;min-width:0}
+.cn-clock{display:flex;align-items:center;gap:22px;font:400 11px/1.5 'MIH Instrument Sans',Arial,sans-serif}
+.cn-clock>span{min-width:118px}
+.cn-progress{height:1px;background:#f3efe640;flex:1;overflow:hidden}
+.cn-progress>span{display:block;width:100%;height:100%;background:#f3efe6;transform:scaleX(0);transform-origin:left}
+.cn-pause{display:grid;place-items:center;flex-shrink:0;min-height:44px;min-width:44px;background:transparent;border:1px solid #f3efe650;border-radius:50%;color:#f3efe6}
+.cn-pause svg{width:14px;height:14px}.cn-pause:disabled{opacity:.5;cursor:default}
+.cn-scene-nav{display:flex;justify-content:space-between;gap:16px;border-top:1px solid #f3efe633;margin-top:20px;padding-top:12px}
+.cn-scene-nav button{display:flex;align-items:center;gap:8px;min-height:44px;font:400 11px/1.5 'MIH Instrument Sans',Arial,sans-serif;background:none;color:#b7b2a7;border:0;padding:0;white-space:nowrap}
+.cn-scene-nav button>span{font:400 8px 'MIH DM Mono',monospace;opacity:.6}
+.cn-scene-nav button[aria-pressed=true]{color:#f3efe6;text-decoration:underline;text-underline-offset:8px}
+.cn-scroll-cue{position:absolute;z-index:9;left:var(--st-pad);bottom:238px;display:flex;align-items:center;gap:25px;font:400 9px/1.5 'MIH DM Mono',monospace;letter-spacing:.04em;color:#b7b2a7}
+.cn-scroll-cue svg{width:13px;height:13px}
+.cn-sequence[data-static=true]{height:100svh;min-height:780px}.cn-sequence[data-static=true] .cn-stage{position:relative}.cn-sequence[data-static=true] .cn-progress>span{transform:scaleX(1)!important}
+@media(min-width:1800px){.cn-headline{top:160px}}
+@media(max-width:1100px) and (min-width:761px){.cn-stage{min-height:800px}.cn-headline{top:150px;max-width:65%}.cn-word{font-size:13vw}.cn-word-2{font-size:13.5vw}.cn-bottom{gap:35px;grid-template-columns:1fr 1.4fr}.cn-scene-nav{gap:12px}.cn-scene-nav button{font-size:10px}.cn-clock{gap:15px}.cn-links{gap:20px}.cn-scene-link{font-size:10px}.cn-scroll-cue{bottom:220px}}
+@media(max-height:860px) and (min-width:761px){.cn-stage{min-height:730px}.cn-headline{top:120px}.cn-word{font-size:min(10vw,140px);line-height:1.02}.cn-word-2{font-size:min(11vw,150px)}.cn-scroll-cue{display:none}.cn-bottom{bottom:24px}.studio-site .cn-signature{font-size:11vw}.cn-frame[data-scene='1'] .cn-word,.cn-frame[data-scene='3'] .cn-word{font-size:8.2vw}}
+@media(max-width:760px){.studio-site .cn-sequence{height:140svh}.cn-stage{height:100svh;min-height:790px;max-height:1050px}.cn-grid{inset:82px 22px 24px;border-left:0}.cn-film-field{width:100%;height:73%;top:0;bottom:auto}.cn-film{mask-image:linear-gradient(0deg,transparent,#000 32%)}.cn-film:after{background:linear-gradient(0deg,#10100e90,transparent 70%,#10100e55)}
+.cn-headline{left:22px;top:235px;max-width:calc(100% - 44px)}.cn-word{font-size:24vw;line-height:1.04;letter-spacing:-.025em}.cn-word-1{margin-left:14vw}.cn-word-2{font-size:26vw;margin-left:19vw;margin-top:-.015em;line-height:1.05;padding-bottom:.12em}.cn-frame[data-scene='1'] .cn-word,.cn-frame[data-scene='3'] .cn-word{font-size:19vw}.cn-frame[data-scene='1'] .cn-word-2,.cn-frame[data-scene='3'] .cn-word-2{font-size:22vw}.cn-frame[data-scene='2'] .cn-word-1{font-size:20vw}
+.cn-links{gap:18px;margin-top:0;max-width:346px}.cn-date{padding:11px 12px;min-height:44px;gap:12px;font-size:10px}.cn-scene-link{font-size:10px;gap:10px;max-width:140px;min-height:44px}.cn-scene-link svg{width:14px}
+.cn-bottom{inset:auto 22px 20px;display:flex;flex-direction:column;align-items:stretch;gap:20px}.studio-site .cn-signature{font-size:19vw;line-height:1}.cn-identity p{font-size:7px;letter-spacing:.1em;padding-top:8px}.cn-clock{font-size:10px;gap:15px}.cn-clock>span{min-width:110px}.cn-pause{min-width:36px;min-height:36px}.cn-scene-nav{gap:10px;margin-top:8px;padding-top:4px}.cn-scene-nav button{font-size:9px;gap:5px;min-height:38px}.cn-scene-nav button>span{font-size:7px}.cn-scroll-cue{display:none}.cn-sequence[data-static=true]{height:100svh;min-height:790px}}
+@media(max-width:760px) and (max-height:740px){.cn-headline{top:200px}.cn-stage{min-height:750px}.cn-word{font-size:22vw}.cn-word-2{font-size:23vw}.cn-bottom{gap:16px}.studio-site .cn-signature{font-size:17vw}}
+@media(prefers-reduced-motion:reduce){.studio-site .cn-sequence{height:auto;min-height:100svh}.cn-stage{position:relative}.cn-frame,.cn-word-inner,.cn-film{transition:none!important;animation:none!important}.cn-word-inner{transform:none!important}.cn-film{clip-path:none!important;transform:none!important}.cn-headline,.cn-signature,.cn-film-field{transform:none!important}}
+@media(max-width:760px){.cn-frame[data-scene='1'] .cn-word-2,.cn-frame[data-scene='3'] .cn-word-2{margin-left:4vw;font-size:21vw}}
+.cn-scroll-cue{left:auto;right:var(--st-pad);bottom:220px}.cn-date{font-size:13px}.cn-scene-link{font-size:12px}.cn-clock{font-size:12px}.cn-scene-nav button{font-size:12px}
+@media(max-width:760px){.cn-date{font-size:11px}.cn-scene-link{font-size:10px}.cn-clock{font-size:10px}.cn-scene-nav button{font-size:10px;min-height:44px}.cn-pause{min-width:44px;min-height:44px}}
+@media(max-width:760px){.cn-frame[data-scene='2'] .cn-word-2{font-size:23vw;margin-left:12vw}}

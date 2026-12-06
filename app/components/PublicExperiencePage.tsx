@@ -1,16 +1,7 @@
-import { MediaArchive } from './MediaArchive';
-import { PublishedCredentials } from './PublishedCredentials';
-import { OfficialVideoSelections } from './OfficialVideoSelections';
-import { MIHServicesReviews } from './MIHServicesReviews';
-import { ScrollVideo } from './ScrollVideo';
-import Image from 'next/image';
-import { WeddingExperience } from './WeddingExperience';
-import Link from 'next/link';
-import { ArrowDownRight, ArrowRight, Check } from 'lucide-react';
-import { AvailabilityForm } from '@/app/components/AvailabilityForm';
-import { HeroVideo } from '@/app/components/HeroVideo';
+import { AvailabilityForm } from './AvailabilityForm';
 import type { DjYsPage } from '@/lib/djys-pages';
-
+import { WeddingExperience } from './WeddingExperience';
+import { StudioExperience } from './StudioExperience';
 type Visual = {
   kind?: 'image' | 'video';
   src: string;
@@ -93,8 +84,8 @@ const routeArt: Record<string, RouteArt> = {
     ],
   },
   'corporate-events': {
-    hero: '/media/redesign/corporate-ces-wide-1280.webp',
-    heroAlt: 'DJ YS performing at a blue-lit exhibition booth beneath TCL signage',
+    hero: '/media/studio-originals/corporate-2800.webp',
+    heroAlt: 'DJ YS behind the decks at the AudioCu booth at CES',
     mark: '/media/make-it-happen-chrome.webp',
     layout: 'corporate',
     proofLabel: 'ENERGY WITH CONTROL',
@@ -113,8 +104,8 @@ const routeArt: Record<string, RouteArt> = {
     ],
   },
   live: {
-    hero: '/media/field-notes/soundset-stage.webp',
-    heroAlt: 'DJ YS on the microphone beside a live outdoor festival audience',
+    hero: '/media/studio-originals/artist-smile-2400.webp',
+    heroAlt: 'DJ YS smiling behind the decks at a live event',
     mark: '/media/ys-monogram-gold.webp',
     layout: 'live',
     proofLabel: 'REAL PERFORMANCE FOOTAGE / DJ YS',
@@ -132,8 +123,8 @@ const routeArt: Record<string, RouteArt> = {
     ],
   },
   music: {
-    hero: '/media/redesign/sports-xgames-action-1280.webp',
-    heroAlt: 'DJ YS mixing at a controller with headphones on in front of an X Games backdrop',
+    hero: '/media/studio-originals/performance-2800.webp',
+    heroAlt: 'DJ YS concentrating on the mix with headphones on',
     layout: 'music',
     proofLabel: 'PRESS PLAY ON THE REAL ROOM',
     proofTitle: 'Music is context, timing, tension, and release—not a fixed list.',
@@ -197,91 +188,18 @@ function ContactExperience({ initialEventType = '' }: { initialEventType?: strin
   </main>;
 }
 
-function ExperienceRail({ routeKey }: { routeKey: string }) {
-  return <nav className="px-route-rail" aria-label="Choose an event experience">
-    <Link className={routeKey === 'weddings' ? 'is-active' : ''} aria-current={routeKey === 'weddings' ? 'page' : undefined} href="/weddings"><span>01</span>Weddings</Link>
-    <Link className={routeKey === 'corporate-events' ? 'is-active' : ''} aria-current={routeKey === 'corporate-events' ? 'page' : undefined} href="/corporate-events"><span>02</span>Corporate</Link>
-    <Link className={routeKey === 'live' ? 'is-active' : ''} aria-current={routeKey === 'live' ? 'page' : undefined} href="/live"><span>03</span>Live</Link>
-  </nav>;
-}
-
-function ProofBoard({ art, routeKey }: { art: RouteArt; routeKey:string }) {
-  return <section className={`px-proof-board px-proof-${art.layout}`} aria-labelledby="proof-board-title">
-    <header><h2 id="proof-board-title">{art.proofTitle}</h2></header>
-    <div className="px-proof-grid">
-      {art.visuals.map((visual, index) => <figure data-media-slot={`${routeKey}-proof-${index}`} key={`${visual.src}-${index}`}>
-        {visual.kind === 'video' ? <ScrollVideo src={visual.src} poster={visual.poster ?? ''} label={visual.alt} captions={visual.src.includes('/archive/') ? '/media/dj-ys-performance-captions.vtt' : visual.src.includes('arena') ? '/media/dj-ys-arena-captions.vtt' : undefined} /> : <picture>{visual.srcSet && <source type="image/webp" srcSet={visual.srcSet} sizes="(max-width: 820px) 100vw, 34vw" />}<Image src={visual.src} alt={visual.alt} fill unoptimized sizes="(max-width: 820px) 100vw, 42vw" /></picture>}
-        <figcaption><span>{String(index + 1).padStart(2, '0')}</span>{visual.label}</figcaption>
-      </figure>)}
-    </div>
-  </section>;
-}
-
 export function PublicExperiencePage({ routeKey, page, initialEventType = '' }: { routeKey: string; page: DjYsPage; initialEventType?: string }) {
   if (routeKey === 'weddings') return <WeddingExperience />;
   if (page.theme === 'legal') return <LegalExperience page={page} />;
   if (routeKey === 'contact' || routeKey === 'booking') return <ContactExperience key={initialEventType} initialEventType={initialEventType} />;
-
   const art: RouteArt = routeKey === 'sports' ? { ...routeArt.live,
-    hero:'/media/arena-hero-poster.jpg',heroVideo:'/media/arena-hero-original-1080.mp4',heroAlt:'DJ YS performing from an arena booth',
+    hero:'/media/studio-originals/performance-2800.webp',heroAlt:'DJ YS concentrating on the mix behind the decks',
     proofLabel:'INSIDE THE BUILDING',proofTitle:'Behind the decks. Part of the night.',detailKicker:'Sports and arena production',convictionEyebrow:'THE WHOLE BUILDING',convictionTitle:'Every cue.',convictionAccent:'Every reaction.',convictionBody:'Arena work brings music, live timing and crowd response into the same moment.',finalEyebrow:'SPORTS + ARENAS',finalTitle:'Check your date.',
     visuals:[{src:'/media/selected/arena-jersey-20.jpeg',alt:'Back view of a DJ YS number 20 jersey overlooking an ice arena',label:'A view of the whole building'},{src:'/media/dj-ys-wild-on-ice.jpeg',alt:'DJ YS on the ice at a Minnesota Wild arena',label:'On the ice / DJ YS'},{src:'/media/field-notes/arena-booth.webp',alt:'DJ YS beside the decks inside an arena',label:'Behind the cues'}]
   } : routeKey === 'live-music' ? {...routeArt.live,
-    hero:'/media/field-notes/soundset-stage.webp',heroAlt:'DJ YS on an outdoor festival stage',
+    hero:'/media/studio-originals/live-stage-2800.webp',heroAlt:'DJ YS performing on a live stage',
     proofLabel:'ON STAGE',proofTitle:'A microphone. A crowd. A live connection.',detailKicker:'Artist and festival appearances',convictionEyebrow:'LIVE PERFORMANCE',convictionTitle:'From the first entrance',convictionAccent:'to the final handoff.',convictionBody:'On-stage work follows the artist, the audience and the production around them.',finalEyebrow:'ARTISTS + FESTIVALS',finalTitle:'Build the live set.',
     visuals:[{src:'/media/field-notes/first-avenue-clean.webp',alt:'DJ YS on the microphone at First Avenue under blue and yellow lighting',label:'First Avenue / from the source archive'},{src:'/media/field-notes/soundset-close-clean.webp',alt:'DJ YS on the microphone in the supplied Soundset archive',label:'Soundset / on the microphone'}]
   } : routeArt[routeKey] ?? {...routeArt.about,hero:'',visuals:[]};
-  const isPrimaryExperience = routeKey === 'weddings' || routeKey === 'corporate-events' || routeKey === 'live';
-  const kicker = routeKey === 'weddings' ? 'The wedding should sound like your people' : page.label;
-
-  return <main id="main" className={`px-page px-theme-${page.theme} px-route-${art.layout} px-key-${routeKey.replaceAll("/", "-")}`}>
-    <section data-media-slot={`${routeKey}-hero`} className={`px-hero ${!art.hero?'px-hero-type':''}`} aria-labelledby="px-title">
-      <div className="px-hero-media">
-        {!art.hero ? null : art.heroVideo ? <HeroVideo src={art.heroVideo} poster={art.hero} /> : <Image src={art.hero} alt={art.heroAlt} fill priority unoptimized sizes="100vw" />}
-        <div className="px-hero-wash" aria-hidden="true" />
-      </div>
-      {art.mark ? <Image className="px-hero-mark" src={art.mark} alt="" width={1024} height={1536} unoptimized aria-hidden="true" /> : null}
-      <div className="px-hero-copy">
-        <p>{kicker}</p>
-        <h1 id="px-title">{page.headline}</h1>
-        <div><span>{page.intro}</span><Link href={page.ctaHref}>{page.cta}<ArrowDownRight aria-hidden="true" /></Link></div>
-      </div>
-      <span className="px-scroll-cue">{'See the proof'} <ArrowDownRight aria-hidden="true" /></span>
-    </section>
-
-    {isPrimaryExperience ? <ExperienceRail routeKey={routeKey} /> : null}
-    {art.layout === 'planning' ? <nav className="px-subroute-nav" aria-label="Wedding experience"><Link aria-current={routeKey === 'weddings' ? 'page' : undefined} href="/weddings">Wedding experience</Link><Link aria-current={routeKey === 'weddings/planning-process' ? 'page' : undefined} href="/weddings/planning-process">Planning process</Link><Link aria-current={routeKey === 'weddings/planners-and-venues' ? 'page' : undefined} href="/weddings/planners-and-venues">Planners + venues</Link></nav> : null}
-
-    {routeKey==='music'&&<><OfficialVideoSelections kind="mix"/><MediaArchive/></>}
-    <section className="px-manifesto">
-      <p>{art.proofLabel}</p>
-      <h2>{page.proof}</h2>
-    </section>
-
-    {art.visuals.length>0&&<div data-media-slot={`${routeKey}-proof`}><ProofBoard art={art} routeKey={routeKey} /></div>}
-
-
-    {routeKey==='corporate-events'&&<OfficialVideoSelections kind="corporate"/>}<section className="px-detail px-detail-text">
-      <div>
-        <p className="px-kicker">{art.detailKicker}</p>
-        {page.sections.map((section, index) => <article key={section.title}>
-          <span>{String(index + 1).padStart(2, '0')}</span>
-          <div><h2>{section.title}</h2><p>{section.body}</p>{section.points ? <ul>{section.points.map((point) => <li key={point}><Check aria-hidden="true" />{point}</li>)}</ul> : null}</div>
-        </article>)}
-      </div>
-    </section>
-
-    {routeKey==='press'&&<><div className="press-identity"><strong>DJ YS</strong><span>Jordan Townsend · Minneapolis, Minnesota</span><Link href="/booking">Request press materials</Link></div><PublishedCredentials/></>}
-    <section className="px-conviction">
-      <span aria-hidden="true">YS</span>
-      <p className="px-conviction-kicker">{art.convictionEyebrow}</p>
-      <h2>{art.convictionTitle}<br /><em>{art.convictionAccent}</em></h2>
-      <p>{art.convictionBody}</p>
-    </section>
-
-    {routeKey==='corporate-events'&&<MIHServicesReviews context="corporate"/>}<section className="px-final">
-      <div><p>{art.finalEyebrow}</p><h2>{art.finalTitle}</h2></div>
-      <Link href={page.ctaHref}>{page.cta}<ArrowRight aria-hidden="true" /></Link>
-    </section>
-  </main>;
+  return <StudioExperience routeKey={routeKey} page={page} art={art}/>;
 }
