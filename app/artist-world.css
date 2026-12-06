@@ -24,3 +24,13 @@
 @media(max-width:1100px) and (min-width:761px){.aw-artist{min-height:850px}.studio-site .aw-title{font-size:8.6vw}.studio-site .aw-title em{font-size:10.3vw}.aw-story{max-width:49%}.aw-story>p{font-size:15px}.aw-portrait{width:70%;right:-10%;bottom:-20px}.aw-actions{gap:12px}.aw-actions .st-button{font-size:12px}.aw-actions .st-text-link{font-size:12px}}
 @media(max-width:760px){.aw-artist{display:flex;flex-direction:column;padding:50px var(--st-pad) 45px;min-height:0}.aw-label{font-size:9px;gap:14px;margin-bottom:30px!important}.studio-site .aw-title{width:100%;font-size:15vw;line-height:.98}.studio-site .aw-title em{font-size:18vw;line-height:1.02;margin-top:8px;letter-spacing:-.06em}.aw-title-bold{z-index:3}.aw-portrait{position:relative;width:120%;height:auto;right:auto;bottom:auto;align-self:center;margin-top:-15px!important;margin-bottom:-35px!important}.aw-cutout{height:auto;aspect-ratio:1600 / 2488}.aw-portrait figcaption{bottom:40px;right:12%;font-size:8px}.aw-monogram{width:95%;height:55%;top:20%;right:-10%;opacity:.1}.aw-story{max-width:100%;margin-top:0}.aw-story>p{font-size:16px;line-height:1.7}.aw-actions{gap:14px 20px;margin-top:24px}.aw-actions .st-button{font-size:13px;padding:14px 16px;gap:15px}.aw-actions .st-text-link{font-size:12px}.aw-motion{margin-top:20px}}
 @media(prefers-reduced-motion:reduce){.aw-artist *{transform:none!important}.aw-motion{display:none}}
+
+/* Original Adobe cutout over an abstract lighting plate. The portrait and copy are independent layers. */
+.aw-light-plate{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#08090a 10%,#08090ad9 40%,#08090a30 75%),linear-gradient(0deg,#08090a 0%,transparent 42%),url('/media/artist-world/light-study.webp') 64% center/cover no-repeat;opacity:.75;pointer-events:none}
+.aw-portrait{right:-2%;bottom:0;width:64%;height:100%;margin:0;display:flex;align-items:center}
+.aw-cutout{width:100%;height:auto;aspect-ratio:1280/856;mask-image:none;transform-origin:65% 67%}
+.aw-cutout:after{inset:66% 0 0;background:linear-gradient(transparent,#08090a 95%)}
+.aw-portrait figcaption{right:9%;bottom:13%}
+.studio-site .aw-title{font-size:clamp(56px,8.15vw,144px)}
+.studio-site .aw-title em{font-size:clamp(62px,9.4vw,162px)}
+@media(max-width:760px){.aw-light-plate{background-position:0 0,0 0,68% center;opacity:.52}.aw-portrait{width:116%;height:auto;right:auto;bottom:auto;margin-top:17px!important;margin-bottom:8px!important}.aw-portrait figcaption{bottom:13px;right:10%}.aw-cutout{aspect-ratio:1280/856}.studio-site .aw-title{font-size:15vw}.studio-site .aw-title em{font-size:18vw}}

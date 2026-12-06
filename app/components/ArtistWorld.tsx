@@ -5,7 +5,6 @@ import { ArrowUpRight, Pause, Play } from 'lucide-react';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { StudioPhoto } from './StudioPhoto';
 
 export function ArtistWorld({ showCredentialAssets = false }: { showCredentialAssets?: boolean }) {
   const root = useRef<HTMLElement>(null);
@@ -29,6 +28,7 @@ export function ArtistWorld({ showCredentialAssets = false }: { showCredentialAs
   }, [paused]);
 
   return <section ref={root} className="aw-artist" aria-labelledby="artist-world-title" id="artist" data-paused={paused}>
+    <div className="aw-light-plate" aria-hidden="true" />
     <Image className="aw-monogram" src="/media/djys-monogram-silhouette.svg" alt="" width={646} height={884} />
     <p className="st-label aw-label"><span>(03)</span>The person behind the set</p>
     <h2 id="artist-world-title" className="aw-title" aria-label="Prepared with care. Played by instinct.">
@@ -36,7 +36,7 @@ export function ArtistWorld({ showCredentialAssets = false }: { showCredentialAs
       <em><span>Played by</span><span>instinct.</span></em>
     </h2>
     <figure className="aw-portrait">
-      <div className="aw-cutout"><StudioPhoto name="artist-smile" alt="Jordan Townsend, DJ YS, smiling as he adjusts his cap behind the decks" sizes="(max-width:760px) 100vw, 60vw" /></div>
+      <div className="aw-cutout"><Image src="/media/artist-world/ys-gesture.webp" alt="Jordan Townsend, DJ YS, smiling and gesturing toward the camera" width={1280} height={856} sizes="(max-width:760px) 100vw, 58vw" unoptimized /></div>
       <figcaption>Jordan Townsend / DJ YS</figcaption>
     </figure>
     <div className="aw-story">
