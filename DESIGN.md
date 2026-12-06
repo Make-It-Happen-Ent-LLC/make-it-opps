@@ -2,6 +2,12 @@
 
 ## Current public direction — 4 December 2026
 
+6 December cutout revision: owner rejected the abstract metallic environment.
+Artist presentation now layers the original photograph through an alpha mask,
+the actual monogram, and native HTML typography, with GSAP scroll motion and
+a direct booking action. See `docs/CUTOUT_MOTION_REVIEW.md`. This supersedes
+the artist-section bronze/silver background experiments.
+
 6 December brand correction: use the actual DJ YS and Make It Happen logo assets
 as visual authority. Neutral black, white, graphite and cool silver; sharp
 diagonals, beveled planes and controlled arcs. Bronze/amber environmental
