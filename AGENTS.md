@@ -25,7 +25,7 @@ This repository is a unified public website and private operating system. Do not
 ## Marketing and UX rules
 
 - The owner's 4 December 2026 instruction supersedes the October homepage selection: redesign the full public site using Noma structure/interaction, Reverie cinematic direction and Northlight editorial discipline. Use the scoped studio-site / st- system. Preserve Make It Happen Entertainment identity and dedicated wedding, corporate, sports and live experiences.
-- Verified arena, corporate and live credentials establish the master brand; wedding creative is explicitly non-documentary.
+- Verified arena, corporate and live credentials establish the master brand. The owner corrected the “illustrative” labels on the wedding assets supplied on 7 December: do not classify those files as fictional based on filenames. Preserve separate provenance for other assets with documented generation history.
 - Corporate and Live remain one action away.
 - Use process clarity, proof, objection handling, and risk reduction. No fake urgency or fabricated metrics.
 - Public marketing may be cinematic. Admin and portal surfaces remain dense, legible, and task-oriented.

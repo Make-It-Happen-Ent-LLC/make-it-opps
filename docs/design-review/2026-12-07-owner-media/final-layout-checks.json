@@ -1,0 +1,30 @@
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "bookingAboveIdentity": true,
+    "overflow": false,
+    "wordmarkDisplay": "flex"
+  },
+  {
+    "width": 1440,
+    "height": 730,
+    "bookingAboveIdentity": true,
+    "overflow": false,
+    "wordmarkDisplay": "flex"
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "bookingAboveIdentity": true,
+    "overflow": false,
+    "wordmarkDisplay": "flex"
+  },
+  {
+    "width": 320,
+    "height": 640,
+    "bookingAboveIdentity": true,
+    "overflow": false,
+    "wordmarkDisplay": "flex"
+  }
+]

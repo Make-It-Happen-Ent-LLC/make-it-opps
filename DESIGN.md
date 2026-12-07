@@ -2,6 +2,15 @@
 
 ## Current public direction — 4 December 2026
 
+7 December owner-media revision: opening uses the supplied arena jersey photo,
+original gold YS mark and original chrome Make It Happen artwork. Artist section
+uses an Adobe background-removed microphone photograph, with the original face,
+clothing and microphone preserved. Generated images served as composition studies;
+they are not presented as event photography. The supplied wedding files have
+incorrect “illustrative” filenames, corrected by the owner. Review and limitations:
+`docs/design-review/2026-12-07-owner-media/REVIEW.md`.
+
+
 6 December cutout revision: owner rejected the abstract metallic environment.
 Artist presentation now layers the original photograph through an alpha mask,
 the actual monogram, and native HTML typography, with GSAP scroll motion and

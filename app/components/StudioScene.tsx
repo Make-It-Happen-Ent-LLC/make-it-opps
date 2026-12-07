@@ -7,7 +7,7 @@ import { Pause, Play, ArrowUpRight, ArrowDown } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 
 const scenes = [
- {name:'In the mix',film:'/media/cinema/mix.mp4',poster:'/media/cinema/mix-poster.webp',words:['READ','THE','room.'],href:'/live',link:'Explore live & nightlife',position:'center 48%'},
+ {name:'Arena energy',film:'',poster:'/media/owner-selects/arena-jersey.jpeg',words:['MAKE','IT','happen.'],href:'/sports',link:'Sports & arena experience',position:'center 45%'},
  {name:'Your night',film:'/media/studio-originals/wedding-dance-1080.mp4',poster:'/media/studio-originals/wedding-dance-poster.webp',words:['YOUR','PEOPLE.','Your night.'],href:'/weddings',link:'The wedding experience',position:'center'},
  {name:'On stage',film:'/media/cinema/stage.mp4',poster:'/media/cinema/stage-poster.webp',words:['LIVE','IN THE','moment.'],href:'/live-music',link:'Artists & live performance',position:'center 42%'},
  {name:'Corporate',film:'/media/cinema/corporate.mp4',poster:'/media/cinema/corporate-poster.webp',words:['GOOD','ENERGY.','Well timed.'],href:'/corporate-events',link:'Corporate & special events',position:'center 60%'},
@@ -102,15 +102,15 @@ export function StudioScene(){
    <div className="cn-grid" aria-hidden="true"/>
    {scenes.map((item,index)=><div key={item.name} ref={node=>{frames.current[index]=node}} className="cn-frame" data-active={scene===index} data-scene={index} aria-hidden={scene!==index} inert={scene!==index}>
     <div className="cn-film-field" aria-hidden="true"><div className="cn-film"><img src={item.poster} alt="" fetchPriority={index===0?'high':undefined} loading={index===0?'eager':'lazy'} style={{objectPosition:item.position}}/>
-     {!reduce&&index===scene&&<video ref={node=>{videos.current[index]=node}} src={item.film} poster={item.poster} muted loop playsInline preload="metadata" style={{objectPosition:item.position}}/>}
+     {!reduce&&item.film&&index===scene&&<video ref={node=>{videos.current[index]=node}} src={item.film} poster={item.poster} muted loop playsInline preload="metadata" style={{objectPosition:item.position}}/>}
     </div></div>
     <div className="cn-headline" aria-label={item.words.join(' ')}>
      {item.words.map((word,wordIndex)=><div className={`cn-word cn-word-${wordIndex}`} key={word}><span className="cn-word-inner">{wordIndex===2?<em>{word}</em>:word}</span></div>)}
-     <div className="cn-links"><Link className="cn-date" href="/booking">Check your date<ArrowUpRight aria-hidden="true"/></Link><Link className="cn-scene-link" href={item.href}>{item.link}<ArrowUpRight aria-hidden="true"/></Link></div>
+     <p className="cn-intro">DJ & emcee / Twin Cities + beyond</p><div className="cn-links"><Link className="cn-date" href="/booking">Check your date<ArrowUpRight aria-hidden="true"/></Link><Link className="cn-scene-link" href={item.href}>{item.link}<ArrowUpRight aria-hidden="true"/></Link></div>
     </div>
    </div>)}
    <div className="cn-bottom">
-    <div className="cn-identity"><h1 className="cn-signature">DJ YS</h1><p>Make It Happen Entertainment</p></div>
+    <div className="cn-identity"><h1 className="cn-signature">DJ YS</h1><img className="cn-mih" src="/media/owner-selects/mih-chrome.png" alt="Make It Happen Entertainment" width="704" height="636"/></div>
     <div className="cn-controls"><div className="cn-clock"><span>{String(scene+1).padStart(2,'0')} / {active.name}</span><div className="cn-progress"><span ref={progress}/></div><button type="button" className="cn-pause" disabled={reduce} aria-label={reduce?'Motion disabled by your preferences':paused?'Play scene motion':'Pause scene motion'} onClick={()=>{setFocusWithin(false);setPaused(value=>!value)}}>{paused||reduce?<Play aria-hidden="true"/>:<Pause aria-hidden="true"/>}</button></div>
      <nav className="cn-scene-nav" aria-label="Choose a film scene">{scenes.map((item,index)=><button type="button" key={item.name} onClick={()=>choose(index)} aria-label={`Show ${item.name} scene`} aria-pressed={scene===index}><span>{String(index+1).padStart(2,'0')}</span>{item.name}</button>)}</nav>
     </div>

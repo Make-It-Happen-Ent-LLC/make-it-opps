@@ -5,7 +5,6 @@ import { ArrowUpRight, Pause, Play } from 'lucide-react';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { StudioPhoto } from './StudioPhoto';
 
 export function ArtistWorld({ showCredentialAssets = false }: { showCredentialAssets?: boolean }) {
   const root = useRef<HTMLElement>(null);
@@ -29,14 +28,14 @@ export function ArtistWorld({ showCredentialAssets = false }: { showCredentialAs
   }, [paused]);
 
   return <section ref={root} className="aw-artist" aria-labelledby="artist-world-title" id="artist" data-paused={paused}>
-    <Image className="aw-monogram" src="/media/djys-monogram-silhouette.svg" alt="" width={646} height={884} />
+    <Image className="aw-monogram" src="/media/owner-selects/ys-gold.png" alt="" width={683} height={950} unoptimized />
     <p className="st-label aw-label"><span>(03)</span>The person behind the set</p>
     <h2 id="artist-world-title" className="aw-title" aria-label="Prepared with care. Played by instinct.">
       <span className="aw-title-bold"><span>Prepared</span><span>with care.</span></span>
       <em><span>Played by</span><span>instinct.</span></em>
     </h2>
     <figure className="aw-portrait">
-      <div className="aw-cutout"><StudioPhoto name="artist-smile" alt="Jordan Townsend, DJ YS, smiling as he adjusts his cap behind the decks" sizes="(max-width:760px) 100vw, 60vw" /></div>
+      <div className="aw-cutout"><Image src="/media/owner-selects/microphone-cutout.png" alt="DJ YS performing with a microphone" width={768} height={1024} unoptimized sizes="(max-width:760px) 100vw, 55vw" /></div>
       <figcaption>Jordan Townsend / DJ YS</figcaption>
     </figure>
     <div className="aw-story">

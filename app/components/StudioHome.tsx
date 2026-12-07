@@ -6,9 +6,9 @@ import { SiteHeader } from './SiteHeader';
 import { SiteFooter } from './SiteFooter';
 import { StudioScene } from './StudioScene';
 const experiences=[
- {name:'Sports & arenas',href:'/sports',image:'/media/selected/arena-jersey-20.jpeg',alt:'DJ YS overlooking the ice arena from behind the booth',line:'Music on cue. Energy in the stands.'},
- {name:'Weddings',href:'/weddings',image:'/media/studio-originals/wedding-1600.webp',alt:'DJ YS with a newlywed couple at their wedding',line:'Your people. Your soundtrack. Your night.'},
- {name:'Live & nightlife',href:'/live',image:'/media/studio-originals/artist-smile-1600.webp',alt:'DJ YS smiling behind the decks',line:'A set that stays with the room.'},
+ {name:'Sports & arenas',href:'/sports',image:'/media/owner-selects/arena-jersey.jpeg',alt:'DJ YS overlooking the ice arena from behind the booth',line:'Music on cue. Energy in the stands.'},
+ {name:'Weddings',href:'/weddings',image:'/media/owner-selects/wedding-couple-and-room.webp',alt:'A newlywed couple on the dance floor surrounded by their guests',line:'Your people. Your soundtrack. Your night.'},
+ {name:'Live & nightlife',href:'/live',image:'/media/owner-selects/live-microphone.webp',alt:'DJ YS performing with a microphone',line:'A set that stays with the room.'},
  {name:'Corporate & special events',href:'/corporate-events',image:'/media/studio-originals/corporate-1600.webp',alt:'DJ YS performing at CES',line:'Bring the energy. Respect the program.'},
 ];
 export function StudioLabel({number,children}:{number:string;children:React.ReactNode}){return <p className="st-label"><span>({number})</span>{children}</p>}

@@ -1,0 +1,121 @@
+[
+  {
+    "file": "arena-personality.jpg",
+    "sourceFilename": "1-Photo-1.jpg",
+    "source": "Owner supplied in chat, 7 December 2026",
+    "sha256": "b2a8b3d822f4ed9f03f0380296aa8564997553dea798b8f4bdaf2bacc788ac32",
+    "classification": "Owner supplied"
+  },
+  {
+    "file": "arena-colleagues.jpg",
+    "sourceFilename": "2-Photo-2.jpg",
+    "source": "Owner supplied in chat, 7 December 2026",
+    "sha256": "6f448d8e37bbb6df60437f181e9d7503ed8871a0e3c68665f2c9a501dd1b9575",
+    "classification": "Owner supplied"
+  },
+  {
+    "file": "arena-jersey.jpeg",
+    "sourceFilename": "5-arena-jersey-20.jpeg",
+    "source": "Owner supplied in chat, 7 December 2026",
+    "sha256": "7f8f1e58ff4125e19e0156dc6d88a4b6d76f07a57890df8087513c6e4c7096ff",
+    "classification": "Owner supplied"
+  },
+  {
+    "file": "live-microphone.webp",
+    "sourceFilename": "6-live-microphone-768.webp",
+    "source": "Owner supplied in chat, 7 December 2026",
+    "sha256": "ba0e72e5b0b7dbe2d6862d4052ca0fadae0464fb2fef32ebce85bb99a9967bd0",
+    "classification": "Owner supplied"
+  },
+  {
+    "file": "radio.jpeg",
+    "sourceFilename": "7-dj-ys-radio.jpeg",
+    "source": "Owner supplied in chat, 7 December 2026",
+    "sha256": "4baeb3e6bf65a7a57f8730f667ad8fa54e04e42c3a4a30a8cea5f1157d94f3e3",
+    "classification": "Owner supplied"
+  },
+  {
+    "file": "wedding-couple-and-room.webp",
+    "sourceFilename": "8-illustrative-wedding-couple-and-room-1280.webp",
+    "source": "Owner supplied in chat, 7 December 2026",
+    "sha256": "83ff3ca4254d47136d4c3a8c6cf907cc08a077025bfdb36b6dfc6925d04590b0",
+    "classification": "Owner states illustrative filename labels are incorrect"
+  },
+  {
+    "file": "wedding-celebration.webp",
+    "sourceFilename": "9-wedding-celebration-2026.webp",
+    "source": "Owner supplied in chat, 7 December 2026",
+    "sha256": "aeac4ae5642b661a1b4d244f01bec66ad4291f171dbbe1d8e68a0575c482b397",
+    "classification": "Owner supplied"
+  },
+  {
+    "file": "arena-exterior.webp",
+    "sourceFilename": "10-grand-casino-arena-exterior.webp",
+    "source": "Owner supplied in chat, 7 December 2026",
+    "sha256": "2b4c553fc57ee44295850aac63606237b93a5bea39406f49d4b9255c647ae7cd",
+    "classification": "Owner supplied"
+  },
+  {
+    "file": "on-ice.jpeg",
+    "sourceFilename": "11-dj-ys-wild-on-ice.jpeg",
+    "source": "Owner supplied in chat, 7 December 2026",
+    "sha256": "9fcf3cb7785933b8d4a3321550e7e3e40036db733e4d4ac0710de460d2bbbe98",
+    "classification": "Owner supplied"
+  },
+  {
+    "file": "private-party.jpg",
+    "sourceFilename": "12-private-party-packed-room-poster.jpg",
+    "source": "Owner supplied in chat, 7 December 2026",
+    "sha256": "b5c18fa53f0c1b42b967d2bfdcfff049dbb3210786654fe7a606b034570a51a3",
+    "classification": "Owner supplied"
+  },
+  {
+    "file": "redbull-vehicle.jpeg",
+    "sourceFilename": "13-redbull-vehicle-original.jpeg",
+    "source": "Owner supplied in chat, 7 December 2026",
+    "sha256": "ffbaa50e99a078972cfc2b5d88418bf87ae4562607cfedb83dacc1c164c55bfd",
+    "classification": "Owner supplied"
+  },
+  {
+    "file": "wedding-first-dance.webp",
+    "sourceFilename": "14-wedding-first-dance-1600.webp",
+    "source": "Owner supplied in chat, 7 December 2026",
+    "sha256": "773f29657285dc0a7fe65a8e2e4193dec999e1e2d8c0241a26e57b2bfcb1448c",
+    "classification": "Owner supplied"
+  },
+  {
+    "file": "wedding-dance-floor.webp",
+    "sourceFilename": "15-illustrative-wedding-dance-floor-1280.webp",
+    "source": "Owner supplied in chat, 7 December 2026",
+    "sha256": "574b1aeff4ed479472eb2987f573e4c5cc6e293ca2a7c760884df04b6cb28d34",
+    "classification": "Owner states illustrative filename labels are incorrect"
+  },
+  {
+    "file": "ys-gold.png",
+    "sourceFilename": "3-ys-monogram-gold.webp",
+    "source": "Owner supplied in chat, 7 December 2026",
+    "operation": "Adobe crop; original artwork retained",
+    "sha256": "a0cf8e52d58d10db6907d9c21650a476d74593804fd1a19422b85a6a68c59b36"
+  },
+  {
+    "file": "mih-chrome.png",
+    "sourceFilename": "4-make-it-happen-chrome.webp",
+    "source": "Owner supplied in chat, 7 December 2026",
+    "operation": "Adobe crop; original artwork retained",
+    "sha256": "487b6ec9143557c5f69a994aede451b1948f60e6c9aadf8745d3126ddc60fb96"
+  },
+  {
+    "file": "microphone-cutout.png",
+    "sourceFilename": "6-live-microphone-768.webp",
+    "source": "Owner supplied in chat, 7 December 2026",
+    "operation": "Adobe non-generative background removal",
+    "sha256": "76cbcea1d1ae52795cc0df96534a6f5981ed4d589cc152f4863356aeeda65d62"
+  },
+  {
+    "file": "arena-cutout.png",
+    "sourceFilename": "5-arena-jersey-20.jpeg",
+    "source": "Owner supplied in chat, 7 December 2026",
+    "operation": "Adobe non-generative background removal; retained for future compositions",
+    "sha256": "0ccc8b4993e9c1253c079d1438e6b3b45cca604528d5ffb4dca6c5b9e6a6e96e"
+  }
+]
