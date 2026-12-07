@@ -1,5 +1,4 @@
 'use client';
-import { MotionGallery } from './MotionGallery';
 import { DjysCareerTimeline } from "./DjysCareerTimeline";
 import { DjysExperienceIndex } from "./DjysExperienceIndex";
 /* eslint-disable @next/next/no-html-link-for-pages -- public Vinext journeys use full-document links. */
@@ -204,7 +203,6 @@ export function MIHReferenceHome({showCredentialAssets,editorialCopy,hasFieldNot
    </section>
 
    <DjysExperienceIndex />
-   <MotionGallery />
 
    <section id="about" tabIndex={-1} className="mh-about mh-paper mh-section"><div className="mh-wrap">
     <div className="mh-section-kicker"><Label number="01">About</Label><Image src="/media/reference/dj-ys-logo.png" alt="DJ YS" width={1920} height={1080} unoptimized/></div>
