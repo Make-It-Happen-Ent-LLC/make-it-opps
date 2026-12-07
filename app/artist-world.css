@@ -1,5 +1,7 @@
-@font-face{font-family:'YS Bricolage';src:url('/fonts/artist/bricolage-variable.woff2') format('woff2');font-style:normal;font-weight:200 800;font-stretch:75% 100%;font-display:swap}
-@font-face{font-family:'YS Bodoni';src:url('/fonts/artist/bodoni-italic-variable.woff2') format('woff2');font-style:italic;font-weight:400 900;font-display:swap}
+@font-face{font-family:'YS Bricolage';src:url('/fonts/artist/bricolage-variable-headings.woff2') format('woff2');font-style:normal;font-weight:200 800;font-stretch:75% 100%;font-display:swap;unicode-range:U+0000-007F,U+2000-206F}
+@font-face{font-family:'YS Bodoni';src:url('/fonts/artist/bodoni-italic-variable-headings.woff2') format('woff2');font-style:italic;font-weight:400 900;font-display:swap;unicode-range:U+0000-007F,U+2000-206F}
+@font-face{font-family:'YS Bricolage';src:url('/fonts/artist/bricolage-variable.woff2') format('woff2');font-style:normal;font-weight:200 800;font-stretch:75% 100%;font-display:swap;unicode-range:U+0080-1FFF,U+2070-10FFFF}
+@font-face{font-family:'YS Bodoni';src:url('/fonts/artist/bodoni-italic-variable.woff2') format('woff2');font-style:italic;font-weight:400 900;font-display:swap;unicode-range:U+0080-1FFF,U+2070-10FFFF}
 .aw-artist{position:relative;isolation:isolate;padding:65px var(--st-pad) 100px;background:#08090a;color:#f5f6f7;overflow:hidden;min-height:1000px}
 .aw-label{position:relative;z-index:5;letter-spacing:.13em;margin-bottom:50px!important}
 .studio-site .aw-title{position:relative;width:57%;font:800 clamp(64px,8.8vw,150px)/.94 'YS Bricolage',Arial,sans-serif;letter-spacing:-.025em;text-wrap:initial;margin:0;font-optical-sizing:auto}

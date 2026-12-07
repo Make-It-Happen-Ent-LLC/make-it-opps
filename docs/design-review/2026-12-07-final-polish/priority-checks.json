@@ -1,0 +1,12 @@
+{
+  "bookingAvailableBeforePhoto": true,
+  "labelsAvailableBeforePhoto": true,
+  "secondaryMediaWaited": true,
+  "reservedThumbnailSpace": true,
+  "secondaryMediaLoadedAfterPhoto": true,
+  "fonts": {
+    "ascii": true,
+    "accented": true,
+    "serifAccented": true
+  }
+}
