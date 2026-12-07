@@ -138,7 +138,7 @@ export function AvailabilityForm({ initialEventType = '', headingAs: Heading = '
       setEventType(initialEventType);
       setStatus({ kind: 'success', message: result.message ?? 'Your request was received.' });
     } catch (error) {
-      const message = controller.signal.aborted ? 'The connection took too long. We could not confirm receipt. Please retry with the same details.' : (error instanceof Error ? error.message : 'The request could not be saved.') + ' Please try again.';
+      const message = controller.signal.aborted ? 'The connection took too long. We could not confirm receipt. Please retry with the same details.' : (error instanceof Error ? error.message : 'The request could not be saved. Please try again.');
       setStatus({ kind: 'error', message: 'Your details are still here. ' + message });
     } finally {
       window.clearTimeout(timeout);

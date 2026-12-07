@@ -24,3 +24,8 @@ New functional regression tests exercise server-error focus and success/restart 
 - Signed-in private operator/client journeys were not performed in an owner session. Authorization and transaction tests passed; that is narrower evidence than a live end-to-end sign-in and event workflow.
 - Existing Vercel previews remain protected. Production promotion is not authorized by this review and has not happened.
 - Visual quality still needs the owner's judgment against the requested bar; this report records concrete fixes and verification rather than invented design scores.
+
+## First deployed verification
+Preview b161f46 passed six booking contexts, required-occasion validation, mocked server failure with retained values and focused/visible alert, mocked confirmation with focused/visible heading, restart focus, mobile menu Escape and archive filtering. Ten deployed page/viewport checks for changed supporting pages passed with no exceptions, overflow or axe violations. The deployed screenshot review additionally caught a repeated retry instruction: the frontend appended retry copy to an API message that already contained it. Removed that append and rechecked against the actual API failure wording; the message now appears once. Restart heading position was checked separately at y=115px, below the fixed header.
+
+A cold-cache mobile lab observation on b161f46 measured LCP 3,016 ms, CLS 0.01598 and 959,351 resource bytes at 390 × 844, 80ms latency, 300,000 bytes/sec download and 4× CPU throttle. TTFB was 659ms. This single sample differs from prior runs and does not establish a code regression or field performance. The critical image and loading order remain unchanged. No claim of a stable sub-2.5-second field LCP is made.

@@ -1,0 +1,49 @@
+[
+  {
+    "context": "wedding",
+    "selected": "Wedding"
+  },
+  {
+    "context": "corporate",
+    "selected": "Corporate event"
+  },
+  {
+    "context": "sports",
+    "selected": "Sports / Arena"
+  },
+  {
+    "context": "artist",
+    "selected": "Artist / Live Performance"
+  },
+  {
+    "context": "nightlife",
+    "selected": "Nightlife / Club"
+  },
+  {
+    "context": "private",
+    "selected": "Private event"
+  },
+  {
+    "genericBookingBlank": true,
+    "requiresOccasion": true
+  },
+  {
+    "errorRetainsFields": true,
+    "errorFocusedAndVisible": true
+  },
+  {
+    "mockSuccessVisible": true,
+    "confirmationFocusedAndVisible": true,
+    "submissionCalls": 2,
+    "realSubmissionSent": false
+  },
+  {
+    "restartFocus": true
+  },
+  {
+    "mobileEscape": true
+  },
+  {
+    "archiveFilter": true
+  }
+]
