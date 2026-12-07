@@ -49,8 +49,8 @@
 .nl-wedding-hero {
   position: relative;
   isolation: isolate;
-  min-height: 100svh;
-  min-height: 38rem;
+  /* Full first viewport on desktop; 38rem floor only when svh is shorter */
+  min-height: max(100svh, 38rem);
   overflow: hidden;
   background: var(--nl-ink);
   color: var(--nl-cream);
@@ -258,6 +258,8 @@
   font-size: clamp(2.25rem, 5.5vw, 4.5rem);
   line-height: 0.95;
   letter-spacing: -0.03em;
+  /* Beat .noma-site h2 uppercase so sans + italic em can co-author casing */
+  text-transform: none;
 }
 
 .nl-wedding-intro h2 em,
