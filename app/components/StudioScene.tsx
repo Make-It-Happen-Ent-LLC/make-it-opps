@@ -23,6 +23,7 @@ function staticPreference(){return window.matchMedia('(prefers-reduced-motion: r
 /** A native-scroll film title sequence. Copy and booking remain independent of media. */
 export function StudioScene(){
  const [scene,setScene]=useState(0);
+ const [visited,setVisited]=useState<number[]>([0]);
  const [paused,setPaused]=useState(false);
  const [visible,setVisible]=useState(true);
  const [pageVisible,setPageVisible]=useState(true);
@@ -49,7 +50,7 @@ export function StudioScene(){
  // One actual clock drives the visible progress and scene advance; pausing preserves elapsed time.
  useEffect(()=>{
   const node=progress.current;if(!node)return;
-  const tween=gsap.fromTo(node,{scaleX:0},{scaleX:1,duration:8,ease:'none',paused:true,onComplete:()=>setScene(value=>(value+1)%scenes.length)});
+  const tween=gsap.fromTo(node,{scaleX:0},{scaleX:1,duration:8,ease:'none',paused:true,onComplete:()=>{const next=(scene+1)%scenes.length;setVisited(values=>values.includes(next)?values:[...values,next]);setScene(next)}});
   cycle.current=tween;
   return()=>{tween.kill();cycle.current=null};
  },[scene]);
@@ -95,13 +96,13 @@ export function StudioScene(){
   return()=>context.revert();
  },[reduce]);
 
- const choose=(index:number)=>{setScene(index);setPaused(true)};
+ const choose=(index:number)=>{setVisited(values=>values.includes(index)?values:[...values,index]);setScene(index);setPaused(true)};
  return <section ref={root} className="cn-sequence" aria-label="DJ YS performance films" data-static={reduce} data-paused={stopped}
   onFocusCapture={event=>setFocusWithin(event.target.matches(':focus-visible'))} onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget))setFocusWithin(false)}}>
   <div ref={stage} className="cn-stage">
    <div className="cn-grid" aria-hidden="true"/>
    {scenes.map((item,index)=><div key={item.name} ref={node=>{frames.current[index]=node}} className="cn-frame" data-active={scene===index} data-scene={index} aria-hidden={scene!==index} inert={scene!==index}>
-    <div className="cn-film-field" aria-hidden="true"><div className="cn-film"><img src={item.poster} alt="" fetchPriority={index===0?'high':undefined} loading={index===0?'eager':'lazy'} style={{objectPosition:item.position}}/>
+    <div className="cn-film-field" aria-hidden="true"><div className="cn-film">{visited.includes(index)&&<img src={item.poster} alt="" fetchPriority={index===0?'high':undefined} loading={index===0?'eager':'lazy'} style={{objectPosition:item.position}}/>}
      {!reduce&&item.film&&index===scene&&<video ref={node=>{videos.current[index]=node}} src={item.film} poster={item.poster} muted loop playsInline preload="metadata" style={{objectPosition:item.position}}/>}
     </div></div>
     <div className="cn-headline" aria-label={item.words.join(' ')}>
@@ -110,9 +111,9 @@ export function StudioScene(){
     </div>
    </div>)}
    <div className="cn-bottom">
-    <div className="cn-identity"><h1 className="cn-signature">DJ YS</h1><img className="cn-mih" src="/media/owner-selects/mih-chrome-320.png" alt="Make It Happen Entertainment" width="320" height="289"/></div>
+    <div className="cn-identity"><h1 className="cn-signature">DJ YS</h1><img className="cn-mih" fetchPriority="low" src="/media/owner-selects/mih-chrome-320.png" alt="Make It Happen Entertainment" width="320" height="289"/></div>
     <div className="cn-controls"><div className="cn-clock"><span>{String(scene+1).padStart(2,'0')} / {active.name}</span><div className="cn-progress"><span ref={progress}/></div><button type="button" className="cn-pause" disabled={reduce} aria-label={reduce?'Motion disabled by your preferences':paused?'Play scene motion':'Pause scene motion'} onClick={()=>{setFocusWithin(false);setPaused(value=>!value)}}>{paused||reduce?<Play aria-hidden="true"/>:<Pause aria-hidden="true"/>}</button></div>
-     <nav className="cn-scene-nav" aria-label="Choose an experience scene">{scenes.map((item,index)=><button type="button" key={item.name} onClick={()=>choose(index)} aria-label={`Show ${item.name} scene`} aria-pressed={scene===index}><img src={item.poster} alt="" loading="lazy" width="120" height="68"/><span>{item.name}</span></button>)}</nav>
+     <nav className="cn-scene-nav" aria-label="Choose an experience scene">{scenes.map((item,index)=><button type="button" key={item.name} onClick={()=>choose(index)} aria-label={`Show ${item.name} scene`} aria-pressed={scene===index}><img src={`/media/cinema/scene-thumb-${index}.jpg`} alt="" loading="lazy" fetchPriority="low" width="120" height="68"/><span>{item.name}</span></button>)}</nav>
     </div>
    </div>
    <a className="cn-scroll-cue" href="#cinema-approach">Scroll to feel the shift<ArrowDown aria-hidden="true"/></a>

@@ -39,3 +39,11 @@ The prior 17 failures were triaged. Actual archive filtering and conversion trac
 ## Launch gates still requiring real-world verification
 
 A live test inquiry through the deployed form, persisted lead visibility and delivery of its notification have not been exercised. Sending that notification requires explicit permission to message the recipient. Production promotion is not authorized by a protected preview and has not occurred. User design acceptance remains necessary for the subjective 'best DJ site' standard. Performance observations from one automated run are diagnostics, not a field benchmark.
+
+## Configuration review
+
+Vercel variable names/scopes were inspected without decrypting values. DATABASE_URL and Clerk keys are configured for preview/production. RESEND_API_KEY, RESEND_FROM_EMAIL and INQUIRY_NOTIFICATION_EMAIL are absent: notification delivery is a verified launch blocker. PUBLIC_SITE_URL is absent; canonical fallback now uses Vercel's production URL rather than the retired ChatGPT staging URL. The currently attached production domain is dj-ys-sites-migration.vercel.app; a branded custom domain is not configured on this project. No email credential values were requested or displayed.
+
+## Cold mobile performance correction
+
+Initial single-run diagnostics at 390×844, 4× CPU slowdown, 80ms latency, 2.4Mbps down and disabled cache measured 8.4–9.2s LCP and 0.016 CLS. Resource tracing found a duplicate full-size arena fetch, full-size hidden scene posters, font payloads and Clerk UI prefetch contention. Corrected with dedicated Adobe scene thumbnails, full-size posters only for visited scenes, WOFF2 encoding of licensed local fonts and Clerk's documented prefetchUI=false option. The provider and authorization boundaries are retained; SignIn requests its UI when used. Final post-deployment diagnostics are recorded separately. This is a lab observation, not field Core Web Vitals.

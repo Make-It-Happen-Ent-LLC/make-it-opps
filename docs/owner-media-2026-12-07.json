@@ -136,5 +136,29 @@
     "derivedFrom": "mih-chrome.png",
     "operation": "Adobe proportional resize for header/hero display density; no artwork recreation",
     "sha256": "7dd87346c1c72cdfb4e2b59c88290e559b80de9fad79ffa2b2564fdcadacf8be"
+  },
+  {
+    "file": "cinema/scene-thumb-0.jpg",
+    "derivedFrom": "owner-selects/arena-jersey.jpeg",
+    "operation": "Adobe proportional resize to 240px; JPEG thumbnail, original source preserved",
+    "sha256": "04950a9e6b55d62993b3bfc3718ef5e608fa4173ecb773b4ae273aae0e6438d5"
+  },
+  {
+    "file": "cinema/scene-thumb-1.jpg",
+    "derivedFrom": "studio-originals/wedding-dance-poster.webp",
+    "operation": "Adobe proportional resize to 240px; JPEG thumbnail, original source preserved",
+    "sha256": "b60d70055fd272ffbdede55d0a85684242a73bbeb615f52feb0e1cacf2837f93"
+  },
+  {
+    "file": "cinema/scene-thumb-2.jpg",
+    "derivedFrom": "cinema/stage-poster.webp",
+    "operation": "Adobe proportional resize to 240px; JPEG thumbnail, original source preserved",
+    "sha256": "ea7fe787f1aea7651d8eb9304898394019accacd0eb1163e7a89fe0bb0e23e28"
+  },
+  {
+    "file": "cinema/scene-thumb-3.jpg",
+    "derivedFrom": "cinema/corporate-poster.webp",
+    "operation": "Adobe proportional resize to 240px; JPEG thumbnail, original source preserved",
+    "sha256": "b5684a17a916a542966c1f9962702da582b0413bd667c4b91ddb0f2c517859f0"
   }
 ]

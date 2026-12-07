@@ -45,3 +45,13 @@
 @media(max-width:760px){.st-wedding-hero-media img{object-position:15% center}.st-route-live .st-route-media{width:100%;mask-image:none}.st-route-live .st-route-media img{object-position:center 20%}}
 .studio-site .nm-header .st-wordmark span{font:700 24px/1 'YS Bricolage',Arial,sans-serif;letter-spacing:-.025em}
 @media(max-width:760px){.studio-site .nm-header .st-wordmark span{font-size:21px}}
+.studio-site .st-route-heading h1{text-transform:none}
+/* These explicit overrides retire older global booking declarations marked important. */
+.studio-site .refined-booking .booking-intro :is(h1,h2){font:600 clamp(64px,6.5vw,102px)/1.03 'YS Bricolage',Arial,sans-serif!important;letter-spacing:-.04em;text-transform:none}
+.studio-site .refined-booking .booking-form-shell{background:#111315!important;border-color:#ffffff30;box-shadow:none}
+.studio-site .refined-booking .event-choice{background:#181b1e!important;border-color:#ffffff35!important;color:#f5f6f7!important}
+.studio-site .refined-booking .event-choice:has(input:checked){background:#f5f6f7!important;border-color:#f5f6f7!important;color:#08090a!important;box-shadow:none!important}
+.studio-site .refined-booking .event-choice :is(svg,span){color:inherit!important}
+.studio-site .refined-booking .rh-button{background:#f5f6f7;color:#08090a;border-color:#f5f6f7}
+.studio-site .refined-booking .rh-button.secondary{background:transparent;color:#f5f6f7;border-color:#f5f6f760}
+@media(max-width:760px){.studio-site .refined-booking .booking-intro :is(h1,h2){font-size:12vw!important;line-height:1.04!important}}

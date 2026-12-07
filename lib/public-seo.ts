@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-export const publicSiteUrl = () => (process.env.PUBLIC_SITE_URL || 'https://dj-ys-official.mplsjohnnycage.chatgpt.site').replace(/\/$/, '');
+export const publicSiteUrl = () => (process.env.PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'https://dj-ys-sites-migration.vercel.app')).replace(/\/$/, '');
 // /booking uses exactly the same ContactExperience as /contact; preserve both URLs.
 export const canonicalPath = (key: string) => key === 'contact' ? '/booking' : key === 'media' ? '/music' : key ? `/${key}` : '/';
 export const canonicalPublicPaths = ['/', '/weddings', '/weddings/planning-process', '/weddings/planners-and-venues', '/corporate-events', '/live', '/music', '/about', '/press', '/booking', '/sports', '/live-music', '/privacy', '/terms', '/accessibility'];
