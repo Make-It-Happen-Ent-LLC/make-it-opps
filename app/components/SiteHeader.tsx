@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
-const roomForPath=(path:string)=>path.startsWith('/weddings')?'wedding':path.startsWith('/corporate-events')?'corporate':path.startsWith('/sports')?'arena':path.startsWith('/live')?'live':'';
+const roomForPath=(path:string)=>path.startsWith('/weddings')?'wedding':path.startsWith('/corporate-events')?'corporate':path.startsWith('/sports')?'arena':path.startsWith('/live-music')?'artist':path==='/live'||path.startsWith('/live/')?'nightlife':'';
 export function SiteHeader({ surface }: { surface?: 'paper' } = {}) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname() ?? ''; 

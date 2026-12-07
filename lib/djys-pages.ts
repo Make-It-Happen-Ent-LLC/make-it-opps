@@ -179,7 +179,7 @@ export const djYsPages: Record<string, DjYsPage> = {
       }
     ],
     "cta": "Send an event brief",
-    "ctaHref": "/booking?event=live",
+    "ctaHref": "/booking?event=nightlife",
     "theme": "live"
   },
   "music": {

@@ -197,16 +197,17 @@
   }
 }
 
-/* Keep the corporate headline readable without burying the performer in a full-screen tint. */
+/* Corporate hero mirrors Sports: dominant authentic media, readable wash, no ghost opacity. */
 @media(min-width:901px){
-  .event-world .px-key-corporate-events .px-hero-media{overflow:hidden;}
+  .event-world .px-key-corporate-events .px-hero-media{overflow:hidden;opacity:1;}
   .event-world .px-key-corporate-events .px-hero-media img{
-    scale:1.23; transform-origin:66% 70%; filter:brightness(1.04) saturate(.9);
+    object-fit:cover; object-position:58% 40%; filter:brightness(1.02) saturate(.92) contrast(1.04);
   }
   .event-world .px-key-corporate-events .px-hero-wash{
-    background:linear-gradient(90deg,#0c0e13fa 0%,#0c0e13e8 30%,#0c0e1370 59%,#0c0e130a 82%),
-      linear-gradient(0deg,#0c0e139e 0%,transparent 44%);
+    background:linear-gradient(90deg,#080808f2 0%,#080808cc 32%,#08080855 62%,transparent 84%),
+      linear-gradient(0deg,#080808aa 0%,transparent 44%);
   }
+  .event-world .px-key-live .px-hero-media :is(img,video){object-fit:cover;object-position:center 34%;}
 }
 
 /* A short portrait of the artist, not a carousel or badge wall. */
