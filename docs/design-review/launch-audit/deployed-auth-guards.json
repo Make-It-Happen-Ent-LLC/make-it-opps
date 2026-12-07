@@ -1,0 +1,10 @@
+[
+  {
+    "path": "/api/admin/snapshot",
+    "status": 401
+  },
+  {
+    "path": "/api/portal/snapshot",
+    "status": 401
+  }
+]

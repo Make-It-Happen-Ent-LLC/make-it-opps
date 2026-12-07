@@ -1,0 +1,11 @@
+{
+  "status": 200,
+  "emailInputs": 1,
+  "buttons": [
+    "Continue with Google",
+    "",
+    "",
+    "Continue"
+  ],
+  "errors": []
+}

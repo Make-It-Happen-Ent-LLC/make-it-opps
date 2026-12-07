@@ -1,0 +1,12 @@
+{
+  "viewport": "390x844",
+  "network": "80ms latency; 2.4Mbps down",
+  "cpu": "4x slowdown",
+  "cache": "disabled",
+  "reducedMotion": true,
+  "diagnosticOnly": true,
+  "lcp": 8420,
+  "cls": 0.015981383087763538,
+  "transferBytes": 2363258,
+  "deploymentCommit": "83e8aba87c8d7a4013308c805d715b6e76598d87"
+}

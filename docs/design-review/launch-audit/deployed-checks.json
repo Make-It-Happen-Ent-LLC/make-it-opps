@@ -1,0 +1,132 @@
+[
+  {
+    "route": "/",
+    "width": 1440,
+    "status": 200,
+    "errors": []
+  },
+  {
+    "route": "/weddings",
+    "width": 1440,
+    "status": 200,
+    "errors": []
+  },
+  {
+    "route": "/corporate-events",
+    "width": 1440,
+    "status": 200,
+    "errors": []
+  },
+  {
+    "route": "/sports",
+    "width": 1440,
+    "status": 200,
+    "errors": []
+  },
+  {
+    "route": "/live",
+    "width": 1440,
+    "status": 200,
+    "errors": []
+  },
+  {
+    "route": "/live-music",
+    "width": 1440,
+    "status": 200,
+    "errors": []
+  },
+  {
+    "route": "/music",
+    "width": 1440,
+    "status": 200,
+    "errors": []
+  },
+  {
+    "route": "/about",
+    "width": 1440,
+    "status": 200,
+    "errors": []
+  },
+  {
+    "route": "/booking",
+    "width": 1440,
+    "status": 200,
+    "errors": []
+  },
+  {
+    "route": "/press",
+    "width": 1440,
+    "status": 200,
+    "errors": []
+  },
+  {
+    "route": "/",
+    "width": 390,
+    "status": 200,
+    "errors": []
+  },
+  {
+    "route": "/weddings",
+    "width": 390,
+    "status": 200,
+    "errors": []
+  },
+  {
+    "route": "/corporate-events",
+    "width": 390,
+    "status": 200,
+    "errors": []
+  },
+  {
+    "route": "/sports",
+    "width": 390,
+    "status": 200,
+    "errors": []
+  },
+  {
+    "route": "/live",
+    "width": 390,
+    "status": 200,
+    "errors": []
+  },
+  {
+    "route": "/live-music",
+    "width": 390,
+    "status": 200,
+    "errors": []
+  },
+  {
+    "route": "/music",
+    "width": 390,
+    "status": 200,
+    "errors": []
+  },
+  {
+    "route": "/about",
+    "width": 390,
+    "status": 200,
+    "errors": []
+  },
+  {
+    "route": "/booking",
+    "width": 390,
+    "status": 200,
+    "errors": []
+  },
+  {
+    "route": "/press",
+    "width": 390,
+    "status": 200,
+    "errors": []
+  },
+  {
+    "canonical": "https://dj-ys-sites-migration.vercel.app/booking",
+    "deployedCorporateContext": true,
+    "deployedContactStep": true,
+    "invalidInquiryStatus": 400,
+    "realInquirySent": false
+  },
+  {
+    "deployedAxeViolations": []
+  }
+]
