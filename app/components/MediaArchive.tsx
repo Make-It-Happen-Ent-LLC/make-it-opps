@@ -4,8 +4,8 @@ import Image from 'next/image';
 import { ScrollVideo } from './ScrollVideo';
 const items = [
   ['Arena','video','/media/drive/us-bank-stadium.mp4','/media/drive/us-bank-stadium-poster.jpg','Inside U.S. Bank Stadium'],
-  ['Arena','image','/media/selected/arena-jersey-20.jpeg','','Arena booth perspective'],
-  ['Arena','image','/media/dj-ys-wild-on-ice.jpeg','','DJ YS on the ice'],
+  ['Arena','image','/media/arena-jersey-proof.webp','','Arena night / jersey 20'],
+  ['Arena','image','/media/arena-jersey-phones-proof.webp','','Phone lights in the stands'],
   ['Arena','image','/media/field-notes/arena-booth.webp','','Behind the arena decks'],
   ['Wedding','video','/media/weddings/website-select-first-dance.mp4','/media/weddings/website-select-first-dance-poster.webp','First dance'],
   ['Wedding','image','/media/redesign/wedding-dj-smile-1280.webp','','DJ YS at a wedding reception'],
