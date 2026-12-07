@@ -115,10 +115,10 @@ const routeArt: Record<string, RouteArt> = {
     ],
   },
   live: {
-    // Booth still + crowd film — avoids the magenta/purple club-plate wash that failed QA.
-    hero: '/media/redesign/live-booth-1600.webp',
-    heroVideo: '/media/redesign/live-crowd-wide-silent.mp4',
-    heroAlt: 'DJ YS working the booth as the room fills in front of him',
+    // packed-club is warm/green authentic floor light — live-booth still is baked purple.
+    hero: '/media/field-notes/packed-club.webp',
+    heroVideo: '/media/selected/live-palace-opening-set.mp4',
+    heroAlt: 'A packed nightclub crowd facing the DJ booth',
     mark: '/media/ys-monogram-gold.webp',
     layout: 'live',
     proofLabel: 'CLUB ENERGY / DJ YS',
@@ -131,9 +131,9 @@ const routeArt: Record<string, RouteArt> = {
     finalEyebrow: 'NIGHTLIFE + LIVE BOOKING',
     finalTitle: 'Put DJ YS in the room.',
     visuals: [
-      { src: '/media/field-notes/packed-club.webp', alt: 'A packed nightclub crowd facing the DJ booth', label: 'Packed floor / club energy' },
-      { src: '/media/archive/ys-booth-closeup.webp', alt: 'Close view of DJ YS working the nightlife booth', label: 'Inside the booth' },
-      { kind: 'video', src: '/media/selected/live-palace-opening-set.mp4', poster: '/media/selected/live-palace-opening-set-poster.jpg', alt: 'DJ YS on the decks during an opening set, with a packed theater floor behind him', label: 'The Palace / opening set' },
+      { src: '/media/redesign/live-microphone-1600.webp', srcSet: '/media/redesign/live-microphone-480.webp 480w, /media/redesign/live-microphone-768.webp 768w, /media/redesign/live-microphone-1280.webp 1280w, /media/redesign/live-microphone-1600.webp 1600w', alt: 'Close detail of a live microphone at the booth', label: 'Mic / live detail' },
+      { src: '/media/field-notes/club-booth.webp', alt: 'DJ YS working from a nightclub booth', label: 'Inside the booth' },
+      { src: '/media/archive/poster-07.webp', alt: 'Wide nightclub booth and crowd', label: 'Selection / in the room' },
     ],
   },
   music: {

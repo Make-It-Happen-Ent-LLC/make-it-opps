@@ -288,5 +288,4 @@
    sports shares that route class and must not pick up club filter/poster. */
 .public-site .px-key-live .px-hero{background:#090807}
 .public-site .px-key-live .px-hero-wash{background:linear-gradient(90deg,rgba(9,8,7,.82),rgba(9,8,7,.28) 42%,transparent 68%),linear-gradient(0deg,#090807ee,transparent 38%)}
-.public-site .px-key-live .px-hero-media :is(img,video){filter:saturate(.84) contrast(1.05) brightness(1.03)}
-@media(prefers-reduced-motion:reduce){.public-site .px-key-live .px-hero-media{background:url('/media/redesign/live-booth-1600.webp') center/cover no-repeat}}
+@media(prefers-reduced-motion:reduce){.public-site .px-key-live .px-hero-media{background:url('/media/field-notes/packed-club.webp') center/cover no-repeat}}
