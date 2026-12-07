@@ -29,7 +29,8 @@
   },
   {
     "errorRetainsFields": true,
-    "errorFocusedAndVisible": true
+    "errorFocusedAndVisible": true,
+    "noRepeatedRetryCopy": true
   },
   {
     "mockSuccessVisible": true,

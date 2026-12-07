@@ -1,0 +1,26 @@
+{
+  "samples": [
+    {
+      "lcp": 2740,
+      "cls": 0.015981383087763538,
+      "transferBytes": 959345,
+      "ttfb": 295.59999999403954
+    },
+    {
+      "lcp": 2652,
+      "cls": 0.015981383087763538,
+      "transferBytes": 959348,
+      "ttfb": 258.09999999403954
+    },
+    {
+      "lcp": 2676,
+      "cls": 0.015981383087763538,
+      "transferBytes": 959348,
+      "ttfb": 268.29999999701977
+    }
+  ],
+  "medianLcp": 2676,
+  "minLcp": 2652,
+  "maxLcp": 2740,
+  "fieldPerformance": false
+}

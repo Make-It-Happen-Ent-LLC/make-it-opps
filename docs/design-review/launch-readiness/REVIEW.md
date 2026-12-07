@@ -29,3 +29,11 @@ New functional regression tests exercise server-error focus and success/restart 
 Preview b161f46 passed six booking contexts, required-occasion validation, mocked server failure with retained values and focused/visible alert, mocked confirmation with focused/visible heading, restart focus, mobile menu Escape and archive filtering. Ten deployed page/viewport checks for changed supporting pages passed with no exceptions, overflow or axe violations. The deployed screenshot review additionally caught a repeated retry instruction: the frontend appended retry copy to an API message that already contained it. Removed that append and rechecked against the actual API failure wording; the message now appears once. Restart heading position was checked separately at y=115px, below the fixed header.
 
 A cold-cache mobile lab observation on b161f46 measured LCP 3,016 ms, CLS 0.01598 and 959,351 resource bytes at 390 × 844, 80ms latency, 300,000 bytes/sec download and 4× CPU throttle. TTFB was 659ms. This single sample differs from prior runs and does not establish a code regression or field performance. The critical image and loading order remain unchanged. No claim of a stable sub-2.5-second field LCP is made.
+
+
+## Corrected preview and repeated performance checks
+Final code preview: https://dj-ys-official-bc4tynor3-make-it-happen-ent-llc.vercel.app (aa17e51). The deployed booking flow was rerun with the actual API 503 wording: retained input, one retry instruction, visible/focused error, visible/focused confirmation, restart focus and six entry contexts all pass. No real inquiry was sent.
+
+Three isolated cold-cache mobile runs under the stated throttle measured LCP 2740ms, 2652ms, 2676ms; median 2676ms. CLS remained 0.01598; transfer was approximately 959KB. This is above the 2.5-second lab target and remains an optimization item. No stable field-performance claim is made. This stronger evidence supersedes quoting the earlier single fastest sample.
+
+Launch review remains open for performance refinement and a live signed-in operator/client walkthrough. DNS and notification delivery remain owner-deferred. The review distinguishes these from completed UI fixes rather than calling the entire system launch-certified.
