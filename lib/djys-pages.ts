@@ -292,11 +292,11 @@ export const djYsPages: Record<string, DjYsPage> = {
       },
       {
         "title": "Retention and access",
-        "body": "Inquiry and planning records are stored in the site’s Cloudflare D1 database. Authorized team members and invited event participants have role-based access. No automatic deletion schedule is currently configured; contact the team to request access or deletion, subject to legal and business record needs."
+        "body": "Inquiry and planning records are stored in the protected application database. Authorized team members and invited event participants have role-based access. No automatic deletion schedule is currently configured; contact the team to request access or deletion, subject to legal and business record needs."
       },
       {
         "title": "Site interactions and external media",
-        "body": "The site records page views, booking starts and completed bookings with a selected room, without analytics cookies. If email delivery is configured, the inquiry details are sent through the email provider to the team and a receipt to you. Playing externally hosted media may connect to its provider."
+        "body": "The site records public page views, booking-link clicks, inquiry starts, submitted event inquiries and deliberate media plays. A selected event category may accompany those events. These measurements do not use analytics cookies. If email delivery is configured, the inquiry details are sent through the email provider to the team and a receipt to you. Playing externally hosted media may connect to its provider."
       }
     ],
     "cta": "Contact the team",

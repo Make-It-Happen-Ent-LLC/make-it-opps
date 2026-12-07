@@ -17,6 +17,8 @@ export function AvailabilityForm({ initialEventType = '', headingAs: Heading = '
   const isOrganizationEvent = eventType === 'Corporate event' || eventType === 'Gala / nonprofit';
   const submissionKeyRef = useRef<string | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
+  const confirmationRef = useRef<HTMLDivElement>(null);
+  const previousStatusRef = useRef(status.kind);
   const sendingRef = useRef(false);
   const previousStepRef = useRef(step);
   const bookingStartedRef = useRef(false);
@@ -33,7 +35,7 @@ export function AvailabilityForm({ initialEventType = '', headingAs: Heading = '
   }, [step]);
 
   useEffect(() => {
-    if (presentation !== 'continuous' || status.kind !== 'error') return;
+    if (status.kind !== 'error') return;
     const form = formRef.current;
     // Keep the validation message and focused field below the returning header.
     // Server errors instead receive focus in the alert itself.
@@ -47,8 +49,21 @@ export function AvailabilityForm({ initialEventType = '', headingAs: Heading = '
       return;
     }
     alert?.focus({ preventScroll: true });
-    alert?.scrollIntoView({ block: 'nearest', behavior: 'auto' });
+    alert?.scrollIntoView({ block: 'start', behavior: 'auto' });
   }, [presentation, status]);
+
+  useEffect(() => {
+    let target: HTMLElement | null = null;
+    if (status.kind === 'success') target = confirmationRef.current;
+    else if (previousStatusRef.current === 'success' && status.kind === 'idle') {
+      target = formRef.current?.querySelector<HTMLElement>(presentation === 'continuous' ? 'input[name="firstName"]' : '[data-form-step="0"] h3') ?? null;
+    }
+    if (target) {
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: 'start', behavior: 'auto' });
+    }
+    previousStatusRef.current = status.kind;
+  }, [presentation, status.kind]);
 
   const validateStep = (currentStep: number) => {
     const form = formRef.current;
@@ -133,7 +148,7 @@ export function AvailabilityForm({ initialEventType = '', headingAs: Heading = '
 
   if (presentation === 'continuous') return <section className="mh-inquiry" id="availability" aria-labelledby="availability-title">
     <Heading id="availability-title" className="sr-only">Tell us about your event</Heading>
-    {status.kind === 'success' ? <div className="mh-inquiry-success" role="status"><CheckCircle2 aria-hidden="true"/><h3>Request received.</h3><p>{status.message}</p><p>DJ YS will review your date and details. Your requested date is not yet reserved. Client-portal access is only issued later, after a booking is accepted.</p><Link href="/thank-you">View confirmation</Link><button type="button" onClick={()=>setStatus({kind:'idle'})}>Send another request <ArrowRight aria-hidden="true"/></button></div> :
+    {status.kind === 'success' ? <div ref={confirmationRef} className="mh-inquiry-success" role="status" tabIndex={-1}><CheckCircle2 aria-hidden="true"/><h3>Request received.</h3><p>{status.message}</p><p>DJ YS will review your date and details. Your requested date is not yet reserved. Client-portal access is only issued later, after a booking is accepted.</p><Link href="/thank-you">View confirmation</Link><button type="button" onClick={()=>setStatus({kind:'idle'})}>Send another request <ArrowRight aria-hidden="true"/></button></div> :
     <form ref={formRef} method="post" action="/api/inquiries" onFocus={()=>{startedAtRef.current ??= Date.now()}} className="mh-inquiry-form" aria-busy={status.kind === 'sending'} onSubmit={submit} noValidate>
       {status.kind === 'error' && <div id="availability-form-error" className="mh-inquiry-error" role="alert" tabIndex={-1}><CircleAlert aria-hidden="true"/>{status.message}</div>}
       <div className="mh-input-row"><label>First name <span aria-hidden="true">*</span><input required name="firstName" autoComplete="given-name" maxLength={80} placeholder="Your first name"/></label><label>Email <span aria-hidden="true">*</span><input required type="email" name="email" autoComplete="email" maxLength={200} placeholder="you@example.com"/></label></div>
@@ -142,7 +157,7 @@ export function AvailabilityForm({ initialEventType = '', headingAs: Heading = '
       <div className="mh-input-row"><label>City <span>(optional)</span><input name="city" maxLength={160} autoComplete="address-level2" placeholder="Where are we celebrating?"/></label><label>Venue <span>(optional)</span><input name="venue" maxLength={240} placeholder="Your venue, if chosen"/></label></div>
       <div className="mh-input-row"><label>Estimated guests <span>(optional)</span><input type="number" name="guestCount" min="1" max="100000" inputMode="numeric" placeholder="About how many?"/></label><label>Budget range <span>(optional)</span><input name="budgetRange" maxLength={120} placeholder="Your budget, or let’s discuss"/></label></div>
       <label>Tell us about it <span>(optional)</span><textarea name="details" rows={3} maxLength={4500} placeholder={isOrganizationEvent?'Your audience, program, DJ / emcee scope and proposal deadline. Share what you know.':'The people, the music, the feeling. Tell us what matters.'}/></label>
-      <details className="mh-inquiry-more" open={isOrganizationEvent}><summary>Additional details <span>Optional</span></summary><div className="mh-input-row"><label>Last name<input name="lastName" autoComplete="family-name" maxLength={80}/></label><label>Company / organization<input name="company" maxLength={160} autoComplete="organization"/></label></div><div className="mh-input-row"><label>Your role<input name="role" maxLength={160}/></label><label>How did you find DJ YS?<input name="referralSource" maxLength={160}/></label></div></details>
+      <details className="mh-inquiry-more" open={isOrganizationEvent}><summary>Additional details <span>Optional</span></summary><div className="mh-input-row"><label>Last name <span className="field-optional">Optional</span><input name="lastName" autoComplete="family-name" maxLength={80}/></label><label>Company / organization<input name="company" maxLength={160} autoComplete="organization"/></label></div><div className="mh-input-row"><label>Your role<input name="role" maxLength={160}/></label><label>How did you find DJ YS?<input name="referralSource" maxLength={160}/></label></div></details>
       <label className="mh-inquiry-consent"><input type="checkbox" name="consent" required/><span>I agree to be contacted about this event request. <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy notice</a>.</span></label>
       <noscript><p>JavaScript is required to submit this form. Open the booking form with JavaScript enabled to send your event details.</p></noscript>
       <label className="honeypot" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true"/></label>
@@ -159,10 +174,10 @@ export function AvailabilityForm({ initialEventType = '', headingAs: Heading = '
       <div className="booking-human"><span>Step {step + 1} of 3</span><p>A personal availability review.<br />A clear next step.</p></div>
     </div>
     <div className="booking-form-shell">
-      {status.kind === 'success' ? <div className="form-success-v2" role="status"><CheckCircle2 aria-hidden="true" /><h3>Request received.</h3><p>{status.message}</p><small>DJ YS will review your date and details. Your requested date is not yet reserved. Client-portal access is only issued later, after a booking is accepted.</small><Link href="/thank-you">View confirmation</Link><button className="rh-button" type="button" onClick={() => setStatus({ kind: 'idle' })}>Send another request <ArrowRight aria-hidden="true" /></button></div> : <>
+      {status.kind === 'success' ? <div ref={confirmationRef} className="form-success-v2" role="status" tabIndex={-1}><CheckCircle2 aria-hidden="true" /><h3>Request received.</h3><p>{status.message}</p><small>DJ YS will review your date and details. Your requested date is not yet reserved. Client-portal access is only issued later, after a booking is accepted.</small><Link href="/thank-you">View confirmation</Link><button className="rh-button" type="button" onClick={() => setStatus({ kind: 'idle' })}>Send another request <ArrowRight aria-hidden="true" /></button></div> : <>
         <div className="booking-progress" aria-label={`Step ${step + 1} of 3`} aria-live="polite">{['Your event', 'Date & place', 'Contact & details'].map((label,index)=><div aria-current={step === index ? 'step' : undefined} className={step === index ? 'is-active is-current' : step > index ? 'is-active is-complete' : ''} key={label}><span>0{index+1}</span>{label}</div>)}</div>
         <form ref={formRef} method="post" action="/api/inquiries" onFocus={()=>{startedAtRef.current ??= Date.now()}} className="availability-form-v2" aria-busy={status.kind === 'sending'} onSubmit={submit} noValidate>
-          {status.kind === 'error' ? <div id="availability-form-error" className="form-error" role="alert"><CircleAlert aria-hidden="true" />{status.message}</div> : null}
+          {status.kind === 'error' ? <div id="availability-form-error" className="form-error" role="alert" tabIndex={-1}><CircleAlert aria-hidden="true" />{status.message}</div> : null}
           <div className="form-step" data-form-step="0" hidden={step !== 0}>
             <p>First, the occasion</p><h3 tabIndex={-1}>What are you planning?</h3>
             <fieldset className="event-choice-grid"><legend className="sr-only">Choose your event type</legend>{eventChoices.map((choice,index) => {
@@ -180,7 +195,7 @@ export function AvailabilityForm({ initialEventType = '', headingAs: Heading = '
           </div>
           <div className="form-step" data-form-step="2" hidden={step !== 2}>
             <p>The start of a conversation</p><h3 tabIndex={-1}>How can Jordan reach you?</h3>
-            <div className="form-row"><label>First name<input required name="firstName" autoComplete="given-name" maxLength={80} /></label><label>Last name<input name="lastName" autoComplete="family-name" maxLength={80} /></label></div>
+            <div className="form-row"><label>First name<input required name="firstName" autoComplete="given-name" maxLength={80} /></label><label>Last name <span className="field-optional">Optional</span><input name="lastName" autoComplete="family-name" maxLength={80} /></label></div>
             <div className="form-row"><label>Email<input required type="email" name="email" autoComplete="email" maxLength={200} /></label><label>Phone <span className="field-optional">Optional</span><input name="phone" type="tel" autoComplete="tel" maxLength={50} /></label></div>
             <label>What do you have in mind?<textarea name="details" rows={3} maxLength={4500} placeholder={isOrganizationEvent ? "Event objective, DJ / emcee scope, program cues, travel or multi-day plans, and your proposal deadline. Share what you know." : "The people, the music, the feeling. Tell us what matters."} /></label>
             <details className="booking-more" open={isOrganizationEvent}><summary>Organization and referral details <span>Optional</span></summary><label>Company / organization<input name="company" maxLength={160} autoComplete="organization" /></label><div className="form-row"><label>Your role<input name="role" maxLength={160} /></label><label>How did you find DJ YS?<input name="referralSource" maxLength={160} /></label></div></details>

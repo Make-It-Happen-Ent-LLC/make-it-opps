@@ -1,0 +1,165 @@
+{
+  "out": [
+    {
+      "path": "/booking",
+      "width": 1440,
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "axe": []
+    },
+    {
+      "path": "/privacy",
+      "width": 1440,
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "axe": []
+    },
+    {
+      "path": "/terms",
+      "width": 1440,
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "axe": []
+    },
+    {
+      "path": "/accessibility",
+      "width": 1440,
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "axe": []
+    },
+    {
+      "path": "/thank-you",
+      "width": 1440,
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "axe": []
+    },
+    {
+      "path": "/booking",
+      "width": 390,
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "axe": []
+    },
+    {
+      "path": "/privacy",
+      "width": 390,
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "axe": []
+    },
+    {
+      "path": "/terms",
+      "width": 390,
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "axe": []
+    },
+    {
+      "path": "/accessibility",
+      "width": 390,
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "axe": []
+    },
+    {
+      "path": "/thank-you",
+      "width": 390,
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "axe": []
+    },
+    {
+      "path": "/booking",
+      "width": 320,
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "axe": []
+    },
+    {
+      "path": "/privacy",
+      "width": 320,
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "axe": []
+    },
+    {
+      "path": "/terms",
+      "width": 320,
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "axe": []
+    },
+    {
+      "path": "/accessibility",
+      "width": 320,
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "axe": []
+    },
+    {
+      "path": "/thank-you",
+      "width": 320,
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "axe": []
+    },
+    {
+      "path": "/booking",
+      "width": 768,
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "axe": []
+    },
+    {
+      "path": "/privacy",
+      "width": 768,
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "axe": []
+    },
+    {
+      "path": "/terms",
+      "width": 768,
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "axe": []
+    },
+    {
+      "path": "/accessibility",
+      "width": 768,
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "axe": []
+    },
+    {
+      "path": "/thank-you",
+      "width": 768,
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "axe": []
+    }
+  ],
+  "errors": []
+}

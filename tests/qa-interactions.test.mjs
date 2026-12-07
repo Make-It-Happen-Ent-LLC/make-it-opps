@@ -198,3 +198,34 @@ test('portal save failures reveal and focus the shared alert without smooth moti
   vm.runInNewContext(code, { error: '', errorRef: { current: alert } });
   assert.equal(calls.length, 0, 'successful or idle forms never lose focus');
 });
+
+test('guided inquiry server errors receive focus and scroll above the fields', () => {
+  const code = effectFrom('app/components/AvailabilityForm.tsx', 'const invalid =');
+  const calls = [];
+  const alert = { focus: (options) => calls.push(['focus', options]), scrollIntoView: (options) => calls.push(['scroll', options]) };
+  vm.runInNewContext(code, {
+    status: { kind: 'error' }, presentation: 'guided',
+    formRef: { current: { querySelector: (selector) => selector === '#availability-form-error' ? alert : null } },
+  });
+  assert.deepEqual(JSON.parse(JSON.stringify(calls)), [['focus', { preventScroll: true }], ['scroll', { block: 'start', behavior: 'auto' }]]);
+});
+
+for (const presentation of ['guided', 'continuous']) test(`${presentation} inquiry confirmation and restart move focus to visible content`, () => {
+  const code = effectFrom('app/components/AvailabilityForm.tsx', "previousStatusRef.current === 'success'");
+  const calls = [];
+  const confirmation = { focus: (options) => calls.push(['confirmation focus', options]), scrollIntoView: (options) => calls.push(['confirmation scroll', options]) };
+  const entry = { focus: (options) => calls.push(['entry focus', options]), scrollIntoView: (options) => calls.push(['entry scroll', options]) };
+  const previous = { current: 'sending' };
+  const context = { presentation, status: { kind: 'success' }, previousStatusRef: previous, confirmationRef: { current: confirmation }, formRef: { current: { querySelector: (selector) => {
+    assert.equal(selector, presentation === 'continuous' ? 'input[name="firstName"]' : '[data-form-step="0"] h3');
+    return entry;
+  } } } };
+  vm.runInNewContext(code, context);
+  assert.equal(previous.current, 'success');
+  vm.runInNewContext(code, { ...context, status: { kind: 'idle' } });
+  assert.equal(previous.current, 'idle');
+  assert.deepEqual(JSON.parse(JSON.stringify(calls)), [
+    ['confirmation focus', { preventScroll: true }], ['confirmation scroll', { block: 'start', behavior: 'auto' }],
+    ['entry focus', { preventScroll: true }], ['entry scroll', { block: 'start', behavior: 'auto' }],
+  ]);
+});

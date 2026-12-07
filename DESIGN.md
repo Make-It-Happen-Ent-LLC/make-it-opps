@@ -2,6 +2,11 @@
 
 ## Current public direction — 4 December 2026
 
+7 December booking completion: guided and continuous forms reveal server errors,
+focus the full confirmation after success and restore entry focus when restarted.
+Mobile contact fields use full-width rows; supporting legal and confirmation pages
+share the Bricolage typography. Review: `docs/design-review/launch-readiness/REVIEW.md`.
+
 7 December hero sequences: each experience now contains three four-second photo/film
 moments before the next chapter advances. Noma-inspired horizontal image slices,
 restrained photo drift and anchored branding retain the booking hierarchy.

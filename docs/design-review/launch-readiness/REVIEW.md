@@ -1,0 +1,26 @@
+# Launch-readiness continuation — 7 December 2026
+
+## Scope and finding
+Review the complete public journey against the owner's quality standard, preserving the accepted multi-moment hero and original brand artwork. Existing DNS/email verification remains explicitly deferred. This review cannot certify that the site is the best in the state or award objective 9/10 design scores.
+
+Fresh Chromium screenshots captured 14 routes at 1440 and 390 widths. Booking captures cover six contextual entries and the generic entry, date/place, contact details, consent, mocked failure and mocked success. No real lead or outbound notification was created.
+
+## Numbered flow audit and corrections
+1. **Enter an experience — healthy within tested states.** Fresh opening captures cover home, weddings, corporate, sports, live, artist performance, music, about and press. One H1, HTTP 200 and no horizontal overflow at both widths. The accepted hero design and media remain intact.
+2. **Choose an occasion and date — healthy within tested states.** Six URL contexts select the correct occasion; generic entry remains unselected and requires a choice. No date or price is promised. Preserved the guided three-step flow.
+3. **Enter contact details — corrected.** Before captures show narrow mobile email fields, wrapping action labels and the older brown input palette. Changed mobile form rows to full width, kept 16px input text and practical targets, made optional surname explicit, and aligned fields/actions/progress with the current neutral editorial palette. Gold remains an original brand accent, not an unrelated theme color.
+4. **Recover from failure — corrected.** The guided form previously left server errors above the user's viewport. The shared error effect now focuses and reveals the alert for both guided and continuous presentations. Browser checks confirm retained input and a visible focused alert. No silent retry or duplicate submission was added.
+5. **Receive confirmation and restart — corrected.** Before screenshot clips the confirmation heading above the viewport. The success container now receives focus and scrolls below the header. Restart returns focus to the first step (or first input for continuous layout). Actual browser assertions verify both transitions. Success headings and links now use the same typography and spacing as the rest of the journey.
+6. **Read supporting information — corrected.** Privacy, terms, accessibility and thank-you pages reverted to older uppercase display/serif styles. Updated their headings and spacing to the existing Bricolage system. Removed redundant legal separators. Privacy wording no longer names an obsolete deployment database or calls submitted inquiries completed bookings.
+
+## Evidence and checks
+Before and after screenshots are in this folder. The `booking-*` captures show the corrected form states; `before-booking-*` show earlier behavior. `after-route-checks.json` covers 20 changed-page/viewport combinations at 320, 390, 768 and 1440 widths, with zero axe WCAG 2 A/AA and 2.1 AA violations, no horizontal overflow and no browser exceptions. These automated scans do not prove full accessibility compliance. Screenshot critique used the actual saved images, including cropped confirmation, contact, privacy and thank-you states.
+
+New functional regression tests exercise server-error focus and success/restart focus for both form presentations. Updated the existing scroll contract from nearest to start to match the deliberate error-recovery behavior. Source checks: 132 passed. Native runtime/database boundary tests: 83 passed, including real local PostgreSQL transaction rollback and schema checks. This is not a live production lead test.
+
+## Limits and launch gates
+- DNS, sender verification and Resend project key/from configuration remain deferred; notification delivery is not certified.
+- No real inquiry/email was sent. Success and error UI checks use intercepted responses.
+- Signed-in private operator/client journeys were not performed in an owner session. Authorization and transaction tests passed; that is narrower evidence than a live end-to-end sign-in and event workflow.
+- Existing Vercel previews remain protected. Production promotion is not authorized by this review and has not happened.
+- Visual quality still needs the owner's judgment against the requested bar; this report records concrete fixes and verification rather than invented design scores.

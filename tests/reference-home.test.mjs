@@ -77,7 +77,7 @@ test('dedicated booking keeps the guided default and both layouts share one subm
  assert.match(formSource,/presentation === 'guided' && step < 2/);
  for(const token of ['submissionKeyRef','sendingRef','AbortController','consent: data.get','Your details are still here','controller.signal.aborted'])assert.ok(formSource.includes(token),token);
  assert.match(formSource,/alert\?\.focus\(\{ preventScroll: true \}\)/);
- assert.match(formSource,/alert\?\.scrollIntoView\(\{ block: 'nearest', behavior: 'auto' \}\)/);
+ assert.match(formSource,/alert\?\.scrollIntoView\(\{ block: 'start', behavior: 'auto' \}\)/);
  assert.ok(formSource.includes("invalid.closest<HTMLElement>('label')"));
  assert.ok(formSource.includes('alert?.getBoundingClientRect().height'));
  assert.ok(formSource.includes('target.style.scrollMarginTop'));
