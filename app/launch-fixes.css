@@ -284,8 +284,9 @@
 .mih-standard .djys-private-events .mh-services-heading { margin-bottom:0; }
 .mih-standard .djys-private-events .mh-text-link { min-height:44px; align-items:center; margin-top:10px; }
 
-/* Nightlife remount: kill residual purple mesh wash; booth hero frames warmer. */
-.event-world.px-route-live .px-hero{background:#090807}
-.event-world.px-route-live .px-hero-wash{background:linear-gradient(90deg,rgba(9,8,7,.82),rgba(9,8,7,.28) 42%,transparent 68%),linear-gradient(0deg,#090807ee,transparent 38%)}
-.event-world.px-route-live .px-hero-media :is(img,video){filter:saturate(.86) contrast(1.04) brightness(1.02)}
-@media(prefers-reduced-motion:reduce){.event-world.px-route-live .px-hero-media{background:url('/media/redesign/live-booth-1600.webp') center/cover no-repeat}}
+/* Nightlife remount: kill residual purple mesh wash; booth hero frames warmer.
+   .event-world wraps the page; .px-route-live / .px-key-live live on <main>. */
+.event-world :is(.px-route-live, .px-key-live) .px-hero{background:#090807}
+.event-world :is(.px-route-live, .px-key-live) .px-hero-wash{background:linear-gradient(90deg,rgba(9,8,7,.82),rgba(9,8,7,.28) 42%,transparent 68%),linear-gradient(0deg,#090807ee,transparent 38%)}
+.event-world :is(.px-route-live, .px-key-live) .px-hero-media :is(img,video){filter:saturate(.84) contrast(1.05) brightness(1.03)}
+@media(prefers-reduced-motion:reduce){.event-world :is(.px-route-live, .px-key-live) .px-hero-media{background:url('/media/redesign/live-booth-1600.webp') center/cover no-repeat}}
