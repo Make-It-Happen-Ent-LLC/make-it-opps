@@ -22,3 +22,8 @@ DNS/email sender verification remains deferred at the owner's request. This is a
 Final local results: 27 browser state checks passed with zero browser exceptions; additional pause/reset/video checks passed. 129 source tests passed; lint and typecheck passed; all 61 preflight checks passed without warnings; production build passed. Original scene typography and booking hierarchy were compared directly against actual 1440/390 correction screenshots and Noma's observed transition frames. Deployment verification follows the saved source version.
 
 The first deployed preview (89c5b70) passed the same 27 browser state checks with zero exceptions. Desktop screenshot review identified faint new moment labels over bright ice. A final CSS correction extends the bottom gradient from 40% to 55%, followed by new desktop/mobile captures, all 129 source tests, 61 preflight checks and production build. The scene state machine is unchanged by this contrast correction.
+
+
+Final corrected preview: https://dj-ys-official-lbkdr1sh1-make-it-happen-ent-llc.vercel.app (a6ad28f). Six targeted deployed desktop/mobile captures pass with no horizontal overflow, working booking links and no browser exceptions; the final homepage axe scan reports zero violations. Inspected final opening, bright ice and corrected wedding compositions. Production CSS rewrites the 0deg / 55% gradient to an equivalent top-down / 45% gradient; computed styles confirmed that equivalence.
+
+Cold-cache synthetic mobile run on this corrected preview: LCP 2224 ms, CLS 0.01598, resource transfer 958,651 bytes, at 390 × 844, 80 ms latency, 300,000 bytes/sec down and 4× CPU throttle, reduced motion. This is one laboratory sample, not field performance or a controlled improvement claim.

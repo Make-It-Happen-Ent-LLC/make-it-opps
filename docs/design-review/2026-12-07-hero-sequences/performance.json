@@ -1,0 +1,280 @@
+{
+  "viewport": "390x844",
+  "network": "80ms latency; 2.4Mbps down",
+  "cpu": "4x slowdown",
+  "cache": "cleared before navigation",
+  "reducedMotion": true,
+  "diagnosticOnly": true,
+  "lcp": 2224,
+  "cls": 0.015981383087763538,
+  "lcpElement": "IMG",
+  "lcpText": "",
+  "lcpUrl": "https://dj-ys-official-lbkdr1sh1-make-it-happen-ent-llc.vercel.app/media/owner-selects/arena-jersey-768.jpg",
+  "resources": [
+    {
+      "name": "/media/owner-selects/mih-chrome-320.png",
+      "size": 133541,
+      "start": 2701.8000000044703,
+      "duration": 1139.7999999970198
+    },
+    {
+      "name": "/media/owner-selects/arena-jersey-768.jpg",
+      "size": 105591,
+      "start": 343.20000000298023,
+      "duration": 1680.2999999970198
+    },
+    {
+      "name": "/fonts/artist/bricolage-variable-headings.woff2",
+      "size": 80728,
+      "start": 1681.8999999985099,
+      "duration": 1504.9000000059605
+    },
+    {
+      "name": "/_next/static/immutable/chunks/24qubeksi2owa.js",
+      "size": 66997,
+      "start": 373.6000000014901,
+      "duration": 1538
+    },
+    {
+      "name": "/_next/static/immutable/chunks/0d3jwiaq-6wp_.js",
+      "size": 51280,
+      "start": 375.20000000298023,
+      "duration": 1426.8999999985099
+    },
+    {
+      "name": "/media/cinema/scene-thumb-0.jpg",
+      "size": 50496,
+      "start": 2712.60000000149,
+      "duration": 859.2999999970198
+    },
+    {
+      "name": "/fonts/artist/bodoni-italic-variable-headings.woff2",
+      "size": 38104,
+      "start": 1687.1000000014901,
+      "duration": 1044.7000000029802
+    },
+    {
+      "name": "/_next/static/immutable/chunks/2tkzt-ooj02xp.js",
+      "size": 36900,
+      "start": 374.30000000447035,
+      "duration": 1272.3999999985099
+    },
+    {
+      "name": "/media/cinema/scene-thumb-1.jpg",
+      "size": 32960,
+      "start": 2712.8000000044703,
+      "duration": 729.2999999970198
+    },
+    {
+      "name": "/media/cinema/scene-thumb-2.jpg",
+      "size": 31847,
+      "start": 2712.89999999851,
+      "duration": 734.7000000029802
+    },
+    {
+      "name": "/media/cinema/scene-thumb-3.jpg",
+      "size": 31412,
+      "start": 2712.89999999851,
+      "duration": 719
+    },
+    {
+      "name": "/fonts/demo/instrument-sans-latin.woff2",
+      "size": 30204,
+      "start": 1640,
+      "duration": 1062.3999999985099
+    },
+    {
+      "name": "/_next/static/immutable/chunks/3xx5g6ymio79m.css",
+      "size": 28208,
+      "start": 345.8999999985099,
+      "duration": 1211
+    },
+    {
+      "name": "/media/owner-selects/ys-gold-96.png",
+      "size": 28012,
+      "start": 1954.3000000044703,
+      "duration": 702.5999999940395
+    },
+    {
+      "name": "/_next/static/immutable/chunks/37xqvh4nu2w7x.css",
+      "size": 26045,
+      "start": 346,
+      "duration": 1086.5
+    },
+    {
+      "name": "/_next/static/immutable/chunks/30a8wuborhw5n.css",
+      "size": 25414,
+      "start": 344.5,
+      "duration": 1067.5
+    },
+    {
+      "name": "/_next/static/immutable/chunks/03xa8fb5ttamo.css",
+      "size": 24611,
+      "start": 344.6000000014901,
+      "duration": 932.2999999970198
+    },
+    {
+      "name": "/fonts/demo/instrument-serif-regular-latin.woff2",
+      "size": 21332,
+      "start": 1688.1000000014901,
+      "duration": 854
+    },
+    {
+      "name": "/fonts/demo/instrument-serif-italic-latin.woff2",
+      "size": 15984,
+      "start": 1688.2000000029802,
+      "duration": 769
+    },
+    {
+      "name": "/_next/static/immutable/chunks/1nbn_aixzvdt3.css",
+      "size": 14037,
+      "start": 346.20000000298023,
+      "duration": 690.7999999970198
+    },
+    {
+      "name": "/fonts/demo/anton-latin.woff2",
+      "size": 12304,
+      "start": 1683.8999999985099,
+      "duration": 612.9000000059605
+    },
+    {
+      "name": "/_next/static/immutable/chunks/2275thz7g5bq-.js",
+      "size": 9778,
+      "start": 375.30000000447035,
+      "duration": 757.1999999955297
+    },
+    {
+      "name": "/_next/static/immutable/chunks/1be40knjoh5b1.js",
+      "size": 9350,
+      "start": 373.6000000014901,
+      "duration": 683.5
+    },
+    {
+      "name": "/_next/static/immutable/chunks/3_-p1cndxtvn7.js",
+      "size": 9029,
+      "start": 373,
+      "duration": 609
+    },
+    {
+      "name": "/fonts/demo/dm-mono-latin.woff2",
+      "size": 8988,
+      "start": 1685,
+      "duration": 532.5
+    },
+    {
+      "name": "/_next/static/immutable/chunks/3rez7n9t19hm4.js",
+      "size": 7441,
+      "start": 373.5,
+      "duration": 554.2000000029802
+    },
+    {
+      "name": "/_next/static/immutable/chunks/14h54tmuj_kft.js",
+      "size": 4936,
+      "start": 375.20000000298023,
+      "duration": 637.1000000014901
+    },
+    {
+      "name": "/_next/static/immutable/chunks/turbopack-3h_ctkfaeun7f.js",
+      "size": 4873,
+      "start": 374.3999999985099,
+      "duration": 538.3000000044703
+    },
+    {
+      "name": "/_next/static/immutable/chunks/09akhnbaj_puz.js",
+      "size": 4726,
+      "start": 375.1000000014901,
+      "duration": 543.2000000029802
+    },
+    {
+      "name": "/_next/static/immutable/chunks/2ssuk5avj95be.js",
+      "size": 4199,
+      "start": 346.30000000447035,
+      "duration": 306.09999999403954
+    },
+    {
+      "name": "/booking",
+      "size": 1441,
+      "start": 2975.2000000029802,
+      "duration": 297.3999999985099
+    },
+    {
+      "name": "/sports",
+      "size": 1432,
+      "start": 3004.60000000149,
+      "duration": 278.20000000298023
+    },
+    {
+      "name": "/live-music",
+      "size": 1429,
+      "start": 2996.10000000149,
+      "duration": 341.20000000298023
+    },
+    {
+      "name": "/weddings",
+      "size": 1422,
+      "start": 3023.8000000044703,
+      "duration": 268
+    },
+    {
+      "name": "/corporate-events",
+      "size": 1420,
+      "start": 3282.8000000044703,
+      "duration": 270
+    },
+    {
+      "name": "/live-music",
+      "size": 547,
+      "start": 2659.10000000149,
+      "duration": 308
+    },
+    {
+      "name": "/booking",
+      "size": 545,
+      "start": 2656.8000000044703,
+      "duration": 295.59999999403954
+    },
+    {
+      "name": "/weddings",
+      "size": 545,
+      "start": 2657.10000000149,
+      "duration": 356
+    },
+    {
+      "name": "/sports",
+      "size": 543,
+      "start": 2657,
+      "duration": 316.1000000014901
+    },
+    {
+      "name": "/_next-live/feedback/feedback.js",
+      "size": 0,
+      "start": 2031.8000000044703,
+      "duration": 376.8999999985099
+    },
+    {
+      "name": "/api/analytics",
+      "size": 0,
+      "start": 2631.5,
+      "duration": 10.100000001490116
+    },
+    {
+      "name": "/favicon.ico",
+      "size": 0,
+      "start": 3858,
+      "duration": 1.8999999985098839
+    },
+    {
+      "name": "/favicon.ico",
+      "size": 0,
+      "start": 3861.7000000029802,
+      "duration": 4.299999997019768
+    }
+  ],
+  "transferBytes": 958651,
+  "navigation": [
+    {
+      "ttfb": 303.20000000298023,
+      "domContentLoaded": 2311.8000000044703
+    }
+  ]
+}

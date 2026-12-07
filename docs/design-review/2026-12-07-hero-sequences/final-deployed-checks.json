@@ -1,0 +1,54 @@
+{
+  "results": [
+    {
+      "width": 1440,
+      "scene": 0,
+      "shot": 0,
+      "bookingVisible": true,
+      "noOverflow": true,
+      "correctedGradient": true
+    },
+    {
+      "width": 1440,
+      "scene": 0,
+      "shot": 1,
+      "bookingVisible": true,
+      "noOverflow": true,
+      "correctedGradient": true
+    },
+    {
+      "width": 1440,
+      "scene": 1,
+      "shot": 1,
+      "bookingVisible": true,
+      "noOverflow": true,
+      "correctedGradient": true
+    },
+    {
+      "width": 390,
+      "scene": 0,
+      "shot": 0,
+      "bookingVisible": true,
+      "noOverflow": true,
+      "correctedGradient": true
+    },
+    {
+      "width": 390,
+      "scene": 0,
+      "shot": 1,
+      "bookingVisible": true,
+      "noOverflow": true,
+      "correctedGradient": true
+    },
+    {
+      "width": 390,
+      "scene": 1,
+      "shot": 1,
+      "bookingVisible": true,
+      "noOverflow": true,
+      "correctedGradient": true
+    }
+  ],
+  "errors": [],
+  "axeViolations": []
+}
