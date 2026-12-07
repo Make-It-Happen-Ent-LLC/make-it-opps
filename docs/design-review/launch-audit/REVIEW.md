@@ -42,7 +42,7 @@ A live test inquiry through the deployed form, persisted lead visibility and del
 
 ## Configuration review
 
-Vercel variable names/scopes were inspected without decrypting values. DATABASE_URL and Clerk keys are configured for preview/production. RESEND_API_KEY, RESEND_FROM_EMAIL and INQUIRY_NOTIFICATION_EMAIL are absent: notification delivery is a verified launch blocker. PUBLIC_SITE_URL is absent; canonical fallback now uses Vercel's production URL rather than the retired ChatGPT staging URL. The currently attached production domain is dj-ys-sites-migration.vercel.app; a branded custom domain is not configured on this project. No email credential values were requested or displayed.
+Vercel variable names/scopes were inspected without decrypting values. DATABASE_URL and Clerk keys are configured for preview/production. At the initial configuration review, RESEND_API_KEY, RESEND_FROM_EMAIL and INQUIRY_NOTIFICATION_EMAIL were absent. The recipient is now saved to the owner-selected inbox; the Resend key and verified sender remain absent, so notification delivery remains a launch blocker. PUBLIC_SITE_URL is absent; canonical fallback now uses Vercel's production URL rather than the retired ChatGPT staging URL. The currently attached production domain is dj-ys-sites-migration.vercel.app; a branded custom domain is not configured on this project. No email credential values were requested or displayed.
 
 ## Cold mobile performance correction
 
