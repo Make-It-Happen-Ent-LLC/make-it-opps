@@ -289,7 +289,7 @@
 .public-site .px-key-live .px-hero{background:#090807}
 .public-site .px-key-live .px-hero-wash{background:linear-gradient(90deg,rgba(9,8,7,.82),rgba(9,8,7,.28) 42%,transparent 68%),linear-gradient(0deg,#090807ee,transparent 38%)}
 @media(prefers-reduced-motion:reduce){.public-site .px-key-live .px-hero-media{background:url('/media/field-notes/packed-club.webp') center/cover no-repeat}}
-/* Music / About: Sports-quality cinematic frame; studio portrait + brand marks as proof. */
+/* Music / About: Sports-quality cinematic frame; studio hero + catalog proof. */
 .public-site .px-key-music .px-hero {
   min-height: min(920px, 94svh);
   background: #080706;
@@ -320,14 +320,14 @@
 .public-site .px-key-music .px-proof-board {
   background: #0a0907;
 }
-.public-site .px-key-music .px-proof-grid figure:nth-child(3) img,
-.public-site .px-key-about .px-proof-grid figure:nth-child(2) img,
-.public-site .px-key-about .px-proof-grid figure:nth-child(3) img {
-  object-fit: contain;
-  object-position: center;
-  background: #050505;
-  padding: clamp(28px, 5vw, 64px);
-  filter: none;
+.public-site .px-key-music .px-proof-grid figure:first-child img {
+  object-position: 48% 42%;
+}
+.public-site .px-key-music .px-proof-grid figure:nth-child(2) img {
+  object-position: 55% 30%;
+}
+.public-site .px-key-about .px-proof-grid figure:nth-child(2) img {
+  object-position: 62% center;
 }
 .public-site .px-key-about .px-hero-media > img {
   object-position: 38% 22%;

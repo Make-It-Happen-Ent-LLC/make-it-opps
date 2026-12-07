@@ -151,9 +151,9 @@ const routeArt: Record<string, RouteArt> = {
     finalEyebrow: 'WATCH THE ENERGY',
     finalTitle: 'Watch the archive.',
     visuals: [
-      { src: '/media/studio-mic-proof.webp', alt: 'Close crop of DJ YS at the studio microphone', label: 'Studio / the voice behind the set' },
+      { src: '/media/redesign/nightclub-decks-crowd-1280.webp', srcSet: '/media/redesign/nightclub-decks-crowd-480.webp 480w, /media/redesign/nightclub-decks-crowd-768.webp 768w, /media/redesign/nightclub-decks-crowd-1280.webp 1280w', alt: 'DJ YS at the decks with a packed nightclub floor behind him', label: 'Decks / the room answering back' },
+      { src: '/media/redesign/live-microphone-1280.webp', srcSet: '/media/redesign/live-microphone-480.webp 480w, /media/redesign/live-microphone-768.webp 768w, /media/redesign/live-microphone-1280.webp 1280w', alt: 'DJ YS on a handheld microphone under stage light', label: 'Microphone / live timing' },
       { kind: 'video', src: '/media/archive/reel-07.mp4', poster: '/media/archive/poster-07.webp', alt: 'Wide nightclub booth and crowd footage', label: 'Selection / in the room' },
-      { src: '/media/ys-mark-rosegold.webp', alt: 'DJ YS rose-gold monogram mark', label: 'DJ YS / the mark' },
     ],
   },
   about: {
@@ -171,8 +171,8 @@ const routeArt: Record<string, RouteArt> = {
     finalTitle: 'Bring the room into focus.',
     visuals: [
       { src: '/media/studio-mic-proof.webp', alt: 'Studio portrait of DJ YS behind the microphone', label: 'Jordan / in the booth' },
-      { src: '/media/ys-mark-rosegold.webp', alt: 'DJ YS rose-gold monogram mark', label: 'DJ YS / identity' },
-      { src: '/media/mih-mark-chrome.webp', alt: 'Make It Happen Entertainment chrome mark', label: 'Make It Happen / the company' },
+      { src: '/media/field-notes/first-avenue-clean.webp', alt: 'DJ YS on the microphone at First Avenue under blue and yellow lighting', label: 'First Avenue / from the archive' },
+      { kind: 'video', src: '/media/selected/live-palace-opening-set.mp4', poster: '/media/selected/live-palace-opening-set-poster.jpg', alt: 'DJ YS on the decks during an opening set, with a packed theater floor behind him', label: 'The Palace / opening set' },
     ],
   },
   'make-it-happen': {

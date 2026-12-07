@@ -285,12 +285,19 @@ test('homepage uses supplied identity and arena proof assets with credential gat
   assert.match(restoredStyles, /\.rh-wedding-feature\{display:grid/);
   const routeExperience = read('app/components/PublicExperiencePage.tsx');
   assert.match(routeExperience, /music:\s*\{[\s\S]*?studio-mic-hero\.webp/);
+  assert.match(routeExperience, /music:\s*\{[\s\S]*?nightclub-decks-crowd-1280\.webp/);
+  assert.match(routeExperience, /music:\s*\{[\s\S]*?live-microphone-1280\.webp/);
   assert.match(routeExperience, /about:\s*\{[\s\S]*?studio-mic-hero\.webp/);
+  assert.match(routeExperience, /about:\s*\{[\s\S]*?first-avenue-clean\.webp/);
+  assert.match(routeExperience, /about:\s*\{[\s\S]*?live-palace-opening-set\.mp4/);
   for (const asset of [
     'public/media/studio-mic-hero.webp',
     'public/media/studio-mic-proof.webp',
     'public/media/ys-mark-rosegold.webp',
-    'public/media/mih-mark-chrome.webp',
+    'public/media/redesign/nightclub-decks-crowd-1280.webp',
+    'public/media/redesign/live-microphone-1280.webp',
+    'public/media/field-notes/first-avenue-clean.webp',
+    'public/media/selected/live-palace-opening-set.mp4',
   ]) {
     assert.ok(exists(asset), `missing ${asset}`);
     assert.ok(fs.statSync(path.join(root, asset)).size > 100, `${asset} is unexpectedly small`);
