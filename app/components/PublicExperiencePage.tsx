@@ -226,14 +226,43 @@ const destinationLinks: Record<string, { href: string; label: string }> = {
   'make-it-happen': { href: '#experience-intro', label: 'See how we work' },
 };
 
+/** Match live proof-grid spans so srcset does not pick 480/768 for full-bleed cells. */
+function proofImageSizes(layout: RouteArt['layout'], index: number): string {
+  // .px-proof-live first cell is grid-column:1/-1 (full width); sports inherits live layout.
+  if (layout === 'live') {
+    if (index === 0) return '(max-width: 820px) 100vw, 100vw';
+    if (index === 1) return '(max-width: 820px) 100vw, 58vw';
+    return '(max-width: 820px) 100vw, 42vw';
+  }
+  if (layout === 'music') {
+    if (index === 0) return '(max-width: 820px) 100vw, 75vw';
+    return '(max-width: 820px) 100vw, 25vw';
+  }
+  if (layout === 'about') {
+    if (index === 0) return '(max-width: 820px) 100vw, 42vw';
+    if (index === 1) return '(max-width: 820px) 100vw, 34vw';
+    return '(max-width: 820px) 100vw, 25vw';
+  }
+  if (layout === 'wedding') {
+    if (index === 0) return '(max-width: 820px) 100vw, 58vw';
+    return '(max-width: 820px) 100vw, 42vw';
+  }
+  // default / corporate: first ~8/12, others ~4/12
+  if (index === 0) return '(max-width: 820px) 100vw, 67vw';
+  return '(max-width: 820px) 100vw, 34vw';
+}
+
 function ProofBoard({ art, routeKey }: { art: RouteArt; routeKey:string }) {
   return <section className={`px-proof-board px-proof-${art.layout}`} aria-labelledby="proof-board-title">
     <header><h2 id="proof-board-title">{art.proofTitle}</h2></header>
     <div className="px-proof-grid">
-      {art.visuals.map((visual, index) => <figure data-media-slot={`${routeKey}-proof-${index}`} key={`${visual.src}-${index}`}>
-        {visual.kind === 'video' ? <ScrollVideo src={visual.src} poster={visual.poster ?? ''} label={visual.alt} captions={visual.src.includes('/archive/') ? '/media/dj-ys-performance-captions.vtt' : visual.src.includes('arena') ? '/media/dj-ys-arena-captions.vtt' : undefined} /> : <picture>{visual.srcSet && <source type="image/webp" srcSet={visual.srcSet} sizes="(max-width: 820px) 100vw, 34vw" />}<Image src={visual.src} alt={visual.alt} fill unoptimized sizes="(max-width: 820px) 100vw, 42vw" /></picture>}
+      {art.visuals.map((visual, index) => {
+        const sizes = proofImageSizes(art.layout, index);
+        return <figure data-media-slot={`${routeKey}-proof-${index}`} key={`${visual.src}-${index}`}>
+        {visual.kind === 'video' ? <ScrollVideo src={visual.src} poster={visual.poster ?? ''} label={visual.alt} captions={visual.src.includes('/archive/') ? '/media/dj-ys-performance-captions.vtt' : visual.src.includes('arena') ? '/media/dj-ys-arena-captions.vtt' : undefined} /> : <picture>{visual.srcSet && <source type="image/webp" srcSet={visual.srcSet} sizes={sizes} />}<Image src={visual.src} alt={visual.alt} fill unoptimized sizes={sizes} /></picture>}
         <figcaption><span>{String(index + 1).padStart(2, '0')}</span>{visual.label}</figcaption>
-      </figure>)}
+      </figure>;
+      })}
     </div>
   </section>;
 }
