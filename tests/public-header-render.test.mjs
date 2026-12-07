@@ -39,7 +39,7 @@ for (const route of ['/', '/sports', '/weddings', '/corporate-events', '/about',
     const href = route === '/corporate-events' ? '/booking?event=corporate'
       : route === '/weddings' ? '/booking?event=wedding'
       : route === '/sports' ? '/booking?event=sports'
-      : route === '/live' ? '/booking?event=live'
+      : route === '/live' ? '/booking?event=nightlife'
       : '/booking';
     assert.ok(html.includes(`href="${href}"`), `booking href for ${route}`);
   });

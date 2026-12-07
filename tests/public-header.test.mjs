@@ -16,11 +16,12 @@ test('each public destination exposes its current-page state and booking preserv
   for (const route of ['/sports', '/weddings', '/corporate-events', '/about', '/booking']) {
     assert.ok(header.includes(`current('${route}')`), `missing current-page state for ${route}`);
   }
-  // Cinema SiteHeader maps path → room → booking event (wedding/corporate/sports/live).
+  // Cinema SiteHeader maps path → room → booking event (wedding/corporate/sports/artist/nightlife).
   assert.match(header, /roomForPath/);
   assert.match(header, /weddings'\)\?'wedding'/);
   assert.match(header, /corporate-events'\)\?'corporate'/);
   assert.match(header, /sports'\)\?'arena'/);
-  assert.match(header, /live'\)\?'live'/);
+  assert.match(header, /live-music'\)\?'artist'/);
+  assert.match(header, /\/live\/'\)\?'nightlife'/);
   assert.match(header, /booking\?event=\$\{room==='arena'\?'sports':room\}/);
 });

@@ -16,7 +16,7 @@ type RouteArt = {
   heroAlt: string;
   heroVideo?: string;
   mark?: string;
-  layout: 'wedding' | 'corporate' | 'live' | 'music' | 'about' | 'press' | 'planning';
+  layout: 'wedding' | 'corporate' | 'live' | 'music' | 'about' | 'press' | 'planning' | 'company';
   proofLabel: string;
   proofTitle: string;
   detailKicker: string;
@@ -156,6 +156,21 @@ const routeArt: Record<string, RouteArt> = {
     visuals: [
       { kind: 'video', src: '/media/archive/reel-17.mp4', poster: '/media/archive/poster-17.webp', alt: 'DJ YS smiling and gesturing beside the controller', label: 'Jordan / room connection' },
     ],
+  },
+  'make-it-happen': {
+    hero: '/media/reference/turntables.jpg',
+    heroAlt: 'DJ YS’s turntables and laptop set up for an event',
+    layout: 'company',
+    proofLabel: 'THE WORK BEFORE SHOWTIME',
+    proofTitle: '',
+    detailKicker: 'How we work',
+    convictionEyebrow: 'ONE POINT OF CONTACT',
+    convictionTitle: 'Plan the moments.',
+    convictionAccent: 'Leave room for the night.',
+    convictionBody: 'For weddings and company events, the people running the room know the next cue. The guests just get to enjoy it.',
+    finalEyebrow: 'WEDDINGS + COMPANY EVENTS',
+    finalTitle: 'Tell us what you’re planning.',
+    visuals: [],
   },
   press: {
     hero: '',
