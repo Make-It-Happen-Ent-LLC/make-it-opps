@@ -53,3 +53,5 @@ A separate timing review found the chapter clock could spend a moment's allotted
 https://dj-ys-official-j3ycbweko-make-it-happen-ent-llc.vercel.app — d5ed158. The deployed held-photo checks pass: no advance before the opening photo, no consumption of the next moment while its photo is held, and automatic resumption after its actual decode. Network checks wait for decode rather than assuming a fixed 180ms transfer. Deployed booking-context, recovery, success/restart, menu Escape and archive checks pass again.
 
 Final three-run mobile LCP samples: 2612ms, 2360ms, 2540ms; median 2540ms, range 2360–2612ms. CLS 0.01598; transfer about 942KB. The measured median remains just above the 2.5-second laboratory target; field performance remains unknown. Production was not promoted. Notification/DNS verification and live signed-in account journeys remain explicitly unverified.
+
+The final loading-recovery screenshot was recaptured after the short slice transition completed, rather than using the earlier mid-transition frame as a settled composition. The same deployed held-photo assertions passed again; no application code changed for this recapture.
