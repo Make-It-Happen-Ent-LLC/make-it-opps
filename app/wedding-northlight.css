@@ -69,8 +69,22 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  /* Desktop couple-proof: keep bride + groom readable beside Jordan */
-  object-position: center 22%;
+  /* Desktop brick crop: couple-weighted frame */
+  object-position: 42% 35%;
+}
+
+.nl-wedding-still {
+  position: relative;
+}
+
+.nl-wedding-still picture,
+.nl-wedding-still img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
 }
 
 .nl-wedding-hero-gradient {
@@ -545,8 +559,8 @@
   }
 
   .nl-wedding-hero-media img {
-    /* Mobile swaps to first-dance still; keep the couple centered in frame */
-    object-position: center 30%;
+    /* Mobile dip crop: keep faces below header/chip */
+    object-position: center 22%;
   }
 
   .nl-wedding-jordan-chip {

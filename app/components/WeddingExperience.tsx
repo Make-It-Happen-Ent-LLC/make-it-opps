@@ -12,18 +12,26 @@ const weddingPromises = [
   'Personal availability review',
 ] as const;
 
-const coupleProofSrcSet = [
-  '/media/redesign/wedding-couple-proof-480.webp 480w',
-  '/media/redesign/wedding-couple-proof-768.webp 768w',
-  '/media/redesign/wedding-couple-proof-1280.webp 1280w',
-  '/media/redesign/wedding-couple-proof-1600.webp 1600w',
+/** Owner-drop crops (not wholesale mounts): brick desktop, dip mobile, disco reception. */
+const brickHeroSrcSet = [
+  '/media/weddings/owner/first-dance-brick-480.webp 480w',
+  '/media/weddings/owner/first-dance-brick-768.webp 768w',
+  '/media/weddings/owner/first-dance-brick-1280.webp 1280w',
+  '/media/weddings/owner/first-dance-brick-1600.webp 1600w',
 ].join(', ');
 
-const firstDanceSrcSet = [
-  '/media/redesign/wedding-first-dance-480.webp 480w',
-  '/media/redesign/wedding-first-dance-768.webp 768w',
-  '/media/redesign/wedding-first-dance-1280.webp 1280w',
-  '/media/redesign/wedding-first-dance-1600.webp 1600w',
+const dipHeroSrcSet = [
+  '/media/weddings/owner/first-dance-dip-480.webp 480w',
+  '/media/weddings/owner/first-dance-dip-768.webp 768w',
+  '/media/weddings/owner/first-dance-dip-1280.webp 1280w',
+  '/media/weddings/owner/first-dance-dip-1600.webp 1600w',
+].join(', ');
+
+const discoSrcSet = [
+  '/media/weddings/owner/dancefloor-disco-480.webp 480w',
+  '/media/weddings/owner/dancefloor-disco-768.webp 768w',
+  '/media/weddings/owner/dancefloor-disco-1280.webp 1280w',
+  '/media/weddings/owner/dancefloor-disco-1600.webp 1600w',
 ].join(', ');
 
 export function WeddingExperience() {
@@ -32,12 +40,12 @@ export function WeddingExperience() {
       <section data-media-slot="wedding-hero" className="nl-wedding-hero" aria-labelledby="wedding-hero-title">
         <div className="nl-wedding-hero-media" aria-hidden="false">
           <picture>
-            {/* 390 first viewport: couple-centered first dance — couple-proof three-shot crops Jordan too large. */}
-            <source media="(max-width: 760px)" type="image/webp" srcSet={firstDanceSrcSet} sizes="100vw" />
-            <source media="(min-width: 761px)" type="image/webp" srcSet={coupleProofSrcSet} sizes="100vw" />
+            {/* 390: cropped dip still keeps the couple first-viewport. Desktop: brick crop (couple joy). */}
+            <source media="(max-width: 760px)" type="image/webp" srcSet={dipHeroSrcSet} sizes="100vw" />
+            <source media="(min-width: 761px)" type="image/webp" srcSet={brickHeroSrcSet} sizes="100vw" />
             <Image
-              src="/media/redesign/wedding-couple-proof-1280.webp"
-              alt="Bride and groom with DJ YS at their wedding reception"
+              src="/media/weddings/owner/first-dance-brick-1280.webp"
+              alt="Bride and groom share a joyful first dance in a brick reception hall"
               fill
               priority
               unoptimized
@@ -177,15 +185,20 @@ export function WeddingExperience() {
             When the room
             <em> joins in.</em>
           </h2>
-          <p>String lights, a disco ball, and an outdoor dance floor in motion.</p>
+          <p>A packed floor, a disco ball, and the night opening up around you.</p>
         </header>
-        <figure data-media-slot="wedding-reception">
-          <ScrollVideo
-            src="/media/selected/outdoor-dance-floor.mp4"
-            poster="/media/selected/outdoor-dance-floor-poster.jpg"
-            label="Guests dancing outdoors beneath string lights and a disco ball"
-          />
-          <figcaption>Outdoor evening dance floor / supplied event footage</figcaption>
+        <figure data-media-slot="wedding-reception" className="nl-wedding-still">
+          <picture>
+            <source type="image/webp" srcSet={discoSrcSet} sizes="(max-width:760px) 100vw, 55vw" />
+            <Image
+              src="/media/weddings/owner/dancefloor-disco-1280.webp"
+              alt="Bride and groom dancing beneath a disco ball as guests fill the floor"
+              fill
+              unoptimized
+              sizes="(max-width:760px) 100vw, 55vw"
+            />
+          </picture>
+          <figcaption>Reception dance floor / owner still, cropped</figcaption>
         </figure>
       </section>
 
