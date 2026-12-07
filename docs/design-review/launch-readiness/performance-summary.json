@@ -1,26 +1,26 @@
 {
   "samples": [
     {
-      "lcp": 2544,
+      "lcp": 2612,
       "cls": 0.015981383087763538,
-      "transferBytes": 942111,
-      "ttfb": 180.60000000149012
+      "transferBytes": 942187,
+      "ttfb": 272.5
     },
     {
-      "lcp": 2400,
+      "lcp": 2360,
       "cls": 0.015981383087763538,
-      "transferBytes": 942115,
-      "ttfb": 159.09999999403954
+      "transferBytes": 942191,
+      "ttfb": 203.60000000149012
     },
     {
-      "lcp": 2652,
+      "lcp": 2540,
       "cls": 0.015981383087763538,
-      "transferBytes": 942113,
-      "ttfb": 257.19999999552965
+      "transferBytes": 942184,
+      "ttfb": 202.10000000149012
     }
   ],
-  "medianLcp": 2544,
-  "minLcp": 2400,
-  "maxLcp": 2652,
+  "medianLcp": 2540,
+  "minLcp": 2360,
+  "maxLcp": 2612,
   "fieldPerformance": false
 }
