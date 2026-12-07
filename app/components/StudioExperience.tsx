@@ -13,7 +13,7 @@ import { StudioLabel } from './StudioHome';
 
 type Art={hero:string;heroAlt:string;heroVideo?:string;proofLabel:string;proofTitle:string;detailKicker:string;convictionTitle:string;convictionAccent:string;convictionBody:string;finalTitle:string;visuals:Array<{kind?:'image'|'video';src:string;poster?:string;srcSet?:string;alt:string;label:string}>};
 const titles:Record<string,[string,string]>={
- 'corporate-events':['GOOD ENERGY.','Well executed.'],sports:['BIG ROOM.','Bigger feeling.'],live:['AFTER DARK.','Fully alive.'],'live-music':['ON STAGE.','In the moment.'],music:['PRESS PLAY.','Find your rhythm.'],about:['DJ YS.','Jordan Townsend.'],press:['THE STORY.','Behind the sound.'],'weddings/planning-process':['YOUR NIGHT.','A clear plan.'],'weddings/planners-and-venues':['IN SYNC.','From the start.']
+ 'corporate-events':['GOOD ENERGY.','Well executed.'],sports:['BIG ROOM.','Bigger feeling.'],live:['AFTER DARK.','Fully alive.'],'live-music':['ON STAGE.','In the moment.'],music:['PRESS PLAY.','Find your rhythm.'],about:['DJ YS.','Jordan Townsend.'],'make-it-happen':['MAKE IT','Happen.'],press:['THE STORY.','Behind the sound.'],'weddings/planning-process':['YOUR NIGHT.','A clear plan.'],'weddings/planners-and-venues':['IN SYNC.','From the start.']
 };
 export function StudioExperience({routeKey,page,art}:{routeKey:string;page:DjYsPage;art:Art}){
  const title=titles[routeKey]??[page.headline,''];
