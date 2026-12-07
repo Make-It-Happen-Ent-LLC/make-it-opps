@@ -109,15 +109,17 @@ const routeArt: Record<string, RouteArt> = {
     finalEyebrow: 'CORPORATE + SPECIAL EVENTS',
     finalTitle: 'Start the event brief.',
     visuals: [
+      { src: '/media/drive/corporate-verizon-1280.webp', srcSet: '/media/drive/corporate-verizon-480.webp 480w, /media/drive/corporate-verizon-768.webp 768w, /media/drive/corporate-verizon-1280.webp 1280w', alt: 'DJ YS at the turntables in front of a colorful Verizon event backdrop', label: 'Verizon / branded floor' },
       { kind: 'video', src: '/media/selected/corporate-namm-booth.mp4', poster: '/media/selected/corporate-namm-booth-poster.jpg', alt: 'DJ YS performing at a branded NAMM booth', label: 'NAMM / booth performance' },
       { src: '/media/redesign/corporate-ces-portrait-1600.webp', srcSet: '/media/redesign/corporate-ces-portrait-480.webp 480w, /media/redesign/corporate-ces-portrait-768.webp 768w, /media/redesign/corporate-ces-portrait-1280.webp 1280w, /media/redesign/corporate-ces-portrait-1600.webp 1600w', alt: 'DJ YS at a CES exhibition booth under cool stage lighting', label: 'CES / brand booth' },
-      { src: '/media/drive/corporate-verizon-1280.webp', srcSet: '/media/drive/corporate-verizon-480.webp 480w, /media/drive/corporate-verizon-768.webp 768w, /media/drive/corporate-verizon-1280.webp 1280w', alt: 'DJ YS at the turntables in front of a colorful Verizon event backdrop', label: 'Verizon / DJ YS at the turntables' },
+      { src: '/media/selected/ces-audiocu-poster.jpg', alt: 'DJ YS at an AudioCU CES activation', label: 'CES / AudioCU' },
     ],
   },
   live: {
-    hero: '/media/redesign/nightclub-decks-crowd-1600.webp',
-    heroVideo: '/media/archive/ys-club-hero.mp4',
-    heroAlt: 'DJ YS behind the decks with a packed nightclub crowd in front of him',
+    // Booth still + crowd film — avoids the magenta/purple club-plate wash that failed QA.
+    hero: '/media/redesign/live-booth-1600.webp',
+    heroVideo: '/media/redesign/live-crowd-wide-silent.mp4',
+    heroAlt: 'DJ YS working the booth as the room fills in front of him',
     mark: '/media/ys-monogram-gold.webp',
     layout: 'live',
     proofLabel: 'CLUB ENERGY / DJ YS',
@@ -131,7 +133,8 @@ const routeArt: Record<string, RouteArt> = {
     finalTitle: 'Put DJ YS in the room.',
     visuals: [
       { src: '/media/field-notes/packed-club.webp', alt: 'A packed nightclub crowd facing the DJ booth', label: 'Packed floor / club energy' },
-      { src: '/media/field-notes/club-booth.webp', alt: 'DJ YS working from a nightclub booth', label: 'Inside the booth' },
+      { src: '/media/redesign/live-microphone-1600.webp', srcSet: '/media/redesign/live-microphone-480.webp 480w, /media/redesign/live-microphone-768.webp 768w, /media/redesign/live-microphone-1280.webp 1280w, /media/redesign/live-microphone-1600.webp 1600w', alt: 'Close detail of a live microphone at the booth', label: 'Mic / live detail' },
+      { src: '/media/archive/ys-booth-closeup.webp', alt: 'Close view of DJ YS working the nightlife booth', label: 'Inside the booth' },
       { kind: 'video', src: '/media/selected/live-palace-opening-set.mp4', poster: '/media/selected/live-palace-opening-set-poster.jpg', alt: 'DJ YS on the decks during an opening set, with a packed theater floor behind him', label: 'The Palace / opening set' },
     ],
   },

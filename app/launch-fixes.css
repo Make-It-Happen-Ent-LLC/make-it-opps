@@ -208,7 +208,7 @@
     background:linear-gradient(90deg,#080808f2 0%,#080808cc 32%,#08080855 62%,transparent 84%),
       linear-gradient(0deg,#080808aa 0%,transparent 44%);
   }
-  .event-world .px-key-live .px-hero-media :is(img,video){object-fit:cover;object-position:center 34%;}
+  .event-world .px-key-live .px-hero-media :is(img,video){object-fit:cover;object-position:center 42%;}
 }
 
 /* A short portrait of the artist, not a carousel or badge wall. */
@@ -283,3 +283,9 @@
 .mih-standard .djys-private-events { padding-bottom:clamp(50px,8vw,110px); }
 .mih-standard .djys-private-events .mh-services-heading { margin-bottom:0; }
 .mih-standard .djys-private-events .mh-text-link { min-height:44px; align-items:center; margin-top:10px; }
+
+/* Nightlife remount: kill residual purple mesh wash; booth hero frames warmer. */
+.event-world.px-route-live .px-hero{background:#090807}
+.event-world.px-route-live .px-hero-wash{background:linear-gradient(90deg,rgba(9,8,7,.82),rgba(9,8,7,.28) 42%,transparent 68%),linear-gradient(0deg,#090807ee,transparent 38%)}
+.event-world.px-route-live .px-hero-media :is(img,video){filter:saturate(.86) contrast(1.04) brightness(1.02)}
+@media(prefers-reduced-motion:reduce){.event-world.px-route-live .px-hero-media{background:url('/media/redesign/live-booth-1600.webp') center/cover no-repeat}}

@@ -116,7 +116,7 @@
   .public-site .sl-photo-caption { padding-right: 145px; }
   .public-site .px-proof-grid figcaption { padding: 25px 16px 15px; }
   .public-site .px-key-corporate-events .px-hero-media > img { object-position: 55% center; }
-  .public-site .px-key-live .px-hero-media > img { object-position: 76% center; }
+  .public-site .px-key-live .px-hero-media > img { object-position: center 40%; }
   .public-site .px-key-live .px-hero-copy h1 { max-width: 6.2ch; text-wrap: initial; }
   .public-site :is(.px-key-live, .px-key-live-music) .px-hero-mark { display: none; }
 }
