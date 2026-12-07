@@ -3,7 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import { MessageCircle, Sparkles, X, ArrowUpRight, ShieldCheck } from "lucide-react";
 import Link from "next/link";
-import { EveChatPanel } from "./EveChatPanel";
+import dynamic from 'next/dynamic';
+const EveChatPanel = dynamic(() => import('./EveChatPanel').then(module => module.EveChatPanel), {
+  ssr: false,
+  loading: () => <p role="status">Loading your assistant…</p>,
+});
 
 type Channel = "customer" | "operations";
 

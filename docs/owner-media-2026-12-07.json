@@ -160,5 +160,11 @@
     "derivedFrom": "cinema/corporate-poster.webp",
     "operation": "Adobe proportional resize to 240px; JPEG thumbnail, original source preserved",
     "sha256": "b5684a17a916a542966c1f9962702da582b0413bd667c4b91ddb0f2c517859f0"
+  },
+  {
+    "file": "arena-jersey-768.jpg",
+    "derivedFrom": "arena-jersey.jpeg",
+    "operation": "Adobe proportional resize to 768px for mobile display; original 1290px source retained",
+    "sha256": "90d8f3089274f8b397d2facc47d2f51181e6baf2917c635b00c59ba556b0f4ee"
   }
 ]

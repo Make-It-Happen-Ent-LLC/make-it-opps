@@ -1,4 +1,3 @@
-import { ClerkProvider } from '@clerk/nextjs';
 import type { Metadata, Viewport } from 'next';
 import { publicSiteUrl } from '@/lib/public-seo';
 import './fonts.css';
@@ -52,5 +51,5 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#07050b' };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><ClerkProvider prefetchUI={false}>{children}<RoomContext /><ConversionEvents /></ClerkProvider></body></html>;
+  return <html lang="en"><body>{children}<RoomContext /><ConversionEvents /></body></html>;
 }

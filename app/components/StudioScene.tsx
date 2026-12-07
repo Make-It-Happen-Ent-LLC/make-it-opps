@@ -102,7 +102,7 @@ export function StudioScene(){
   <div ref={stage} className="cn-stage">
    <div className="cn-grid" aria-hidden="true"/>
    {scenes.map((item,index)=><div key={item.name} ref={node=>{frames.current[index]=node}} className="cn-frame" data-active={scene===index} data-scene={index} aria-hidden={scene!==index} inert={scene!==index}>
-    <div className="cn-film-field" aria-hidden="true"><div className="cn-film">{visited.includes(index)&&<img src={item.poster} alt="" fetchPriority={index===0?'high':undefined} loading={index===0?'eager':'lazy'} style={{objectPosition:item.position}}/>}
+    <div className="cn-film-field" aria-hidden="true"><div className="cn-film">{visited.includes(index)&&<img src={item.poster} srcSet={index===0?'/media/owner-selects/arena-jersey-768.jpg 768w, /media/owner-selects/arena-jersey.jpeg 1290w':undefined} sizes="(max-width:760px) 100vw, 76vw" alt="" fetchPriority={index===0?'high':undefined} loading={index===0?'eager':'lazy'} style={{objectPosition:item.position}}/>}
      {!reduce&&item.film&&index===scene&&<video ref={node=>{videos.current[index]=node}} src={item.film} poster={item.poster} muted loop playsInline preload="metadata" style={{objectPosition:item.position}}/>}
     </div></div>
     <div className="cn-headline" aria-label={item.words.join(' ')}>
