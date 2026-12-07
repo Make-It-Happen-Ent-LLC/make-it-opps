@@ -26,3 +26,11 @@ test('wedding and corporate keep the real media and booking context',()=>{
  assert.match(pages,/Hit every cue\. Move the room\./);
  assert.match(pages,/\/booking\?event=corporate/);
 });
+
+test('reduced-motion hero stand-ins cover live and sports without shared purple wash', () => {
+  const css = read('app/public-v2.css');
+  assert.match(css, /@media\(prefers-reduced-motion:reduce\)\{[^}]*\.px-hero-media video/);
+  assert.match(css, /\.px-key-live \.px-hero-media\{background:url\('\/media\/field-notes\/packed-club\.webp'\)/);
+  assert.match(css, /\.px-key-sports \.px-hero-media\{background:url\('\/media\/arena-hero-poster\.jpg'\)/);
+  assert.doesNotMatch(css, /@media\(prefers-reduced-motion:reduce\)\{[^}]*\.px-route-live \.px-hero-media\{/);
+});

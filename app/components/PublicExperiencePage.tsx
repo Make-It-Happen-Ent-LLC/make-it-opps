@@ -95,8 +95,8 @@ const routeArt: Record<string, RouteArt> = {
     ],
   },
   'corporate-events': {
-    hero: '/media/redesign/corporate-ces-wide-1280.webp',
-    heroAlt: 'DJ YS performing at a blue-lit exhibition booth beneath TCL signage',
+    hero: '/media/drive/corporate-yahoo-1280.webp',
+    heroAlt: 'DJ YS behind the decks in a yellow Yahoo shirt at a branded corporate event',
     mark: '/media/make-it-happen-chrome.webp',
     layout: 'corporate',
     proofLabel: 'ENERGY WITH CONTROL',
@@ -109,28 +109,31 @@ const routeArt: Record<string, RouteArt> = {
     finalEyebrow: 'CORPORATE + SPECIAL EVENTS',
     finalTitle: 'Start the event brief.',
     visuals: [
-      { kind: 'video', src: '/media/selected/ces-audiocu-portrait.mp4', poster: '/media/selected/ces-audiocu-poster.jpg', alt: 'DJ YS performing at the AudioCu booth at CES Las Vegas', label: 'AudioCu / CES Las Vegas 2025' },
-      { src: '/media/drive/corporate-yahoo-1280.webp', srcSet: '/media/drive/corporate-yahoo-480.webp 480w, /media/drive/corporate-yahoo-768.webp 768w, /media/drive/corporate-yahoo-1280.webp 1280w', alt: 'DJ YS behind the decks in a yellow Yahoo shirt at a branded event', label: 'Yahoo / DJ YS behind the decks' },
-      { src: '/media/drive/corporate-verizon-1280.webp', srcSet: '/media/drive/corporate-verizon-480.webp 480w, /media/drive/corporate-verizon-768.webp 768w, /media/drive/corporate-verizon-1280.webp 1280w', alt: 'DJ YS at the turntables in front of a colorful Verizon event backdrop', label: 'Verizon / DJ YS at the turntables' },
+      { src: '/media/drive/corporate-verizon-1280.webp', srcSet: '/media/drive/corporate-verizon-480.webp 480w, /media/drive/corporate-verizon-768.webp 768w, /media/drive/corporate-verizon-1280.webp 1280w', alt: 'DJ YS at the turntables in front of a colorful Verizon event backdrop', label: 'Verizon / branded floor' },
+      { kind: 'video', src: '/media/selected/corporate-namm-booth.mp4', poster: '/media/selected/corporate-namm-booth-poster.jpg', alt: 'DJ YS performing at a branded NAMM booth', label: 'NAMM / booth performance' },
+      { src: '/media/redesign/corporate-ces-portrait-1600.webp', srcSet: '/media/redesign/corporate-ces-portrait-480.webp 480w, /media/redesign/corporate-ces-portrait-768.webp 768w, /media/redesign/corporate-ces-portrait-1280.webp 1280w, /media/redesign/corporate-ces-portrait-1600.webp 1600w', alt: 'DJ YS at a CES exhibition booth under cool stage lighting', label: 'CES / brand booth' },
     ],
   },
   live: {
-    hero: '/media/field-notes/soundset-stage.webp',
-    heroAlt: 'DJ YS on the microphone beside a live outdoor festival audience',
+    // packed-club is warm/green authentic floor light — live-booth still is baked purple.
+    hero: '/media/field-notes/packed-club.webp',
+    heroVideo: '/media/selected/live-palace-opening-set.mp4',
+    heroAlt: 'A packed nightclub crowd facing the DJ booth',
     mark: '/media/ys-monogram-gold.webp',
     layout: 'live',
-    proofLabel: 'REAL PERFORMANCE FOOTAGE / DJ YS',
+    proofLabel: 'CLUB ENERGY / DJ YS',
     proofTitle: 'Timing becomes visible when the whole room answers back.',
     detailKicker: 'Built for live pressure',
     convictionEyebrow: 'NO AUTOPILOT',
     convictionTitle: 'Stay connected when',
     convictionAccent: 'the room changes.',
     convictionBody: 'Live performance is a sequence of decisions: hold, switch, recover, build, and know exactly when the next moment is ready.',
-    finalEyebrow: 'TALENT + LIVE BOOKING',
+    finalEyebrow: 'NIGHTLIFE + LIVE BOOKING',
     finalTitle: 'Put DJ YS in the room.',
     visuals: [
-      { kind: 'video', src: '/media/archive/reel-01.mp4', poster: '/media/archive/poster-01.webp', alt: 'DJ YS at the decks facing an engaged nightclub crowd', label: 'Inside the club / live footage' },
-      { kind: 'video', src: '/media/selected/live-palace-opening-set.mp4', poster: '/media/selected/live-palace-opening-set-poster.jpg', alt: 'DJ YS on the decks during an opening set, with a packed theater floor behind him', label: 'The Palace / opening set' },
+      { src: '/media/redesign/live-microphone-1600.webp', srcSet: '/media/redesign/live-microphone-480.webp 480w, /media/redesign/live-microphone-768.webp 768w, /media/redesign/live-microphone-1280.webp 1280w, /media/redesign/live-microphone-1600.webp 1600w', alt: 'Close detail of a live microphone at the booth', label: 'Mic / live detail' },
+      { src: '/media/field-notes/club-booth.webp', alt: 'DJ YS working from a nightclub booth', label: 'Inside the booth' },
+      { src: '/media/archive/poster-07.webp', alt: 'Wide nightclub booth and crowd', label: 'Selection / in the room' },
     ],
   },
   music: {
@@ -245,7 +248,7 @@ export function PublicExperiencePage({ routeKey, page, initialEventType = '' }: 
     proofLabel:'INSIDE THE BUILDING',proofTitle:'Behind the decks. Part of the night.',detailKicker:'Sports and arena production',convictionEyebrow:'THE WHOLE BUILDING',convictionTitle:'Every cue.',convictionAccent:'Every reaction.',convictionBody:'Arena work brings music, live timing and crowd response into the same moment.',finalEyebrow:'SPORTS + ARENAS',finalTitle:'Check your date.',
     visuals:[{src:'/media/arena-jersey-proof.webp',alt:'Cropped view of a DJ YS number 20 jersey overlooking a packed arena',label:'A view of the whole building'},{src:'/media/arena-jersey-phones-proof.webp',alt:'Cropped arena proof with phone lights in the stands',label:'Phone lights / the stands'},{src:'/media/field-notes/arena-booth.webp',alt:'DJ YS beside the decks inside an arena',label:'Behind the cues'}]
   } : routeKey === 'live-music' ? {...routeArt.live,
-    hero:'/media/field-notes/soundset-stage.webp',heroAlt:'DJ YS on an outdoor festival stage',
+    hero:'/media/field-notes/soundset-stage.webp',heroVideo:undefined,heroAlt:'DJ YS on an outdoor festival stage',
     proofLabel:'ON STAGE',proofTitle:'A microphone. A crowd. A live connection.',detailKicker:'Artist and festival appearances',convictionEyebrow:'LIVE PERFORMANCE',convictionTitle:'From the first entrance',convictionAccent:'to the final handoff.',convictionBody:'On-stage work follows the artist, the audience and the production around them.',finalEyebrow:'ARTISTS + FESTIVALS',finalTitle:'Build the live set.',
     visuals:[{src:'/media/field-notes/first-avenue-clean.webp',alt:'DJ YS on the microphone at First Avenue under blue and yellow lighting',label:'First Avenue / from the source archive'},{src:'/media/field-notes/soundset-close-clean.webp',alt:'DJ YS on the microphone in the supplied Soundset archive',label:'Soundset / on the microphone'}]
   } : routeArt[routeKey] ?? {...routeArt.about,hero:'',visuals:[]};
