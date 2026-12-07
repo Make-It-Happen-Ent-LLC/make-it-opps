@@ -137,8 +137,9 @@ const routeArt: Record<string, RouteArt> = {
     ],
   },
   music: {
-    hero: '/media/redesign/sports-xgames-action-1280.webp',
-    heroAlt: 'DJ YS mixing at a controller with headphones on in front of an X Games backdrop',
+    hero: '/media/studio-mic-hero.webp',
+    heroAlt: 'DJ YS at a studio microphone in a black hoodie, mid-conversation',
+    mark: '/media/ys-mark-rosegold.webp',
     layout: 'music',
     proofLabel: 'PRESS PLAY ON THE REAL ROOM',
     proofTitle: 'Music is context, timing, tension, and release—not a fixed list.',
@@ -150,13 +151,14 @@ const routeArt: Record<string, RouteArt> = {
     finalEyebrow: 'WATCH THE ENERGY',
     finalTitle: 'Watch the archive.',
     visuals: [
+      { src: '/media/studio-mic-proof.webp', alt: 'Close crop of DJ YS at the studio microphone', label: 'Studio / the voice behind the set' },
       { kind: 'video', src: '/media/archive/reel-07.mp4', poster: '/media/archive/poster-07.webp', alt: 'Wide nightclub booth and crowd footage', label: 'Selection / in the room' },
+      { src: '/media/ys-mark-rosegold.webp', alt: 'DJ YS rose-gold monogram mark', label: 'DJ YS / the mark' },
     ],
   },
   about: {
-    hero: '/media/dj-ys-portrait.jpeg',
-    heroAlt: 'Jordan Townsend, DJ YS',
-    mark: '/media/ys-monogram-gold.webp',
+    hero: '/media/studio-mic-hero.webp',
+    heroAlt: 'Jordan Townsend, DJ YS, at a studio microphone',
     layout: 'about',
     proofLabel: 'THE PERSON BEHIND THE ROOM',
     proofTitle: 'Preparation creates calm. Curiosity keeps the performance human.',
@@ -168,6 +170,9 @@ const routeArt: Record<string, RouteArt> = {
     finalEyebrow: 'MEET THE NIGHT WITH INTENTION',
     finalTitle: 'Bring the room into focus.',
     visuals: [
+      { src: '/media/studio-mic-proof.webp', alt: 'Studio portrait of DJ YS behind the microphone', label: 'Jordan / in the booth' },
+      { src: '/media/ys-mark-rosegold.webp', alt: 'DJ YS rose-gold monogram mark', label: 'DJ YS / identity' },
+      { src: '/media/mih-mark-chrome.webp', alt: 'Make It Happen Entertainment chrome mark', label: 'Make It Happen / the company' },
       { kind: 'video', src: '/media/archive/reel-17.mp4', poster: '/media/archive/poster-17.webp', alt: 'DJ YS smiling and gesturing beside the controller', label: 'Jordan / room connection' },
     ],
   },
@@ -222,6 +227,7 @@ const destinationLinks: Record<string, { href: string; label: string }> = {
   'live-music': { href: '/live', label: 'Explore nightlife' },
   live: { href: '/live-music', label: 'Explore artist bookings' },
   sports: { href: '/corporate-events', label: 'Explore brand events' },
+  music: { href: '/about', label: 'Meet DJ YS' },
   about: { href: '/#career', label: 'See career highlights' },
   'make-it-happen': { href: '#experience-intro', label: 'See how we work' },
 };

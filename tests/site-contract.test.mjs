@@ -284,7 +284,17 @@ test('homepage uses supplied identity and arena proof assets with credential gat
   assert.match(restoredStyles, /\.rh-wedding-door\{position:relative;left:auto;right:auto;bottom:auto/);
   assert.match(restoredStyles, /\.rh-wedding-feature\{display:grid/);
   const routeExperience = read('app/components/PublicExperiencePage.tsx');
-  assert.match(routeExperience, /music:\s*\{[\s\S]*?sports-xgames-action-1280\.webp/);
+  assert.match(routeExperience, /music:\s*\{[\s\S]*?studio-mic-hero\.webp/);
+  assert.match(routeExperience, /about:\s*\{[\s\S]*?studio-mic-hero\.webp/);
+  for (const asset of [
+    'public/media/studio-mic-hero.webp',
+    'public/media/studio-mic-proof.webp',
+    'public/media/ys-mark-rosegold.webp',
+    'public/media/mih-mark-chrome.webp',
+  ]) {
+    assert.ok(exists(asset), `missing ${asset}`);
+    assert.ok(fs.statSync(path.join(root, asset)).size > 100, `${asset} is unexpectedly small`);
+  }
 });
 
 test('marketing, design, import, and Sites preflight contracts ship with the package', () => {

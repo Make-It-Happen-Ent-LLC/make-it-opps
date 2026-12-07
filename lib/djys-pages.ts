@@ -185,7 +185,7 @@ export const djYsPages: Record<string, DjYsPage> = {
   "music": {
     "title": "DJ YS Mixes and Performance Archive",
     "description": "Hear a full-length DJ YS house mix and explore real performance footage from live, wedding, corporate and sports rooms in the Twin Cities and beyond.",
-    "label": "MUSIC",
+    "label": "MUSIC / THE SELECTION",
     "headline": "The room changes. The instinct stays.",
     "intro": "A full-length house session from DJ YS. Press play, spend some time with the selection, and hear where the next record takes it.",
     "proof": "A house session is one side of DJ YS. Each event gets its own music direction, shaped around the people and the occasion.",
@@ -204,7 +204,7 @@ export const djYsPages: Record<string, DjYsPage> = {
     "description": "Meet Jordan Townsend, formerly DJ YoungStar and now DJ YS, a Twin Cities DJ working across arenas, live stages, weddings and corporate events.",
     "label": "JORDAN TOWNSEND / DJ YS",
     "headline": "One instinct. Every room.",
-    "intro": "Jordan Townsend first performed as DJ YoungStar and now performs as DJ YS. Based in the Twin Cities, his work moves between arena nights, live stages, nightlife and personal celebrations.",
+    "intro": "Jordan Townsend first performed as DJ YoungStar and now performs as DJ YS. Based in the Twin Cities, his work moves between arena nights, live stages, nightlife and personal celebrations—always listening before the next choice.",
     "proof": "The scale changes from room to room. The discipline does not: prepare deeply, listen closely, and make the next decision count.",
     "sections": [
       {

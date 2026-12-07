@@ -6,7 +6,7 @@ const experiences = [
   { title: 'Weddings & company events', links: [['Weddings', '/weddings'], ['Corporate events', '/corporate-events']] },
   { title: 'Artists & nightlife', links: [['Artists', '/live-music'], ['Nightlife', '/live']] },
   { title: 'Sports & arena', links: [['Game nights', '/sports']] },
-  { title: 'Jordan Townsend', links: [['About DJ YS', '/about']] },
+  { title: 'Music & Jordan', links: [['Music', '/music'], ['About DJ YS', '/about']] },
   { title: 'Make It Happen Entertainment', links: [['How we work', '/make-it-happen']] },
 ] as const;
 
