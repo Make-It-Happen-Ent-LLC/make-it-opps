@@ -19,6 +19,6 @@ export function HeroScenePicker({active,onPick}:{active:HeroScene;onPick:(id:Her
         <span className="djys-scene-progress" aria-hidden="true" />
       </Button>
     )}</div>
-    <p className="djys-scene-caption" aria-live="polite" key={active}>{caption}</p>
+    <p className="djys-scene-caption" aria-live="polite">{caption}</p>
   </div>;
 }

@@ -120,7 +120,7 @@ export function MIHReferenceHome({showCredentialAssets,editorialCopy,hasFieldNot
   <main id="main">
    <section id="hero" tabIndex={-1} className="mh-hero" ref={hero} aria-labelledby="mh-title" data-scene={scene.id} data-chapter-busy={chapterBusy||undefined}>
     <div className="mh-hero-media" data-scene={scene.id}>
-     {outgoingStill&&outgoingStill.id!==still.id&&<Image className="mh-hero-still is-outgoing" src={outgoingStill.poster} alt="" fill unoptimized sizes="100vw" style={{objectPosition:outgoingStill.position}} aria-hidden="true"/>}
+     {outgoingStill&&outgoingStill.id!==still.id&&<Image key={`out-${outgoingStill.id}-${still.id}`} className="mh-hero-still is-outgoing" src={outgoingStill.poster} alt="" fill unoptimized sizes="100vw" style={{objectPosition:outgoingStill.position}} aria-hidden="true"/>}
      <Image className="mh-hero-still is-active" key={still.id} src={still.poster} alt={still.alt} fill priority={still.id==="arena"} unoptimized sizes="100vw" style={{objectPosition:still.position}} onError={()=>{if(scene.id!=="arena")setFailedScene(scene.id)}}/>
      {scene.id==="arena"&&<video
       ref={heroVideo} className="mh-hero-film-stage" poster="/media/arena-hero-poster.jpg" muted={muted} loop playsInline preload="none"
