@@ -6,7 +6,7 @@
 .cn-frame[data-active=true]{visibility:visible;opacity:1;z-index:1}
 .cn-film-field{position:absolute;right:0;inset-block:0;width:76%;transform-origin:right center}
 .cn-film{position:absolute;inset:0;overflow:hidden;background:#08090a;mask-image:linear-gradient(90deg,transparent,#000 36%)}
-.cn-film:after{z-index:5;content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#08090af0,transparent 40%,#08090a40)}
+.cn-film:after{z-index:5;content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#08090af0,transparent 55%,#08090a40)}
 .cn-film :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cn-headline{position:absolute;left:var(--st-pad);top:20%;z-index:3;transform-origin:left center;width:43%;max-width:620px}
 .cn-word{overflow:hidden;font:700 clamp(50px,5.6vw,86px)/1.04 'YS Bricolage',Arial,sans-serif;letter-spacing:-.045em;min-height:1.1em;padding:0 .06em .04em 0}

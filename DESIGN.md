@@ -2,6 +2,12 @@
 
 ## Current public direction — 4 December 2026
 
+7 December hero sequences: each experience now contains three four-second photo/film
+moments before the next chapter advances. Noma-inspired horizontal image slices,
+restrained photo drift and anchored branding retain the booking hierarchy.
+See `docs/design-review/2026-12-07-hero-sequences/REVIEW.md` for observed reference
+behavior, adversarial corrections and browser evidence.
+
 7 December launch polish: one dominant DJ YS signature, visual scene thumbnails,
 compact modern scene titles, cool-white editorial sections and original logo art.
 See `docs/design-review/launch-audit/REVIEW.md` for screenshot-led critique,

@@ -1,0 +1,182 @@
+[
+  {
+    "internalAdvance": true,
+    "pauseHolds": true
+  },
+  {
+    "width": 1440,
+    "scene": 0,
+    "shot": 0,
+    "bookingVisible": true,
+    "noOverflow": true
+  },
+  {
+    "width": 1440,
+    "scene": 0,
+    "shot": 1,
+    "bookingVisible": true,
+    "noOverflow": true
+  },
+  {
+    "width": 1440,
+    "scene": 0,
+    "shot": 2,
+    "bookingVisible": true,
+    "noOverflow": true
+  },
+  {
+    "width": 1440,
+    "scene": 1,
+    "shot": 0,
+    "bookingVisible": true,
+    "noOverflow": true
+  },
+  {
+    "width": 1440,
+    "scene": 1,
+    "shot": 1,
+    "bookingVisible": true,
+    "noOverflow": true
+  },
+  {
+    "width": 1440,
+    "scene": 1,
+    "shot": 2,
+    "bookingVisible": true,
+    "noOverflow": true
+  },
+  {
+    "width": 1440,
+    "scene": 2,
+    "shot": 0,
+    "bookingVisible": true,
+    "noOverflow": true
+  },
+  {
+    "width": 1440,
+    "scene": 2,
+    "shot": 1,
+    "bookingVisible": true,
+    "noOverflow": true
+  },
+  {
+    "width": 1440,
+    "scene": 2,
+    "shot": 2,
+    "bookingVisible": true,
+    "noOverflow": true
+  },
+  {
+    "width": 1440,
+    "scene": 3,
+    "shot": 0,
+    "bookingVisible": true,
+    "noOverflow": true
+  },
+  {
+    "width": 1440,
+    "scene": 3,
+    "shot": 1,
+    "bookingVisible": true,
+    "noOverflow": true
+  },
+  {
+    "width": 1440,
+    "scene": 3,
+    "shot": 2,
+    "bookingVisible": true,
+    "noOverflow": true
+  },
+  {
+    "width": 390,
+    "scene": 0,
+    "shot": 0,
+    "bookingVisible": true,
+    "noOverflow": true
+  },
+  {
+    "width": 390,
+    "scene": 0,
+    "shot": 1,
+    "bookingVisible": true,
+    "noOverflow": true
+  },
+  {
+    "width": 390,
+    "scene": 0,
+    "shot": 2,
+    "bookingVisible": true,
+    "noOverflow": true
+  },
+  {
+    "width": 390,
+    "scene": 1,
+    "shot": 0,
+    "bookingVisible": true,
+    "noOverflow": true
+  },
+  {
+    "width": 390,
+    "scene": 1,
+    "shot": 1,
+    "bookingVisible": true,
+    "noOverflow": true
+  },
+  {
+    "width": 390,
+    "scene": 1,
+    "shot": 2,
+    "bookingVisible": true,
+    "noOverflow": true
+  },
+  {
+    "width": 390,
+    "scene": 2,
+    "shot": 0,
+    "bookingVisible": true,
+    "noOverflow": true
+  },
+  {
+    "width": 390,
+    "scene": 2,
+    "shot": 1,
+    "bookingVisible": true,
+    "noOverflow": true
+  },
+  {
+    "width": 390,
+    "scene": 2,
+    "shot": 2,
+    "bookingVisible": true,
+    "noOverflow": true
+  },
+  {
+    "width": 390,
+    "scene": 3,
+    "shot": 0,
+    "bookingVisible": true,
+    "noOverflow": true
+  },
+  {
+    "width": 390,
+    "scene": 3,
+    "shot": 1,
+    "bookingVisible": true,
+    "noOverflow": true
+  },
+  {
+    "width": 390,
+    "scene": 3,
+    "shot": 2,
+    "bookingVisible": true,
+    "noOverflow": true
+  },
+  {
+    "chapterAdvance": true
+  },
+  {
+    "reducedMotionStatic": true,
+    "reducedManualSelection": true,
+    "errors": []
+  }
+]
