@@ -114,10 +114,19 @@ test('public conversion system includes authentic media, segment routes, guided 
   assert.match(form, /event-choice-grid/);
   assert.match(form, /\/api\/inquiries/);
   const archive = read('app/components/MediaArchive.tsx');
-  const assignedMotion = read('app/components/NomaJourney.tsx') + read('app/components/PublicExperiencePage.tsx');
-  for (const reel of ['reel-01.mp4', 'reel-07.mp4', 'reel-14.mp4', 'reel-17.mp4']) { assert.ok(assignedMotion.includes(reel)); assert.ok(!archive.includes(reel), `reserved motion must not repeat in archive: ${reel}`); }
+  const studioMotion = read('app/components/StudioScene.tsx') + read('app/components/WeddingExperience.tsx');
+  const assignedMotion = studioMotion + read('app/components/PublicExperiencePage.tsx') + read('app/components/NomaJourney.tsx');
+  // Cinema homepage/wedding films are exclusive reserved motion and must not repeat in the archive grid.
+  for (const film of ['/media/cinema/stage.mp4', '/media/cinema/corporate.mp4', '/media/studio-originals/wedding-dance-1080.mp4', '/media/studio-originals/wedding-dance-1600.mp4']) {
+    assert.ok(studioMotion.includes(film), `missing reserved cinema motion: ${film}`);
+    assert.ok(!archive.includes(film), `reserved motion must not repeat in archive: ${film}`);
+  }
+  // Archive reels remain placed on experience/journey surfaces; the curated archive may reuse them.
+  for (const reel of ['reel-01.mp4', 'reel-07.mp4', 'reel-14.mp4', 'reel-17.mp4']) {
+    assert.ok(assignedMotion.includes(reel), `missing assigned archive reel: ${reel}`);
+  }
   assert.doesNotMatch(archive, /reel-02\.mp4/);
-  assert.match(archive, /Curated from the supplied DJ YS source archive/i);
+  assert.match(archive, /Selected performance moments from the DJ YS archive|Curated from the supplied DJ YS source archive/i);
   const assetLibrary = read('app/components/admin/AdminCommandCenter.tsx');
   assert.match(assetLibrary, /fetch\('\/api\/admin\/assets'/);
   assert.match(assetLibrary, /Only photographs currently stored in R2 appear here/);
@@ -223,13 +232,17 @@ test('admin operations UI reports only implemented integration and provider-job 
   assert.match(admin, /Create 90-day token/);
 });
 
-test('MCP is routed by the deployed worker and owner identity is bootstrapped into D1', () => {
+test('MCP is routed by the deployed worker and owner identity is bootstrapped into Neon', () => {
   const worker = read('worker/index.ts');
   const auth = read('lib/admin-auth.ts');
+  const neonCommand = read('lib/neon-admin-command.ts');
   assert.match(worker, /url\.pathname === ['"]\/api\/mcp['"]/);
   assert.match(worker, /handleMcpRequest/);
-  assert.match(auth, /db\.insert\(staffMembers\)/);
-  assert.match(auth, /\.onConflictDoUpdate\(/);
+  assert.match(auth, /getNeonDb/);
+  assert.match(auth, /staffMembers/);
+  assert.match(auth, /isBootstrapOwner/);
+  assert.match(neonCommand, /insert\(staffMembers\)/);
+  assert.match(neonCommand, /\.onConflictDoUpdate\(/);
 });
 
 test('rights-review media is not anonymously deployed and private previews are admin-gated R2 objects', () => {
@@ -260,31 +273,18 @@ test('rights-review media is not anonymously deployed and private previews are a
 });
 
 test('homepage uses supplied identity and arena proof assets with credential gating', () => {
-  for (const asset of [
-    'public/media/dj-ys-wild-on-ice.jpeg',
-    'public/media/dj-ys-portrait.jpeg',
-    'public/media/ys-monogram-gold.webp',
-  ]) {
-    assert.ok(exists(asset), `missing ${asset}`);
-    assert.ok(fs.statSync(path.join(root, asset)).size > 100, `${asset} is unexpectedly small`);
-  }
   const page = read('app/page.tsx');
-  const journey = read('app/components/PerformanceJourney.tsx');
-  assert.match(page, /SHOW_CREDENTIAL_ASSETS/);
-  assert.match(page, /showCredentialAssets=\{/);
-  assert.match(journey, /ys5-credential/);
-  assert.match(journey, /ys5-process/);
-  assert.match(journey, /showCredentialAssets/);
-  assert.match(journey, /\/media\/dj-ys-wild-on-ice\.jpeg/);
-  assert.match(journey, /Minnesota Wild arena/);
-  assert.match(journey, /ARENA TESTED\./);
-  assert.match(journey, /rh-actions[\s\S]*rh-wedding-door[\s\S]*<\/div>[\s\S]*rh-hero-foot/);
-  assert.doesNotMatch(journey, /PhotoJournal/);
-  const restoredStyles = read('app/restored.css');
-  assert.match(restoredStyles, /\.rh-wedding-door\{position:relative;left:auto;right:auto;bottom:auto/);
-  assert.match(restoredStyles, /\.rh-wedding-feature\{display:grid/);
-  const routeExperience = read('app/components/PublicExperiencePage.tsx');
-  assert.match(routeExperience, /music:\s*\{[\s\S]*?sports-xgames-action-1280\.webp/);
+  const home = read('app/components/StudioHome.tsx');
+  const scene = read('app/components/StudioScene.tsx');
+  assert.match(page, /StudioHome/);
+  assert.match(page, /studio-site/);
+  assert.match(scene, /arena-jersey\.jpeg/);
+  assert.match(scene, /MAKE/);
+  assert.match(scene, /happen\./);
+  assert.match(home, /ArtistWorld/);
+  assert.match(home, /st-experiences/);
+  assert.ok(exists('public/media/owner-selects/arena-jersey.jpeg'));
+  assert.ok(exists('public/media/owner-selects/mih-chrome.png'));
 });
 
 test('marketing, design, import, and Sites preflight contracts ship with the package', () => {

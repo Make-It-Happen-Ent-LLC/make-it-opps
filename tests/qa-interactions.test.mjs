@@ -53,46 +53,37 @@ for (const saveData of [false, true]) for (const reduced of [false, true]) test(
   assert.ok(pauses >= 2, 'background tabs pause');
 });
 
-test('actual conversion effect ignores private routes and ambient replay, counting deliberate media once', () => {
-  const code = effectFrom('app/components/ConversionEvents.tsx', 'const pages:');
-  class Media { constructor(controls = false) { this.controls = controls; this.dataset = {}; } }
+test('actual conversion effect ignores private routes and records public page views', () => {
+  const code = effectFrom('app/components/ConversionEvents.tsx', 'trackConversion');
   for (const pathname of ['/', '/admin/leads', '/portal']) {
-    const events = [], listeners = {};
-    const context = { location: { pathname }, publicPath: (path) => !/^\/(admin|portal)(\/|$)/.test(path), trackConversion: (name) => events.push(name), HTMLMediaElement: Media,
-      document: { addEventListener(name, fn) { listeners[name] = fn; }, removeEventListener() {} } };
+    const events = [];
+    const context = {
+      location: { pathname },
+      publicPath: (path) => !/^\/(admin|portal|proposal|api|signin-with-chatgpt|signout-with-chatgpt|callback)(\/|$)/.test(path),
+      trackConversion: (name) => events.push(name),
+    };
     vm.runInNewContext(code, context);
-    if (pathname !== '/') { assert.equal(Object.keys(listeners).length, 0); continue; }
-    const ambient = new Media(), controlled = new Media(true), deliberate = new Media();
-    deliberate.dataset.userPlayIntent = 'true';
-    listeners.play({ target: ambient }); listeners.play({ target: ambient });
-    assert.deepEqual(events, []);
-    listeners.play({ target: controlled }); listeners.play({ target: controlled }); listeners.play({ target: deliberate });
-    assert.deepEqual(events, ['media_played', 'media_played']);
+    assert.deepEqual(events, pathname === '/' ? ['page_view'] : []);
   }
 });
 
-test('each actual archive filter handler reveals the results, including a repeated selected filter', () => {
+test('each actual archive filter handler updates the selected room filter, including a repeated selection', () => {
   const source = fs.readFileSync('app/components/MediaArchive.tsx', 'utf8');
   const code = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX } }).outputText;
   const require = createRequire(import.meta.url);
-  const updates = [], scrolls = [], frames = [];
+  const updates = [];
   const compiled = { exports: {} };
   const load = (name) => name === 'react' ? { ...React,
-    useState: () => ['all', (value) => updates.push(value)],
-    useMemo: (fn) => fn(),
-    useRef: () => ({ current: { scrollIntoView: (options) => scrolls.push(options) } }),
-  } : name === './ScrollVideo' ? { ScrollVideo: () => null } : require(name);
-  vm.runInNewContext(`(function(require,module,exports){${code}\n})`, { requestAnimationFrame: (fn) => frames.push(fn) })(load, compiled, compiled.exports);
+    useState: () => ['All', (value) => updates.push(value)],
+  } : name === './ScrollVideo' ? { ScrollVideo: () => null }
+    : name === 'next/image' ? { __esModule: true, default: () => null }
+    : require(name);
+  vm.runInNewContext(`(function(require,module,exports){${code}\n})`, {})(load, compiled, compiled.exports);
   const tree = compiled.exports.MediaArchive();
-  const buttons = tree.props.children[0].props.children[0].props.children;
-  for (const button of [...buttons, buttons[2]]) {
-    button.props.onClick();
-    assert.equal(frames.length, 1, 'scroll is scheduled after the filtered DOM update');
-    frames.shift()();
-  }
-  assert.deepEqual(updates, ['all', 'photo', 'video', 'video']);
-  assert.equal(scrolls.length, 4);
-  for (const options of scrolls) { assert.equal(options.block, 'start'); assert.equal(options.behavior, 'auto'); }
+  const buttons = tree.props.children[1].props.children;
+  assert.equal(buttons.length, 6);
+  for (const button of [...buttons, buttons[2]]) button.props.onClick();
+  assert.deepEqual(updates, ['All', 'Arena', 'Wedding', 'Corporate', 'Live', 'Private', 'Wedding']);
 });
 
 test('the actual Overview exposes and completes open tasks beyond the six-row preview', () => {

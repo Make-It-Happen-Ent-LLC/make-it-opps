@@ -28,7 +28,7 @@ test('the not-found page can explicitly request a legible paper-surface header a
   assert.match(readFileSync('app/not-found.tsx', 'utf8'), /<SiteHeader surface="paper"\s*\/>/);
 });
 
-for (const route of ['/', '/sports', '/weddings', '/corporate-events', '/about', '/booking', '/live', '/music', '/media']) {
+for (const route of ['/', '/sports', '/weddings', '/corporate-events', '/about', '/booking', '/live', '/music']) {
   test(`${route} renders the same labeled public navigation and working booking destination`, () => {
     const html = renderHeader(route);
     assert.match(html, /class="nm-header"/);
@@ -36,12 +36,16 @@ for (const route of ['/', '/sports', '/weddings', '/corporate-events', '/about',
     assert.match(html, />Music<\/a>/);
     assert.match(html, />About<\/a>/);
     assert.doesNotMatch(html, /href="\/(admin|portal)"/);
-    const href = route === '/corporate-events' ? '/booking?event=corporate' : route === '/weddings' ? '/booking?event=wedding' : '/booking';
-    assert.ok(html.includes(`href="${href}"`));
+    const href = route === '/corporate-events' ? '/booking?event=corporate'
+      : route === '/weddings' ? '/booking?event=wedding'
+      : route === '/sports' ? '/booking?event=sports'
+      : route === '/live' ? '/booking?event=live'
+      : '/booking';
+    assert.ok(html.includes(`href="${href}"`), `booking href for ${route}`);
   });
 }
 
-for (const route of ['/sports', '/weddings', '/corporate-events', '/media', '/about', '/booking']) {
+for (const route of ['/sports', '/weddings', '/corporate-events', '/about']) {
   test(`${route} announces the current destination to assistive technology`, () => {
     const html = renderHeader(route);
     assert.match(html, new RegExp(`href="${route}(?:\\?event=[^"]+)?" aria-current="page"`));

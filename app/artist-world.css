@@ -1,0 +1,26 @@
+@font-face{font-family:'YS Bricolage';src:url('/fonts/artist/bricolage-variable.ttf') format('truetype');font-style:normal;font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:'YS Bodoni';src:url('/fonts/artist/bodoni-italic-variable.ttf') format('truetype');font-style:italic;font-weight:400 900;font-display:swap}
+.aw-artist{position:relative;isolation:isolate;padding:65px var(--st-pad) 100px;background:#08090a;color:#f5f6f7;overflow:hidden;min-height:1000px}
+.aw-label{position:relative;z-index:5;letter-spacing:.13em;margin-bottom:50px!important}
+.studio-site .aw-title{position:relative;width:57%;font:800 clamp(64px,8.8vw,150px)/.94 'YS Bricolage',Arial,sans-serif;letter-spacing:-.025em;text-wrap:initial;margin:0;font-optical-sizing:auto}
+.aw-title-bold{position:relative;z-index:3;display:block}.aw-title-bold>span,.aw-title em>span{display:block}
+.studio-site .aw-title em{position:relative;z-index:3;display:block;font:500 italic clamp(70px,10.7vw,180px)/.96 'YS Bodoni',Georgia,serif;letter-spacing:-.055em;margin-top:20px;font-optical-sizing:auto}
+.aw-portrait{position:absolute;z-index:2;right:-1%;bottom:-25px;width:74%;height:102%;pointer-events:none}
+.aw-cutout{position:relative;height:100%;mask-image:url('/media/artist-world/portrait-alpha.webp');mask-mode:alpha;mask-size:contain;mask-position:center;mask-repeat:no-repeat;transform-origin:60% 60%}
+.aw-cutout:after{content:'';position:absolute;inset:58% 0 0;background:linear-gradient(transparent,#08090a 78%);pointer-events:none}
+.aw-cutout img{width:100%;height:100%;object-fit:contain!important;object-position:center!important;filter:none}
+.aw-portrait figcaption{position:absolute;bottom:95px;right:12%;z-index:4;font:400 9px/1.5 'MIH DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;background:#08090ac9;padding:7px 10px}
+.aw-monogram{position:absolute;z-index:0;width:39%;height:85%;right:0;top:5%;object-fit:contain;filter:invert(1);opacity:.11;pointer-events:none}
+.aw-story{position:relative;z-index:4;max-width:47%;margin-top:40px}
+.aw-story>p{font:400 16px/1.7 var(--st-body);color:#f5f6f7;max-width:54ch;text-shadow:0 1px 8px #08090a}
+.aw-actions{display:flex;flex-wrap:wrap;align-items:center;gap:25px;margin-top:28px}
+.aw-actions .st-button{background:#f5f6f7;color:#08090a;border-color:#f5f6f7;font-size:14px;min-height:52px;padding:15px 18px;gap:22px}
+.aw-actions .st-button:hover{background:#d7dce0;border-color:#d7dce0}
+.aw-actions .st-text-link{font-size:13px;min-height:44px;gap:12px}
+.aw-sources{font-size:12px;margin-top:18px}
+.aw-motion{position:relative;z-index:5;display:flex;align-items:center;gap:8px;min-height:44px;margin-top:24px;padding:0;background:none;border:0;color:#bdc2c7;font:400 11px/1.5 var(--st-body)}
+.aw-motion svg{width:13px;height:13px}
+@media(min-width:1700px){.aw-artist{padding-block:90px 110px;min-height:1150px}}
+@media(max-width:1100px) and (min-width:761px){.aw-artist{min-height:850px}.studio-site .aw-title{font-size:8.6vw}.studio-site .aw-title em{font-size:10.3vw}.aw-story{max-width:49%}.aw-story>p{font-size:15px}.aw-portrait{width:70%;right:-10%;bottom:-20px}.aw-actions{gap:12px}.aw-actions .st-button{font-size:12px}.aw-actions .st-text-link{font-size:12px}}
+@media(max-width:760px){.aw-artist{display:flex;flex-direction:column;padding:50px var(--st-pad) 45px;min-height:0}.aw-label{font-size:9px;gap:14px;margin-bottom:30px!important}.studio-site .aw-title{width:100%;font-size:15vw;line-height:.98}.studio-site .aw-title em{font-size:18vw;line-height:1.02;margin-top:8px;letter-spacing:-.06em}.aw-title-bold{z-index:3}.aw-portrait{position:relative;width:120%;height:auto;right:auto;bottom:auto;align-self:center;margin-top:-15px!important;margin-bottom:-35px!important}.aw-cutout{height:auto;aspect-ratio:1600 / 2488}.aw-portrait figcaption{bottom:40px;right:12%;font-size:8px}.aw-monogram{width:95%;height:55%;top:20%;right:-10%;opacity:.1}.aw-story{max-width:100%;margin-top:0}.aw-story>p{font-size:16px;line-height:1.7}.aw-actions{gap:14px 20px;margin-top:24px}.aw-actions .st-button{font-size:13px;padding:14px 16px;gap:15px}.aw-actions .st-text-link{font-size:12px}.aw-motion{margin-top:20px}}
+@media(prefers-reduced-motion:reduce){.aw-artist *{transform:none!important}.aw-motion{display:none}}
