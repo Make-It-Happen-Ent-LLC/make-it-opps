@@ -5,6 +5,7 @@ import { AvailabilityForm } from './AvailabilityForm';
 import { ExperienceLinks } from './ExperienceLinks';
 import { MIHServicesReviews } from './MIHServicesReviews';
 import { ScrollVideo } from './ScrollVideo';
+import { WeddingHeroAtmosphere } from './WeddingHeroAtmosphere';
 
 const weddingPromises = [
   'One accountable DJ',
@@ -12,7 +13,7 @@ const weddingPromises = [
   'Personal availability review',
 ] as const;
 
-/** Owner-drop crops (not wholesale mounts): brick desktop, dip mobile, disco reception. */
+/** Owner-drop crops (not wholesale mounts): brick desktop plate, dip mobile plate, disco reception. */
 const brickHeroSrcSet = [
   '/media/weddings/owner/first-dance-brick-480.webp 480w',
   '/media/weddings/owner/first-dance-brick-768.webp 768w',
@@ -37,56 +38,58 @@ const discoSrcSet = [
 export function WeddingExperience() {
   return (
     <main id="main" className="nl-wedding">
-      <section data-media-slot="wedding-hero" className="nl-wedding-hero" aria-labelledby="wedding-hero-title">
-        <div className="nl-wedding-hero-media" aria-hidden="false">
-          <picture>
-            {/* 390: cropped dip still keeps the couple first-viewport. Desktop: brick crop (couple joy). */}
-            <source media="(max-width: 760px)" type="image/webp" srcSet={dipHeroSrcSet} sizes="100vw" />
-            <source media="(min-width: 761px)" type="image/webp" srcSet={brickHeroSrcSet} sizes="100vw" />
-            <Image
-              src="/media/weddings/owner/first-dance-brick-1280.webp"
-              alt="Bride and groom share a joyful first dance in a brick reception hall"
-              fill
-              priority
-              unoptimized
-              sizes="100vw"
-            />
-          </picture>
-          <div className="nl-wedding-hero-gradient" aria-hidden="true" />
+      <section className="nl-wedding-hero" aria-labelledby="wedding-hero-title">
+        {/* Reverie: layered atmosphere — ambient film + grain under the editorial plate */}
+        <div className="nl-wedding-hero-atmosphere" aria-hidden="true">
+          <WeddingHeroAtmosphere
+            src="/media/selected/wedding-loft-first-dance.mp4"
+            poster="/media/selected/wedding-loft-first-dance-poster.jpg"
+          />
+          <div className="nl-wedding-hero-grain" />
+          <div className="nl-wedding-hero-atmosphere-wash" />
         </div>
 
-        <div className="nl-wedding-hero-type">
-          <p className="nl-wedding-label">Twin Cities · Wedding DJ</p>
-          <h1 id="wedding-hero-title">
-            <span className="nl-wedding-display">Your people.</span>
-            <span className="nl-wedding-script">your night.</span>
-          </h1>
-          <p className="nl-wedding-lede">
-            Ceremony cues to the last song. Planned with care. Mixed live for the room in front of you.
-          </p>
-          <div className="nl-wedding-hero-actions">
-            <a className="nl-wedding-pill" href="#availability">
-              Check your wedding date <ArrowRight aria-hidden="true" />
-            </a>
-            <p className="nl-wedding-request-note">An inquiry is a request — it never reserves a date.</p>
+        {/* Noma: asymmetric stage — type column vs magazine plate, negative space as structure */}
+        <div className="nl-wedding-hero-stage">
+          <div className="nl-wedding-hero-copy">
+            <p className="nl-wedding-brand">
+              <span className="nl-wedding-brand-mih">Make It Happen</span>
+              <span className="nl-wedding-brand-ys">DJ YS</span>
+            </p>
+            <p className="nl-wedding-label">Twin Cities · Wedding DJ</p>
+            <h1 id="wedding-hero-title">
+              <span className="nl-wedding-display">Your people.</span>
+              <span className="nl-wedding-script">your night.</span>
+            </h1>
+            <p className="nl-wedding-lede">
+              Ceremony cues to the last song. Planned with care. Mixed live for the room in front of you.
+            </p>
+            <div className="nl-wedding-hero-actions">
+              <a className="nl-wedding-pill" href="#availability">
+                Check your wedding date <ArrowRight aria-hidden="true" />
+              </a>
+              <p className="nl-wedding-request-note">An inquiry is a request — it never reserves a date.</p>
+            </div>
           </div>
-        </div>
 
-        <aside className="nl-wedding-jordan-chip" aria-label="DJ YS">
-          <div className="nl-wedding-jordan-chip-photo">
-            <Image
-              src="/media/redesign/wedding-dj-prep-1280.webp"
-              alt=""
-              width={96}
-              height={128}
-              unoptimized
-            />
-          </div>
-          <div>
-            <p className="nl-wedding-label">Jordan Townsend</p>
-            <p>DJ YS · Make It Happen</p>
-          </div>
-        </aside>
+          {/* Northlight: extreme magazine crop plate with ken-burns (not full-bleed boutique) */}
+          <figure data-media-slot="wedding-hero" className="nl-wedding-hero-plate">
+            <div className="nl-wedding-hero-plate-frame">
+              <picture>
+                <source media="(max-width: 760px)" type="image/webp" srcSet={dipHeroSrcSet} sizes="100vw" />
+                <source media="(min-width: 761px)" type="image/webp" srcSet={brickHeroSrcSet} sizes="(min-width: 1024px) 58vw, 100vw" />
+                <Image
+                  src="/media/weddings/owner/first-dance-brick-1280.webp"
+                  alt="Bride and groom share a joyful first dance in a brick reception hall"
+                  fill
+                  priority
+                  unoptimized
+                  sizes="(min-width: 1024px) 58vw, 100vw"
+                />
+              </picture>
+            </div>
+          </figure>
+        </div>
       </section>
 
       <section className="nl-wedding-edge nl-wedding-intro" aria-labelledby="wedding-intro-title">
