@@ -173,7 +173,6 @@ const routeArt: Record<string, RouteArt> = {
       { src: '/media/studio-mic-proof.webp', alt: 'Studio portrait of DJ YS behind the microphone', label: 'Jordan / in the booth' },
       { src: '/media/ys-mark-rosegold.webp', alt: 'DJ YS rose-gold monogram mark', label: 'DJ YS / identity' },
       { src: '/media/mih-mark-chrome.webp', alt: 'Make It Happen Entertainment chrome mark', label: 'Make It Happen / the company' },
-      { kind: 'video', src: '/media/archive/reel-17.mp4', poster: '/media/archive/poster-17.webp', alt: 'DJ YS smiling and gesturing beside the controller', label: 'Jordan / room connection' },
     ],
   },
   'make-it-happen': {
