@@ -1,48 +1,235 @@
-import { MIHServicesReviews } from './MIHServicesReviews';
 /* eslint-disable @next/next/no-html-link-for-pages -- full-document navigation on public routes. */
 import Image from 'next/image';
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import { AvailabilityForm } from './AvailabilityForm';
-import { ScrollVideo } from './ScrollVideo';
 import { ExperienceLinks } from './ExperienceLinks';
-const weddingPromises = ['One accountable DJ', 'Planning built around your room', 'Personal availability review'];
-export function WeddingExperience(){return <main id="main" className="restored-wedding"><div className="setlist-home rh-wedding-world">
-    <section data-media-slot="wedding-hero" className="sl-opening" aria-labelledby="gateway-title">
-      <div className="sl-opening-copy">
-        <p className="sl-eyebrow"><span>WEDDINGS / DJ YS</span></p>
-        <h1 id="gateway-title"><em>Love.</em><span>AT FULL</span><span>VOLUME.</span></h1>
-        <div className="sl-opening-bottom"><p>Twin Cities wedding DJ &amp; emcee. From the ceremony cues to the last song, we plan what matters. Then I read the room and mix live.</p></div>
-        <a className="sl-text-link djys-hero-cta" href="#availability">Check your wedding date <ArrowRight aria-hidden="true" /></a>
-      </div>
-      <figure className="sl-opening-photo">
-        <Image src="/media/redesign/wedding-dj-smile-adobe-portrait-1280.jpg" alt="DJ YS behind the decks at a wedding reception" fill priority unoptimized sizes="(max-width:760px) 100vw, 50vw" />
+import { MIHServicesReviews } from './MIHServicesReviews';
+import { ScrollVideo } from './ScrollVideo';
 
-      </figure>
-      <div className="sl-opening-strip"><span>WEDDINGS / PRIVATE EVENTS / TWIN CITIES & BEYOND</span></div>
-    </section>
+const weddingPromises = [
+  'One accountable DJ',
+  'Planning built around your room',
+  'Personal availability review',
+] as const;
 
-    <section data-media-slot="wedding-first-dance" className="sl-night" id="the-night" aria-labelledby="night-title">
-      <ScrollVideo src="/media/weddings/website-select-first-dance.mp4" poster="/media/weddings/website-select-first-dance-poster.webp" label="Newlyweds share a close moment on the dance floor" />
-      <div className="sl-night-shade" aria-hidden="true" />
-      <div className="sl-night-top"><p className="sl-eyebrow">02 / THE MOMENT</p><span>WHEN THE ROOM MAKES SPACE FOR YOU.</span></div>
-      <h2 id="night-title">YOUR<br /><em>FIRST</em><br />DANCE.</h2>
-      <div className="sl-night-bottom"><p>Your song.<br />Your people.<br />The right moment.</p><a href="#availability">Check your date <ArrowUpRight aria-hidden="true" /></a><small>First dance · selected wedding footage</small></div>
-    </section>
+/** Owner-drop crops (not wholesale mounts): brick desktop, dip mobile, disco reception. */
+const brickHeroSrcSet = [
+  '/media/weddings/owner/first-dance-brick-480.webp 480w',
+  '/media/weddings/owner/first-dance-brick-768.webp 768w',
+  '/media/weddings/owner/first-dance-brick-1280.webp 1280w',
+  '/media/weddings/owner/first-dance-brick-1600.webp 1600w',
+].join(', ');
 
+const dipHeroSrcSet = [
+  '/media/weddings/owner/first-dance-dip-480.webp 480w',
+  '/media/weddings/owner/first-dance-dip-768.webp 768w',
+  '/media/weddings/owner/first-dance-dip-1280.webp 1280w',
+  '/media/weddings/owner/first-dance-dip-1600.webp 1600w',
+].join(', ');
 
-    <section className="sl-overture" id="make-it-happen" aria-labelledby="mih-title">
-      <p className="sl-eyebrow">THE WEDDING EXPERIENCE</p>
-      <h2 id="mih-title">Enjoy your special day.<br /><em>We’ll read the room.</em></h2>
-      <div className="sl-overture-footer"><p>From your entrance to the final dance, the music follows your people. Plan the songs and the moments with DJ YS, then leave room for the live energy that makes a celebration yours.</p><a className="sl-text-link" href="#availability">Check your date <ArrowUpRight aria-hidden="true" /></a></div>
-    </section>
+const discoSrcSet = [
+  '/media/weddings/owner/dancefloor-disco-480.webp 480w',
+  '/media/weddings/owner/dancefloor-disco-768.webp 768w',
+  '/media/weddings/owner/dancefloor-disco-1280.webp 1280w',
+  '/media/weddings/owner/dancefloor-disco-1600.webp 1600w',
+].join(', ');
 
+export function WeddingExperience() {
+  return (
+    <main id="main" className="nl-wedding">
+      <section data-media-slot="wedding-hero" className="nl-wedding-hero" aria-labelledby="wedding-hero-title">
+        <div className="nl-wedding-hero-media" aria-hidden="false">
+          <picture>
+            {/* 390: cropped dip still keeps the couple first-viewport. Desktop: brick crop (couple joy). */}
+            <source media="(max-width: 760px)" type="image/webp" srcSet={dipHeroSrcSet} sizes="100vw" />
+            <source media="(min-width: 761px)" type="image/webp" srcSet={brickHeroSrcSet} sizes="100vw" />
+            <Image
+              src="/media/weddings/owner/first-dance-brick-1280.webp"
+              alt="Bride and groom share a joyful first dance in a brick reception hall"
+              fill
+              priority
+              unoptimized
+              sizes="100vw"
+            />
+          </picture>
+          <div className="nl-wedding-hero-gradient" aria-hidden="true" />
+        </div>
 
-    <section className="sl-craft" aria-labelledby="craft-title">
-      <header><p className="sl-eyebrow">THE CARE BEHIND THE ENERGY</p><h2 id="craft-title">Personality. Professionalism.<br /><em>Peace of mind.</em></h2></header>
-      <div className="sl-craft-body"><div><p>Start with your must-plays, your do-not-plays and how you want the night to feel. Plan entrances, names and microphone moments with Jordan, then let the dance floor take its own shape.</p><div className="sl-promises">{weddingPromises.map((promise, index) => <div key={promise}><span>0{index + 1}</span><strong>{promise}</strong><Check aria-hidden="true" /></div>)}</div><a className="sl-text-link" href="/weddings/planning-process">Behind the scenes <ArrowUpRight aria-hidden="true" /></a><a className="sl-text-link" href="/weddings/planners-and-venues">For your planner &amp; venue <ArrowUpRight aria-hidden="true" /></a></div></div>
-    </section>
+        <div className="nl-wedding-hero-type">
+          <p className="nl-wedding-label">Twin Cities · Wedding DJ</p>
+          <h1 id="wedding-hero-title">
+            <span className="nl-wedding-display">Your people.</span>
+            <span className="nl-wedding-script">your night.</span>
+          </h1>
+          <p className="nl-wedding-lede">
+            Ceremony cues to the last song. Planned with care. Mixed live for the room in front of you.
+          </p>
+          <div className="nl-wedding-hero-actions">
+            <a className="nl-wedding-pill" href="#availability">
+              Check your wedding date <ArrowRight aria-hidden="true" />
+            </a>
+            <p className="nl-wedding-request-note">An inquiry is a request — it never reserves a date.</p>
+          </div>
+        </div>
 
-<section className="wedding-documentary" aria-labelledby="ceremony-heading"><header><p className="sl-eyebrow">THE CEREMONY</p><h2 id="ceremony-heading">Make space<br/><em>for the moment.</em></h2><p>From the ceremony setup to the people gathered around you.</p></header><figure data-media-slot="wedding-ceremony"><ScrollVideo src="/media/selected/wedding-ceremony.mp4" poster="/media/selected/wedding-ceremony-poster.jpg" label="Outdoor wedding ceremony beneath a white floral arch"/><figcaption>Outdoor ceremony / supplied event footage</figcaption></figure></section>
-<section className="wedding-documentary wedding-documentary-reverse" aria-labelledby="reception-heading"><header><p className="sl-eyebrow">AFTER DARK</p><h2 id="reception-heading">When the room<br/><em>joins in.</em></h2><p>String lights, a disco ball, and an outdoor dance floor in motion.</p></header><figure data-media-slot="wedding-reception"><ScrollVideo src="/media/selected/outdoor-dance-floor.mp4" poster="/media/selected/outdoor-dance-floor-poster.jpg" label="Guests dancing outdoors beneath string lights and a disco ball"/><figcaption>Outdoor evening dance floor / supplied event footage</figcaption></figure></section>
-<section className="wedding-jordan"><div><p className="sl-eyebrow">THE PERSON BEHIND THE PARTY</p><h2>A big-room instinct.<br /><em>A personal touch.</em></h2><p>Jordan brings the same attention to your first dance that he brings to a building full of people. Listening comes first. The right record follows.</p><a className="sl-text-link" href="/about">Meet DJ YS <ArrowUpRight aria-hidden="true" /></a><a className="sl-text-link" href="/weddings/planning-process">Explore the planning process <ArrowUpRight aria-hidden="true" /></a></div></section>
-</div><MIHServicesReviews context="wedding"/><AvailabilityForm initialEventType="Wedding" /><ExperienceLinks routeKey="weddings" /></main>}
+        <aside className="nl-wedding-jordan-chip" aria-label="DJ YS">
+          <div className="nl-wedding-jordan-chip-photo">
+            <Image
+              src="/media/redesign/wedding-dj-prep-1280.webp"
+              alt=""
+              width={96}
+              height={128}
+              unoptimized
+            />
+          </div>
+          <div>
+            <p className="nl-wedding-label">Jordan Townsend</p>
+            <p>DJ YS · Make It Happen</p>
+          </div>
+        </aside>
+      </section>
+
+      <section className="nl-wedding-edge nl-wedding-intro" aria-labelledby="wedding-intro-title">
+        <div className="nl-wedding-intro-grid">
+          <header className="nl-wedding-sticky">
+            <p className="nl-wedding-label">01 / The night</p>
+            <h2 id="wedding-intro-title">
+              Enjoy your day.
+              <em> We’ll read the room.</em>
+            </h2>
+          </header>
+          <div className="nl-wedding-intro-copy">
+            <p>
+              Your guests should feel seen. The important moments should land cleanly. The dance floor should sound like the people actually standing on it.
+            </p>
+            <p>
+              Start with must-plays, do-not-plays, and how you want the night to feel. Plan entrances and microphone moments with Jordan — then leave room for the live energy that makes a celebration yours.
+            </p>
+            <a className="nl-wedding-text-link" href="/weddings/planning-process">
+              Behind the scenes <ArrowUpRight aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section data-media-slot="wedding-first-dance" className="nl-wedding-moment" id="the-night" aria-labelledby="night-title">
+        <ScrollVideo
+          src="/media/weddings/website-select-first-dance.mp4"
+          poster="/media/weddings/website-select-first-dance-poster.webp"
+          label="Newlyweds share a close moment on the dance floor"
+        />
+        <div className="nl-wedding-moment-shade" aria-hidden="true" />
+        <div className="nl-wedding-moment-copy">
+          <p className="nl-wedding-label">02 / The moment</p>
+          <h2 id="night-title">
+            Your
+            <em> first </em>
+            dance.
+          </h2>
+          <p>Your song. Your people. The right moment.</p>
+          <small>First dance · selected wedding footage</small>
+        </div>
+      </section>
+
+      <section className="nl-wedding-edge nl-wedding-craft" aria-labelledby="craft-title">
+        <div className="nl-wedding-craft-grid">
+          <header className="nl-wedding-sticky">
+            <p className="nl-wedding-label">03 / The care</p>
+            <h2 id="craft-title">
+              Personality. Professionalism.
+              <em> Peace of mind.</em>
+            </h2>
+            <p>One accountable DJ. Clear planning. A personal availability review before anything is promised.</p>
+            <a className="nl-wedding-pill nl-wedding-pill-ink" href="#availability">
+              Check your wedding date <ArrowRight aria-hidden="true" />
+            </a>
+          </header>
+          <div className="nl-wedding-promise-list">
+            {weddingPromises.map((promise, index) => (
+              <article key={promise}>
+                <span>{String(index + 1).padStart(2, '0')}</span>
+                <strong>{promise}</strong>
+                <Check aria-hidden="true" />
+              </article>
+            ))}
+            <a className="nl-wedding-text-link" href="/weddings/planners-and-venues">
+              For your planner &amp; venue <ArrowUpRight aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section className="nl-wedding-edge nl-wedding-doc" aria-labelledby="ceremony-heading">
+        <header>
+          <p className="nl-wedding-label">04 / Ceremony</p>
+          <h2 id="ceremony-heading">
+            Make space
+            <em> for the moment.</em>
+          </h2>
+          <p>From the ceremony setup to the people gathered around you.</p>
+        </header>
+        <figure data-media-slot="wedding-ceremony">
+          <ScrollVideo
+            src="/media/selected/wedding-ceremony.mp4"
+            poster="/media/selected/wedding-ceremony-poster.jpg"
+            label="Outdoor wedding ceremony beneath a white floral arch"
+          />
+          <figcaption>Outdoor ceremony / supplied event footage</figcaption>
+        </figure>
+      </section>
+
+      <section className="nl-wedding-edge nl-wedding-doc nl-wedding-doc-reverse" aria-labelledby="reception-heading">
+        <header>
+          <p className="nl-wedding-label">05 / After dark</p>
+          <h2 id="reception-heading">
+            When the room
+            <em> joins in.</em>
+          </h2>
+          <p>A packed floor, a disco ball, and the night opening up around you.</p>
+        </header>
+        <figure data-media-slot="wedding-reception" className="nl-wedding-still">
+          <picture>
+            <source type="image/webp" srcSet={discoSrcSet} sizes="(max-width:760px) 100vw, 55vw" />
+            <Image
+              src="/media/weddings/owner/dancefloor-disco-1280.webp"
+              alt="Bride and groom dancing beneath a disco ball as guests fill the floor"
+              fill
+              unoptimized
+              sizes="(max-width:760px) 100vw, 55vw"
+            />
+          </picture>
+          <figcaption>Reception dance floor / owner still, cropped</figcaption>
+        </figure>
+      </section>
+
+      <section className="nl-wedding-edge nl-wedding-jordan" aria-labelledby="jordan-heading">
+        <figure className="nl-wedding-jordan-photo img-zoom">
+          <Image
+            src="/media/redesign/wedding-dj-prep-1280.webp"
+            alt="DJ YS preparing the wedding booth before guests arrive"
+            fill
+            unoptimized
+            sizes="(max-width:760px) 100vw, 42vw"
+          />
+        </figure>
+        <div>
+          <p className="nl-wedding-label">06 / The person behind the party</p>
+          <h2 id="jordan-heading">
+            A big-room instinct.
+            <em> A personal touch.</em>
+          </h2>
+          <p>
+            Jordan brings the same attention to your first dance that he brings to a building full of people. Listening comes first. The right record follows.
+          </p>
+          <a className="nl-wedding-text-link" href="/about">
+            Meet DJ YS <ArrowUpRight aria-hidden="true" />
+          </a>
+        </div>
+      </section>
+
+      <MIHServicesReviews context="wedding" />
+      <AvailabilityForm initialEventType="Wedding" />
+      <ExperienceLinks routeKey="weddings" />
+    </main>
+  );
+}

@@ -19,7 +19,9 @@ test('wedding and corporate keep the real media and booking context',()=>{
  const wedding = read('app/components/WeddingExperience.tsx');
  assert.match(wedding, /Check your wedding date/);
  assert.match(wedding, /initialEventType="Wedding"/);
- assert.match(wedding, /wedding-dj-smile-1280\.webp/);
+ assert.match(wedding, /weddings\/owner\/first-dance-brick-1280\.webp/);
+ assert.match(wedding, /weddings\/owner\/first-dance-dip-1280\.webp/);
+ assert.doesNotMatch(wedding, /wedding-dj-smile-adobe-portrait|generated-wedding|owner-drop-2026-12-07/);
  const pages=read('lib/djys-pages.ts');
  assert.match(pages,/Hit every cue\. Move the room\./);
  assert.match(pages,/\/booking\?event=corporate/);
