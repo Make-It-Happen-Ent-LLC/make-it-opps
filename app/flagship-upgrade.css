@@ -170,6 +170,9 @@
   font: 400 .8rem/1.45 var(--mh-body);
   margin-block-start: 8px;
   min-block-size: 1.45em;
+}
+.mih-standard .djys-scene-picker .djys-scene-caption-text {
+  display: block;
   animation: mh-chapter-meta .55s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
@@ -266,7 +269,7 @@
   .mih-standard .mh-hero-media > .mh-hero-still.is-outgoing,
   .mih-standard .mh-hero-media > .mh-hero-still.is-active,
   .mih-standard .mh-hero-meta[data-mh-chapter-meta],
-  .mih-standard .djys-scene-picker .djys-scene-caption,
+  .mih-standard .djys-scene-picker .djys-scene-caption-text,
   .mih-standard .djys-scene-options button[aria-pressed="true"] .djys-scene-progress {
     animation: none !important;
     opacity: 1;
