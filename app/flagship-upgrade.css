@@ -56,26 +56,113 @@
   padding-top: 13px;
 }
 
+/* Full-bleed chapter stills: crossfade without boxing the film. */
+.mih-standard .mh-hero-media > .mh-hero-still,
+.mih-standard .mh-hero-media > .mh-hero-film-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mih-standard .mh-hero-media > .mh-hero-still.is-outgoing {
+  z-index: 1;
+  opacity: 1;
+  animation: mh-chapter-exit .72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.mih-standard .mh-hero-media > .mh-hero-still.is-active {
+  z-index: 2;
+  opacity: 1;
+}
+.mih-standard .mh-hero[data-chapter-busy] .mh-hero-media > .mh-hero-still.is-active {
+  animation: mh-chapter-enter .72s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.mih-standard .mh-hero-media > .mh-hero-film-stage {
+  z-index: 3;
+}
+.mih-standard .mh-hero[data-chapter-busy] .mh-hero-wash {
+  opacity: .92;
+  transition: opacity .45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.mih-standard .mh-hero-wash {
+  transition: opacity .45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.mih-standard .mh-hero-meta[data-mh-chapter-meta] {
+  animation: mh-chapter-meta .55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes mh-chapter-enter {
+  from { opacity: 0; transform: scale(1.035); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes mh-chapter-exit {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes mh-chapter-meta {
+  from { opacity: 0; transform: translate3d(0, .35em, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes mh-scene-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
 .mih-standard .djys-scene-picker { margin: 0; }
+.mih-standard .djys-scene-chapter {
+  margin: 0 0 8px;
+  color: #f3ede38f;
+  font-size: .68rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
 .mih-standard .djys-scene-options { display: flex; gap: 0 clamp(13px, 2vw, 30px); flex-wrap: wrap; }
 .mih-standard .djys-scene-options button {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
   min-width: 0;
+  min-height: 44px;
   border: none;
-  border-block-end: 1px solid transparent;
+  border-block-end: none;
   border-radius: 0;
   box-shadow: none;
-  padding: 0 1px;
+  padding: 0 1px 8px;
   background: transparent;
   color: #f3ede3d6;
   font: 400 .73rem/1.2 var(--mh-mono);
   text-transform: uppercase;
   letter-spacing: .05em;
+  transition: color .35s cubic-bezier(0.16, 1, 0.3, 1);
 }
-
+.mih-standard .djys-scene-options .djys-scene-index {
+  color: #f3ede380;
+  font-size: .62rem;
+  letter-spacing: .16em;
+}
+.mih-standard .djys-scene-options .djys-scene-label { letter-spacing: .08em; }
+.mih-standard .djys-scene-options .djys-scene-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--mh-gold, #e8be6a);
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 0;
+}
 .mih-standard .djys-scene-options button:is(:hover,[aria-pressed="true"]) {
   color: #ffdd9b;
-  border-block-end-color: currentColor;
+  border-block-end-color: transparent;
   box-shadow: none;
+}
+.mih-standard .djys-scene-options button[aria-pressed="true"] .djys-scene-index { color: #ffdd9b; }
+.mih-standard .djys-scene-options button[aria-pressed="true"] .djys-scene-progress {
+  opacity: 1;
+  animation: mh-scene-progress .65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .mih-standard .djys-scene-picker .djys-scene-caption {
@@ -83,6 +170,10 @@
   font: 400 .8rem/1.45 var(--mh-body);
   margin-block-start: 8px;
   min-block-size: 1.45em;
+}
+.mih-standard .djys-scene-picker .djys-scene-caption-text {
+  display: block;
+  animation: mh-chapter-meta .55s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .mih-standard .mh-hero-actions { grid-column: auto; }
@@ -175,5 +266,21 @@
 
 @media (prefers-reduced-motion: reduce) {
   .mih-standard .mh-hero-journey .mh-secondary svg { transition: none; }
+  .mih-standard .mh-hero-media > .mh-hero-still.is-outgoing,
+  .mih-standard .mh-hero-media > .mh-hero-still.is-active,
+  .mih-standard .mh-hero-meta[data-mh-chapter-meta],
+  .mih-standard .djys-scene-picker .djys-scene-caption-text,
+  .mih-standard .djys-scene-options button[aria-pressed="true"] .djys-scene-progress {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+  .mih-standard .djys-scene-options button[aria-pressed="true"] .djys-scene-progress {
+    transform: scaleX(1);
+  }
+  .mih-standard .mh-hero-wash,
+  .mih-standard .djys-scene-options button {
+    transition: none;
+  }
 }
 .mih-standard .mh-hero-media video[hidden] { display: none; }

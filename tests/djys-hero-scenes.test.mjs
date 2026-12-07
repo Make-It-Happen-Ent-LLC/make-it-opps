@@ -12,10 +12,15 @@ test('the original Arena opening is neutral until a visitor explicitly picks one
 test('selector buttons are manually activated without changing route or storing an implicit category',()=>{
  const s=fs.readFileSync('app/components/HeroScenePicker.tsx','utf8');
  assert.match(s,/@ui-sdk\/react\/button/);assert.match(s,/aria-pressed/);
+ assert.match(s,/djys-scene-progress/);assert.match(s,/djys-scene-index/);
  assert.doesNotMatch(s,/onFocus|onPointerEnter|sessionStorage|setInterval|router\.push/);
  const home=fs.readFileSync('app/components/MIHReferenceHome.tsx','utf8');
  assert.match(home,/heroVideo\.current\?\.pause\(\)/);
  assert.match(home,/scene\.id==="arena"&&<video/);
+ assert.match(home,/data-scene=\{scene\.id\}/);
+ assert.match(home,/mh-hero-still is-active/);
+ assert.match(home,/mh-hero-film-stage/);
+ assert.match(home,/setOutgoingStill/);
 });
 
 test('the static hero keeps one booking action and names a sourced event credit',()=>{

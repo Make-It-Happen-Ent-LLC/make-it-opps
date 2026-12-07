@@ -14,8 +14,8 @@ export function DjysExperienceIndex() {
     <header><p className="mh-mono">Experiences</p><h2 id="djys-experiences-title">Find your <em>fit.</em></h2></header>
     <div className="djys-experience-layout">
       <figure className="djys-index-photo">
-        <Image src="/media/reference/dj-ys-arena.jpg" alt="DJ YS at the turntables with a crowd behind him" width={1284} height={1273} sizes="(max-width: 760px) 100vw, 32vw" unoptimized />
-        <figcaption className="mh-mono">DJ YS · From the booth</figcaption>
+        <Image src="/media/arena-jersey-proof.webp" alt="Cropped proof of a DJ YS number 20 jersey overlooking a packed arena" width={1800} height={1614} sizes="(max-width: 760px) 100vw, 32vw" unoptimized />
+        <figcaption className="mh-mono">DJ YS · Arena night</figcaption>
       </figure>
       <ol>{experiences.map(experience => <li key={experience.title}>
         <div><h3>{experience.title}</h3><p>{experience.detail}</p></div>

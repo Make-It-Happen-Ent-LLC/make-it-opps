@@ -243,7 +243,7 @@
 }
 .mih-standard .mh-hero-credit-divider { color:#e8be6a; }
 .mih-standard .djys-scene-picker .djys-scene-caption { margin-block:6px 0; min-block-size:1.5em; }
-.mih-standard .djys-scene-options button { transition:none; }
+/* Color transition lives in flagship-upgrade; keep layout overrides here. */
 .mih-standard .djys-career { padding-block:clamp(36px,5vw,68px); }
 .mih-standard .djys-career header>p:last-child { margin-top:10px; max-inline-size:68ch; }
 @media(max-width:350px) {

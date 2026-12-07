@@ -27,6 +27,7 @@ export function MIHReferenceHome({showCredentialAssets,editorialCopy,hasFieldNot
  const heroVideo=useRef<HTMLVideoElement>(null);
  const hero=useRef<HTMLElement>(null);
  const root=useRef<HTMLDivElement>(null);
+ const chapterTimer=useRef<number|null>(null);
  const [paused,setPaused]=useState(false);
  const [muted,setMuted]=useState(true);
  const [captions,setCaptions]=useState(false);
@@ -37,20 +38,37 @@ export function MIHReferenceHome({showCredentialAssets,editorialCopy,hasFieldNot
  const [playhead,setPlayhead]=useState(0);
  const [sceneChoice,setSceneChoice]=useState<HeroScene|null>(null);
  const [failedScene,setFailedScene]=useState<HeroScene|null>(null);
+ const [outgoingStill,setOutgoingStill]=useState<typeof heroScenes[number]|null>(null);
+ const [chapterBusy,setChapterBusy]=useState(false);
  const scene=heroScenes.find(s=>s.id===sceneChoice)??heroScenes[0];
  const still=failedScene===scene.id ? heroScenes[0] : scene;
+ const prefersStatic=useSyncExternalStore(subscribePreference,staticPreference,()=>true);
  function chooseScene(id:HeroScene) {
   if(id===sceneChoice) return;
+  const next=heroScenes.find(entry=>entry.id===id)??heroScenes[0];
   if(id!==scene.id) {
    heroVideo.current?.pause();
    setRequested(false);setPaused(false);setMuted(true);setCaptions(false);
    setFilmError(false);setDuration(0);setPlayhead(0);setCaptionText('');
+   if(!prefersStatic && still.id!==next.id) {
+    if(chapterTimer.current) window.clearTimeout(chapterTimer.current);
+    setOutgoingStill(still);
+    setChapterBusy(true);
+    chapterTimer.current=window.setTimeout(()=>{
+     setOutgoingStill(null);
+     setChapterBusy(false);
+     chapterTimer.current=null;
+    },720);
+   } else {
+    setOutgoingStill(null);
+    setChapterBusy(false);
+   }
   }
   setFailedScene(null);setSceneChoice(id);
  }
 
- const prefersStatic=useSyncExternalStore(subscribePreference,staticPreference,()=>true);
  const effectivePaused=paused||!requested;
+ useEffect(()=>()=>{if(chapterTimer.current) window.clearTimeout(chapterTimer.current)},[]);
  const [tickerPaused,setTickerPaused]=useState(false);
  const [review,setReview]=useState(0);
  const [reviewPaused,setReviewPaused]=useState(false);
@@ -100,11 +118,12 @@ export function MIHReferenceHome({showCredentialAssets,editorialCopy,hasFieldNot
  return <div className="mh-home" ref={root}>
   <SiteHeader />
   <main id="main">
-   <section id="hero" tabIndex={-1} className="mh-hero" ref={hero} aria-labelledby="mh-title">
-    <div className="mh-hero-media">
-     <Image key={still.id} src={still.poster} alt={still.alt} fill priority={still.id==="arena"} unoptimized sizes="100vw" style={{objectPosition:still.position}} onError={()=>{if(scene.id!=="arena")setFailedScene(scene.id)}}/>
+   <section id="hero" tabIndex={-1} className="mh-hero" ref={hero} aria-labelledby="mh-title" data-scene={scene.id} data-chapter-busy={chapterBusy||undefined}>
+    <div className="mh-hero-media" data-scene={scene.id}>
+     {outgoingStill&&outgoingStill.id!==still.id&&<Image key={`out-${outgoingStill.id}-${still.id}`} className="mh-hero-still is-outgoing" src={outgoingStill.poster} alt="" fill unoptimized sizes="100vw" style={{objectPosition:outgoingStill.position}} aria-hidden="true"/>}
+     <Image className="mh-hero-still is-active" key={still.id} src={still.poster} alt={still.alt} fill priority={still.id==="arena"} unoptimized sizes="100vw" style={{objectPosition:still.position}} onError={()=>{if(scene.id!=="arena")setFailedScene(scene.id)}}/>
      {scene.id==="arena"&&<video
-      ref={heroVideo} poster="/media/arena-hero-poster.jpg" muted={muted} loop playsInline preload="none"
+      ref={heroVideo} className="mh-hero-film-stage" poster="/media/arena-hero-poster.jpg" muted={muted} loop playsInline preload="none"
       hidden={!requested||filmError} aria-label="DJ YS arena performance film"
       onLoadedMetadata={({currentTarget})=>setDuration(Number.isFinite(currentTarget.duration)?currentTarget.duration:0)}
       onTimeUpdate={({currentTarget})=>setPlayhead(currentTarget.currentTime)}
@@ -117,7 +136,7 @@ export function MIHReferenceHome({showCredentialAssets,editorialCopy,hasFieldNot
     <div className="mh-hero-wash" aria-hidden="true"/>
     <div className="mh-hero-content">
      <div className="mh-hero-main">
-      <p className="mh-hero-meta mh-mono">{heroSceneEyebrow(sceneChoice)}</p>
+      <p className="mh-hero-meta mh-mono" key={heroSceneEyebrow(sceneChoice)} data-mh-chapter-meta="">{heroSceneEyebrow(sceneChoice)}</p>
       <h1 id="mh-title" className="mh-hero-title">DJ YS</h1>
       <p className="mh-fixed-line">{editorialCopy?.tagline ?? "I play the room, not the playlist."}</p>
       <p className="mh-hero-credit"><span aria-hidden="true" /> Jordan Townsend <span className="mh-hero-credit-divider" aria-hidden="true">/</span> Minnesota Frost Unity Game DJ</p>
