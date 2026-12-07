@@ -2,18 +2,27 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, Pause, Play } from 'lucide-react';
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 export function ArtistWorld({ showCredentialAssets = false }: { showCredentialAssets?: boolean }) {
   const root = useRef<HTMLElement>(null);
   const [paused, setPaused] = useState(false);
-  useLayoutEffect(() => {
+  useEffect(() => {
     if (paused || (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return;
-    gsap.registerPlugin(ScrollTrigger);
-    const media = gsap.matchMedia();
-    media.add({ motion: '(prefers-reduced-motion: no-preference)', desktop: '(min-width:761px)' }, context => {
+    const node = root.current;
+    if (!node) return;
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let near = false, started = false, disposed = false;
+    let media: gsap.MatchMedia | undefined;
+    const start = () => {
+      if (!near || preference.matches || started) return;
+      started = true;
+      void import('gsap/ScrollTrigger').then(({ ScrollTrigger }) => {
+        if (disposed) return;
+        gsap.registerPlugin(ScrollTrigger);
+        media = gsap.matchMedia();
+        media.add({ motion: '(prefers-reduced-motion: no-preference)', desktop: '(min-width:761px)' }, context => {
       const node = root.current;
       if (!node || !context.conditions?.motion) return;
       const desktop = context.conditions.desktop;
@@ -23,8 +32,13 @@ export function ArtistWorld({ showCredentialAssets = false }: { showCredentialAs
         .fromTo(node.querySelector('.aw-title em'), { x: desktop ? -15 : 0 }, { x: desktop ? 25 : 8, ease: 'none' }, 0)
         .fromTo(node.querySelector('.aw-monogram'), { y: 45, rotate: -4 }, { y: -35, rotate: 3, ease: 'none' }, 0);
       return () => timeline.kill();
-    }, root);
-    return () => media.revert();
+        }, root);
+      }).catch(() => { /* Original artwork and copy remain fully visible. */ });
+    };
+    const observer = new IntersectionObserver(([entry]) => { near = entry.isIntersecting; start(); }, { rootMargin: '300px' });
+    observer.observe(node);
+    preference.addEventListener('change', start);
+    return () => { disposed = true; observer.disconnect(); preference.removeEventListener('change', start); media?.revert(); };
   }, [paused]);
 
   return <section ref={root} className="aw-artist" aria-labelledby="artist-world-title" id="artist" data-paused={paused}>

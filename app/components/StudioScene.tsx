@@ -2,7 +2,6 @@
 /* eslint-disable @next/next/no-img-element -- Local original-derived posters with explicit cinematic framing. */
 import { gsap } from 'gsap';
 import Link from 'next/link';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Pause, Play, ArrowUpRight, ArrowDown } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 
@@ -128,9 +127,14 @@ export function StudioScene(){
  useEffect(()=>{drift.current?.paused(stopped)},[stopped,scene,moment]);
 
  useEffect(()=>{
-  if(reduce||!root.current)return;
-  gsap.registerPlugin(ScrollTrigger);
-  const context=gsap.context(()=>{
+  if(reduce||!mediaReady||!root.current)return;
+  let cancelled=false;
+  let context:gsap.Context|undefined;
+  // Scroll effects enhance the decoded opening; their library does not compete with it.
+  void import('gsap/ScrollTrigger').then(({ScrollTrigger})=>{
+   if(cancelled||!root.current)return;
+   gsap.registerPlugin(ScrollTrigger);
+   context=gsap.context(()=>{
    gsap.timeline({scrollTrigger:{trigger:root.current,start:'top top',end:'bottom bottom',scrub:.5,invalidateOnRefresh:true}})
     .addLabel('presence')
     .to('.cn-headline',{yPercent:-8,xPercent:-2,scale:.98,ease:'none'},'presence')
@@ -141,9 +145,10 @@ export function StudioScene(){
    gsap.utils.toArray<HTMLElement>('.st-approach h2,.st-experiences>h2,.st-artist h2').forEach(heading=>{
     gsap.fromTo(heading,{y:32},{y:0,ease:'none',scrollTrigger:{trigger:heading,start:'top 95%',end:'top 55%',scrub:.5}});
    });
-  },root.current.parentElement??root.current);
-  return()=>context.revert();
- },[reduce]);
+   },root.current.parentElement??root.current);
+  }).catch(()=>{/* Native scrolling, scene motion and booking remain available. */});
+  return()=>{cancelled=true;context?.revert()};
+ },[reduce,mediaReady]);
 
  const choose=(index:number)=>{cycle.current?.progress(0);showMoment(0,index);setScene(index);setPaused(false)};
  return <section ref={root} className="cn-sequence" aria-label="DJ YS performance films" data-static={reduce} data-paused={stopped}

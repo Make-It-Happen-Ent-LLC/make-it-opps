@@ -37,3 +37,8 @@ Final code preview: https://dj-ys-official-bc4tynor3-make-it-happen-ent-llc.verc
 Three isolated cold-cache mobile runs under the stated throttle measured LCP 2740ms, 2652ms, 2676ms; median 2676ms. CLS remained 0.01598; transfer was approximately 959KB. This is above the 2.5-second lab target and remains an optimization item. No stable field-performance claim is made. This stronger evidence supersedes quoting the earlier single fastest sample.
 
 Launch review remains open for performance refinement and a live signed-in operator/client walkthrough. DNS and notification delivery remain owner-deferred. The review distinguishes these from completed UI fixes rather than calling the entire system launch-certified.
+
+## Critical-path motion refinement
+The three-run median remained above target, so continued independent performance work rather than marking the goal complete. Removed eager ScrollTrigger imports from the hero and artist components. Hero scroll enhancement now imports after opening-photo decode; artist enhancement imports only near its section and when motion is permitted. Native scrolling, copy, scene controls, booking and original artwork remain available if the optional library fails. Async cleanup prevents late imports from creating effects after unmount or pause.
+
+Local network-gate check confirms an additional GSAP chunk is requested only after the held opening photo is released. Artist scroll movement, pause, resume and changing to reduced motion pass with zero browser exceptions. All 27 hero state checks pass after the refactor; source verification remains 132/132 and build passes. Current viewport screenshots are in `motion/`.
