@@ -17,7 +17,8 @@ export function MotionGallery(){
  useEffect(()=>()=>{if(navigation.current)clearTimeout(navigation.current)},[]);
  const [chosen,setChosen]=useState(0),[mode,setMode]=useState(0),[smooth,setSmooth]=useState(false);
  const eligible=useSyncExternalStore(subscribeMotion,canUseMotion,()=>false),[leaving,setLeaving]=useState(false);
- const shot=heroEntryScenes[chosen];
+ const room=heroEntryScenes[chosen];
+ const shot=room.id==='arena'?{...room,poster:'/media/editorial/arena-from-the-stands.webp',alt:'DJ YS in his number 20 jersey overlooking the ice and a full arena',position:'center 54%'}:room;
  useEffect(()=>{
   if(!smooth||!eligible)return;
   let dead=false, stop:(()=>void)|undefined;

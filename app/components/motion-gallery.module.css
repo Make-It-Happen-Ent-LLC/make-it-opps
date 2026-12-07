@@ -30,3 +30,9 @@
 .pageCurtain{position:fixed;inset:0;background:#111a16;pointer-events:none;z-index:900;transform-origin:bottom;animation:djys-page-curtain .22s ease-in both}
 @keyframes djys-page-curtain{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @media(prefers-reduced-motion:reduce){.pageCurtain{display:none}}
+
+/* The photo fills the stage. Keep the movement subtle so it never shows the image edges. */
+.frame{inset:-3%;transform:scale(1.045) translate3d(0,calc((var(--progress) - .5)*3%),calc((var(--progress) - .5)*75px)) rotateX(var(--rx)) rotateY(var(--ry))}
+.stage[data-fx=off] .frame{transform:none;inset:0}
+@media(max-width:720px){.stage{height:clamp(360px,69svh,560px)}.frame{inset:0}.plate{display:none}}
+@media(prefers-reduced-motion:reduce){.frame{transform:none;inset:0}}
