@@ -259,8 +259,31 @@ export function PublicExperiencePage({ routeKey, page, initialEventType = '' }: 
   } : routeArt[routeKey] ?? {...routeArt.about,hero:'',visuals:[]};
   const nextDestination = destinationLinks[routeKey];
   const splitHero = routeKey === 'make-it-happen' || routeKey === 'about';
+  const musicHero = routeKey === 'music';
 
   return <main id="main" className={`px-page px-theme-${page.theme} px-route-${art.layout} px-key-${routeKey.replaceAll("/", "-")}${nextDestination ? ` ${styles.journey}` : ''}${splitHero ? ` ${styles.splitJourney}` : ''}`}>
+    {musicHero ? (
+      <section data-media-slot="music-hero" className="mx-music-hero" aria-labelledby="px-title">
+        <figure className="mx-music-plate">
+          <div className="mx-music-plate-inner">
+            <Image src="/media/studio-mic-plate.webp" alt={art.heroAlt} fill priority unoptimized sizes="(max-width: 900px) 100vw, 46vw" />
+          </div>
+          <div className="mx-music-grain" aria-hidden="true" />
+        </figure>
+        <div className="mx-music-copy">
+          <p className="mx-music-brand">DJ YS<span>Make It Happen · Music</span></p>
+          <div className="mx-music-mid">
+            <p className="mx-music-kicker">{page.label}</p>
+            <h1 id="px-title" className="mx-music-display">The room changes.<em>The instinct stays.</em></h1>
+          </div>
+          <div className="mx-music-foot">
+            <p className="mx-music-lede">{page.intro}</p>
+            <Link className="mx-music-cta" href={page.ctaHref}>{page.cta}<ArrowUpRight aria-hidden="true" /></Link>
+            {nextDestination ? <p className="mx-music-quiet"><Link href={nextDestination.href}>{nextDestination.label}</Link></p> : null}
+          </div>
+        </div>
+      </section>
+    ) : (
     <section data-media-slot={`${routeKey}-hero`} className={`px-hero ${!art.hero?'px-hero-type':''}`} aria-labelledby="px-title">
       <div className="px-hero-media">
         {!art.hero ? null : art.heroVideo ? <HeroVideo src={art.heroVideo} poster={art.hero} /> : <Image src={art.hero} alt={art.heroAlt} fill priority unoptimized sizes={splitHero ? '(max-width: 820px) 100vw, 50vw' : '100vw'} />}
@@ -279,6 +302,7 @@ export function PublicExperiencePage({ routeKey, page, initialEventType = '' }: 
         </div> : <div><span>{page.intro}</span><Link href={page.ctaHref}>{page.cta}<ArrowDownRight aria-hidden="true" /></Link></div>}
       </div>
     </section>
+    )}
 
     {art.layout === 'planning' ? <nav className="px-subroute-nav" aria-label="Wedding experience"><Link aria-current={routeKey === 'weddings' ? 'page' : undefined} href="/weddings">Wedding experience</Link><Link aria-current={routeKey === 'weddings/planning-process' ? 'page' : undefined} href="/weddings/planning-process">Planning process</Link><Link aria-current={routeKey === 'weddings/planners-and-venues' ? 'page' : undefined} href="/weddings/planners-and-venues">Planners + venues</Link></nav> : null}
 
