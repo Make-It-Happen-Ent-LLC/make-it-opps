@@ -246,7 +246,11 @@ export function PublicExperiencePage({ routeKey, page, initialEventType = '' }: 
   const art: RouteArt = routeKey === 'sports' ? { ...routeArt.live,
     hero:'/media/arena-hero-poster.jpg',heroVideo:'/media/arena-hero-original-1080.mp4',heroAlt:'DJ YS performing from an arena booth',
     proofLabel:'INSIDE THE BUILDING',proofTitle:'Behind the decks. Part of the night.',detailKicker:'Sports and arena production',convictionEyebrow:'THE WHOLE BUILDING',convictionTitle:'Every cue.',convictionAccent:'Every reaction.',convictionBody:'Arena work brings music, live timing and crowd response into the same moment.',finalEyebrow:'SPORTS + ARENAS',finalTitle:'Check your date.',
-    visuals:[{src:'/media/arena-jersey-proof.webp',alt:'Cropped view of a DJ YS number 20 jersey overlooking a packed arena',label:'A view of the whole building'},{src:'/media/arena-jersey-phones-proof.webp',alt:'Cropped arena proof with phone lights in the stands',label:'Phone lights / the stands'},{src:'/media/field-notes/arena-booth.webp',alt:'DJ YS beside the decks inside an arena',label:'Behind the cues'}]
+    visuals:[
+      {src:'/media/redesign/sports-frozen-fest-1280.webp',srcSet:'/media/redesign/sports-frozen-fest-480.webp 480w, /media/redesign/sports-frozen-fest-768.webp 768w, /media/redesign/sports-frozen-fest-1280.webp 1280w',alt:'DJ YS performing at Frozen Fest with arena lighting behind the booth',label:'Frozen Fest / arena night'},
+      {src:'/media/selected/arena-jersey-20.jpeg',alt:'Back view of a DJ YS number 20 jersey overlooking an ice arena',label:'A view of the whole building'},
+      {kind:'video',src:'/media/drive/us-bank-stadium.mp4',poster:'/media/drive/us-bank-stadium-proof.webp',alt:'Looking out from the DJ booth inside U.S. Bank Stadium',label:'U.S. Bank Stadium / from the booth'},
+    ]
   } : routeKey === 'live-music' ? {...routeArt.live,
     hero:'/media/field-notes/soundset-stage.webp',heroVideo:undefined,heroAlt:'DJ YS on an outdoor festival stage',
     proofLabel:'ON STAGE',proofTitle:'A microphone. A crowd. A live connection.',detailKicker:'Artist and festival appearances',convictionEyebrow:'LIVE PERFORMANCE',convictionTitle:'From the first entrance',convictionAccent:'to the final handoff.',convictionBody:'On-stage work follows the artist, the audience and the production around them.',finalEyebrow:'ARTISTS + FESTIVALS',finalTitle:'Build the live set.',
