@@ -64,6 +64,11 @@
   overflow: hidden;
 }
 
+.nl-wedding-hero-atmosphere-media {
+  position: absolute;
+  inset: 0;
+}
+
 .nl-wedding-hero-atmosphere-still,
 .nl-wedding-hero-atmosphere-film {
   position: absolute;
@@ -273,14 +278,20 @@
   clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%);
 }
 
-.nl-wedding-hero-plate-frame picture,
+.nl-wedding-hero-plate-frame picture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
 .nl-wedding-hero-plate-frame img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  /* Extreme crop: faces high, couple weighted into the plate */
+  /* Extreme crop: faces high, couple weighted into the plate — scale only on img */
   object-position: 42% 18%;
   transform: scale(1.18);
   transform-origin: 45% 28%;

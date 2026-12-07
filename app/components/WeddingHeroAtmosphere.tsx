@@ -2,7 +2,13 @@
 
 import { useEffect, useRef } from 'react';
 
-/** Soft ambient film plate for the wedding hero. Reduced motion stays on the poster still. */
+function shouldHoldStill() {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saveData = Boolean((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData);
+  return reduced || saveData || document.hidden;
+}
+
+/** Soft ambient film plate for the wedding hero. Reduced motion / Save-Data stay on the poster still. */
 export function WeddingHeroAtmosphere({
   src,
   poster,
@@ -10,15 +16,19 @@ export function WeddingHeroAtmosphere({
   src: string;
   poster: string;
 }) {
+  const rootRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const visibleRef = useRef(false);
 
   useEffect(() => {
+    const root = rootRef.current;
     const video = videoRef.current;
-    if (!video) return;
+    if (!root || !video) return;
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
     const sync = () => {
-      if (reduced.matches || document.hidden) {
+      if (!visibleRef.current || shouldHoldStill()) {
         video.pause();
         return;
       }
@@ -27,10 +37,20 @@ export function WeddingHeroAtmosphere({
       });
     };
 
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        visibleRef.current = Boolean(entry?.isIntersecting);
+        sync();
+      },
+      { threshold: 0.2 },
+    );
+    observer.observe(root);
+
     sync();
     reduced.addEventListener('change', sync);
     document.addEventListener('visibilitychange', sync);
     return () => {
+      observer.disconnect();
       reduced.removeEventListener('change', sync);
       document.removeEventListener('visibilitychange', sync);
       video.pause();
@@ -38,7 +58,7 @@ export function WeddingHeroAtmosphere({
   }, [src]);
 
   return (
-    <>
+    <div ref={rootRef} className="nl-wedding-hero-atmosphere-media">
       {/* eslint-disable-next-line @next/next/no-img-element -- atmosphere poster is decorative under film */}
       <img className="nl-wedding-hero-atmosphere-still" src={poster} alt="" />
       <video
@@ -49,10 +69,10 @@ export function WeddingHeroAtmosphere({
         muted
         loop
         playsInline
-        preload="metadata"
+        preload="none"
         aria-hidden="true"
         tabIndex={-1}
       />
-    </>
+    </div>
   );
 }
