@@ -117,5 +117,24 @@
     "source": "Owner supplied in chat, 7 December 2026",
     "operation": "Adobe non-generative background removal; retained for future compositions",
     "sha256": "0ccc8b4993e9c1253c079d1438e6b3b45cca604528d5ffb4dca6c5b9e6a6e96e"
+  },
+  {
+    "file": "live-original-1800.jpg",
+    "sourceFilename": "18DA1908-B63F-4551-9F17-B3F6E604A4A1.JPG",
+    "source": "Existing owner Google Drive media library downloaded in earlier media pass",
+    "operation": "Adobe proportional resize only to 1800 by 2695 JPEG; no generated pixels or retouching",
+    "sha256": "10e5219c14b6a017a79ca003667c3bac8bc14e5661419024247355dd61fe9794"
+  },
+  {
+    "file": "ys-gold-96.png",
+    "derivedFrom": "ys-gold.png",
+    "operation": "Adobe proportional resize for header/hero display density; no artwork recreation",
+    "sha256": "3fa9aa7c0bf0ba229736726214376c74aa0e88b2dd9e8940bf4a02538d9d5f41"
+  },
+  {
+    "file": "mih-chrome-320.png",
+    "derivedFrom": "mih-chrome.png",
+    "operation": "Adobe proportional resize for header/hero display density; no artwork recreation",
+    "sha256": "7dd87346c1c72cdfb4e2b59c88290e559b80de9fad79ffa2b2564fdcadacf8be"
   }
 ]

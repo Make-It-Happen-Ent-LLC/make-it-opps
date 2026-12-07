@@ -1,48 +1,10 @@
-/* Owner-selected photography and original YS / Make It Happen artwork. */
-.nm-wordmark.st-wordmark{display:flex;align-items:center;gap:12px}
+/* Original supplied brand artwork and non-generative Adobe cutout. */
+.studio-site .nm-header .nm-wordmark.st-wordmark{display:inline-flex;align-items:center;flex-direction:row;gap:12px;line-height:1}
 .nm-wordmark.st-wordmark img{width:28px;height:39px;object-fit:contain;flex-shrink:0}
-.studio-site .cn-sequence,.cn-stage{background:#08090a;color:#f5f6f7}
-.cn-film:after{background:linear-gradient(0deg,#08090af5,transparent 38%,#08090a35)}
-.cn-frame[data-scene='0'] .cn-film-field{width:72%}
-.cn-frame[data-scene='0'] .cn-film{mask-image:linear-gradient(90deg,transparent,#000 35%)}
-.cn-frame[data-scene='0'] .cn-word-2{margin-left:3vw;font-size:clamp(100px,12vw,190px)}
-.cn-frame[data-scene='0'] .cn-word em{font-family:'MIH Anton',Impact,sans-serif;font-style:italic;letter-spacing:-.045em}
-.cn-intro{font:400 10px/1.5 'MIH DM Mono',monospace;text-transform:uppercase;letter-spacing:.09em;margin:12px 0 16px}
-.cn-identity{display:flex;align-items:center;gap:25px}
-.cn-mih{width:110px;height:100px;object-fit:contain}
-.studio-site .cn-signature{font-size:clamp(85px,10.4vw,165px)}
-.cn-headline{top:130px}
-.cn-scroll-cue{display:none}
 .aw-cutout{mask-image:none}
 .aw-monogram{filter:none;opacity:.18;right:15%;width:35%}
 .aw-portrait{width:53%;right:0;bottom:0;height:95%;margin:0}
 .aw-cutout img{object-position:right bottom!important}
 .aw-cutout:after{inset:78% 0 0;background:linear-gradient(transparent,#08090a)}
-@media(max-height:860px) and (min-width:761px){.cn-headline{top:112px}.cn-frame[data-scene='0'] .cn-word-2{font-size:10vw}.cn-intro{margin:4px 0 10px}.studio-site .cn-signature{font-size:9vw}.cn-mih{width:90px;height:82px}}
-@media(max-width:1100px) and (min-width:761px){.cn-mih{width:75px;height:75px}.cn-identity{gap:16px}.aw-portrait{width:55%;right:-5%}}
-@media(max-width:760px){
- .nm-wordmark.st-wordmark{gap:8px}.nm-wordmark.st-wordmark img{width:21px;height:30px}
- .cn-frame[data-scene='0'] .cn-film-field{width:100%;height:68%}
- .cn-frame[data-scene='0'] .cn-film{mask-image:linear-gradient(0deg,transparent,#000 32%)}
- .cn-frame[data-scene='0'] .cn-film img{object-position:center 34%!important}
- .cn-headline{top:225px}.cn-frame[data-scene='0'] .cn-word-2{font-size:25vw;margin-left:8vw}
- .cn-intro{font-size:8px;margin:6px 0 10px;letter-spacing:.035em}
- .cn-identity{gap:24px}.studio-site .cn-signature{font-size:18vw}.cn-mih{width:72px;height:65px}
- .cn-bottom{gap:15px}.cn-scene-nav button{font-size:9px}
- .aw-portrait{position:relative;align-self:flex-end;width:110%;right:-6%;height:auto;margin-top:8px!important;margin-bottom:-25px!important}
- .aw-cutout{aspect-ratio:768 / 1024}.aw-monogram{width:80%;right:18%;top:28%;opacity:.18}
- .aw-portrait figcaption{bottom:35px;right:10%}
-}
-@media(max-width:760px) and (max-height:740px){.cn-headline{top:190px}.cn-frame[data-scene='0'] .cn-word-2{font-size:23vw}.cn-intro{margin:3px 0 7px}}
-.nm-wordmark.st-wordmark{flex-direction:row!important}
-@media(min-width:761px){
- .cn-word,.cn-frame[data-scene='1'] .cn-word,.cn-frame[data-scene='3'] .cn-word{font-size:min(9.5vw,15svh)}
- .cn-word-2,.cn-frame[data-scene='0'] .cn-word-2,.cn-frame[data-scene='1'] .cn-word-2,.cn-frame[data-scene='3'] .cn-word-2{font-size:min(10.5vw,16svh)}
- .cn-intro{margin-top:6px}
-}
-.nm-header .nm-wordmark.st-wordmark{display:inline-flex!important;align-items:center;flex-direction:row;line-height:1}
-@media(max-width:760px) and (max-height:740px){
- .cn-stage,.cn-sequence[data-static=true]{min-height:100svh}
- .cn-headline{top:140px}
- .cn-bottom .cn-identity{display:none}
-}
+
+@media(max-width:760px){.studio-site .nm-header .nm-wordmark.st-wordmark{gap:8px}.nm-wordmark.st-wordmark img{width:21px;height:30px}.aw-portrait{position:relative;align-self:flex-end;width:110%;right:-6%;height:auto;margin-top:8px!important;margin-bottom:-25px!important}.aw-cutout{aspect-ratio:768 / 1024}.aw-monogram{width:80%;right:18%;top:28%;opacity:.18}.aw-portrait figcaption{bottom:35px;right:10%}}

@@ -2,6 +2,13 @@
 
 ## Current public direction — 4 December 2026
 
+7 December launch polish: one dominant DJ YS signature, visual scene thumbnails,
+compact modern scene titles, cool-white editorial sections and original logo art.
+See `docs/design-review/launch-audit/REVIEW.md` for screenshot-led critique,
+corrections, fidelity decisions and release gates. The older stacked MAKE / IT /
+happen opening is superseded. Public routing, booking context and protected
+operating-system boundaries remain intact.
+
 7 December owner-media revision: opening uses the supplied arena jersey photo,
 original gold YS mark and original chrome Make It Happen artwork. Artist section
 uses an Adobe background-removed microphone photograph, with the original face,

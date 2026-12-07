@@ -1,0 +1,96 @@
+{
+  "motion": {
+    "autoAdvance": true,
+    "pauseHolds": true,
+    "manualSelection": true
+  },
+  "links": [
+    {
+      "href": "/",
+      "status": 200
+    },
+    {
+      "href": "/weddings",
+      "status": 200
+    },
+    {
+      "href": "/corporate-events",
+      "status": 200
+    },
+    {
+      "href": "/sports",
+      "status": 200
+    },
+    {
+      "href": "/live",
+      "status": 200
+    },
+    {
+      "href": "/music",
+      "status": 200
+    },
+    {
+      "href": "/about",
+      "status": 200
+    },
+    {
+      "href": "/booking",
+      "status": 200
+    },
+    {
+      "href": "/live-music",
+      "status": 200
+    },
+    {
+      "href": "/booking?event=private",
+      "status": 200
+    },
+    {
+      "href": "/press",
+      "status": 200
+    },
+    {
+      "href": "/privacy",
+      "status": 200
+    },
+    {
+      "href": "/terms",
+      "status": 200
+    },
+    {
+      "href": "/accessibility",
+      "status": 200
+    },
+    {
+      "href": "/booking?event=wedding",
+      "status": 200
+    },
+    {
+      "href": "/weddings/planning-process",
+      "status": 200
+    },
+    {
+      "href": "/weddings/planners-and-venues",
+      "status": 200
+    },
+    {
+      "href": "/booking?event=corporate",
+      "status": 200
+    },
+    {
+      "href": "/booking?event=sports",
+      "status": 200
+    },
+    {
+      "href": "/booking?event=live",
+      "status": 200
+    },
+    {
+      "href": "/booking?event=nightlife",
+      "status": 200
+    }
+  ],
+  "reducedMotion": true,
+  "skipLink": true,
+  "noJSBooking": true
+}

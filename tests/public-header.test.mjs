@@ -13,9 +13,9 @@ test('all public routes use one shared navigation rather than a legacy booking h
 });
 
 test('each public destination exposes its current-page state and booking preserves event context', () => {
-  for (const route of ['/sports', '/weddings', '/corporate-events', '/media', '/about', '/booking']) {
+  for (const route of ['/sports', '/weddings', '/corporate-events', '/music', '/about', '/booking']) {
     assert.ok(header.includes(`current('${route}')`), `missing current-page state for ${route}`);
   }
-  assert.match(header, /\/booking\?event=corporate/);
-  assert.match(header, /\/booking\?event=wedding/);
+  assert.match(header, /const bookingHref=room/);
+  assert.match(header, /room==='arena'\?'sports':room/);
 });

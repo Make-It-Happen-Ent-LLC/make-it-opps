@@ -1,0 +1,47 @@
+/* A common editorial system across public pages; private surfaces are excluded. */
+.studio-site{--st-paper:#f5f6f7;--st-ink:#08090a;--st-muted:#bfc3c5;--st-line:#f5f6f730}
+.studio-site .st-paper{background:#f5f6f7;color:#08090a}
+.studio-site .nm-header .nm-nav a{font-size:13px}
+.studio-site .nm-header .nm-header-cta{background:#f5f6f7;color:#08090a;border-color:#f5f6f7;min-height:46px;font-weight:500}
+.studio-site .st-approach h2{font:600 clamp(42px,5.6vw,84px)/1.08 'YS Bricolage',Arial,sans-serif;letter-spacing:-.045em;max-width:1050px}
+.studio-site .st-approach h2 em{font:inherit}
+.st-approach-foot{margin-top:45px}
+.studio-site .st-experiences>h2{font:600 clamp(48px,5.8vw,90px)/1.04 'YS Bricolage',Arial,sans-serif;letter-spacing:-.045em;margin-block:36px 60px;max-width:1000px}
+.st-experience-grid{gap:60px 48px}.st-experience-photo{aspect-ratio:1.55}.st-experience-0 .st-experience-photo{aspect-ratio:.73}.st-experience-3 .st-experience-photo{aspect-ratio:1.55}
+.st-experience-2 img{object-position:50% 22%}.studio-site .st-experience h3{font:500 clamp(22px,2.1vw,32px)/1.25 'YS Bricolage',Arial,sans-serif;letter-spacing:-.035em}.st-experience p{font-size:14px;margin-top:9px}
+.studio-site .st-route-heading h1{font:600 clamp(70px,8vw,122px)/1.02 'YS Bricolage',Arial,sans-serif;letter-spacing:-.05em;max-width:1100px}
+.studio-site .st-route-heading h1 em{font:italic 400 1.05em/1.05 'Studio Serif',Georgia,serif;letter-spacing:-.045em;margin-top:8px}
+.st-route-sports .st-route-media img{object-position:65% 35%}.st-route-about .st-route-media img{object-position:center 35%}.st-route-live .st-route-media img{object-position:80% 30%}
+.studio-site .st-route-intro h2,.studio-site .st-route-conviction h2{font:500 clamp(42px,5vw,78px)/1.08 'YS Bricolage',Arial,sans-serif;letter-spacing:-.045em}.studio-site .st-route-details h2{font-family:'YS Bricolage',Arial,sans-serif;font-weight:500;letter-spacing:-.035em}
+.studio-site .st-route-close h2{font:500 clamp(48px,7vw,100px)/1.05 'YS Bricolage',Arial,sans-serif;letter-spacing:-.045em;max-width:1100px}
+.st-route-gallery img{object-position:50% 35%}
+.st-wedding-hero-media img{object-position:center 40%}.studio-site .st-wedding-hero-copy h1{font-size:clamp(75px,9vw,140px);line-height:.98}.studio-site .st-wedding-hero-copy h1 em{font-size:.75em}
+.studio-site .st-close h2{font:600 clamp(60px,8vw,120px)/1.05 'YS Bricolage',Arial,sans-serif;letter-spacing:-.05em}.studio-site .st-close h2 em{font-size:1.02em}
+.studio-site .st-route-gallery figcaption,.studio-site .st-label{font-size:11px}
+.studio-site .booking-intro :is(h1,h2){font-family:'YS Bricolage',Arial,sans-serif;font-weight:600;letter-spacing:-.05em}
+.studio-site .booking-form-shell{background:#111315;border-color:#f5f6f730}.studio-site .event-choice{background:#181b1e;border-color:#ffffff30;color:#f5f6f7}.studio-site .event-choice:has(input:checked){background:#f5f6f7;color:#08090a;border-color:#f5f6f7;box-shadow:none}.studio-site .event-choice svg{color:inherit}
+.studio-site .booking-progress .is-active{color:#f5f6f7}.studio-site .booking-progress .is-active:before{background:#f5f6f7}.studio-site .booking-human>span{color:#f5f6f7}
+.studio-site .booking-form-shell input:focus-visible,.studio-site .booking-form-shell textarea:focus-visible{outline-color:#f5f6f7}
+.studio-site .booking-form-shell .form-step h3{font-family:'YS Bricolage',Arial,sans-serif;font-weight:500;letter-spacing:-.035em}
+.studio-site .archive-filters button{min-height:44px}.studio-site .archive-results-count{font-size:13px;margin:18px 0;color:#bfc3c5}.archive-grid{scroll-margin-top:110px}
+@media(max-width:760px){
+ .studio-site .nm-header .nm-header-cta{min-height:42px}
+ .studio-site .st-approach h2{font-size:11vw;line-height:1.09}.st-approach{padding-block:65px 75px}.st-approach-foot{gap:25px;margin-top:32px}
+ .studio-site .st-experiences>h2{font-size:12vw;margin:30px 0 35px}.st-experience-grid{gap:40px}.st-experience-0 .st-experience-photo{aspect-ratio:.95}.st-experience-photo,.st-experience-3 .st-experience-photo{aspect-ratio:1.3}.studio-site .st-experience h3{font-size:24px}
+ .studio-site .st-route-heading h1{font-size:clamp(48px,11.8vw,88px);line-height:1.04}.studio-site .st-route-heading h1 em{font-size:1em}
+ .studio-site .st-route-intro h2,.studio-site .st-route-conviction h2{font-size:10.5vw}.studio-site .st-route-close h2{font-size:12vw}
+ .studio-site .st-wedding-hero-copy h1{font-size:17vw}.st-wedding-hero-media img{object-position:40% center}
+ .studio-site .st-close h2{font-size:14vw;line-height:1.08}.studio-site .booking-intro :is(h1,h2){font-size:12vw;line-height:1.04}
+ .studio-site .booking-form-shell .form-step h3{font-size:32px;line-height:1.15}
+}
+.studio-site .st-approach h2,.studio-site .st-experiences>h2,.studio-site .st-experience h3{letter-spacing:-.025em}
+.st-experience-2 img{object-position:50% 0}
+.studio-site .nm-header[data-surface=paper] .nm-header-cta{border-color:#08090a80}
+.studio-site .nm-header:before{content:'';position:absolute;z-index:-1;inset:0 0 -30px;background:linear-gradient(#08090abf,#08090a90 65%,transparent);pointer-events:none}
+.studio-site .nm-header[data-surface=paper]:before{display:none}
+.studio-site .st-route-heading h1{letter-spacing:-.03em}
+.st-route-live .st-route-media{left:auto;right:0;width:76%;mask-image:linear-gradient(90deg,transparent,#000 26%)}
+.st-route-live .st-route-media img{object-position:center 27%}
+@media(max-width:760px){.st-wedding-hero-media img{object-position:15% center}.st-route-live .st-route-media{width:100%;mask-image:none}.st-route-live .st-route-media img{object-position:center 20%}}
+.studio-site .nm-header .st-wordmark span{font:700 24px/1 'YS Bricolage',Arial,sans-serif;letter-spacing:-.025em}
+@media(max-width:760px){.studio-site .nm-header .st-wordmark span{font-size:21px}}

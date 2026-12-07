@@ -19,12 +19,12 @@ export function AvailabilityForm({ initialEventType = '', headingAs: Heading = '
   const formRef = useRef<HTMLFormElement>(null);
   const sendingRef = useRef(false);
   const previousStepRef = useRef(step);
+  const bookingStartedRef = useRef(false);
+  const trackStart = () => { if (!bookingStartedRef.current) { bookingStartedRef.current = true; trackConversion('booking_started'); } };
   const startedAtRef = useRef<number | null>(null);
 
 
-  useEffect(() => {
-    try { const room=sessionStorage.getItem('djys-room'); const mapped:Record<string,string>={wedding:'Wedding',corporate:'Corporate event',arena:'Sports / Arena',live:'Artist / Live Performance',private:'Private event'}; if(!initialEventType && room && mapped[room]) { const timer=window.setTimeout(()=>setEventType(mapped[room]),0); return ()=>window.clearTimeout(timer) } } catch {/* Storage is optional. */}
-  },[initialEventType]);
+
 
   useEffect(() => {
     const heading = formRef.current?.querySelector<HTMLElement>(`[data-form-step="${step}"] h3`);
@@ -71,7 +71,7 @@ export function AvailabilityForm({ initialEventType = '', headingAs: Heading = '
 
   const next = () => {
     if (!validateStep(step)) return;
-    if(step === 0) trackConversion('booking_started');
+    if(step === 0) trackStart();
     setStep((current) => Math.min(2, current + 1));
   };
 
@@ -167,7 +167,7 @@ export function AvailabilityForm({ initialEventType = '', headingAs: Heading = '
             <p>First, the occasion</p><h3 tabIndex={-1}>What are you planning?</h3>
             <fieldset className="event-choice-grid"><legend className="sr-only">Choose your event type</legend>{eventChoices.map((choice,index) => {
               const Icon = choiceIcons[index];
-              return <label className="event-choice" key={choice}><input required type="radio" name="eventType" value={choice} checked={eventType === choice} onChange={() => {setEventType(choice);trackConversion('booking_started');}} /><Icon aria-hidden="true" /><span>{choice}</span><span className="choice-indicator" aria-hidden="true">{eventType === choice ? <CheckCircle2 /> : <ArrowUpRight />}</span></label>;
+              return <label className="event-choice" key={choice}><input required type="radio" name="eventType" value={choice} checked={eventType === choice} onChange={() => {setEventType(choice);trackStart();}} /><Icon aria-hidden="true" /><span>{choice}</span><span className="choice-indicator" aria-hidden="true">{eventType === choice ? <CheckCircle2 /> : <ArrowUpRight />}</span></label>;
             })}</fieldset>
             <p className="form-step-note">Every inquiry is reviewed. Sending this form does not reserve a date or set a price.</p>
           </div>

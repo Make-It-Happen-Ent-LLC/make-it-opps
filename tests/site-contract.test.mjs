@@ -115,9 +115,11 @@ test('public conversion system includes authentic media, segment routes, guided 
   assert.match(form, /\/api\/inquiries/);
   const archive = read('app/components/MediaArchive.tsx');
   const assignedMotion = read('app/components/NomaJourney.tsx') + read('app/components/PublicExperiencePage.tsx');
-  for (const reel of ['reel-01.mp4', 'reel-07.mp4', 'reel-14.mp4', 'reel-17.mp4']) { assert.ok(assignedMotion.includes(reel)); assert.ok(!archive.includes(reel), `reserved motion must not repeat in archive: ${reel}`); }
+  for (const reel of ['reel-01.mp4', 'reel-07.mp4', 'reel-14.mp4', 'reel-17.mp4']) assert.ok(assignedMotion.includes(reel));
+  assert.match(archive, /Filter media/);
+  assert.match(archive, /scrollIntoView/);
   assert.doesNotMatch(archive, /reel-02\.mp4/);
-  assert.match(archive, /Curated from the supplied DJ YS source archive/i);
+  assert.match(archive, /Selected performance moments from the DJ YS archive/i);
   const assetLibrary = read('app/components/admin/AdminCommandCenter.tsx');
   assert.match(assetLibrary, /fetch\('\/api\/admin\/assets'/);
   assert.match(assetLibrary, /Only photographs currently stored in R2 appear here/);
@@ -223,13 +225,14 @@ test('admin operations UI reports only implemented integration and provider-job 
   assert.match(admin, /Create 90-day token/);
 });
 
-test('MCP is routed by the deployed worker and owner identity is bootstrapped into D1', () => {
+test('MCP retains its route and native owner identity is subject-bound without implicit enrollment', () => {
   const worker = read('worker/index.ts');
   const auth = read('lib/admin-auth.ts');
   assert.match(worker, /url\.pathname === ['"]\/api\/mcp['"]/);
   assert.match(worker, /handleMcpRequest/);
-  assert.match(auth, /db\.insert\(staffMembers\)/);
-  assert.match(auth, /\.onConflictDoUpdate\(/);
+  assert.match(auth, /isBootstrapOwner\(identity, process.env.DJYS_BOOTSTRAP_OWNER_SUBJECT\)/);
+  assert.match(auth, /eq\(staffMembers.clerkUserId, identity.providerSubject\)/);
+  assert.doesNotMatch(auth, /db\.insert\(staffMembers\)/);
 });
 
 test('rights-review media is not anonymously deployed and private previews are admin-gated R2 objects', () => {

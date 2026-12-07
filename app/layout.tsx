@@ -36,6 +36,7 @@ import './studio.css';
 import './cinema-sequence.css';
 import './artist-world.css';
 import './brand-media.css';
+import './launch-polish.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL(publicSiteUrl()),

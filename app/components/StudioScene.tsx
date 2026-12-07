@@ -7,10 +7,10 @@ import { Pause, Play, ArrowUpRight, ArrowDown } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 
 const scenes = [
- {name:'Arena energy',film:'',poster:'/media/owner-selects/arena-jersey.jpeg',words:['MAKE','IT','happen.'],href:'/sports',link:'Sports & arena experience',position:'center 45%'},
- {name:'Your night',film:'/media/studio-originals/wedding-dance-1080.mp4',poster:'/media/studio-originals/wedding-dance-poster.webp',words:['YOUR','PEOPLE.','Your night.'],href:'/weddings',link:'The wedding experience',position:'center'},
- {name:'On stage',film:'/media/cinema/stage.mp4',poster:'/media/cinema/stage-poster.webp',words:['LIVE','IN THE','moment.'],href:'/live-music',link:'Artists & live performance',position:'center 42%'},
- {name:'Corporate',film:'/media/cinema/corporate.mp4',poster:'/media/cinema/corporate-poster.webp',words:['GOOD','ENERGY.','Well timed.'],href:'/corporate-events',link:'Corporate & special events',position:'center 60%'},
+ {name:'Arena energy',film:'',poster:'/media/owner-selects/arena-jersey.jpeg',words:['Make it','happen.'],href:'/sports',link:'Sports & arena experience',position:'center 45%'},
+ {name:'Your night',film:'/media/studio-originals/wedding-dance-1080.mp4',poster:'/media/studio-originals/wedding-dance-poster.webp',words:['Your people.','Your night.'],href:'/weddings',link:'The wedding experience',position:'center'},
+ {name:'On stage',film:'/media/cinema/stage.mp4',poster:'/media/cinema/stage-poster.webp',words:['Live in','the moment.'],href:'/live-music',link:'Artists & live performance',position:'center 42%'},
+ {name:'Corporate',film:'/media/cinema/corporate.mp4',poster:'/media/cinema/corporate-poster.webp',words:['Good energy.','Well timed.'],href:'/corporate-events',link:'Corporate & special events',position:'center 60%'},
 ] as const;
 function subscribe(update:()=>void){
  const preference=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -83,9 +83,9 @@ export function StudioScene(){
   const context=gsap.context(()=>{
    gsap.timeline({scrollTrigger:{trigger:root.current,start:'top top',end:'bottom bottom',scrub:.5,invalidateOnRefresh:true}})
     .addLabel('presence')
-    .to('.cn-headline',{yPercent:-12,xPercent:-8,scale:.94,ease:'none'},'presence')
-    .to('.cn-film-field',{xPercent:6,scale:1.04,ease:'none'},'presence')
-    .to('.cn-signature',{xPercent:8,letterSpacing:'-.065em',ease:'none'},'presence')
+    .to('.cn-headline',{yPercent:-8,xPercent:-2,scale:.98,ease:'none'},'presence')
+    .to('.cn-film-field',{xPercent:2,scale:1.025,ease:'none'},'presence')
+    .to('.cn-signature',{xPercent:2,letterSpacing:'-.035em',ease:'none'},'presence')
     .addLabel('handoff')
     .to('.cn-scroll-cue',{opacity:0,ease:'none'},'presence');
    gsap.utils.toArray<HTMLElement>('.st-approach h2,.st-experiences>h2,.st-artist h2').forEach(heading=>{
@@ -105,14 +105,14 @@ export function StudioScene(){
      {!reduce&&item.film&&index===scene&&<video ref={node=>{videos.current[index]=node}} src={item.film} poster={item.poster} muted loop playsInline preload="metadata" style={{objectPosition:item.position}}/>}
     </div></div>
     <div className="cn-headline" aria-label={item.words.join(' ')}>
-     {item.words.map((word,wordIndex)=><div className={`cn-word cn-word-${wordIndex}`} key={word}><span className="cn-word-inner">{wordIndex===2?<em>{word}</em>:word}</span></div>)}
+     {item.words.map((word,wordIndex)=><div className={`cn-word cn-word-${wordIndex}`} key={word}><span className="cn-word-inner">{word}</span></div>)}
      <p className="cn-intro">DJ & emcee / Twin Cities + beyond</p><div className="cn-links"><Link className="cn-date" href="/booking">Check your date<ArrowUpRight aria-hidden="true"/></Link><Link className="cn-scene-link" href={item.href}>{item.link}<ArrowUpRight aria-hidden="true"/></Link></div>
     </div>
    </div>)}
    <div className="cn-bottom">
-    <div className="cn-identity"><h1 className="cn-signature">DJ YS</h1><img className="cn-mih" src="/media/owner-selects/mih-chrome.png" alt="Make It Happen Entertainment" width="704" height="636"/></div>
+    <div className="cn-identity"><h1 className="cn-signature">DJ YS</h1><img className="cn-mih" src="/media/owner-selects/mih-chrome-320.png" alt="Make It Happen Entertainment" width="320" height="289"/></div>
     <div className="cn-controls"><div className="cn-clock"><span>{String(scene+1).padStart(2,'0')} / {active.name}</span><div className="cn-progress"><span ref={progress}/></div><button type="button" className="cn-pause" disabled={reduce} aria-label={reduce?'Motion disabled by your preferences':paused?'Play scene motion':'Pause scene motion'} onClick={()=>{setFocusWithin(false);setPaused(value=>!value)}}>{paused||reduce?<Play aria-hidden="true"/>:<Pause aria-hidden="true"/>}</button></div>
-     <nav className="cn-scene-nav" aria-label="Choose a film scene">{scenes.map((item,index)=><button type="button" key={item.name} onClick={()=>choose(index)} aria-label={`Show ${item.name} scene`} aria-pressed={scene===index}><span>{String(index+1).padStart(2,'0')}</span>{item.name}</button>)}</nav>
+     <nav className="cn-scene-nav" aria-label="Choose an experience scene">{scenes.map((item,index)=><button type="button" key={item.name} onClick={()=>choose(index)} aria-label={`Show ${item.name} scene`} aria-pressed={scene===index}><img src={item.poster} alt="" loading="lazy" width="120" height="68"/><span>{item.name}</span></button>)}</nav>
     </div>
    </div>
    <a className="cn-scroll-cue" href="#cinema-approach">Scroll to feel the shift<ArrowDown aria-hidden="true"/></a>

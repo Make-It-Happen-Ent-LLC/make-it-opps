@@ -1,0 +1,41 @@
+# Launch polish review — 7 December 2026
+
+## Original brief and decision
+
+Full public DJ YS site; Noma interaction, Reverie photography, Northlight editorial discipline; original YS / Make It Happen identity; equally clear wedding, corporate, arena and live booking paths. User's minimum is 9/10 design categories and 10/10 reliability. Those are acceptance targets, not scores established by a test suite.
+
+The prior deployed version was inspected directly in Chromium at 1440×900 and 390×844. It returned working pages but did not meet the requested craft standard: redundant large type, text-only scene selection, a generic Sports hero and stale booking defaults. Evidence: home-1440.png, home-390.png, sports-1440.png, booking-390.png. Full-page captures with unloaded lazy images were rejected and removed; replacement section captures explicitly load their images.
+
+## Fixes and fidelity ledger
+
+| Finding | Concept / rendered evidence | Correction |
+|---|---|---|
+| Competing giant headline and small DJ YS identity | opening-concept.png / revised-home-1440.png | One dominant DJ YS signature, compact two-line scene copy, explicit white booking button |
+| Scene choices were labels rather than visual navigation | Same pair | Four real photographic thumbnails, selected outline, actual progress clock and pause |
+| Generic beige and repeated typographic treatment | experiences-concept.png / revised-stexperiences-1440.png | Cool white, Bricolage headings, larger image frames, distinct asymmetric editorial arrangement |
+| Faces cropped out of panoramic frames | revised-stexperiences-1440.png / final-weddings-390.png | Taller frames and independently positioned mobile couple crop |
+| Sports reused generic booth image | sports-1440.png / deployed-sports captures | Original number 20 arena photograph establishes the setting |
+| Microphone photo over-enlarged in Live hero | final-live-1440.png | Higher-resolution original, Adobe proportional resize, photo occupies right 76% on desktop |
+| Bright photo behind small navigation | final-live-1440.png / final-weddings-390.png | Dark top gradient confined to header, solid booking CTA |
+| Generic booking inherited last browsed category | flow-checks.json | Explicit query context only; blank generic booking; private and gala contexts supported |
+
+Native implementation deliberately retains six separate navigation routes (the image generator merged Live/Music), real scene posters, and a smaller chrome mark to protect controls. Every experience has its own link rather than a generic single gallery action. Generated claims, fake metrics and invented event photographs from concepts are excluded. Actual supplied artwork is never reconstructed. Native above-fold copy is: six navigation labels; Check your date; scene's two-line title; DJ & emcee / Twin Cities + beyond; event-specific experience link; DJ YS; Make It Happen artwork; four scene labels and motion controls.
+
+## Verification
+
+- 129/129 verify tests; typecheck and lint; 61/61 preflight checks; successful production build.
+- 83/83 native runtime tests, including Neon inquiry graph/idempotency, authorization and proposal/file boundaries.
+- Fifteen public destinations at desktop/mobile: expected status, one H1, no document overflow, no browser exception; unknown route correctly returns 404.
+- Twenty-one unique same-origin links from primary public flows returned successful responses.
+- Six explicit booking contexts, blank generic context, required occasion, date/place flow, contact fields, consent, retained fields on server error and confirmation UI. API success/error mocked for form UI checks. No live inquiry was sent by this review.
+- Actual automatic scene advance, pause holding selection, manual selection, reduced-motion static media, skip link and no-JavaScript booking link.
+- Axe WCAG 2 A/AA and 2.1 AA scan: zero violations on eight mobile routes. This does not establish full accessibility compliance; manually reviewed photo contrast and keyboard behavior as well.
+- Chromium automation used because the interactive browser tool failed its connection. Initial baseline captured on the actual protected Vercel deployment; post-change local screenshots used a public-only QA copy because local Clerk credentials are absent. Auth is unchanged in the real repository. Final Vercel screenshots are captured separately after deployment.
+
+## Test maintenance
+
+The prior 17 failures were triaged. Actual archive filtering and conversion tracking behavior was restored; generic form state and duplicate booking-start counting were fixed. Other failures asserted retired home/menu structures, superseded canonical aliases, missing old media navigation, and obsolete implicit D1 staff enrollment. Tests now assert the active Studio composition, contextual booking, canonical Music destination, stable schema identity, current filter behavior and subject-bound native authentication. No tests were skipped, suppressed or loosened to allow automatic enrollment. Archived artifacts and provenance checks remain.
+
+## Launch gates still requiring real-world verification
+
+A live test inquiry through the deployed form, persisted lead visibility and delivery of its notification have not been exercised. Sending that notification requires explicit permission to message the recipient. Production promotion is not authorized by a protected preview and has not occurred. User design acceptance remains necessary for the subjective 'best DJ site' standard. Performance observations from one automated run are diagnostics, not a field benchmark.

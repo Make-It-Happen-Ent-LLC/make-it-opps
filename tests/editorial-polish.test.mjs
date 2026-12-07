@@ -24,7 +24,7 @@ test('controller is centered in the archive with canonical twin jog marks and mo
  for(const name of ['wheelLeft','wheelRight','YS_canonical_Left','YS_canonical_Right'])assert.ok(json.nodes.some(n=>n.name===name || n.name===name.replaceAll('_',' ')),name);
 });
 test('event routes lead with the appropriate brand and accessible fallback stays visible',()=>{
- const header=readFileSync('app/components/SiteHeader.tsx','utf8');assert.match(header,/const isMIH/);assert.match(header,/Check your date/);assert.match(header,/mih-demo-logo.png/);
+ const header=readFileSync('app/components/SiteHeader.tsx','utf8');assert.match(header,/ys-gold-96.png/);assert.match(header,/Check your date/);assert.match(readFileSync('app/components/StudioScene.tsx','utf8'),/mih-chrome-320.png/);
  const monogram=readFileSync('app/components/MonogramReveal.tsx','utf8');assert.match(monogram,/supportsWebGL/);assert.match(monogram,/data-ready/);
  const material=readFileSync('app/components/MonogramCanvas.tsx','utf8');assert.match(material,/useFrame/);assert.match(material,/#d8cdb7/);
  assert.ok(existsSync('public/fonts/demo/anton-latin.woff2'));

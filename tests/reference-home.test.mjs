@@ -21,12 +21,13 @@ function renderForm(presentation){
  return renderToStaticMarkup(React.createElement(compiled.exports.AvailabilityForm,{presentation}));
 }
 
-test('selected reference replaces homepage composition while keeping its archived predecessor',()=>{
- assert.match(read('app/page.tsx'),/<MIHReferenceHome/);
- assert.match(read('app/page.tsx'),/public-site mih-standard/);
+test('active studio home keeps the full public journey and its archived predecessors',()=>{
+ const entry=read('app/page.tsx'),studio=read('app/components/StudioHome.tsx');
+ assert.match(entry,/<StudioHome/);assert.match(entry,/public-site studio-site/);
+ for(const component of ['StudioScene','ArtistWorld','StudioBookingClose','SiteHeader','SiteFooter'])assert.ok(studio.includes(component),component);
+ for(const route of ['/sports','/weddings','/live','/corporate-events','/booking?event=private'])assert.ok(studio.includes(route),route);
  assert.ok(existsSync('app/components/NomaJourney.tsx'));
- for(const token of ['MAKE IT','HAPPEN','Home of DJ YS','mh-intro','mh-tickers','mh-about-title','mh-service-row','mh-reel-grid','mh-mission','mh-review-copy','mh-contact-title','mh-footer-title'])assert.ok(home.includes(token),token);
- assert.doesNotMatch(home,/nm-frame-picker|nm-process-panels|nm-faq|100\+|Barack Obama/);
+ assert.ok(existsSync('app/components/MIHReferenceHome.tsx'));
 });
 
 test('reference motion remains controllable and static fallbacks preserve meaning',()=>{
@@ -50,9 +51,10 @@ test('reference assets retain verified source bytes and review-only status',()=>
  }
 });
 
-test('full-screen menu has explicit state, keyboard containment, Escape and scroll restoration',()=>{
- for(const token of ['aria-controls="mh-navigation"','aria-expanded={open}',"event.key==='Escape'","event.key==='Tab'","document.body.style.overflow='hidden'",'document.body.style.overflow=previous','toggle.current?.focus()','aria-label="Primary"'])assert.ok(home.includes(token),token);
- assert.match(css,/\.mh-header\[data-open=true\] \.mh-nav/);
+test('active shared menu has state, keyboard containment, Escape and scroll restoration',()=>{
+ const header=read('app/components/SiteHeader.tsx');
+ for(const token of ['aria-controls="nm-nav"','aria-expanded={open}',"event.key === 'Escape'","event.key!=='Tab'","document.body.style.overflow='hidden'",'document.body.style.overflow=previous','toggleRef.current?.focus()','aria-label="Primary"'])assert.ok(header.includes(token),token);
+ assert.match(read('app/studio.css'),/nm-nav.is-open/);
 });
 
 test('continuous inquiry renders all essential fields and the same consent boundary without hidden steps',()=>{
@@ -82,20 +84,12 @@ test('dedicated booking keeps the guided default and both layouts share one subm
 });
 
 
-test('review corrections preserve manual motion intent, clear caption presentation and visible social roles',()=>{
- assert.match(home,/catch\(\(\)=>setPaused\(true\)\)/);
- assert.match(home,/!prefersStatic&&<button type="button" className="mh-ticker-control/);
- assert.match(home,/if\(prefersStatic\|\|event.pointerType/);
- assert.match(home,/setMuted\(!muted\);setRequested\(true\);if/);
- assert.match(home,/href="#hero" onClick=\{\(\)=>select\('hero'\)\}/);
- assert.match(home,/id="hero" tabIndex=\{-1\}/);
- assert.match(home,/aria-controls="mh-hero-captions"/);
- assert.match(home,/id="mh-hero-captions" className="mh-hero-captions" hidden=\{!captions\}/);
- assert.doesNotMatch(home,/src="\/media\/dj-ys-arena-captions.vtt"[^>]*default/);
- assert.match(css,/grid-template-columns: 44px minmax\(0,1fr\) 44px 44px/);
- assert.match(home,/School dances &amp;<br\/>proms/);
- assert.match(home,/className="mh-social-name"/);
- assert.match(css,/\.mh-mission-statement, \.mih-standard \.mh-review-quote \{ font-style: normal/);
+test('active scenes preserve manual motion intent and footer social destinations are labeled',()=>{
+ const scene=read('app/components/StudioScene.tsx'),footer=read('app/components/SiteFooter.tsx');
+ for(const token of ['setPaused(true)','document.hidden','prefers-reduced-motion','saveData','cycle.current?.paused(stopped)','inert={scene!==index}'])assert.ok(scene.includes(token),token);
+ assert.match(scene,/aria-pressed=\{scene===index\}/);
+ for(const name of ['Instagram','TikTok','YouTube','Facebook'])assert.ok(footer.includes(name),name);
+ assert.match(footer,/rel="noopener noreferrer"/);
  const fonts=JSON.parse(read('docs/MIH_REFERENCE_PROVENANCE.json')).supportingFonts;
  for(const font of fonts){assert.ok(existsSync(font.license));assert.equal(createHash('sha256').update(readFileSync(font.path)).digest('hex'),font.sha256)}
 });

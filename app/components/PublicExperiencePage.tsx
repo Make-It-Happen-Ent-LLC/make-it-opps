@@ -104,8 +104,8 @@ const routeArt: Record<string, RouteArt> = {
     ],
   },
   live: {
-    hero: '/media/studio-originals/artist-smile-2400.webp',
-    heroAlt: 'DJ YS smiling behind the decks at a live event',
+    hero: '/media/owner-selects/live-original-1800.jpg',
+    heroAlt: 'DJ YS at the decks, wearing headphones and gesturing toward the camera',
     mark: '/media/ys-monogram-gold.webp',
     layout: 'live',
     proofLabel: 'REAL PERFORMANCE FOOTAGE / DJ YS',
@@ -140,8 +140,8 @@ const routeArt: Record<string, RouteArt> = {
     ],
   },
   about: {
-    hero: '/media/dj-ys-portrait.jpeg',
-    heroAlt: 'Jordan Townsend, DJ YS',
+    hero: '/media/owner-selects/arena-colleagues.jpg',
+    heroAlt: 'DJ YS and a colleague connecting with the crowd at the arena',
     mark: '/media/ys-monogram-gold.webp',
     layout: 'about',
     proofLabel: 'THE PERSON BEHIND THE ROOM',
@@ -193,7 +193,7 @@ export function PublicExperiencePage({ routeKey, page, initialEventType = '' }: 
   if (page.theme === 'legal') return <LegalExperience page={page} />;
   if (routeKey === 'contact' || routeKey === 'booking') return <ContactExperience key={initialEventType} initialEventType={initialEventType} />;
   const art: RouteArt = routeKey === 'sports' ? { ...routeArt.live,
-    hero:'/media/studio-originals/performance-2800.webp',heroAlt:'DJ YS concentrating on the mix behind the decks',
+    hero:'/media/owner-selects/arena-jersey.jpeg',heroAlt:'DJ YS overlooking a packed ice arena in his number 20 jersey',
     proofLabel:'INSIDE THE BUILDING',proofTitle:'Behind the decks. Part of the night.',detailKicker:'Sports and arena production',convictionEyebrow:'THE WHOLE BUILDING',convictionTitle:'Every cue.',convictionAccent:'Every reaction.',convictionBody:'Arena work brings music, live timing and crowd response into the same moment.',finalEyebrow:'SPORTS + ARENAS',finalTitle:'Check your date.',
     visuals:[{src:'/media/selected/arena-jersey-20.jpeg',alt:'Back view of a DJ YS number 20 jersey overlooking an ice arena',label:'A view of the whole building'},{src:'/media/dj-ys-wild-on-ice.jpeg',alt:'DJ YS on the ice at a Minnesota Wild arena',label:'On the ice / DJ YS'},{src:'/media/field-notes/arena-booth.webp',alt:'DJ YS beside the decks inside an arena',label:'Behind the cues'}]
   } : routeKey === 'live-music' ? {...routeArt.live,
