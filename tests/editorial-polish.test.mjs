@@ -35,7 +35,7 @@ test('wedding film controls remain compact and media reveal cannot self-clip its
 });
 test('service hero balances both brands and links every scene to its own route',()=>{
  for(const route of ['/sports','/weddings','/corporate-events','/live'])assert.ok(home.includes(`href:'${route}'`),route);
- assert.match(home,/href=\{currentFrame.href\}/);assert.match(home,/data-hero-scene/);assert.match(home,/mih-demo-logo.png/);assert.match(home,/AI-generated wedding concept/);assert.match(home,/redesign\/corporate-ces-wide-1280.webp/);
+ assert.match(home,/href=\{currentFrame.href\}/);assert.match(home,/data-hero-scene/);assert.match(home,/mih-demo-logo.png/);assert.match(home,/wedding-couple-proof-1280\.webp/);assert.doesNotMatch(home,/AI-generated wedding concept|generated-wedding/);assert.match(home,/redesign\/corporate-ces-wide-1280.webp/);
 });
 test('official videos remain click-to-load with external watch fallback and no forced autoplay',()=>{
  const source=readFileSync('app/components/OfficialVideoSelections.tsx','utf8');for(const id of ['SQJx8i9Y0SM','wGhA6IKZxg8','BppoPMhrifA'])assert.ok(source.includes(id));assert.match(source,/loaded.includes/);assert.match(source,/Watch on YouTube/);assert.doesNotMatch(source,/autoplay=1/);

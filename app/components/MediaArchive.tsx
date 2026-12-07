@@ -8,7 +8,7 @@ const items = [
   ['Arena','image','/media/dj-ys-wild-on-ice.jpeg','','DJ YS on the ice'],
   ['Arena','image','/media/field-notes/arena-booth.webp','','Behind the arena decks'],
   ['Wedding','video','/media/weddings/website-select-first-dance.mp4','/media/weddings/website-select-first-dance-poster.webp','First dance'],
-  ['Wedding','image','/media/redesign/wedding-dj-smile-1280.webp','','DJ YS at a wedding reception'],
+  ['Wedding','image','/media/redesign/wedding-couple-proof-1280.webp','','Bride, groom, and DJ YS at the reception'],
   ['Wedding','video','/media/selected/wedding-ceremony.mp4','/media/selected/wedding-ceremony-poster.jpg','Outdoor ceremony'],
   ['Wedding','video','/media/selected/outdoor-dance-floor.mp4','/media/selected/outdoor-dance-floor-poster.jpg','Outdoor dance floor'],
   ['Wedding','video','/media/selected/wedding-loft-first-dance.mp4','/media/selected/wedding-loft-first-dance-poster.jpg','First dance in a loft venue'],
