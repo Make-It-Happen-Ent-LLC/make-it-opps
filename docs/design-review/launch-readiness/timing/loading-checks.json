@@ -1,0 +1,7 @@
+{
+  "openingWaitsForPhoto": true,
+  "bookingRemainsAvailable": true,
+  "nextMomentClockWaits": true,
+  "clockResumesAfterLoad": true,
+  "errors": []
+}

@@ -39,12 +39,13 @@ export function StudioScene(){
  const [moment,setMoment]=useState(0);
  const momentRef=useRef(0);
  const [seenMoments,setSeenMoments]=useState<string[]>(['0-0']);
+ const [readyMoments,setReadyMoments]=useState<string[]>([]);
  const [paused,setPaused]=useState(false);
  const [visible,setVisible]=useState(true);
  const [pageVisible,setPageVisible]=useState(true);
  const [focusWithin,setFocusWithin]=useState(false);
  const reduce=useSyncExternalStore(subscribe,staticPreference,()=>true);
- const stopped=paused||reduce||!visible||!pageVisible||focusWithin;
+ const stopped=paused||reduce||!visible||!pageVisible||focusWithin||!readyMoments.includes(`${scene}-${moment}`);
  const root=useRef<HTMLElement>(null);
  const stage=useRef<HTMLDivElement>(null);
  const frames=useRef<Array<HTMLDivElement|null>>([]);
@@ -52,6 +53,7 @@ export function StudioScene(){
  const progress=useRef<HTMLSpanElement>(null);
  const cycle=useRef<gsap.core.Tween|null>(null);
  const drift=useRef<gsap.core.Tween|null>(null);
+ const markReady=(sceneIndex:number,momentIndex:number)=>setReadyMoments(values=>values.includes(`${sceneIndex}-${momentIndex}`)?values:[...values,`${sceneIndex}-${momentIndex}`]);
  const active=scenes[scene];
  const currentMoment=active.moments[moment];
  const showMoment=(index:number,sceneIndex=scene)=>{momentRef.current=index;setMoment(index);setSeenMoments(values=>values.includes(`${sceneIndex}-${index}`)?values:[...values,`${sceneIndex}-${index}`])};
@@ -61,7 +63,7 @@ export function StudioScene(){
   const image=root.current?.querySelector<HTMLImageElement>('.cn-frame[data-scene="0"] .cn-film img');
   if(!image)return;
   let cancelled=false;
-  void image.decode().catch(()=>{}).then(()=>{if(!cancelled)setMediaReady(true)});
+  void image.decode().catch(()=>{}).then(()=>{if(!cancelled){setMediaReady(true);setReadyMoments(values=>values.includes('0-0')?values:[...values,'0-0'])}});
   return()=>{cancelled=true};
  },[]);
 
@@ -163,7 +165,7 @@ export function StudioScene(){
      const source=opening?'/media/owner-selects/arena-jersey-768.jpg 768w, /media/owner-selects/arena-jersey.jpeg 1290w':undefined;
      const mediaStyle={...(media.overscan?{width:'110%',height:'110%',left:'-5%',top:'-5%'}:{}),objectPosition:media.position,'--moment-mobile-position':media.mobilePosition??media.position} as React.CSSProperties;
      return <div className="cn-shot" key={media.poster} data-moment={momentIndex} data-active={playing}>
-      {shown&&<img className="cn-shot-image" src={media.poster} srcSet={source} sizes="(max-width:760px) 100vw, 76vw" alt="" fetchPriority={opening?'high':undefined} loading={opening?'eager':'lazy'} style={mediaStyle}/>}
+      {shown&&<img className="cn-shot-image" onLoad={()=>markReady(index,momentIndex)} onError={()=>markReady(index,momentIndex)} src={media.poster} srcSet={source} sizes="(max-width:760px) 100vw, 76vw" alt="" fetchPriority={opening?'high':undefined} loading={opening?'eager':'lazy'} style={mediaStyle}/>}
       {!reduce&&media.film&&playing&&<video ref={node=>{videos.current[index]=node}} src={media.film} poster={media.poster} muted loop playsInline preload="metadata" style={mediaStyle}/>}
       {!reduce&&playing&&!opening&&<div className="cn-slices">{[0,1,2,3,4].map(band=><span className="cn-slice" key={band} style={{clipPath:`inset(${band*20}% 0 ${80-band*20}% 0)`}}><img src={media.poster} alt="" style={mediaStyle}/></span>)}</div>}
      </div>;

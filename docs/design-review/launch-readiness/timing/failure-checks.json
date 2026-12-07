@@ -1,0 +1,7 @@
+{
+  "failedPhotoDoesNotStall": true,
+  "failedEnhancementKeepsBookingAndSceneSelection": true,
+  "artistArtworkAvailableWithoutPlugin": true,
+  "blockedRequests": 3,
+  "errors": []
+}
