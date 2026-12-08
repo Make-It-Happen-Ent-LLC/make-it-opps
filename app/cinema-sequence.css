@@ -97,3 +97,20 @@
   .studio-site .cn-sequence .cn-scene-nav {gap:7px;}
   .studio-site .cn-sequence .cn-scene-nav button {overflow-wrap:normal;}
 }
+
+.cn-poster-title,.cn-film .cn-poster-cutout {opacity:0;}
+.cn-stage[data-arena-poster=true] .cn-film .cn-poster-cutout {opacity:1;z-index:3;}
+.cn-stage[data-arena-poster=true] .cn-poster-title {
+ position:absolute; z-index:2; top:49%; left:0; width:100%; text-align:center;
+ transform:translateY(-50%); color:#f5f6f7; opacity:1; white-space:nowrap;
+ font:400 clamp(128px,22vw,350px)/.78 var(--st-display); letter-spacing:-.035em;
+ text-shadow:0 3px 20px #08090a38; pointer-events:none;
+ animation:cn-poster-entrance .74s cubic-bezier(.17,.73,.26,1) both;
+}
+.cn-stage[data-arena-poster=true] .cn-identity .cn-signature {opacity:0;}
+@keyframes cn-poster-entrance {
+ from {opacity:0;transform:translateY(-42%) scale(.982);}
+ to {opacity:1;transform:translateY(-50%) scale(1);}
+}
+@media(max-width:760px){.cn-stage[data-arena-poster=true] .cn-poster-title{top:44%;font-size:clamp(88px,24vw,155px);}}
+@media(prefers-reduced-motion:reduce){.cn-stage[data-arena-poster=true] .cn-poster-title{animation:none;}}
