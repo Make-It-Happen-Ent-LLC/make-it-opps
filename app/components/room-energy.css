@@ -1,5 +1,7 @@
 .studio-site .room-energy {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
   gap: clamp(1.25rem, 3vw, 2.375rem);
   padding: clamp(3rem, 8vw, 7rem) clamp(1.125rem, 6vw, 6rem);
   color: #f4f1ea;
@@ -36,6 +38,7 @@
 .room-energy .room-energy-meta { margin: 0; }
 
 .room-energy-workspace {
+  container: phases / inline-size;
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
   grid-template-areas: 'tabs tabs' 'graph active';
@@ -67,6 +70,7 @@
 }
 
 .room-energy-tabs button:last-child { border-inline-end: 0; }
+.room-energy-tabs button span:last-child { min-width: 0; }
 .room-energy-tabs button[aria-selected='true'] { color: #141310; background: #f4f1ea; }
 .room-energy-tabs button[aria-selected='true'] .room-energy-tab-number { color: #57534a; }
 
@@ -104,7 +108,6 @@
 }
 
 .room-energy-grid { stroke: #f4f1ea24; }
-.room-energy-guide { stroke: #b8b3a8; stroke-dasharray: 3 5; fill: none; }
 .room-energy-axis,
 .room-energy-phase-index,
 .room-energy-cue { fill: #b8b3a8; }
@@ -151,8 +154,19 @@
 }
 @media (max-width: 420px) {
   .room-energy-tabs button { min-height: 82px; font-size: .8125rem; }
-  .room-energy-tabs button span:last-child { overflow-wrap: anywhere; }
 }
 @media (prefers-reduced-motion: reduce) {
   .room-energy-panel { animation: none; }
+}
+
+@container phases (width < 34rem) {
+  .room-energy-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .room-energy-tabs button { flex-direction: row; gap: .5rem; min-height: 56px; }
+  .room-energy-tabs button:nth-child(2n) { border-inline-end: 0; }
+  .room-energy-tabs button:nth-child(-n+2) { border-block-end: 1px solid #f4f1ea24; }
+}
+@container phases (width < 12.5rem) {
+  .room-energy-tabs { grid-template-columns: minmax(0, 1fr); }
+  .room-energy-tabs button { border-inline-end: 0; }
+  .room-energy-tabs button:not(:last-child) { border-block-end: 1px solid #f4f1ea24; }
 }

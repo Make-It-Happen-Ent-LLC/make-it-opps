@@ -55,22 +55,19 @@ const phaseNumber = (index: number) => String(index + 1).padStart(2, '0');
 const range = (values: readonly [number, number]) => values.join('–');
 
 function EnergyChart({ active }: { active: number }) {
-  const first = phases[0].level;
-  const second = phases[1].level;
   return (
     <figure className="room-energy-graph">
       <figcaption>
         <span>Sound level by phase</span>
         <span>Illustrative dB ranges</span>
       </figcaption>
-      <svg viewBox="0 0 400 172" aria-hidden="true" focusable="false">
+      <svg viewBox="0 0 400 192" aria-hidden="true" focusable="false">
         {ticks.map(tick => (
           <g key={tick}>
             <line className="room-energy-grid" x1="45" x2="386" y1={y(tick)} y2={y(tick)} />
             <text className="room-energy-axis" x="30" y={y(tick) + 4} textAnchor="end">{tick}</text>
           </g>
         ))}
-        <line className="room-energy-guide" x1={x(0)} x2={x(1)} y1={y((first[0] + first[1]) / 2)} y2={y((second[0] + second[1]) / 2)} />
         {phases.map((phase, index) => (
           <g className="room-energy-plot-phase" data-active={index === active || undefined} key={phase.name}>
             {index === active && <rect className="room-energy-band" x={x(index) - 27} y="9" width="54" height="135" />}
@@ -79,8 +76,9 @@ function EnergyChart({ active }: { active: number }) {
                 <line className="room-energy-range" x1={x(index)} x2={x(index)} y1={y(phase.level[1])} y2={y(phase.level[0])} />
                 <path className="room-energy-cap" d={`M ${x(index) - 7} ${y(phase.level[1])} h 14 M ${x(index) - 7} ${y(phase.level[0])} h 14`} />
               </>
-            ) : <text className="room-energy-cue" x={x(index)} y={y(79)} textAnchor="middle">Cue-led</text>}
+            ) : null}
             <text className="room-energy-phase-index" x={x(index)} y="163" textAnchor="middle">{phaseNumber(index)}</text>
+            {!phase.level && <text className="room-energy-cue" x={x(index)} y="182" textAnchor="middle">Cue only</text>}
           </g>
         ))}
       </svg>

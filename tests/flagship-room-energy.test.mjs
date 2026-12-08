@@ -69,3 +69,11 @@ test('mobile puts the response directly below the tabs, with chart as secondary 
   assert.match(css,/grid-template-areas:\s*'tabs' 'active' 'graph'/);
   assert.match(css,/grid-template-areas:\s*'tabs tabs' 'graph active'/);
 });
+
+test('plots only the three documented illustrative ranges; cue-only is outside the dB scale', () => {
+  const html = render('wedding');
+  const plot = html.match(/<svg[^>]*>[\s\S]*?<\/svg>/)?.[0] ?? '';
+  assert.equal([...plot.matchAll(/class="room-energy-range"/g)].length, 3);
+  assert.match(plot, /<text class="room-energy-cue"[^>]* y="182"[^>]*>Cue only<\/text>/);
+  assert.doesNotMatch(plot, /room-energy-guide/);
+});

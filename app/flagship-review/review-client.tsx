@@ -33,6 +33,6 @@ export function FlagshipReview() {
     <output style={{display:'block',marginBlock:12}} aria-live="polite">{metrics
       ? [`Measured viewport ${metrics.width}px`,`LCP ${metrics.lcp===null?'not reported':Math.round(metrics.lcp)+' ms'}`,`Session-window CLS ${metrics.cls.toFixed(4)}`,`${metrics.requests} fetched resources`,`observed ${Math.round(metrics.observedMs)} ms`].join(' · ')
       : 'Observing the preview frame…'}</output>
-    <div style={{overflowX:'auto'}}><iframe key={width+'-'+attempt} ref={frame} width={width} height={width<700?844:900} title="DJ YS preview at selected width" src={'/?flagship_probe='+attempt+'&width='+width} style={{display:'block',border:'1px solid #b8b3a8',background:'#141310'}} /></div>
+    <div style={{overflowX:'auto'}}><iframe key={width+'-'+attempt} ref={frame} width={width} height={width<700?844:900} title="DJ YS preview at selected width" src={'/?flagship_probe='+attempt+'&width='+width} style={{display:'block',boxSizing:'content-box',border:'1px solid #b8b3a8',background:'#141310'}} /></div>
   </main>;
 }

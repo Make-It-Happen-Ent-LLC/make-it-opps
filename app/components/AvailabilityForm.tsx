@@ -14,7 +14,7 @@ const eventChoices = ['Wedding', 'Corporate event', 'Sports / Arena', 'Artist / 
 const labels = ['Wedding', 'Corporate', 'Sports & Arena', 'Artists & Live', 'Private Celebration', 'Press / Media'] as const;
 const choiceIcons = [Heart, Building2, Trophy, Mic2, Users, Newspaper];
 
-export function AvailabilityForm({ initialEventType = '', headingAs: Heading = 'h2', presentation = 'guided' }: { initialEventType?: string; showCredentialAssets?: boolean; headingAs?: 'h1' | 'h2'; presentation?: 'guided' | 'continuous' }) {
+export function AvailabilityForm({ initialEventType = '', headingAs: Heading = 'h2', presentation = 'guided', aiSuggestionsEnabled = false }: { initialEventType?: string; showCredentialAssets?: boolean; headingAs?: 'h1' | 'h2'; presentation?: 'guided' | 'continuous'; aiSuggestionsEnabled?: boolean }) {
   const [status, setStatus] = useState<FormStatus>({ kind: 'idle' });
   const [step, setStep] = useState(initialEventType ? 1 : 0);
   const normalizedEvent = initialEventType === 'Other' ? 'Press / Media' : initialEventType;
@@ -113,14 +113,14 @@ export function AvailabilityForm({ initialEventType = '', headingAs: Heading = '
     let target: HTMLElement | null = null;
     if (status.kind === 'success') target = confirmationRef.current;
     else if (previousStatusRef.current === 'success' && status.kind === 'idle') {
-      target = formRef.current?.querySelector<HTMLElement>(presentation === 'continuous' ? 'input[name="firstName"]' : '[data-form-step="0"] h3') ?? null;
+      target = formRef.current?.querySelector<HTMLElement>(presentation === 'continuous' ? 'input[name="firstName"]' : `[data-form-step="${step}"]:not([hidden]) h3`) ?? null;
     }
     if (target) {
       target.focus({ preventScroll: true });
       target.scrollIntoView({ block: 'start', behavior: 'auto' });
     }
     previousStatusRef.current = status.kind;
-  }, [presentation, status.kind]);
+  }, [presentation, status.kind, step]);
 
   const validateStep = (currentStep: number) => {
     const form = formRef.current;
@@ -244,7 +244,7 @@ export function AvailabilityForm({ initialEventType = '', headingAs: Heading = '
     </div>
     <div className="booking-form-shell">
       {status.kind === 'success' ? <div ref={confirmationRef} className="form-success-v2" role="status" tabIndex={-1}><CheckCircle2 aria-hidden="true" /><h3>Request received.</h3><p>{status.message}</p><small>DJ YS will review your date and details. Your requested date is not yet reserved. Client-portal access is only issued later, after a booking is accepted.</small>{canDownloadRider&&<ProducerRider/>}<Link href="/thank-you">View confirmation</Link><button className="rh-button" type="button" onClick={() => setStatus({ kind: 'idle' })}>Send another request <ArrowRight aria-hidden="true" /></button></div> : <>
-        <FlagshipPlanner />
+        <FlagshipPlanner aiSuggestionsEnabled={aiSuggestionsEnabled} />
         <form className="flagship-quick-fill" onSubmit={e=>{e.preventDefault();void quickFill();}}><label>Describe your event in one line<input value={line} onChange={e=>setLine(e.target.value)} maxLength={280} placeholder="Oct 17 at Machine Shop, 180 guests, R&B + House" /></label><button type="submit" disabled={fillPending||!line.trim()}>{fillPending?'Matching…':'Quick fill'}</button><p role="status">{fillNotice}</p></form>
         <div className="booking-progress"  aria-label={`Step ${step + 1} of 3`} aria-live="polite">{['Your event', 'Date & place', 'Contact & details'].map((label,index)=><div aria-current={step === index ? 'step' : undefined} className={step === index ? 'is-active is-current' : step > index ? 'is-active is-complete' : ''} key={label}><span>0{index+1}</span>{label}</div>)}</div>
         <form ref={formRef} method="post" action="/api/inquiries" onFocus={()=>{startedAtRef.current ??= Date.now()}} className="availability-form-v2" aria-busy={status.kind === 'sending'} onSubmit={submit} noValidate>

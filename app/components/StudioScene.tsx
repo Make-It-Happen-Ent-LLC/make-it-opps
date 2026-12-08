@@ -4,11 +4,12 @@ import { HearTheRoom, useRoomAudioSwitch } from './FlagshipAudio';
 import { FlagshipPlanner } from './FlagshipPlanner';
 import { flagshipAuthority } from './EditorialProof';
 import { bookingReassurance } from './PrincipalGuarantee';
+import { openingArenaPreview } from '@/lib/flagship-arena-poster';
 import { bookingHref, rooms } from '@/lib/flagship-routing';
 import { gsap } from 'gsap';
 import Link from 'next/link';
 import { Pause, Play, ArrowUpRight, ArrowDown } from 'lucide-react';
-import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 
 type Moment={overscan?:boolean;fullPortrait?:boolean;poster:string;film?:string;position:string;mobilePosition?:string;label:string};
 const scenes:ReadonlyArray<{name:string;words:readonly string[];href:string;link:string;moments:readonly Moment[]}>= [
@@ -60,6 +61,7 @@ export function StudioScene(){
  const [headlineOut,setHeadlineOut]=useState(false);
  const [mediaNotice,setMediaNotice]=useState('');
  const transitionId=useRef(0);
+ const handlePlannerOpen=useCallback((open:boolean)=>{setPlannerOpen(open);if(open){transitionId.current++;setLoading(false);setHeadlineOut(false);}},[]);
  const transfer=useRef<(nextScene:number,nextMoment:number,manual?:boolean)=>void>(()=>{});
  useEffect(()=>()=>{transitionId.current++;},[]);
  const togglePaused=(value:boolean)=>{setPaused(value);try{localStorage.setItem('djys_motion_paused',String(value))}catch{/* Optional storage. */}};
@@ -92,7 +94,7 @@ export function StudioScene(){
      const candidate=new Image();
      if(nextScene===0&&nextMoment===0){
       candidate.srcset='/media/owner-selects/arena-jersey-768.jpg 768w, /media/owner-selects/arena-jersey.jpeg 1290w';
-      candidate.sizes='(max-width:760px) 100vw, 76vw';
+      candidate.sizes='(max-width:760px) 100vw, (max-width:944px) calc(100vw - 340px), 64vw';
      }
      candidate.src=scenes[nextScene].moments[nextMoment].poster;
      let timeout:number|undefined;
@@ -127,7 +129,7 @@ export function StudioScene(){
   const image=root.current?.querySelector<HTMLImageElement>('.cn-frame[data-scene="0"] .cn-film img');
   if(!image)return;
   let cancelled=false;
-  void image.decode().catch(()=>{}).then(()=>{if(!cancelled){setMediaReady(true);setReadyMoments(values=>values.includes('0-0')?values:[...values,'0-0'])}});
+  void image.decode().then(()=>{if(!cancelled){setMediaReady(true);setReadyMoments(values=>values.includes('0-0')?values:[...values,'0-0']);}}).catch(()=>{if(!cancelled){setMediaReady(true);setMediaNotice('The full-size opening photograph could not load. The other scenes are still available.');}});
   return()=>{cancelled=true};
  },[]);
 
@@ -224,7 +226,8 @@ export function StudioScene(){
      const source=opening?'/media/owner-selects/arena-jersey-768.jpg 768w, /media/owner-selects/arena-jersey.jpeg 1290w':undefined;
      const mediaStyle={...(media.overscan?{width:'110%',height:'110%',left:'-5%',top:'-5%'}:{}),objectPosition:media.position,'--moment-mobile-position':media.mobilePosition??media.position} as React.CSSProperties;
      return <div className="cn-shot" key={media.poster} data-moment={momentIndex} data-active={playing} data-full-portrait={media.fullPortrait||undefined}>
-      {shown&&<img className="cn-shot-image" onLoad={()=>markReady(index,momentIndex)} onError={()=>markReady(index,momentIndex)} src={media.poster} srcSet={source} sizes="(max-width:760px) 100vw, 76vw" alt="" fetchPriority={opening?'high':undefined} loading={opening?'eager':'lazy'} style={mediaStyle}/>}
+      {opening&&!readyMoments.includes('0-0')&&<img className="cn-opening-poster-fallback" src={openingArenaPreview} alt="" style={mediaStyle}/>}
+      {shown&&<img className="cn-shot-image" onLoad={()=>{if(!opening)markReady(index,momentIndex)}} src={media.poster} srcSet={source} sizes="(max-width:760px) 100vw, (max-width:944px) calc(100vw - 340px), 64vw" alt="" fetchPriority={opening?'high':undefined} loading={opening?'eager':'lazy'} style={mediaStyle}/>}
       {!reduce&&media.film&&playing&&<video ref={node=>{videos.current[index]=node}} src={media.film} poster={media.poster} muted loop playsInline preload="metadata" style={mediaStyle}/>}
       {!reduce&&playing&&!opening&&<div className="cn-slices">{[0,1,2,3,4].map(band=><span className="cn-slice" key={band} style={{clipPath:`inset(${band*20}% 0 ${80-band*20}% 0)`}}><img src={media.poster} alt="" style={mediaStyle}/></span>)}</div>}
      </div>;
@@ -234,7 +237,7 @@ export function StudioScene(){
      <p className="cn-intro">{index===0?flagshipAuthority:'DJ & emcee / Twin Cities + beyond'}</p><div className="cn-links"><Link className="cn-date" href={bookingHref(rooms[index])}>Check your date <svg className="flagship-cta-arrow" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3.5 12.5l9-9m-6 0h6v6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></Link><Link className="cn-scene-link" href={item.href}>{item.link}<ArrowUpRight aria-hidden="true"/></Link></div><p className="cn-reassurance">{bookingReassurance}</p>{scene===index&&<HearTheRoom room={rooms[index]}/>}
     </div>
    </div>)}
-   <div className="cn-flagship-planner"><FlagshipPlanner home onOpenChange={setPlannerOpen}/></div>
+   <div className="cn-flagship-planner"><FlagshipPlanner home onOpenChange={handlePlannerOpen}/></div>
    <div className="cn-bottom">
     <div className="cn-identity"><h1 className="cn-signature">DJ YS</h1><span className="cn-mih">{mediaReady?<img fetchPriority="low" src="/media/owner-selects/mih-chrome-320.png" alt="Make It Happen Entertainment" width="320" height="289"/>:<span className="sr-only">Make It Happen Entertainment</span>}</span></div>
     <div className="cn-controls"><div className="cn-moment-controls"><span key={`${scene}-${moment}`} className="cn-moment-caption">{currentMoment.label}</span><div role="group" aria-label="Moments in this scene">{active.moments.map((media,index)=><button key={media.poster} type="button" aria-label={`Show moment ${index+1}: ${media.label}`} aria-pressed={moment===index} onClick={()=>{cycle.current?.progress((index+.02)/3,true);setPaused(true);transfer.current(scene,index)}}><span/></button>)}</div><span className="cn-moment-count">{String(moment+1).padStart(2,'0')} / 03</span></div><div className="cn-clock"><span>{String(scene+1).padStart(2,'0')} / {active.name}</span><div className="cn-progress"><span ref={progress}/></div><button type="button" className="cn-pause" disabled={reduce} aria-label={reduce?'Motion disabled by your preferences':paused?'Play scene motion':'Pause scene motion'} onClick={()=>{setFocusWithin(false);togglePaused(!paused)}}>{paused||reduce?<Play aria-hidden="true"/>:<Pause aria-hidden="true"/>}</button></div>

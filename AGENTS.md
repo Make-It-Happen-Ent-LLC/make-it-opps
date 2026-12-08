@@ -42,6 +42,10 @@ This repository is a unified public website and private operating system. Do not
 - Private files require role checks and R2 authorization.
 - Claims, credentials, logos, testimonials, pricing, and relationship marks remain evidence/rights gated.
 
+## Flagship preview quality gate
+
+For every DJ YS Flagship implementation or QA turn, inspect the exact candidate in a browser. Compare first paint and the first two seconds with live, at handset and desktop widths. Use docs/FLAGSHIP-QA.md and run npm run test:flagship before calling a pass. Record exact SHA, viewport, observed outcome, and a reproducible prevention rule in docs/flagship-regressions.md whenever you find a visual anti-pattern, off-brand behavior, or brief violation. Do not close a revision on build or source inspection alone. Hosted field claims require field measurements. Use synthetic intercepted booking responses and no model or media spend without separate authorization. Preview only; never promote from this gate.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

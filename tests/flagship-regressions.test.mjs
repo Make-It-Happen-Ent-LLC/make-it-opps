@@ -26,7 +26,19 @@ test('booking CTA chrome cannot fall back to a colored emoji glyph', () => {
 test('the open planner holds the scene and a user can cancel pending selection',()=>{
   const code=read('app/components/StudioScene.tsx');
   assert.match(code,/plannerOpen\|\|loading/);
-  assert.match(code,/onOpenChange=\{setPlannerOpen\}/);
+  assert.match(code,/onOpenChange=\{handlePlannerOpen\}/);
   assert.match(code,/if\(loading\)\{transitionId\.current\+\+;setLoading\(false\);setHeadlineOut\(false\);\}/);
   assert.match(code,/markReady\(nextScene,nextMoment\)[\s\S]*if\(manual\)[\s\S]*setScene\(nextScene\)/);
+});
+
+test('the full-size Arena original keeps a small same-photo fallback and responsive candidate',()=>{
+  const module=read('lib/flagship-arena-poster.ts');
+  const bytes=Buffer.from(module.match(/base64,([^']+)/)[1],'base64');
+  assert.equal(bytes.toString('ascii',8,12),'WEBP');
+  assert.ok(bytes.length<12000);
+  const scene=read('app/components/StudioScene.tsx');
+  assert.match(scene,/cn-opening-poster-fallback/);
+  assert.match(scene,/100vw - 340px/);
+  assert.match(scene,/arena-jersey.jpeg 1290w/);
+  assert.doesNotMatch(scene,/onError=\{\(\)=>markReady/);
 });
