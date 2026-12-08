@@ -26,7 +26,7 @@ export function StudioExperience({routeKey,page,art}:{routeKey:string;page:DjYsP
    <div className="st-route-shade"/><div className="st-route-heading"><h1 id="st-route-title">{title[0]}{title[1]&&<em>{title[1]}</em>}</h1><div><p>{page.intro}</p><Link className="st-button" href={page.ctaHref}>{page.cta}<ArrowUpRight aria-hidden="true"/></Link></div></div><a className="st-route-scroll" href="#the-experience">Explore the experience<ArrowDown aria-hidden="true"/></a>
   </section>
   {routeKey==='sports'&&<section className="st-arena-feature" aria-labelledby="st-arena-feature-heading">
-    <ScrollVideo src="/media/arena-hero-original-1080.mp4" mobileSrc="/media/arena-hero-original-720.mp4" poster="/media/arena-hero-poster.jpg" label="DJ YS arena performance film" captions="/media/dj-ys-arena-captions.vtt" scrub/>
+    <ScrollVideo src="/media/arena-hero-original-1080.mp4" mobileSrc="/media/arena-hero-original-720.mp4" poster="/media/arena-hero-poster.jpg" label="DJ YS arena performance film" captions="/media/dj-ys-arena-captions.vtt"/>
     <div className="st-arena-feature-copy"><StudioLabel number="01">DJ YS / GAME NIGHT</StudioLabel><h2 id="st-arena-feature-heading">Inside the arena.</h2></div>
   </section>}
   <nav className="st-route-nav" aria-label="Explore event experiences">{[['Weddings','/weddings'],['Corporate','/corporate-events'],['Sports','/sports'],['Live','/live'],['Music','/music']].map(([name,href])=><Link key={href} href={href} aria-current={`/${routeKey}`===href?'page':undefined}>{name}<ArrowUpRight aria-hidden="true"/></Link>)}</nav>
