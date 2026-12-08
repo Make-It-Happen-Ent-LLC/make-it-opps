@@ -1,3 +1,6 @@
+import Image from 'next/image';
+import './editorial-proof-film.css';
+
 const company = 'https://www.makeithappenentllc.com/';
 const reviews = 'https://www.thebash.com/eventdj/djyoungstar/feedback';
 const interview = 'https://sportplaylists.com/stadium-dj-of-the-week-71-jordan-townsend-minnesota-wild/';
@@ -11,26 +14,33 @@ const credits = [
 ] as const;
 
 export function EditorialProof() {
-  return <section className="flagship-proof" aria-labelledby="flagship-credits">
-    <header><p className="flagship-eyebrow">In the room</p>
-      <h2 id="flagship-credits">How does Jordan read a room?</h2>
-      <p>At a Wild game, he times music to the action on the ice. At a gala or wedding reception, he takes his cues from the people on the floor.</p>
-    </header>
-    <div className="flagship-proof-grid">
-      <figure>
-        <blockquote cite={reviews}>“He played the right songs at the right times”</blockquote>
-        <figcaption>Devin C. · Wedding reception in Hillman, Minnesota · <a href={reviews}>Read the review</a></figcaption>
-      </figure>
-      <figure>
-        <blockquote cite={reviews}>“Guests danced all night and had so much fun on the dance floor.”</blockquote>
-        <figcaption>Leila K. · Minnesota Opera gala, Minneapolis · <a href={reviews}>Read the review</a></figcaption>
-      </figure>
-      <figure>
-        <p>When the Wild score, Jordan plays “Shout” by the Isley Brothers.</p>
-        <figcaption>Minnesota Wild · Arena experience · <a href={interview}>Read Jordan’s interview</a></figcaption>
-      </figure>
-    </div>
-    <ul aria-label="Selected career credits">{credits.map(credit=><li key={credit}>{credit}</li>)}</ul>
-    <p className="flagship-proof-source">Career credits via <a href={company}>Make It Happen Entertainment</a>; historical appearances do not imply endorsement.</p>
-  </section>;
+  return (
+    <section className="dj-proof-film" aria-labelledby="flagship-credits">
+      <div className="dj-proof-film-inner">
+        <div className="dj-proof-feature">
+          <div className="dj-proof-story">
+            <p className="dj-proof-kicker"><span aria-hidden="true">01</span> / A cue from the arena</p>
+            <h2 id="flagship-credits">When the<br/>{' '}Wild score.</h2>
+            <p className="dj-proof-deck">Jordan puts on <em>“Shout”</em> by the Isley Brothers.</p>
+            <a className="dj-proof-source" href={interview}>Read Jordan’s arena interview <span aria-hidden="true">→</span></a>
+          </div>
+          <figure className="dj-proof-still">
+            <div className="dj-proof-image">
+              <Image src="/media/dj-ys-wild-on-ice.jpeg" alt="Jordan Townsend in a Minnesota Wild jersey at the entrance to the ice" fill unoptimized sizes="(max-width:700px) 100vw, 52vw" loading="lazy" fetchPriority="low" />
+            </div>
+            <figcaption>Jordan Townsend <span aria-hidden="true">/</span> Minnesota Wild</figcaption>
+          </figure>
+        </div>
+        <div className="dj-proof-witnesses" aria-label="Client reviews from other rooms">
+          <figure><blockquote cite={reviews}>“He played the right songs at the right times”</blockquote><figcaption><a href={reviews}>Devin C. · Wedding reception, Hillman</a></figcaption></figure>
+          <figure><blockquote cite={reviews}>“Guests danced all night and had so much fun on the dance floor.”</blockquote><figcaption><a href={reviews}>Leila K. · Minnesota Opera gala</a></figcaption></figure>
+        </div>
+        <details className="dj-proof-credits">
+          <summary>Selected career credits</summary>
+          <ul aria-label="Selected career credits">{credits.map(credit=><li key={credit}>{credit}</li>)}</ul>
+          <p>Career credits via <a href={company}>Make It Happen Entertainment</a>; historical appearances do not imply endorsement.</p>
+        </details>
+      </div>
+    </section>
+  );
 }
