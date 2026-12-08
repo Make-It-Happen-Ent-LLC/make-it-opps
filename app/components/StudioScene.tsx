@@ -49,6 +49,8 @@ export function StudioScene(){
  const stopped=paused||reduce||!visible||!pageVisible||focusWithin||!readyMoments.includes(`${scene}-${moment}`);
  const root=useRef<HTMLElement>(null);
  const stage=useRef<HTMLDivElement>(null);
+ const arenaBase=useRef<HTMLImageElement>(null);
+ const arenaCutout=useRef<HTMLImageElement>(null);
  const frames=useRef<Array<HTMLDivElement|null>>([]);
  const videos=useRef<Array<HTMLVideoElement|null>>([]);
  const progress=useRef<HTMLSpanElement>(null);
@@ -66,6 +68,18 @@ export function StudioScene(){
   let cancelled=false;
   void image.decode().catch(()=>{}).then(()=>{if(!cancelled){setMediaReady(true);setReadyMoments(values=>values.includes('0-0')?values:[...values,'0-0'])}});
   return()=>{cancelled=true};
+ },[]);
+
+ // Both responsive photo layers must be drawable before the overlay replaces the signature.
+ // Checking decoded pixels also handles an image that loaded before React hydration.
+ useEffect(()=>{
+  const base=arenaBase.current,cutout=arenaCutout.current;
+  if(!base||!cutout)return;
+  let active=true;
+  void Promise.all([base.decode(),cutout.decode()]).then(()=>{
+   if(active&&base.naturalWidth>0&&cutout.naturalWidth>0)setPosterReady(true);
+  }).catch(()=>{/* Leave the original signature visible if either image cannot decode. */});
+  return()=>{active=false};
  },[]);
 
  // Warm only the next photograph, after the opening image has decoded.
@@ -166,10 +180,10 @@ export function StudioScene(){
      const source=opening?'/media/owner-selects/arena-jersey-768.jpg 768w, /media/owner-selects/arena-jersey.jpeg 1290w':undefined;
      const mediaStyle={...(media.overscan?{width:'110%',height:'110%',left:'-5%',top:'-5%'}:{}),objectPosition:media.position,'--moment-mobile-position':media.mobilePosition??media.position} as React.CSSProperties;
      return <div className="cn-shot" key={media.poster} data-moment={momentIndex} data-active={playing} data-full-portrait={media.fullPortrait||undefined}>
-      {shown&&<img className="cn-shot-image" onLoad={()=>markReady(index,momentIndex)} onError={()=>markReady(index,momentIndex)} src={media.poster} srcSet={source} sizes="(max-width:760px) 100vw, 76vw" alt="" fetchPriority={opening?'high':undefined} loading={opening?'eager':'lazy'} style={mediaStyle}/>}
+      {shown&&<img ref={opening?arenaBase:undefined} className="cn-shot-image" onLoad={()=>markReady(index,momentIndex)} onError={()=>markReady(index,momentIndex)} src={media.poster} srcSet={source} sizes="(max-width:760px) 100vw, 76vw" alt="" fetchPriority={opening?'high':undefined} loading={opening?'eager':'lazy'} style={mediaStyle}/>}
       {opening&&<>
        <span className="cn-poster-title" aria-hidden="true">DJ YS</span>
-       <img className="cn-poster-cutout" src="/media/owner-selects/arena-subject-poster.webp" fetchPriority="low" onLoad={()=>setPosterReady(true)} alt="" aria-hidden="true" style={mediaStyle}/>
+       <img ref={arenaCutout} className="cn-poster-cutout" src="/media/owner-selects/arena-subject-poster.webp" fetchPriority="auto" alt="" aria-hidden="true" style={mediaStyle}/>
       </>}
       {!reduce&&media.film&&playing&&<video ref={node=>{videos.current[index]=node}} src={media.film} poster={media.poster} muted loop playsInline preload="metadata" style={mediaStyle}/>}
       {!reduce&&playing&&!opening&&<div className="cn-slices">{[0,1,2,3,4].map(band=><span className="cn-slice" key={band} style={{clipPath:`inset(${band*20}% 0 ${80-band*20}% 0)`}}><img src={media.poster} alt="" style={mediaStyle}/></span>)}</div>}
