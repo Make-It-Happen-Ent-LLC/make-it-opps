@@ -45,8 +45,8 @@ export function ArtistWorld({ showCredentialAssets = false }: { showCredentialAs
     <Image className="aw-monogram" src="/media/owner-selects/ys-gold.png" alt="" width={683} height={950} unoptimized />
     <p className="st-label aw-label"><span>(03)</span>The person behind the set</p>
     <h2 id="artist-world-title" className="aw-title" aria-label="Prepared with care. Played by instinct.">
-      <span className="aw-title-bold"><span>Prepared</span><span>with care.</span></span>
-      <em><span>Played by</span><span>instinct.</span></em>
+      <span className="aw-title-bold"><span>Prepared</span>{' '}<span>with care.</span></span>{' '}
+      <em><span>Played by</span>{' '}<span>instinct.</span></em>
     </h2>
     <figure className="aw-portrait">
       <div className="aw-cutout"><Image src="/media/owner-selects/microphone-cutout.png" alt="DJ YS performing with a microphone" width={768} height={1024} unoptimized sizes="(max-width:760px) 100vw, 55vw" /></div>

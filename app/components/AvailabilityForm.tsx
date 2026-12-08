@@ -169,7 +169,7 @@ export function AvailabilityForm({ initialEventType = '', headingAs: Heading = '
     <div className="booking-world booking-world-typographic" aria-hidden="true" />
     <div className="booking-intro">
       <p className="rh-kicker">BOOK DJ YS</p>
-      <Heading id="availability-title">{Heading === 'h1' ? <>Let’s make<br />{' '}<em>it happen.</em></> : <>Your date.<br /><em>Your details.</em></>}</Heading>
+      <Heading id="availability-title">{Heading === 'h1' ? <>Let’s make<br />{' '}<em>it happen.</em></> : <>Your date.<br />{' '}<em>Your details.</em></>}</Heading>
       <p>Share your date, event and a way to reach you. The details can still be taking shape.</p>
       <div className="booking-human"><span>Step {step + 1} of 3</span><p>A personal availability review.<br />A clear next step.</p></div>
     </div>
