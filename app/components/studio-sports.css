@@ -1,0 +1,55 @@
+/* Sports-only art direction; the homepage Arena scene keeps its existing cuts. */
+.st-route-sports .st-route-gallery .st-arena-booth > div { aspect-ratio: 5 / 4; }
+.st-route-sports .st-arena-booth img { object-position: center 17%; }
+
+.st-route-sports .st-arena-feature {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: end;
+  min-height: 100svh;
+  padding: clamp(24px, 5vw, 72px) var(--st-pad);
+  background: #10100e;
+  color: var(--st-paper);
+}
+.st-route-sports .st-arena-feature > video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.st-route-sports .st-arena-feature::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #10100ed9 0%, transparent 48%);
+  pointer-events: none;
+}
+.st-route-sports .st-arena-feature-copy { position: relative; z-index: 1; }
+.st-route-sports .st-arena-feature h2 {
+  margin-top: 10px;
+  font: 400 clamp(3rem, 7.5vw, 8.25rem) / 1 var(--st-display);
+  text-transform: uppercase;
+}
+.st-route-sports .st-arena-feature .scroll-video-control {
+  position: absolute;
+  z-index: 2;
+  top: var(--st-pad);
+  right: var(--st-pad);
+  bottom: auto;
+  left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 14px;
+  background: #10100ed9;
+  border: 1px solid #f3efe666;
+  border-radius: 0;
+  color: var(--st-paper);
+  font: 400 .78rem var(--st-body);
+}
+@media (max-width: 760px) {
+  .st-route-sports .st-arena-feature > video { object-position: 69% 50%; }
+}

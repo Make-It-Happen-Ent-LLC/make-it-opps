@@ -10,6 +10,7 @@ import { OfficialVideoSelections } from './OfficialVideoSelections';
 import { MIHServicesReviews } from './MIHServicesReviews';
 import { ScrollVideo } from './ScrollVideo';
 import { StudioLabel } from './StudioHome';
+import './studio-sports.css';
 
 type Art={hero:string;heroAlt:string;heroVideo?:string;proofLabel:string;proofTitle:string;detailKicker:string;convictionTitle:string;convictionAccent:string;convictionBody:string;finalTitle:string;visuals:Array<{kind?:'image'|'video';src:string;poster?:string;srcSet?:string;alt:string;label:string}>};
 const titles:Record<string,[string,string]>={
@@ -24,9 +25,13 @@ export function StudioExperience({routeKey,page,art}:{routeKey:string;page:DjYsP
    {art.hero&&<div className="st-route-media">{originalPhoto?<StudioPhoto name={originalPhoto} alt={art.heroAlt} priority sizes="(max-width:760px) 75vh, 100vw" position={photoPosition}/>:art.heroVideo?<HeroVideo src={art.heroVideo} poster={art.hero}/>:<Image src={art.hero} alt={art.heroAlt} fill priority unoptimized sizes="100vw"/>}</div>}
    <div className="st-route-shade"/><div className="st-route-heading"><h1 id="st-route-title">{title[0]}{title[1]&&<em>{title[1]}</em>}</h1><div><p>{page.intro}</p><Link className="st-button" href={page.ctaHref}>{page.cta}<ArrowUpRight aria-hidden="true"/></Link></div></div><a className="st-route-scroll" href="#the-experience">Explore the experience<ArrowDown aria-hidden="true"/></a>
   </section>
+  {routeKey==='sports'&&<section className="st-arena-feature" aria-labelledby="st-arena-feature-heading">
+    <ScrollVideo src="/media/arena-hero-original-1080.mp4" mobileSrc="/media/arena-hero-original-720.mp4" poster="/media/arena-hero-poster.jpg" label="DJ YS arena performance film" captions="/media/dj-ys-arena-captions.vtt"/>
+    <div className="st-arena-feature-copy"><StudioLabel number="01">DJ YS / GAME NIGHT</StudioLabel><h2 id="st-arena-feature-heading">Inside the arena.</h2></div>
+  </section>}
   <nav className="st-route-nav" aria-label="Explore event experiences">{[['Weddings','/weddings'],['Corporate','/corporate-events'],['Sports','/sports'],['Live','/live'],['Music','/music']].map(([name,href])=><Link key={href} href={href} aria-current={`/${routeKey}`===href?'page':undefined}>{name}<ArrowUpRight aria-hidden="true"/></Link>)}</nav>
   <section id="the-experience" className="st-route-intro st-paper"><StudioLabel number="01">{art.proofLabel}</StudioLabel><h2>{art.proofTitle}</h2><p>{page.proof}</p></section>
-  {art.visuals.length>0&&<section className="st-route-gallery st-paper" aria-label="Inside the experience">{art.visuals.map((visual,index)=><figure key={visual.src}><div>{visual.kind==='video'?<ScrollVideo src={visual.src} poster={visual.poster??art.hero} label={visual.alt}/>:<Image src={visual.src} alt={visual.alt} fill unoptimized sizes={index===0?'(max-width:760px) 100vw, 60vw':'(max-width:760px) 100vw, 40vw'}/>}</div><figcaption><span>0{index+1}</span>{visual.label}</figcaption></figure>)}</section>}
+  {art.visuals.length>0&&<section className="st-route-gallery st-paper" aria-label="Inside the experience">{art.visuals.map((visual,index)=><figure key={visual.src} className={routeKey==='sports'&&visual.src==='/media/field-notes/arena-booth.webp'?'st-arena-booth':undefined}><div>{visual.kind==='video'?<ScrollVideo src={visual.src} poster={visual.poster??art.hero} label={visual.alt}/>:<Image src={visual.src} alt={visual.alt} fill unoptimized sizes={index===0?'(max-width:760px) 100vw, 60vw':'(max-width:760px) 100vw, 40vw'}/>}</div><figcaption><span>0{index+1}</span>{visual.label}</figcaption></figure>)}</section>}
   {routeKey==='music'&&<><OfficialVideoSelections kind="mix"/><MediaArchive/></>}
   {routeKey==='corporate-events'&&<OfficialVideoSelections kind="corporate"/>}
   <section className="st-route-details st-paper"><StudioLabel number="02">{art.detailKicker}</StudioLabel><div>{page.sections.map((section,index)=><article key={section.title}><span>0{index+1}</span><h2>{section.title}</h2><div><p>{section.body}</p>{section.points&&<ul>{section.points.map(point=><li key={point}>{point}</li>)}</ul>}</div></article>)}</div></section>

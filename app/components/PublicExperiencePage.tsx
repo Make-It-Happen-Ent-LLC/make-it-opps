@@ -84,8 +84,8 @@ const routeArt: Record<string, RouteArt> = {
     ],
   },
   'corporate-events': {
-    hero: '/media/studio-originals/corporate-2800.webp',
-    heroAlt: 'DJ YS behind the decks at the AudioCu booth at CES',
+    hero: '/media/owner-selects/redbull-vehicle.jpeg',
+    heroAlt: 'DJ YS performing on top of the Red Bull truck',
     mark: '/media/make-it-happen-chrome.webp',
     layout: 'corporate',
     proofLabel: 'ENERGY WITH CONTROL',
@@ -153,9 +153,7 @@ const routeArt: Record<string, RouteArt> = {
     convictionBody: 'The setting can be intimate, formal, loud, or fast-moving. The job stays human: understand why people are there and help the room become itself.',
     finalEyebrow: 'MEET THE NIGHT WITH INTENTION',
     finalTitle: 'Bring the room into focus.',
-    visuals: [
-      { kind: 'video', src: '/media/archive/reel-17.mp4', poster: '/media/archive/poster-17.webp', alt: 'DJ YS smiling and gesturing beside the controller', label: 'Jordan / room connection' },
-    ],
+    visuals: [],
   },
   press: {
     hero: '',

@@ -12,9 +12,9 @@ const scenes:ReadonlyArray<{name:string;words:readonly string[];href:string;link
   {poster:'/media/owner-selects/on-ice.jpeg',position:'center 48%',mobilePosition:'center 40%',label:'On the ice'},
   {overscan:true,poster:'/media/owner-selects/arena-colleagues.jpg',position:'center 38%',mobilePosition:'center 30%',label:'In good company'}]},
  {name:'Your night',words:['Your people.','Your night.'],href:'/weddings',link:'The wedding experience',moments:[
-  {poster:'/media/studio-originals/wedding-dance-poster.webp',film:'/media/studio-originals/wedding-dance-1080.mp4',position:'center',label:'Feel the room'},
-  {poster:'/media/owner-selects/wedding-first-dance.webp',position:'center 15%',mobilePosition:'center 15%',label:'Just the two of you'},
-  {poster:'/media/owner-selects/wedding-celebration.webp',position:'center 45%',label:'Everyone together'}]},
+  {poster:'/media/owner-selects/wedding-ceremony-arch.webp',position:'center 52%',mobilePosition:'center 50%',label:'Make space for the moment'},
+  {poster:'/media/owner-selects/wedding-couple-and-room.webp',position:'center 45%',mobilePosition:'center 45%',label:'Love at full volume'},
+  {poster:'/media/studio-originals/wedding-close-dance-poster.webp',film:'/media/studio-originals/wedding-close-dance.mp4',position:'center 35%',mobilePosition:'center 38%',label:'Just the two of you'}]},
  {name:'On stage',words:['Live in','the moment.'],href:'/live-music',link:'Artists & live performance',moments:[
   {poster:'/media/cinema/stage-poster.webp',film:'/media/cinema/stage.mp4',position:'center 42%',label:'Turn it up'},
   {poster:'/media/owner-selects/live-original-1800.jpg',position:'center 32%',mobilePosition:'center 30%',label:'Meet the energy'},
