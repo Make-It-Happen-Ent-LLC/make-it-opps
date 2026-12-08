@@ -15,7 +15,7 @@ test('service metadata distinguishes MIH from DJ YS and matches sharing metadata
 });
 test('booking and media aliases canonicalize to their active destinations', () => {
   assert.equal(canonicalPath('contact'), '/booking');
-  assert.equal(canonicalPath('live-music'), '/live-music');
+  assert.equal(canonicalPath('live-music'), '/live');
   assert(canonicalPublicPaths.includes('/booking'));
   assert(!canonicalPublicPaths.includes('/contact'));
   assert.equal(canonicalPath('media'), '/music');
@@ -23,9 +23,9 @@ test('booking and media aliases canonicalize to their active destinations', () =
 });
 test('identity and service graphs use stable IDs with no fabricated local claims', () => {
   const graph = publicIdentityGraph()['@graph'];
-  assert.deepEqual(graph.map(item => item['@type']), ['Person', 'EntertainmentBusiness']);
+  assert.deepEqual(graph.map(item => item['@type']), ['WebSite', 'Organization', 'Person', 'EntertainmentBusiness']);
   const service = serviceGraph('weddings');
-  assert.equal(service.provider['@id'], `${publicSiteUrl()}/#make-it-happen`);
+  assert.equal(service.provider[0]['@id'], `${publicSiteUrl()}/#person`);
   assert.equal(service['@type'], 'Service');
   assert.equal(serviceGraph('contact'), null);
   assert(!JSON.stringify(graph).match(/aggregateRating|PostalAddress|priceRange/));

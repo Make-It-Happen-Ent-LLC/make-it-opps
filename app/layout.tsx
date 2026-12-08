@@ -1,3 +1,5 @@
+import { FlagshipAudioProvider } from './components/FlagshipAudio';
+import { configuredClips } from '@/lib/flagship-audio';
 import type { Metadata, Viewport } from 'next';
 import { publicSiteUrl } from '@/lib/public-seo';
 import './fonts.css';
@@ -37,6 +39,7 @@ import './artist-world.css';
 import './brand-media.css';
 import './launch-polish.css';
 import './flagship-national.css';
+import './flagship-editorial.css';
 import { FlagshipScrollReset } from './components/FlagshipScrollReset';
 
 export const metadata: Metadata = {
@@ -53,5 +56,5 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#07050b' };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>{children}<FlagshipScrollReset /><RoomContext /><ConversionEvents /></body></html>;
+  return <html lang="en"><body><FlagshipAudioProvider clips={configuredClips(process.env.DJYS_FLAGSHIP_AUDIO_ROOMS,process.env.DJYS_FLAGSHIP_AUDIO_MIXES)}>{children}</FlagshipAudioProvider><FlagshipScrollReset /><RoomContext /><ConversionEvents /></body></html>;
 }

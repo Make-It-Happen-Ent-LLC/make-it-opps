@@ -44,7 +44,7 @@ export function SiteHeader({ surface }: { surface?: 'paper' } = {}) {
   return <header className="nm-header site-header" data-surface={surface}>
     <Link className="nm-wordmark st-wordmark" href="/" aria-label="Make It Happen Entertainment and DJ YS home"><Image src="/media/owner-selects/ys-gold-96.png" alt="" width={96} height={134} unoptimized/><span>DJ YS</span></Link>
     <nav className="flagship-desktop-nav" aria-label="Primary">{links(false)}</nav>
-    <Link className="nm-header-cta flagship-header-booking" href={href} prefetch aria-current={active('/booking')}>Check your date <span aria-hidden="true">↗</span></Link>
+    <Link className="nm-header-cta flagship-header-booking" href={href} prefetch aria-current={active('/booking')}>Check your date <span aria-hidden="true">{'\u2197\uFE0E'}</span></Link>
     <button type="button" ref={trigger} className="flagship-menu-toggle" onClick={() => setOpen(true)} aria-label="Open primary navigation" aria-haspopup="dialog" aria-expanded={open} aria-controls="flagship-menu"><Menu aria-hidden="true" strokeWidth={1.5}/></button>
     <dialog ref={dialog} className="flagship-menu" id="flagship-menu" aria-label="Primary navigation" onCancel={e => { e.preventDefault(); setOpen(false); }} onClick={e => { if (e.target === e.currentTarget) { const box = e.currentTarget.getBoundingClientRect(); if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) setOpen(false); } }} onKeyDown={e => {
       if (e.key !== 'Tab') return;
@@ -55,7 +55,7 @@ export function SiteHeader({ surface }: { surface?: 'paper' } = {}) {
     }}>
       <div className="flagship-menu-top"><span>DJ YS</span><button ref={closeButton} type="button" aria-label="Close primary navigation" onClick={() => setOpen(false)}><X aria-hidden="true" strokeWidth={1.5}/></button></div>
       <nav aria-label="Artists, services and information">{links(true)}</nav>
-      <Link className="flagship-menu-booking" href={href} onClick={() => setOpen(false)}>Check your date <span aria-hidden="true">↗</span></Link>
+      <Link className="flagship-menu-booking" href={href} onClick={() => setOpen(false)}>Check your date <span aria-hidden="true">{'\u2197\uFE0E'}</span></Link>
     </dialog>
   </header>;
 }

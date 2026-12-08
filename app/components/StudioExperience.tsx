@@ -1,3 +1,5 @@
+import { FlagshipArchivePlayer } from './FlagshipAudio';
+import { bookingReassurance } from './PrincipalGuarantee';
 import { RoomEnergy } from './RoomEnergy';
 import Image from 'next/image';
 import { StudioPhoto, type StudioPhotoName } from './StudioPhoto';
@@ -23,13 +25,13 @@ export function StudioExperience({routeKey,page,art}:{routeKey:string;page:DjYsP
  const photoPosition=routeKey==='corporate-events'?'center 65%':routeKey==='live'?'center 25%':'center 52%';
  return <main id="main" className={`st-route st-route-${routeKey.replaceAll('/','-')}`}>
   <section className={`st-route-hero ${art.hero?'':'st-route-type'}`} aria-labelledby="st-route-title">
-   {art.hero&&<div className="st-route-media">{originalPhoto?<StudioPhoto name={originalPhoto} alt={art.heroAlt} priority sizes="(max-width:760px) 75vh, 100vw" position={photoPosition}/>:art.heroVideo?<HeroVideo src={art.heroVideo} poster={art.hero}/>:<Image src={art.hero} alt={art.heroAlt} fill priority unoptimized sizes="100vw"/>}</div>}
-   <div className="st-route-shade"/><div className="st-route-heading"><h1 id="st-route-title">{title[0]}{title[1]&&<em>{title[1]}</em>}</h1><div><p>{page.intro}</p><Link className="st-button" href={page.ctaHref}>{page.cta}<ArrowUpRight aria-hidden="true"/></Link></div></div><a className="st-route-scroll" href="#the-experience">Explore the experience<ArrowDown aria-hidden="true"/></a>
+   {art.hero&&<div className="st-route-media">{originalPhoto?<StudioPhoto name={originalPhoto} alt={art.heroAlt} priority sizes="(max-width:760px) 75vh, 100vw" position={photoPosition}/>:art.heroVideo?<HeroVideo src={art.heroVideo} poster={art.hero}/>:<Image src={art.hero} alt={art.heroAlt} fill priority fetchPriority="high" unoptimized sizes="100vw"/>}</div>}
+   <div className="st-route-shade"/><div className="st-route-heading"><h1 id="st-route-title">{title[0]}{title[1]&&<em>{title[1]}</em>}</h1><div><p>{page.intro}</p><Link className="st-button" href={page.ctaHref}>Check your date <span aria-hidden="true">{'\u2197\uFE0E'}</span></Link><p className="st-booking-reassurance">{bookingReassurance}</p></div></div><a className="st-route-scroll" href="#the-experience">Explore the experience<ArrowDown aria-hidden="true"/></a>
   </section>
   <nav className="st-route-nav" aria-label="Explore event experiences">{[['Weddings','/weddings'],['Corporate','/corporate-events'],['Sports','/sports'],['Live','/live'],['Music','/music']].map(([name,href])=><Link key={href} href={href} aria-current={`/${routeKey}`===href?'page':undefined}>{name}<ArrowUpRight aria-hidden="true"/></Link>)}</nav>
   <section id="the-experience" className="st-route-intro st-paper"><StudioLabel number="01">{art.proofLabel}</StudioLabel><h2>{art.proofTitle}</h2><p>{page.proof}</p></section>
   {art.visuals.length>0&&<section className="st-route-gallery st-paper" aria-label="Inside the experience">{art.visuals.map((visual,index)=><figure key={visual.src} className={routeKey==='sports'&&visual.src==='/media/field-notes/arena-booth.webp'?'st-arena-booth':undefined}><div>{visual.kind==='video'?<ScrollVideo src={visual.src} poster={visual.poster??art.hero} label={visual.alt}/>:<Image src={visual.src} alt={visual.alt} fill unoptimized sizes={index===0?'(max-width:760px) 100vw, 60vw':'(max-width:760px) 100vw, 40vw'}/>}</div><figcaption><span>0{index+1}</span>{visual.label}</figcaption></figure>)}</section>}
-  {routeKey==='music'&&<><OfficialVideoSelections kind="mix"/><MediaArchive/></>}
+  {routeKey==='music'&&<><FlagshipArchivePlayer/><OfficialVideoSelections kind="mix"/><MediaArchive/></>}
   {routeKey==='corporate-events'&&<><RoomEnergy kind="corporate"/><OfficialVideoSelections kind="corporate"/></>}
   <section className="st-route-details st-paper"><StudioLabel number="02">{art.detailKicker}</StudioLabel><div>{page.sections.map((section,index)=><article key={section.title}><span>0{index+1}</span><h2>{section.title}</h2><div><p>{section.body}</p>{section.points&&<ul>{section.points.map(point=><li key={point}>{point}</li>)}</ul>}</div></article>)}</div></section>
   {routeKey==='press'&&<PublishedCredentials/>}

@@ -4,7 +4,7 @@ import { Pause, Play } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
 /** Silent ambient footage waits to play until visible and never plays off-screen. */
-export function ScrollVideo({ src, mobileSrc, poster, label, captions }: { src: string; mobileSrc?: string; poster: string; label: string; captions?: string }) {
+export function ScrollVideo({ src, mobileSrc, poster, label, captions, posterReady=true }: { src: string; mobileSrc?: string; poster: string; label: string; captions?: string; posterReady?: boolean }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const pausedByVisitor = useRef(false);
   const [playing, setPlaying] = useState(false);
@@ -30,6 +30,7 @@ export function ScrollVideo({ src, mobileSrc, poster, label, captions }: { src: 
   const toggle = () => {
     const video = videoRef.current;
     if (!video) return;
+    if (!video.poster) video.poster = poster;
     if (!video.paused) { pausedByVisitor.current = true; video.pause(); }
     else {
       pausedByVisitor.current = false;
@@ -39,7 +40,7 @@ export function ScrollVideo({ src, mobileSrc, poster, label, captions }: { src: 
   };
 
   return <>
-    <video className="scroll-video" ref={videoRef} data-video-source={src} muted loop playsInline preload="none" poster={poster} aria-label={label} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}>
+    <video className="scroll-video" ref={videoRef} data-video-source={src} muted loop playsInline preload="none" poster={posterReady?poster:undefined} aria-label={label} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}>
       {mobileSrc ? <source src={mobileSrc} type="video/mp4" media="(max-width:767px)" /> : null}
       <source src={src} type="video/mp4" />
       {captions ? <track kind="captions" src={captions} srcLang="en" label="English" /> : null}

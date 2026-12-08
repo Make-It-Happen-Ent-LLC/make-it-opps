@@ -1,14 +1,14 @@
 import type { MetadataRoute } from 'next';
 import { publicSiteUrl } from '@/lib/public-seo';
 
+const publicCrawlers = ['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended'];
+const privatePaths = ['/admin', '/portal', '/api', '/mcp', '/proposal', '/signin-with-chatgpt', '/signout-with-chatgpt', '/callback', '/unauthorized', '/thank-you'];
+
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = publicSiteUrl();
+  if (process.env.VERCEL_ENV === 'preview') return {rules:[{userAgent:'*',disallow:'/'}]};
   return {
-    rules: [{
-      userAgent: '*',
-      allow: '/',
-      disallow: ['/admin', '/portal', '/api', '/mcp', '/proposal', '/signin-with-chatgpt', '/signout-with-chatgpt', '/callback', '/unauthorized'],
-    }],
-    sitemap: `${baseUrl}/sitemap.xml`,
+    // Specific agents do not inherit the wildcard rules. Apply the same restrictions.
+    rules: ['*', ...publicCrawlers].map(userAgent => ({userAgent,allow:'/',disallow:privatePaths})),
+    sitemap: publicSiteUrl() + '/sitemap.xml',
   };
 }

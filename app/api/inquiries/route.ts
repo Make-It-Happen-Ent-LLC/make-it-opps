@@ -1,3 +1,4 @@
+import { validatedBlueprint } from '@/lib/flagship-planner';
 import { eq } from 'drizzle-orm';
 import { z } from 'zod';
 import { getD1Binding, getDb } from '@/db';
@@ -19,12 +20,14 @@ const inquirySchema = z.object({
   email: z.string().trim().email().max(200),
   phone: z.string().trim().max(50).nullable().optional(),
   company: z.string().trim().max(160).nullable().optional(),
-  eventType: z.enum(['Wedding', 'Corporate event', 'Live / nightlife', 'Sports / Arena', 'Artist / Live Performance', 'Nightlife / Club', 'Gala / nonprofit', 'Private event', 'Other']),
+  eventType: z.enum(['Wedding', 'Corporate event', 'Live / nightlife', 'Sports / Arena', 'Artist / Live Performance', 'Nightlife / Club', 'Gala / nonprofit', 'Private event', 'Other', 'Press / Media']),
   eventDate: z.string().trim().refine((value) => value === '' || isCalendarDate(value), 'Choose a valid calendar date.').nullable().optional(),
   venue: z.string().trim().max(240).nullable().optional(),
   city: z.string().trim().max(160).nullable().optional(),
   guestCount: z.number().int().positive().max(100000).nullable().optional(),
   budgetRange: z.string().trim().max(120).nullable().optional(),
+  dateFlexible: z.boolean().optional(),
+  sonicBlueprint: z.unknown().optional(),
   details: z.string().trim().max(5000).nullable().optional(),
   sourcePage: z.string().trim().max(300).default('/'),
   source: z.string().trim().max(120).default('website'),
@@ -46,6 +49,15 @@ export async function POST(request: Request) {
     return Response.json({ error: labels[String(parsed.error.issues[0]?.path[0])] ?? 'Check the form fields and keep your message within the stated limits.' }, { status: 400 });
   }
 
+  const payload = parsed.data;
+  const blueprint = validatedBlueprint(payload.sonicBlueprint);
+  if (payload.sonicBlueprint !== undefined && (!blueprint || blueprint.event !== payload.eventType)) {
+    return Response.json({ error: 'The sonic blueprint no longer matches the event type. Update or remove it before sending.' }, { status: 400 });
+  }
+  const typedNote = payload.details ?? '';
+  const extra = [payload.dateFlexible ? 'Date: flexible' : '', blueprint ? 'Sonic blueprint (planning draft): ' + JSON.stringify(blueprint) : ''].filter(Boolean).join('\n');
+  const inquiryData = { ...payload, eventDate: payload.dateFlexible ? null : payload.eventDate, details: [typedNote,extra].filter(Boolean).join('\n\n')||null };
+
   // Native Vercel preview uses Neon; never fall back to D1 after a failed Neon write.
   // The legacy Worker path below is retained only while the old runtime is preserved.
   if (process.env.DATABASE_URL) {
@@ -56,7 +68,7 @@ export async function POST(request: Request) {
       if (parsed.data.startedAt && Date.now() - parsed.data.startedAt < 1500) {
         return Response.json({ error: 'Please review your details and try again.' }, { status: 400 });
       }
-      const data = parsed.data;
+      const data = inquiryData;
       const { leadId, duplicate } = await persistNeonInquiry(db, data);
       if (duplicate) return Response.json({ ok: true, leadId, duplicate: true }, { status: 200 });
       const normalizedEmail = data.email.toLowerCase();
@@ -87,7 +99,7 @@ export async function POST(request: Request) {
     if (limited) return limited;
     if (parsed.data.startedAt && Date.now() - parsed.data.startedAt < 1500) return Response.json({ error: 'Please review your details and try again.' }, { status: 400 });
     const db = getDb();
-    const data = parsed.data;
+    const data = inquiryData;
     const normalizedEmail = data.email.toLowerCase();
     const [duplicate] = await db.select({ id: leads.id }).from(leads).where(eq(leads.submissionKey, data.submissionKey)).limit(1);
     if (duplicate) return Response.json({ ok: true, leadId: duplicate.id, duplicate: true }, { status: 200 });

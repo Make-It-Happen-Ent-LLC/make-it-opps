@@ -1,5 +1,5 @@
 'use client';
-import { useState, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { ScrollVideo } from './ScrollVideo';
 const items = [
@@ -27,4 +27,61 @@ const items = [
   ['Private','video','/media/selected/private-party-packed-room.mp4','/media/selected/private-party-packed-room-poster.jpg','A packed private party'],
 ] as const;
 const filters=['All','Arena','Wedding','Corporate','Live','Private'] as const;
-export function MediaArchive(){const[filter,setFilter]=useState<(typeof filters)[number]>('All');const results=useRef<HTMLDivElement>(null);const choose=(value:(typeof filters)[number])=>{setFilter(value);requestAnimationFrame(()=>results.current?.scrollIntoView({block:'start',behavior:'auto'}))};return <section className="media-archive" id="archive" aria-labelledby="archive-title"><header><p>THE ARCHIVE</p><h2 id="archive-title">See the room in motion.</h2><p>Selected performance moments from the DJ YS archive.</p></header><div className="archive-filters" role="group" aria-label="Filter media">{filters.map(value=><button type="button" key={value} aria-pressed={filter===value} onClick={()=>choose(value)}>{value}</button>)}</div><p className="archive-results-count" role="status">{filter==='All'?'All experiences':filter} / {items.filter(item=>filter==='All'||item[0]===filter).length} selections</p><div ref={results} className="archive-grid">{items.filter(item=>filter==='All'||item[0]===filter).map(([room,kind,src,poster,label],index)=><figure key={src} data-media-slot={`archive-${index}`}><div className="archive-media">{kind==='video'?<ScrollVideo src={src} poster={poster} label={label}/>:<Image src={src} alt={label} fill unoptimized sizes="(max-width: 760px) 100vw, 33vw"/>}</div><figcaption><span>{room}</span>{label}</figcaption></figure>)}</div></section>}
+
+const archiveSizes = '(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw';
+
+export function MediaArchive() {
+  const [filter,setFilter]=useState<(typeof filters)[number]>('All');
+  const [warmItems,setWarmItems]=useState<ReadonlySet<string>>(()=>new Set());
+  const results=useRef<HTMLDivElement>(null);
+  const visibleItems=items.filter(item=>filter==='All'||item[0]===filter);
+
+  useEffect(()=>{
+    const cards = results.current?.querySelectorAll<HTMLElement>('[data-archive-key]');
+    if(!cards?.length)return;
+    const warm = (keys: string[]) => setWarmItems(previous=>{
+      const unseen=keys.filter(key=>!previous.has(key));
+      return unseen.length?new Set([...previous,...unseen]):previous;
+    });
+    if(typeof IntersectionObserver==='undefined'){
+      warm(Array.from(cards,node=>node.dataset.archiveKey ?? ''));
+      return;
+    }
+    const observer=new IntersectionObserver(entries=>{
+      const keys:string[]=[];
+      for(const entry of entries){
+        if(!entry.isIntersecting)continue;
+        const key=(entry.target as HTMLElement).dataset.archiveKey;
+        if(key)keys.push(key);
+        observer.unobserve(entry.target);
+      }
+      if(keys.length)warm(keys);
+    },{rootMargin:'250px 0px'});
+    for(const card of cards)observer.observe(card);
+    return ()=>observer.disconnect();
+  },[filter]);
+
+  const choose=(value:(typeof filters)[number])=>{
+    setFilter(value);
+    requestAnimationFrame(()=>results.current?.scrollIntoView({block:'start',behavior:'instant'}));
+  };
+
+  return <section className="media-archive" id="archive" aria-labelledby="archive-title">
+    <header><p>THE ARCHIVE</p><h2 id="archive-title">See the room in motion.</h2><p>Selected performance moments from the DJ YS archive.</p></header>
+    <div className="archive-filters" role="group" aria-label="Filter media">
+      {filters.map(value=><button type="button" key={value} aria-pressed={filter===value} onClick={()=>choose(value)}>{value}</button>)}
+    </div>
+    <p className="archive-results-count" role="status">{filter==='All'?'All experiences':filter} / {visibleItems.length} selections</p>
+    <div ref={results} className="archive-grid">
+      {visibleItems.map(([room,kind,src,poster,label])=>{
+        const warm=warmItems.has(src);
+        return <figure key={src} data-archive-key={src} data-media-slot={`archive-${items.findIndex(item=>item[2]===src)}`}>
+          <div className="archive-media">
+            {kind==='video'?<ScrollVideo src={src} poster={poster} label={label} posterReady={warm}/>:<Image src={src} alt={label} fill sizes={archiveSizes} loading={warm?'eager':'lazy'}/>}
+          </div>
+          <figcaption><span>{room}</span>{label}</figcaption>
+        </figure>;
+      })}
+    </div>
+  </section>;
+}

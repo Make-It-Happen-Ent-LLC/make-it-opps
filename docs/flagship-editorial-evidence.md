@@ -1,0 +1,20 @@
+# DJ YS flagship: editorial and search evidence
+
+## Confirmed and used
+
+- [Make It Happen Entertainment LLC](https://www.makeithappenentllc.com/) identifies DJ YS as the former DJ YoungStar and official Minnesota Wild DJ, states **20 years** and **over 100 corporate events**, and names past events for the Vikings, Twins, Gophers, Fox 9 at the Minnesota State Fair, Yahoo, Red Bull, Amazon, Mall of America and Barack Obama’s first presidential inauguration. These are historical credits except the described current Wild role, not endorsements or league appointments. The visible proof strip links to this original source.
+- [Jordan's first-person stadium interview](https://sportplaylists.com/stadium-dj-of-the-week-71-jordan-townsend-minnesota-wild/) corroborates his name, game-night work and inauguration credit. It is labeled an artist interview, not a client testimonial.
+- [The Bash](https://www.thebash.com/eventdj/djyoungstar/feedback) confirms the published Devin C. wedding reception in Hillman (October 4, 2013) and Leila K. Minnesota Opera gala in Minneapolis (July 11, 2022) reviews. Both excerpts appear verbatim; no employer, venue, client title or alternate name was inferred. Both are linked.
+- [Mic Drop’s talent profile](https://www.micdropentertainment.com/talent-content/dj-ys) makes historical Auburn touring and Nordstrom/Macy’s credits attributable to the booking partner. The primary flagship strip uses the company’s directly attributed credits instead. The about/press pages can link to the partner as historical context, not express sponsorship.
+- The approved branch already contains DJ YS at the decks in a Verizon backdrop, a named Anaheim NAMM booth set, and a labeled First Avenue performance. Keep these context-specific captions near the footage, not in a blanket claim of Fortune 500 client endorsements. /music's actual click-to-load archive presents one full-length official house session, dated December 14, 2020, 31:40, YouTube ID BppoPMhrifA. Its schema does not claim an aggregate review rating, roster of client endorsements or number of tracks.
+- The four social URLs come from the deployed footer and match `Person.sameAs` exactly. Public automated lookup of the social platforms was blocked; this proves parity, not external account accessibility. Recheck in signed-out Chrome before claiming all resolve.
+- Nine pre-existing 1200x630 editorials cover the key buyer routes via distinct file names; the planning/legal routes reuse related artwork. Preview noindex protects the staging copy. Canonicals and sitemap retain the 14 actual canonical public routes: the 13 brief-listed paths include one permanent alias, and two already-live wedding planning pages remain. Do not de-index those pages to force a number conflict.
+- [Google VideoObject documentation](https://developers.google.com/search/docs/appearance/structured-data/video) permits the player URL in `embedUrl`. The /music schema references the privacy-enhanced player; no search placement or rich result is guaranteed.
+
+## Hold or use safer copy
+
+- **“20+ years”**: original company wording is 20 years; site copy uses that, not an inflated count. “100+ corporate & live rooms” is expressed as more than 100 corporate events, as sourced.
+- **24-hour SLA; competitor allegations; guarantee of crowd behavior; “#1” rank**: no confirmation. Use the authorized single-artist promise and “Jordan reviews availability personally. No deposit required to inquire.” An inquiry does not reserve a date.
+- **Venue-specific wedding detail or arena director testimonial**: not found. Wedding review names the city, not a specific venue. Use two precise excerpts plus Jordan’s sourced arena interview. Do not turn the interview into a director quote.
+- **22-track archive, four cleared room mixes, live music licensing, 18,000 capacity**: not verified or needed for authority. Do not claim them. Do not treat footage of an event as clearance to rip music.
+- **W-9/COI ready immediately; fixed stage footprint, power, equipment guarantees**: unverified logistics belong in a producer conversation, not a public guarantee.

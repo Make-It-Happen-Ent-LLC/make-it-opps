@@ -1,5 +1,9 @@
 'use client';
 /* eslint-disable @next/next/no-img-element -- Local original-derived posters with explicit cinematic framing. */
+import { HearTheRoom, useRoomAudioSwitch } from './FlagshipAudio';
+import { FlagshipPlanner } from './FlagshipPlanner';
+import { flagshipAuthority } from './EditorialProof';
+import { bookingReassurance } from './PrincipalGuarantee';
 import { bookingHref, rooms } from '@/lib/flagship-routing';
 import { gsap } from 'gsap';
 import Link from 'next/link';
@@ -35,6 +39,7 @@ function staticPreference(){return window.matchMedia('(prefers-reduced-motion: r
 
 /** A native-scroll film title sequence. Copy and booking remain independent of media. */
 export function StudioScene(){
+ const switchAudio=useRoomAudioSwitch();
  const [scene,setScene]=useState(0);
  const [mediaReady,setMediaReady]=useState(false);
  const [moment,setMoment]=useState(0);
@@ -49,11 +54,16 @@ export function StudioScene(){
  useEffect(() => {
   try { if (localStorage.getItem('djys_motion_paused') === 'true') setPaused(true); } catch {/* Optional storage. */}
  }, []);
+ const [loading,setLoading]=useState(false);
+ const [headlineOut,setHeadlineOut]=useState(false);
+ const [mediaNotice,setMediaNotice]=useState('');
+ const transitionId=useRef(0);
+ const transfer=useRef<(nextScene:number,nextMoment:number)=>void>(()=>{});
+ useEffect(()=>()=>{transitionId.current++;},[]);
  const togglePaused=(value:boolean)=>{setPaused(value);try{localStorage.setItem('djys_motion_paused',String(value))}catch{/* Optional storage. */}};
- const stopped=paused||reduce||!visible||!pageVisible||focusWithin||!readyMoments.includes(`${scene}-${moment}`);
+ const stopped=paused||reduce||!visible||!pageVisible||focusWithin||loading||!readyMoments.includes(`${scene}-${moment}`);
  const root=useRef<HTMLElement>(null);
  const stage=useRef<HTMLDivElement>(null);
- const frames=useRef<Array<HTMLDivElement|null>>([]);
  const videos=useRef<Array<HTMLVideoElement|null>>([]);
  const progress=useRef<HTMLSpanElement>(null);
  const cycle=useRef<gsap.core.Tween|null>(null);
@@ -62,6 +72,46 @@ export function StudioScene(){
  const active=scenes[scene];
  const currentMoment=active.moments[moment];
  const showMoment=(index:number,sceneIndex=scene)=>{momentRef.current=index;setMoment(index);setSeenMoments(values=>values.includes(`${sceneIndex}-${index}`)?values:[...values,`${sceneIndex}-${index}`])};
+
+ useEffect(()=>{
+  transfer.current=(nextScene,nextMoment)=>{
+   if(nextScene===scene && nextMoment===moment && !loading)return;
+   const id=++transitionId.current;
+   const changeScene=nextScene!==scene;
+   setHeadlineOut(false);
+   setMediaNotice('');
+   setLoading(true);
+   void (async()=>{
+    const key=nextScene+'-'+nextMoment;
+    if(!readyMoments.includes(key)){
+     const candidate=new Image();
+     if(nextScene===0&&nextMoment===0){
+      candidate.srcset='/media/owner-selects/arena-jersey-768.jpg 768w, /media/owner-selects/arena-jersey.jpeg 1290w';
+      candidate.sizes='(max-width:760px) 100vw, 76vw';
+     }
+     candidate.src=scenes[nextScene].moments[nextMoment].poster;
+     let timeout:number|undefined;
+     try{
+      await Promise.race([candidate.decode(),new Promise<never>((_,reject)=>{timeout=window.setTimeout(()=>reject(new Error('Timed out')),6000);})]);
+     }catch{
+      if(id===transitionId.current){setLoading(false);setPaused(true);setMediaNotice('This scene couldn’t load. The previous shot is still available.');}
+      return;
+     }finally{window.clearTimeout(timeout);}
+    }
+    if(id!==transitionId.current)return;
+    if(changeScene&&!reduce){
+     setHeadlineOut(true);
+     await new Promise<void>(resolve=>window.setTimeout(resolve,150));
+    }
+    if(id!==transitionId.current)return;
+    markReady(nextScene,nextMoment);
+    showMoment(nextMoment,nextScene);
+    setScene(nextScene);
+    setHeadlineOut(false);
+    setLoading(false);
+   })();
+  };
+ });
 
  // The opening image gets bandwidth before secondary marks and scene thumbnails.
  useEffect(()=>{
@@ -91,7 +141,11 @@ export function StudioScene(){
  // One actual clock drives the visible progress and scene advance; pausing preserves elapsed time.
  useEffect(()=>{
   const node=progress.current;if(!node)return;
-  const tween=gsap.fromTo(node,{scaleX:0},{scaleX:1,duration:12,ease:'none',paused:true,onUpdate:function(){const index=Math.min(2,Math.floor(this.progress()*3));if(momentRef.current!==index){momentRef.current=index;setMoment(index);setSeenMoments(values=>values.includes(`${scene}-${index}`)?values:[...values,`${scene}-${index}`])}},onComplete:()=>{const next=(scene+1)%scenes.length;momentRef.current=0;setMoment(0);setSeenMoments(values=>values.includes(`${next}-0`)?values:[...values,`${next}-0`]);setScene(next)}});
+  let lastRequested=0;
+  const tween=gsap.fromTo(node,{scaleX:0},{scaleX:1,duration:12,ease:'none',paused:true,
+    onUpdate:function(){const index=Math.min(2,Math.floor(this.progress()*3));if(momentRef.current!==index&&index!==lastRequested){lastRequested=index;transfer.current(scene,index);}},
+    onComplete:()=>{const next=(scene+1)%scenes.length;transfer.current(next,0);}
+  });
   cycle.current=tween;
   return()=>{tween.kill();cycle.current=null};
  },[scene]);
@@ -107,18 +161,7 @@ export function StudioScene(){
   return()=>currentVideos.forEach(video=>video?.pause());
  },[scene,moment,stopped]);
 
- useLayoutEffect(()=>{
-  const frame=frames.current[scene];if(!frame||reduce)return;
-  const context=gsap.context(()=>{
-   if(scene===0)return;
-   gsap.timeline().addLabel('shutter')
-    .fromTo('.cn-film',scene===0?{scale:1.03}:{clipPath:'inset(0% 0% 100% 0%)',scale:1.06},{clipPath:'inset(0% 0% 0% 0%)',scale:1,duration:1.15,ease:'power3.inOut'},'shutter')
-    .addLabel('language',.12)
-    .fromTo('.cn-word-inner',{yPercent:115,rotate:4},{yPercent:0,rotate:0,stagger:.13,duration:1.05,ease:'power4.out'},'language')
-    .fromTo('.cn-scene-link',{opacity:0,y:12},{opacity:1,y:0,duration:.6},.65);
-  },frame);
-  return()=>context.revert();
- },[scene,reduce]);
+
 
  useLayoutEffect(()=>{
   if(reduce)return;
@@ -147,7 +190,7 @@ export function StudioScene(){
     .addLabel('presence')
     .to('.cn-headline',{yPercent:-8,xPercent:-2,scale:.98,ease:'none'},'presence')
     .to('.cn-film-field',{xPercent:2,scale:1.025,ease:'none'},'presence')
-    .to('.cn-signature',{xPercent:2,letterSpacing:'-.035em',ease:'none'},'presence')
+    .to('.cn-signature',{xPercent:2,ease:'none'},'presence')
     .addLabel('handoff')
     .to('.cn-scroll-cue',{opacity:0,ease:'none'},'presence');
    gsap.utils.toArray<HTMLElement>('.st-approach h2,.st-experiences>h2,.st-artist h2').forEach(heading=>{
@@ -158,12 +201,13 @@ export function StudioScene(){
   return()=>{cancelled=true;context?.revert()};
  },[reduce,mediaReady]);
 
- const choose=(index:number)=>{cycle.current?.progress(0);showMoment(0,index);setScene(index)};
- return <section ref={root} className="cn-sequence" aria-label="DJ YS performance films" data-static={reduce} data-paused={stopped}
+ const choose=(index:number)=>{if(index!==scene){transfer.current(index,0);const room=rooms[index];if(room)switchAudio(room)}else if(moment!==0){cycle.current?.progress(0,true);transfer.current(index,0)}};
+ return <section ref={root} className="cn-sequence" aria-label="DJ YS performance films" data-static={reduce} data-paused={stopped} data-headline-out={headlineOut}
   onFocusCapture={event=>setFocusWithin(event.target.matches(':focus-visible'))} onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget))setFocusWithin(false)}}>
   <div ref={stage} className="cn-stage">
+   {mediaNotice&&<p role="status" className="cn-load-notice">{mediaNotice}</p>}
    <div className="cn-grid" aria-hidden="true"/>
-   {scenes.map((item,index)=><div key={item.name} ref={node=>{frames.current[index]=node}} className="cn-frame" data-active={scene===index} data-scene={index} aria-hidden={scene!==index} inert={scene!==index}>
+   {scenes.map((item,index)=><div key={item.name} className="cn-frame" data-active={scene===index} data-scene={index} aria-hidden={scene!==index} inert={scene!==index}>
     <div className="cn-film-field" aria-hidden="true"><div className="cn-film">{item.moments.map((media,momentIndex)=>{
      const opening=index===0&&momentIndex===0;
      const shown=seenMoments.includes(`${index}-${momentIndex}`);
@@ -178,12 +222,13 @@ export function StudioScene(){
     })}</div></div>
     <div className="cn-headline" aria-label={item.words.join(' ')}>
      {item.words.map((word,wordIndex)=><div className={`cn-word cn-word-${wordIndex}`} key={word}><span className="cn-word-inner">{word}</span></div>)}
-     <p className="cn-intro">DJ & emcee / Twin Cities + beyond</p><div className="cn-links"><Link className="cn-date" href={bookingHref(rooms[index])}>Check your date <span aria-hidden="true">↗</span></Link><Link className="cn-scene-link" href={item.href}>{item.link}<ArrowUpRight aria-hidden="true"/></Link></div>
+     <p className="cn-intro">{index===0?flagshipAuthority:'DJ & emcee / Twin Cities + beyond'}</p><div className="cn-links"><Link className="cn-date" href={bookingHref(rooms[index])}>Check your date <span aria-hidden="true">{'\u2197\uFE0E'}</span></Link><Link className="cn-scene-link" href={item.href}>{item.link}<ArrowUpRight aria-hidden="true"/></Link></div><p className="cn-reassurance">{bookingReassurance}</p>{scene===index&&<HearTheRoom room={rooms[index]}/>}
     </div>
    </div>)}
+   <div className="cn-flagship-planner"><FlagshipPlanner home/></div>
    <div className="cn-bottom">
     <div className="cn-identity"><h1 className="cn-signature">DJ YS</h1><span className="cn-mih">{mediaReady?<img fetchPriority="low" src="/media/owner-selects/mih-chrome-320.png" alt="Make It Happen Entertainment" width="320" height="289"/>:<span className="sr-only">Make It Happen Entertainment</span>}</span></div>
-    <div className="cn-controls"><div className="cn-moment-controls"><span key={`${scene}-${moment}`} className="cn-moment-caption">{currentMoment.label}</span><div role="group" aria-label="Moments in this scene">{active.moments.map((media,index)=><button key={media.poster} type="button" aria-label={`Show moment ${index+1}: ${media.label}`} aria-pressed={moment===index} onClick={()=>{showMoment(index);cycle.current?.progress((index+.02)/3);setPaused(true)}}><span/></button>)}</div><span className="cn-moment-count">{String(moment+1).padStart(2,'0')} / 03</span></div><div className="cn-clock"><span>{String(scene+1).padStart(2,'0')} / {active.name}</span><div className="cn-progress"><span ref={progress}/></div><button type="button" className="cn-pause" disabled={reduce} aria-label={reduce?'Motion disabled by your preferences':paused?'Play scene motion':'Pause scene motion'} onClick={()=>{setFocusWithin(false);togglePaused(!paused)}}>{paused||reduce?<Play aria-hidden="true"/>:<Pause aria-hidden="true"/>}</button></div>
+    <div className="cn-controls"><div className="cn-moment-controls"><span key={`${scene}-${moment}`} className="cn-moment-caption">{currentMoment.label}</span><div role="group" aria-label="Moments in this scene">{active.moments.map((media,index)=><button key={media.poster} type="button" aria-label={`Show moment ${index+1}: ${media.label}`} aria-pressed={moment===index} onClick={()=>{cycle.current?.progress((index+.02)/3,true);setPaused(true);transfer.current(scene,index)}}><span/></button>)}</div><span className="cn-moment-count">{String(moment+1).padStart(2,'0')} / 03</span></div><div className="cn-clock"><span>{String(scene+1).padStart(2,'0')} / {active.name}</span><div className="cn-progress"><span ref={progress}/></div><button type="button" className="cn-pause" disabled={reduce} aria-label={reduce?'Motion disabled by your preferences':paused?'Play scene motion':'Pause scene motion'} onClick={()=>{setFocusWithin(false);togglePaused(!paused)}}>{paused||reduce?<Play aria-hidden="true"/>:<Pause aria-hidden="true"/>}</button></div>
      <nav className="cn-scene-nav" aria-label="Choose an experience scene">{scenes.map((item,index)=><button type="button" key={item.name} onClick={()=>choose(index)} aria-label={`Show ${item.name} scene`} aria-pressed={scene===index}><span className="cn-scene-thumb" aria-hidden="true">{mediaReady&&<img src={`/media/cinema/scene-thumb-${index}.jpg`} alt="" loading="lazy" fetchPriority="low" width="120" height="68"/>}</span><span>{item.name}</span></button>)}</nav>
     </div>
    </div>

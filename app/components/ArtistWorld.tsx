@@ -54,7 +54,7 @@ export function ArtistWorld({ showCredentialAssets = false }: { showCredentialAs
     </figure>
     <div className="aw-story">
       <p>Jordan Townsend. DJ YS. Formerly DJ YoungStar. From the arena booth to your first dance, the approach stays personal: listen closely, prepare thoughtfully, and give the room something to remember.</p>
-      <div className="aw-actions"><Link className="st-button" href="/booking">Check your date<ArrowUpRight aria-hidden="true" /></Link><Link className="st-text-link" href="/about">Meet Jordan<ArrowUpRight aria-hidden="true" /></Link><Link className="st-text-link" href="/music">Listen<ArrowUpRight aria-hidden="true" /></Link></div>
+      <div className="aw-actions"><Link className="st-button" href="/booking">Check your date <span aria-hidden="true">{'\u2197\uFE0E'}</span></Link><Link className="st-text-link" href="/about">Meet Jordan<ArrowUpRight aria-hidden="true" /></Link><Link className="st-text-link" href="/music">Listen<ArrowUpRight aria-hidden="true" /></Link></div>
       {showCredentialAssets && <Link className="st-text-link aw-sources" href="/press#published-credentials-title">Published career sources<ArrowUpRight aria-hidden="true" /></Link>}
     </div>
     <button className="aw-motion" type="button" aria-pressed={paused} onClick={() => setPaused(value => !value)}>{paused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}{paused ? 'Enable motion' : 'Pause motion'}</button>

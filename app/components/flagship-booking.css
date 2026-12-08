@@ -1,0 +1,40 @@
+.flagship-booking .booking-intro,.flagship-booking .booking-form-shell { width:min(100%,48rem); margin-inline:auto; }
+.flagship-booking .booking-form-shell { display:grid; min-width:0; }
+.flagship-booking .availability-form-v2 { min-width:0; }
+.flagship-booking .availability-form-v2 .form-step:not([hidden]) { display:grid; gap:14px; }
+.flagship-booking .availability-form-v2 :is(input:not([type=checkbox]), select, button, summary),
+.flagship-booking .availability-form-v2 .consent-label, .flagship-booking .event-choice { min-height:44px; min-width:44px; }
+.flagship-booking .event-choice { text-align:left; background:transparent; }
+.flagship-booking .event-choice[aria-pressed=true] { outline:2px solid currentColor; outline-offset:-2px; }
+.flagship-booking .booking-more label { display:grid; margin-block:8px; }
+.flagship-booking .booking-more[open] { padding-block-end:12px; }
+.flagship-quick-fill { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px 12px; align-items:end; margin:12px 0 20px; }
+.flagship-quick-fill label { display:grid; gap:6px; min-width:0; }
+.flagship-quick-fill p { grid-column:1 / -1; margin:0; }
+.flagship-quick-fill :is(input,button),.flagship-planner-summary,.flagship-planner-fields :is(input,select,button),.flagship-planner-trigger,.flagship-producer button { min-height:44px; }
+.flagship-quick-fill button,.flagship-planner-fields button,.flagship-planner-trigger,.flagship-producer button { padding:8px 12px; border:1px solid currentColor; }
+.flagship-planner { margin-block:12px; border-block:1px solid currentColor; }
+.flagship-planner summary { min-height:48px; padding:10px 0; cursor:pointer; }
+.flagship-planner summary span { font-size:.8em; margin-inline-start:.55em; }
+.flagship-planner-dialog { max-height:100dvh; overflow-y:auto; overscroll-behavior:contain; }
+.flagship-planner-dialog .flagship-planner-fields { margin:18px 20px; }
+.flagship-planner-fields { display:grid; grid-template-columns:1fr; gap:12px; padding-block:0 14px; }
+.flagship-planner-fields label { display:grid; gap:4px; }
+.flagship-planner-fields :is(input,select) { min-width:0; width:100%; background:transparent; color:inherit; border:1px solid currentColor; padding-inline:10px; }
+.flagship-planner-fields select option { color:#141310; background:#f4f1ea; }
+.flagship-vibes { display:flex; flex-wrap:wrap; gap:6px; margin-block:6px; }
+.flagship-vibes [aria-pressed=true] { background:#141310; color:#f4f1ea; }
+.flagship-planner-dialog .flagship-vibes [aria-pressed=true] { color:#141310; background:#f4f1ea; }
+.flagship-planner-result { display:grid; align-items:start; gap:10px; }
+.flagship-planner-result ol { display:grid; gap:8px; padding-inline-start:1.25em; }
+.flagship-planner-result li span { display:block; }
+.flagship-planner-result a { display:inline-flex; align-items:center; min-height:44px; }
+.flagship-planner-result .flagship-suggestions { white-space:pre-wrap; }
+.flagship-producer { margin-block:18px; padding:16px; border:1px solid currentColor; text-align:left; }
+.flagship-producer dt { font-weight:650; margin-top:10px; }
+.flagship-producer dd { margin-inline-start:0; }
+.flagship-inquiry-blueprint { padding:10px; border:1px solid currentColor; }
+.flagship-spinner { width:1em;height:1em;border:1px solid currentColor;border-right-color:transparent;border-radius:50%;animation:flagship-spin .7s linear infinite;display:inline-block; }
+@keyframes flagship-spin { to { transform:rotate(360deg); } }
+@media(max-width:450px){ .flagship-quick-fill { grid-template-columns:1fr; } }
+@media(prefers-reduced-motion:reduce){.flagship-spinner{animation:none}}

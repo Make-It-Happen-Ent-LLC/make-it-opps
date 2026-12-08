@@ -1,0 +1,191 @@
+/* Last public stylesheet. Preserve original photographs, the Arena shutter and private surfaces. */
+.studio-site {
+  --st-ink:#141310;
+  --st-paper:#f4f1ea;
+  --st-muted:#b8b3a8;
+  --st-line:rgb(244 241 234 / .14);
+  --flagship-surface:#1c1a17;
+  --flagship-light-rule:rgb(20 19 16 / .12);
+  --flagship-dark-rule:rgb(244 241 234 / .14);
+  --flagship-light-muted:#57534a;
+  --st-display:var(--font-sans,"YS Bricolage",Arial,sans-serif);
+  --st-body:var(--font-sans,"DJ YS Sans",Arial,sans-serif);
+  --st-serif:var(--font-serif,"Studio Serif",Georgia,serif);
+  --flagship-display:clamp(2.625rem,5.2vw + 1rem,5.5rem);
+  --flagship-section:clamp(1.875rem,3.1vw + .75rem,3.375rem);
+  --flagship-card:clamp(1.25rem,1.4vw + .75rem,1.75rem);
+  --flagship-lead:clamp(1.0625rem,.6vw + .9rem,1.25rem);
+  --flagship-page-pad:clamp(20px,4.2vw,48px);
+  --flagship-vertical:clamp(64px,9vw,128px);
+  --flagship-ease:cubic-bezier(.16,1,.3,1);
+}
+
+.studio-site .st-paper { background:var(--st-paper); color:var(--st-ink); }
+.studio-site .site-header:before { content:none; }
+.studio-site .site-header { -webkit-backdrop-filter:blur(12px); }
+.studio-site :is(.st-route-heading,.st-wedding-hero-copy) h1 {
+  font-family:var(--st-display);
+  font-size:var(--flagship-display);
+  font-weight:700;
+  line-height:.96;
+  letter-spacing:-.032em;
+}
+.studio-site :is(.st-approach,.st-experiences,.st-close,.st-route-proof,.st-route-conviction,.st-wedding-overture,.st-wedding-care,.st-wedding-jordan,.flagship-energy,.px-legal) h2 {
+  font-family:var(--st-display);
+  font-size:var(--flagship-section);
+  font-weight:600;
+  line-height:1.05;
+  letter-spacing:-.025em;
+}
+.studio-site .st-experiences>h2 em,
+.studio-site .st-close>h2 em { font-size:1em; line-height:inherit; }
+.studio-site :is(.st-approach,.st-experiences,.st-process,.st-close) {
+  padding-inline:max(var(--flagship-page-pad),calc((100% - 80rem) / 2 + var(--flagship-page-pad)));
+}
+.studio-site .st-experiences,
+.studio-site .st-close { padding-block:var(--flagship-vertical); }
+.studio-site .st-approach-foot>p,
+.studio-site :is(.st-wedding-hero-copy,.st-route-heading)>div>p { font-size:var(--flagship-lead); line-height:1.55; }
+.studio-site :is(.st-experience,.st-process-row,.st-wedding-moments,.st-route-gallery) h3 {
+  font-family:var(--st-display);
+  font-size:var(--flagship-card);
+  font-weight:600;
+  line-height:1.18;
+  letter-spacing:-.015em;
+}
+.studio-site :is(.st-experience,.st-process-row,.st-wedding-moments,.flagship-energy) p {
+  font-size:1rem; line-height:1.65;
+}
+.studio-site :is(.st-label,.cn-moment-count,.archive-results-count,.flagship-energy summary small) {
+  font-variant-numeric:tabular-nums; font-size:.75rem; letter-spacing:.14em;
+}
+.studio-site .st-paper :is(.st-experience p,.st-label,.st-private-link)>span { color:var(--flagship-light-muted); }
+.studio-site .st-paper :is(.st-experience p,.st-approach-foot>span) { color:var(--flagship-light-muted); }
+.studio-site .st-route-gallery figcaption { border-color:var(--flagship-light-rule); }
+.studio-site .st-route-gallery figure>div { background:var(--flagship-surface); }
+.studio-site .flagship-guarantee { border-color:var(--flagship-dark-rule); }
+.studio-site .st-paper .flagship-guarantee { border-color:var(--flagship-light-rule); }
+.studio-site :is(.st-button,.cn-date,.nm-header-cta,.flagship-menu-booking) > span[aria-hidden="true"] {
+  display:inline-block; transition:transform 150ms ease-in;
+}
+@media (hover:hover) {
+  .studio-site :is(.st-button,.cn-date,.nm-header-cta,.flagship-menu-booking):hover > span[aria-hidden="true"] {
+    transform:translate3d(2px,-2px,0); transition-timing-function:var(--flagship-ease);
+  }
+}
+.studio-site :is(.cn-date,.st-button,.flagship-menu-booking,.cn-scene-nav button):active { transform:scale(.98); }
+.studio-site :is(.cn-date,.st-button,.flagship-menu-booking) { transition-property:transform,opacity; transition-duration:180ms; transition-timing-function:var(--flagship-ease); }
+.studio-site :is(button,a):focus-visible { outline-offset:3px; }
+
+.studio-site .st-experience-grid { align-items:stretch; }
+.studio-site .st-experience-3 {
+  display:flex; flex-direction:column; height:100%; grid-column:auto; gap:0;
+}
+.studio-site .st-experience-3 .st-experience-photo {
+  grid-row:auto; position:relative; width:100%; aspect-ratio:4/5;
+  min-height:260px; overflow:hidden; background:var(--flagship-surface);
+}
+.studio-site .st-experience-3 :is(h3,p) { align-self:stretch; }
+.studio-site .st-experience-3 h3 { margin-top:16px; }
+.studio-site .st-experience-photo :is(picture,img) { width:100%; height:100%; }
+.studio-site .st-experience-photo img { display:block; object-fit:cover; }
+.studio-site .ys-official-player { position:relative; aspect-ratio:16/9; overflow:hidden; }
+.studio-site .ys-official-player iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+.studio-site .archive-media { position:relative; aspect-ratio:16/10; background:var(--flagship-surface); }
+.studio-site .archive-media>img { object-fit:cover; }
+
+.studio-site :is(.cn-sequence,.cn-stage,.cn-film) { background:var(--st-ink); }
+.studio-site .cn-film { mask-image:none; -webkit-mask-image:none; }
+.studio-site .cn-film:after { background:none; }
+.studio-site .cn-shot[data-full-portrait] { background:var(--flagship-surface); }
+.studio-site .cn-headline {
+  max-width:35.5rem; overflow:visible;
+}
+.studio-site .cn-word { overflow:visible; }
+.studio-site .cn-frame { transition:opacity 320ms cubic-bezier(.22,1,.36,1); }
+.studio-site .cn-sequence :is(.cn-moment-controls button,.cn-pause,.cn-scene-nav button) { min-width:44px; min-height:44px; }
+.studio-site .cn-moment-controls>div { flex:none; gap:0; }
+.studio-site .cn-moment-controls>span { min-width:0; }
+.studio-site .cn-moment-caption { overflow-wrap:anywhere; }
+.studio-site .cn-moment-count { white-space:nowrap; }
+.studio-site :is(.st-route-shade,.st-wedding-hero-shade,.st-wedding-film-shade) { background:rgb(20 19 16 / .18); }
+.studio-site .st-route-live .st-route-media { mask-image:none; -webkit-mask-image:none; }
+.studio-site :is(.st-route-heading,.st-wedding-hero-copy) {
+  background:rgb(20 19 16 / .92);
+  color:var(--st-paper);
+  max-width:min(100%,64rem);
+  padding:clamp(18px,3vw,44px);
+  border-inline-start:1px solid var(--flagship-dark-rule);
+}
+.studio-site :is(.st-route-heading,.st-wedding-hero-copy) p { color:var(--st-paper); }
+.studio-site .aw-cutout:after { background:none; }
+.studio-site .aw-monogram { filter:none; }
+
+@media(min-width:640px) {
+  .studio-site .st-experience-3 .st-experience-photo { aspect-ratio:16/10; }
+}
+@media(min-width:1024px) {
+  .studio-site .st-experience-3 {
+    grid-column:1 / -1;
+    display:grid;
+    grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+    column-gap:clamp(24px,4vw,48px);
+    grid-template-rows:1fr 1fr;
+  }
+  .studio-site .st-experience-3 .st-experience-photo { grid-row:span 2; }
+}
+@media(min-width:761px) {
+  .studio-site .cn-film-field { width:76%; }
+  .studio-site .cn-headline { width:44%; padding:clamp(14px,2.1vw,32px); background:var(--st-ink); border-inline-start:1px solid var(--flagship-dark-rule); }
+  .studio-site .cn-controls { padding:12px clamp(10px,1.5vw,22px); background:var(--st-ink); }
+}
+@media(max-width:760px) {
+  .studio-site .cn-stage { height:max(740px,100svh); min-height:740px; overflow:clip; }
+  .studio-site .cn-sequence { height:auto; min-height:740px; }
+  .studio-site .cn-film-field { width:100%; height:48%; }
+  .studio-site .cn-headline {
+    top:48%; left:0;
+    width:100%; max-width:none; padding:12px var(--flagship-page-pad) 6px;
+    background:var(--st-ink);
+  }
+  .studio-site .cn-bottom { inset:auto var(--flagship-page-pad) 14px; }
+  .studio-site .cn-identity { bottom:calc(max(740px,100svh) * .52 - 147px); }
+  .studio-site .cn-signature { font-size:clamp(66px,22vw,125px); }
+  .studio-site .cn-links { column-gap:12px; row-gap:0; }
+  .studio-site .cn-intro { margin:7px 0 8px!important; }
+  .studio-site .cn-date { gap:8px; padding-inline:11px; }
+  .studio-site .cn-scene-link { gap:7px; max-width:none; }
+  .studio-site .cn-scene-nav { gap:5px; }
+  .studio-site .cn-scene-nav button { min-width:44px; font-size:clamp(.7rem,2.8vw,.82rem); }
+  .studio-site .cn-clock { margin-bottom:6px; }
+}
+@media(max-width:370px) {
+  .studio-site .cn-headline { padding-inline:16px; }
+  .studio-site .cn-intro { font-size:.75rem; }
+  .studio-site .cn-scene-link { font-size:.75rem; }
+}
+@media(prefers-reduced-motion:reduce) {
+  html:has(.studio-site) { scroll-behavior:auto; }
+  .studio-site :is(.cn-frame,.cn-date,.st-button,.nm-header-cta,.flagship-menu-booking) { transition:none; }
+  .studio-site :is(.st-button,.cn-date,.nm-header-cta,.flagship-menu-booking) > span[aria-hidden="true"] { transition:none; transform:none; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  html:has(.studio-site) { scroll-behavior:smooth; }
+}
+/* Legacy mobile header sets a larger minimum; this header is a 72px unit. */
+.studio-site .nm-header.site-header { box-sizing:border-box; height:72px!important; min-height:72px!important; max-height:72px!important; padding-block:0!important; }
+.studio-site :is(.st-button,.cn-date,.nm-header-cta,.flagship-menu-booking) > span[aria-hidden="true"] {
+  font-variant-emoji:text;
+}
+@media(max-width:760px) {
+  .studio-site .cn-bottom .cn-identity {
+    bottom:calc(max(740px,100svh) * .52 + 8px);
+    margin:0; left:0;
+  }
+}
+@media(max-width:359px) {
+  .studio-site .nm-header.site-header { gap:6px; padding-inline:10px!important; }
+  .studio-site .nm-header.site-header .flagship-header-booking {
+    padding-inline:8px; gap:5px;
+  }
+}
