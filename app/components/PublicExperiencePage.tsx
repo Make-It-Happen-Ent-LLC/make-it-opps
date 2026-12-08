@@ -100,7 +100,7 @@ const routeArt: Record<string, RouteArt> = {
     visuals: [
       { kind: 'video', src: '/media/selected/ces-audiocu-portrait.mp4', poster: '/media/selected/ces-audiocu-poster.jpg', alt: 'DJ YS performing at the AudioCu booth at CES Las Vegas', label: 'AudioCu / CES Las Vegas 2025' },
       { src: '/media/drive/corporate-yahoo-1280.webp', srcSet: '/media/drive/corporate-yahoo-480.webp 480w, /media/drive/corporate-yahoo-768.webp 768w, /media/drive/corporate-yahoo-1280.webp 1280w', alt: 'DJ YS behind the decks in a yellow Yahoo shirt at a branded event', label: 'Yahoo / DJ YS behind the decks' },
-      { src: '/media/drive/corporate-verizon-1280.webp', srcSet: '/media/drive/corporate-verizon-480.webp 480w, /media/drive/corporate-verizon-768.webp 768w, /media/drive/corporate-verizon-1280.webp 1280w', alt: 'DJ YS at the turntables in front of a colorful Verizon event backdrop', label: 'Verizon / DJ YS at the turntables' },
+      { src: '/media/drive/corporate-verizon-1280.webp', srcSet: '/media/drive/corporate-verizon-480.webp 480w, /media/drive/corporate-verizon-768.webp 768w, /media/drive/corporate-verizon-1280.webp 1280w', alt: 'DJ YS at the turntables in front of a colorful Verizon event backdrop', label: 'Verizon — Event activation & brand set' },
     ],
   },
   live: {
@@ -120,6 +120,7 @@ const routeArt: Record<string, RouteArt> = {
     visuals: [
       { kind: 'video', src: '/media/archive/reel-01.mp4', poster: '/media/archive/poster-01.webp', alt: 'DJ YS at the decks facing an engaged nightclub crowd', label: 'Inside the club / live footage' },
       { kind: 'video', src: '/media/selected/live-palace-opening-set.mp4', poster: '/media/selected/live-palace-opening-set-poster.jpg', alt: 'DJ YS on the decks during an opening set, with a packed theater floor behind him', label: 'The Palace / opening set' },
+      {src:'/media/field-notes/first-avenue-clean.webp',alt:'DJ YS on the microphone at First Avenue under blue and yellow lighting',label:'First Avenue — Mainroom set & crowd'},{src:'/media/field-notes/soundset-close-clean.webp',alt:'DJ YS on the microphone in the supplied Soundset archive',label:'Soundset / on the microphone'},
     ],
   },
   music: {
@@ -156,8 +157,8 @@ const routeArt: Record<string, RouteArt> = {
     visuals: [],
   },
   press: {
-    hero: '',
-    heroAlt: '',
+    hero: '/media/owner-selects/arena-colleagues.jpg',
+    heroAlt: 'DJ YS and a colleague on the arena floor',
     layout: 'press',
     proofLabel: 'FROM THE SOURCE',
     proofTitle: 'The story, the sources, and the right booking contact.',
@@ -197,7 +198,7 @@ export function PublicExperiencePage({ routeKey, page, initialEventType = '' }: 
   } : routeKey === 'live-music' ? {...routeArt.live,
     hero:'/media/studio-originals/live-stage-2800.webp',heroAlt:'DJ YS performing on a live stage',
     proofLabel:'ON STAGE',proofTitle:'A microphone. A crowd. A live connection.',detailKicker:'Artist and festival appearances',convictionEyebrow:'LIVE PERFORMANCE',convictionTitle:'From the first entrance',convictionAccent:'to the final handoff.',convictionBody:'On-stage work follows the artist, the audience and the production around them.',finalEyebrow:'ARTISTS + FESTIVALS',finalTitle:'Build the live set.',
-    visuals:[{src:'/media/field-notes/first-avenue-clean.webp',alt:'DJ YS on the microphone at First Avenue under blue and yellow lighting',label:'First Avenue / from the source archive'},{src:'/media/field-notes/soundset-close-clean.webp',alt:'DJ YS on the microphone in the supplied Soundset archive',label:'Soundset / on the microphone'}]
+    visuals:[{src:'/media/field-notes/first-avenue-clean.webp',alt:'DJ YS on the microphone at First Avenue under blue and yellow lighting',label:'First Avenue — Mainroom set & crowd'},{src:'/media/field-notes/soundset-close-clean.webp',alt:'DJ YS on the microphone in the supplied Soundset archive',label:'Soundset / on the microphone'}]
   } : routeArt[routeKey] ?? {...routeArt.about,hero:'',visuals:[]};
   return <StudioExperience routeKey={routeKey} page={page} art={art}/>;
 }

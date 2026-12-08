@@ -1,5 +1,6 @@
 'use client';
 /* eslint-disable @next/next/no-img-element -- Local original-derived posters with explicit cinematic framing. */
+import { bookingHref, rooms } from '@/lib/flagship-routing';
 import { gsap } from 'gsap';
 import Link from 'next/link';
 import { Pause, Play, ArrowUpRight, ArrowDown } from 'lucide-react';
@@ -15,7 +16,7 @@ const scenes:ReadonlyArray<{name:string;words:readonly string[];href:string;link
   {poster:'/media/owner-selects/wedding-ceremony-arch.webp',position:'center 52%',mobilePosition:'center 50%',label:'Make space for the moment'},
   {poster:'/media/owner-selects/wedding-couple-and-room.webp',position:'center 45%',mobilePosition:'center 45%',label:'Love at full volume'},
   {poster:'/media/studio-originals/wedding-close-dance-poster.webp',film:'/media/studio-originals/wedding-close-dance.mp4',position:'center 35%',mobilePosition:'center 38%',label:'Just the two of you'}]},
- {name:'On stage',words:['Live in','the moment.'],href:'/live-music',link:'Artists & live performance',moments:[
+ {name:'On stage',words:['Live in','the moment.'],href:'/live',link:'Artists & live performance',moments:[
   {poster:'/media/owner-selects/live-microphone.webp',position:'center',mobilePosition:'center',fullPortrait:true,label:'Behind the sound'},
   {poster:'/media/cinema/stage-poster.webp',film:'/media/cinema/stage.mp4',position:'center 42%',label:'Turn it up'},
   {poster:'/media/owner-selects/live-original-1800.jpg',position:'center 32%',mobilePosition:'center 30%',label:'Meet the energy'}]},
@@ -45,6 +46,10 @@ export function StudioScene(){
  const [pageVisible,setPageVisible]=useState(true);
  const [focusWithin,setFocusWithin]=useState(false);
  const reduce=useSyncExternalStore(subscribe,staticPreference,()=>true);
+ useEffect(() => {
+  try { if (localStorage.getItem('djys_motion_paused') === 'true') setPaused(true); } catch {/* Optional storage. */}
+ }, []);
+ const togglePaused=(value:boolean)=>{setPaused(value);try{localStorage.setItem('djys_motion_paused',String(value))}catch{/* Optional storage. */}};
  const stopped=paused||reduce||!visible||!pageVisible||focusWithin||!readyMoments.includes(`${scene}-${moment}`);
  const root=useRef<HTMLElement>(null);
  const stage=useRef<HTMLDivElement>(null);
@@ -105,6 +110,7 @@ export function StudioScene(){
  useLayoutEffect(()=>{
   const frame=frames.current[scene];if(!frame||reduce)return;
   const context=gsap.context(()=>{
+   if(scene===0)return;
    gsap.timeline().addLabel('shutter')
     .fromTo('.cn-film',scene===0?{scale:1.03}:{clipPath:'inset(0% 0% 100% 0%)',scale:1.06},{clipPath:'inset(0% 0% 0% 0%)',scale:1,duration:1.15,ease:'power3.inOut'},'shutter')
     .addLabel('language',.12)
@@ -152,7 +158,7 @@ export function StudioScene(){
   return()=>{cancelled=true;context?.revert()};
  },[reduce,mediaReady]);
 
- const choose=(index:number)=>{cycle.current?.progress(0);showMoment(0,index);setScene(index);setPaused(false)};
+ const choose=(index:number)=>{cycle.current?.progress(0);showMoment(0,index);setScene(index)};
  return <section ref={root} className="cn-sequence" aria-label="DJ YS performance films" data-static={reduce} data-paused={stopped}
   onFocusCapture={event=>setFocusWithin(event.target.matches(':focus-visible'))} onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget))setFocusWithin(false)}}>
   <div ref={stage} className="cn-stage">
@@ -172,12 +178,12 @@ export function StudioScene(){
     })}</div></div>
     <div className="cn-headline" aria-label={item.words.join(' ')}>
      {item.words.map((word,wordIndex)=><div className={`cn-word cn-word-${wordIndex}`} key={word}><span className="cn-word-inner">{word}</span></div>)}
-     <p className="cn-intro">DJ & emcee / Twin Cities + beyond</p><div className="cn-links"><Link className="cn-date" href="/booking">Check your date<ArrowUpRight aria-hidden="true"/></Link><Link className="cn-scene-link" href={item.href}>{item.link}<ArrowUpRight aria-hidden="true"/></Link></div>
+     <p className="cn-intro">DJ & emcee / Twin Cities + beyond</p><div className="cn-links"><Link className="cn-date" href={bookingHref(rooms[index])}>Check your date <span aria-hidden="true">↗</span></Link><Link className="cn-scene-link" href={item.href}>{item.link}<ArrowUpRight aria-hidden="true"/></Link></div>
     </div>
    </div>)}
    <div className="cn-bottom">
     <div className="cn-identity"><h1 className="cn-signature">DJ YS</h1><span className="cn-mih">{mediaReady?<img fetchPriority="low" src="/media/owner-selects/mih-chrome-320.png" alt="Make It Happen Entertainment" width="320" height="289"/>:<span className="sr-only">Make It Happen Entertainment</span>}</span></div>
-    <div className="cn-controls"><div className="cn-moment-controls"><span key={`${scene}-${moment}`} className="cn-moment-caption">{currentMoment.label}</span><div role="group" aria-label="Moments in this scene">{active.moments.map((media,index)=><button key={media.poster} type="button" aria-label={`Show moment ${index+1}: ${media.label}`} aria-pressed={moment===index} onClick={()=>{showMoment(index);cycle.current?.progress((index+.02)/3);setPaused(true)}}><span/></button>)}</div><span className="cn-moment-count">{String(moment+1).padStart(2,'0')} / 03</span></div><div className="cn-clock"><span>{String(scene+1).padStart(2,'0')} / {active.name}</span><div className="cn-progress"><span ref={progress}/></div><button type="button" className="cn-pause" disabled={reduce} aria-label={reduce?'Motion disabled by your preferences':paused?'Play scene motion':'Pause scene motion'} onClick={()=>{setFocusWithin(false);setPaused(value=>!value)}}>{paused||reduce?<Play aria-hidden="true"/>:<Pause aria-hidden="true"/>}</button></div>
+    <div className="cn-controls"><div className="cn-moment-controls"><span key={`${scene}-${moment}`} className="cn-moment-caption">{currentMoment.label}</span><div role="group" aria-label="Moments in this scene">{active.moments.map((media,index)=><button key={media.poster} type="button" aria-label={`Show moment ${index+1}: ${media.label}`} aria-pressed={moment===index} onClick={()=>{showMoment(index);cycle.current?.progress((index+.02)/3);setPaused(true)}}><span/></button>)}</div><span className="cn-moment-count">{String(moment+1).padStart(2,'0')} / 03</span></div><div className="cn-clock"><span>{String(scene+1).padStart(2,'0')} / {active.name}</span><div className="cn-progress"><span ref={progress}/></div><button type="button" className="cn-pause" disabled={reduce} aria-label={reduce?'Motion disabled by your preferences':paused?'Play scene motion':'Pause scene motion'} onClick={()=>{setFocusWithin(false);togglePaused(!paused)}}>{paused||reduce?<Play aria-hidden="true"/>:<Pause aria-hidden="true"/>}</button></div>
      <nav className="cn-scene-nav" aria-label="Choose an experience scene">{scenes.map((item,index)=><button type="button" key={item.name} onClick={()=>choose(index)} aria-label={`Show ${item.name} scene`} aria-pressed={scene===index}><span className="cn-scene-thumb" aria-hidden="true">{mediaReady&&<img src={`/media/cinema/scene-thumb-${index}.jpg`} alt="" loading="lazy" fetchPriority="low" width="120" height="68"/>}</span><span>{item.name}</span></button>)}</nav>
     </div>
    </div>

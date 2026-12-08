@@ -2,7 +2,10 @@ import type { NextConfig } from "next";
 import { withEve } from "eve/next";
 
 const nextConfig: NextConfig = {
-  images: { unoptimized: true },
+  images: { unoptimized: true, formats: ['image/avif', 'image/webp'] },
+  async redirects() {
+    return [{ source: '/live-music', destination: '/live', permanent: true }];
+  },
 };
 
 // Eve services are gated until the preview has signed JWT auth, a configured

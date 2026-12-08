@@ -7,7 +7,7 @@ import { EveLauncher } from '@/app/components/eve/EveLauncher';
 import { djYsPages } from '@/lib/djys-pages';
 import { bookingEventType } from '@/lib/booking-context';
 
-import { metadataForPage, publicIdentityGraph, serviceGraph, serializeJsonLd } from '@/lib/public-seo';
+import { metadataForPage, publicPageGraph, serializeJsonLd } from '@/lib/public-seo';
 
 type Props = { params: Promise<{ slug: string[] }>; searchParams: Promise<{ event?: string | string[] }> };
 const keyFrom = (slug: string[]) => slug.join('/');
@@ -24,6 +24,7 @@ export default async function PublicRoute({ params, searchParams }: Props) {
   const { slug } = await params;
   const key = keyFrom(slug);
   if (key==='contact') permanentRedirect('/booking');
+  if (key==='live-music') permanentRedirect('/live');
   const page = djYsPages[key];
   if (!page) notFound();
   const query = await searchParams;
@@ -31,8 +32,7 @@ export default async function PublicRoute({ params, searchParams }: Props) {
   const consistentEvent = key.startsWith('weddings') || key === 'corporate-events' || key === 'sports';
   return <div className={consistentEvent ? `public-site studio-site noma-site event-world ${key.startsWith('weddings') || key === 'corporate-events' ? 'mih-led-world' : ''}` : 'public-site studio-site'}>
     <a className="skip-link" href="#main">Skip to content</a>
-    {!page.noindex && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(publicIdentityGraph()) }} />}
-    {!page.noindex && serviceGraph(key) && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(serviceGraph(key)) }} />}
+    {!page.noindex && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(publicPageGraph(key, page.title)) }} />}
     <SiteHeader />
     <PublicExperiencePage routeKey={key} page={page} initialEventType={initialEventType} />
     <SiteFooter />

@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 
 export const publicSiteUrl = () => (process.env.PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'https://dj-ys-sites-migration.vercel.app')).replace(/\/$/, '');
 // /booking uses exactly the same ContactExperience as /contact; preserve both URLs.
-export const canonicalPath = (key: string) => key === 'contact' ? '/booking' : key === 'media' ? '/music' : key ? `/${key}` : '/';
-export const canonicalPublicPaths = ['/', '/weddings', '/weddings/planning-process', '/weddings/planners-and-venues', '/corporate-events', '/live', '/music', '/about', '/press', '/booking', '/sports', '/live-music', '/privacy', '/terms', '/accessibility'];
+export const canonicalPath = (key: string) => key === 'contact' ? '/booking' : key === 'media' ? '/music' : key === 'live-music' ? '/live' : key ? `/${key}` : '/';
+export const canonicalPublicPaths = ['/', '/weddings', '/weddings/planning-process', '/weddings/planners-and-venues', '/corporate-events', '/live', '/music', '/about', '/press', '/booking', '/sports', '/privacy', '/terms', '/accessibility'];
 
 const pageSeo: Record<string, { title: string; description: string }> = {
   '': { title: 'DJ YS + Make It Happen Entertainment | Twin Cities DJs', description: 'DJ YS for sports, artists and nightlife. Make It Happen Entertainment for weddings and corporate events in Minneapolis, St. Paul and the Twin Cities.' },
@@ -40,8 +40,10 @@ export const serializeJsonLd = (value: unknown) => JSON.stringify(value).replace
 export function publicIdentityGraph() {
   const base = publicSiteUrl();
   return { '@context': 'https://schema.org', '@graph': [
-    { '@type': 'Person', '@id': `${base}/#dj-ys`, name: 'Jordan Townsend', alternateName: 'DJ YS', url: `${base}/about`, jobTitle: 'Professional DJ', homeLocation: { '@type': 'Place', name: 'Twin Cities, Minnesota' } },
-    { '@type': 'EntertainmentBusiness', '@id': `${base}/#make-it-happen`, name: 'Make It Happen Entertainment', alternateName: 'MIH', url: `${base}/`, description: 'Wedding and corporate event DJ and emcee services in the Twin Cities, Minnesota.' },
+    { '@type': 'WebSite', '@id': base + '/#website', name: 'DJ YS', url: base + '/', publisher: { '@id': base + '/#org' } },
+    { '@type': 'Organization', '@id': base + '/#org', name: 'Make It Happen Entertainment LLC', url: base + '/' },
+    { '@type': 'Person', '@id': `${base}/#dj-ys`, name: 'Jordan Townsend', alternateName: ['DJ YS', 'DJ YoungStar'], url: `${base}/about`, jobTitle: 'Official DJ of the Minnesota Wild, wedding and corporate DJ/emcee', sameAs: ['https://www.instagram.com/dj_ys/', 'https://www.youtube.com/djyoungstar651', 'https://www.tiktok.com/@dj_ys', 'https://www.facebook.com/YoungStar651'], homeLocation: { '@type': 'Place', name: 'Twin Cities, Minnesota' } },
+    { '@type': 'EntertainmentBusiness', '@id': `${base}/#make-it-happen`, name: 'Make It Happen Entertainment', alternateName: 'MIH', parentOrganization: { '@id': base + '/#org' }, areaServed: ['Twin Cities', 'Minneapolis', 'Saint Paul', 'Minnesota', 'United States'], url: `${base}/`, description: 'Wedding and corporate event DJ and emcee services in the Twin Cities, Minnesota.' },
   ] };
 }
 
@@ -56,4 +58,24 @@ export function serviceGraph(key: string) {
   if (!service) return null;
   const base = publicSiteUrl();
   return { '@context': 'https://schema.org', '@type': 'Service', '@id': `${base}/${key}#service`, name: service.name, serviceType: service.serviceType, url: `${base}/${key}`, provider: { '@id': `${base}/#${service.provider}` }, areaServed: [{ '@type': 'Place', name: 'Twin Cities, Minnesota' }] };
+}
+
+export function publicPageGraph(key: string, title: string) {
+  const identity = publicIdentityGraph();
+  const base = publicSiteUrl();
+  const service = serviceGraph(key);
+  const nodes: object[] = [...identity['@graph']];
+  if (service) {
+    const { '@context': context, ...node } = service;
+    void context;
+    nodes.push(node);
+  }
+  nodes.push({
+    '@type': 'BreadcrumbList', '@id': base + canonicalPath(key) + '#breadcrumb',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'DJ YS', item: base + '/' },
+      { '@type': 'ListItem', position: 2, name: title, item: base + canonicalPath(key) },
+    ],
+  });
+  return { ...identity, '@graph': nodes };
 }

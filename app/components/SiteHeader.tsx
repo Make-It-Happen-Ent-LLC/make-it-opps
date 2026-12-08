@@ -1,56 +1,61 @@
 'use client';
-/* eslint-disable @next/next/no-html-link-for-pages -- vinext public routes use full-document navigation for reliability. */
-
 import Image from 'next/image';
+import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { bookingHref, roomForPath } from '@/lib/flagship-routing';
 
-const roomForPath=(path:string)=>path.startsWith('/weddings')?'wedding':path.startsWith('/corporate-events')?'corporate':path.startsWith('/sports')?'arena':path.startsWith('/live')?'live':'';
+const routes = [
+  ['/weddings', 'Weddings', true], ['/corporate-events', 'Corporate', true],
+  ['/sports', 'Sports', true], ['/live', 'Artists & Live', undefined],
+  ['/music', 'Music', true], ['/about', 'About', undefined],
+] as const;
+
 export function SiteHeader({ surface }: { surface?: 'paper' } = {}) {
+  const pathname = usePathname() ?? '';
+  const trigger = useRef<HTMLButtonElement>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
-  const pathname = usePathname() ?? ''; 
-  const room=roomForPath(pathname);
-  const bookingHref=room?`/booking?event=${room==='arena'?'sports':room}`:'/booking';
-  const toggleRef = useRef<HTMLButtonElement>(null);
-  const current = (path: string) => pathname === path || (path === '/live' && pathname === '/live-music') || (path === '/weddings' && pathname.startsWith('/weddings/')) ? 'page' as const : undefined;
+  const active = (path: string) => pathname === path || (path === '/live' && pathname === '/live-music') || (path === '/weddings' && pathname.startsWith('/weddings/')) ? 'page' as const : undefined;
   useEffect(() => {
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && open) { setOpen(false); toggleRef.current?.focus(); }
+    const node = dialog.current;
+    if (!open || !node) return;
+    const root = document.documentElement;
+    const previous = root.style.overflow;
+    const viewport = window.matchMedia('(min-width:1024px)');
+    const onResize = () => { if (viewport.matches) setOpen(false); };
+    if (viewport.matches) { onResize(); return; }
+    node.showModal();
+    root.style.overflow = 'hidden';
+    closeButton.current?.focus();
+    viewport.addEventListener('change', onResize);
+    return () => {
+      viewport.removeEventListener('change', onResize);
+      root.style.overflow = previous;
+      if (node.open) node.close();
+      if (trigger.current?.getClientRects().length) trigger.current.focus({ preventScroll: true });
     };
-    document.addEventListener('keydown', closeOnEscape);
-    return () => document.removeEventListener('keydown', closeOnEscape);
-  }, [open]);
-  useEffect(() => {
-    if(!open)return;
-    const previous=document.body.style.overflow;
-    document.body.style.overflow='hidden';
-    const contain=(event:KeyboardEvent)=>{
-      if(event.key!=='Tab')return;
-      const nodes=Array.from(headerRef.current?.querySelectorAll<HTMLElement>('a,button')??[]).filter(node=>node.getClientRects().length>0);
-      const first=nodes[0],last=nodes[nodes.length-1];
-      if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus()}
-      else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus()}
-    };
-    document.addEventListener('keydown',contain);
-    return()=>{document.body.style.overflow=previous;document.removeEventListener('keydown',contain)};
-  },[open]);
-  const headerRef = useRef<HTMLElement>(null);
-  useEffect(() => {
-    let last=window.scrollY;
-    const update=()=>{
-      const y=window.scrollY;
-      headerRef.current?.classList.toggle('is-scrolled',y>100);
-      if(Math.abs(y-last)>6){headerRef.current?.classList.toggle('is-away',y>last && y>180 && !open && !headerRef.current?.contains(document.activeElement));last=y;}
-    };
-    window.addEventListener('scroll',update,{passive:true});
-    update();
-    return()=>window.removeEventListener('scroll',update);
-  },[pathname,open]);
-  return <header ref={headerRef} className="nm-header" data-surface={surface ?? (['/privacy', '/terms', '/accessibility'].includes(pathname) ? 'paper' : undefined)} onFocusCapture={() => headerRef.current?.classList.remove('is-away')}>
-    <a className="nm-wordmark st-wordmark" href="/" aria-label="Make It Happen Entertainment and DJ YS home"><Image src="/media/owner-selects/ys-gold-96.png" alt="" width={96} height={134} unoptimized/><span>DJ YS</span></a>
-    <button ref={toggleRef} className="nm-menu-button" type="button" aria-expanded={open} aria-controls="nm-nav" onClick={() => setOpen(v => !v)}>{open ? 'Close' : 'Menu'}{open ? <X aria-hidden="true"/> : <Menu aria-hidden="true"/>}</button>
-    <nav id="nm-nav" className={`nm-nav ${open ? 'is-open' : ''}`} aria-label="Primary"><a href="/weddings" aria-current={current('/weddings')} onClick={()=>setOpen(false)}>Weddings</a><a href="/corporate-events" aria-current={current('/corporate-events')} onClick={()=>setOpen(false)}>Corporate</a><a href="/sports" aria-current={current('/sports')} onClick={()=>setOpen(false)}>Sports</a><a href="/live" aria-current={current('/live')} onClick={()=>setOpen(false)}>Live</a><a href="/music" aria-current={current('/music')} onClick={()=>setOpen(false)}>Music</a><a href="/about" aria-current={current('/about')} onClick={()=>setOpen(false)}>About</a></nav>
-    <a className="nm-header-cta" href={bookingHref} aria-current={current('/booking')} onClick={()=>setOpen(false)}><span className="nm-cta-label-desktop">{['/corporate-events','/live','/press'].includes(pathname)?'Send an event brief':'Check your date'}</span><span className="nm-cta-label-mobile">{['/corporate-events','/live','/press'].includes(pathname)?'Event brief':'Check date'}</span> <ArrowUpRight aria-hidden="true"/></a>
+  }, [open, pathname]);
+  const links = (mobile: boolean) => routes.map(([href, label, prefetch]) =>
+    <Link key={href} href={href} prefetch={prefetch} aria-current={active(href)} onClick={mobile ? () => setOpen(false) : undefined}>{label}</Link>);
+  const href = bookingHref(roomForPath(pathname));
+  return <header className="nm-header site-header" data-surface={surface}>
+    <Link className="nm-wordmark st-wordmark" href="/" aria-label="Make It Happen Entertainment and DJ YS home"><Image src="/media/owner-selects/ys-gold-96.png" alt="" width={96} height={134} unoptimized/><span>DJ YS</span></Link>
+    <nav className="flagship-desktop-nav" aria-label="Primary">{links(false)}</nav>
+    <Link className="nm-header-cta flagship-header-booking" href={href} prefetch aria-current={active('/booking')}>Check your date <span aria-hidden="true">↗</span></Link>
+    <button type="button" ref={trigger} className="flagship-menu-toggle" onClick={() => setOpen(true)} aria-label="Open primary navigation" aria-haspopup="dialog" aria-expanded={open} aria-controls="flagship-menu"><Menu aria-hidden="true" strokeWidth={1.5}/></button>
+    <dialog ref={dialog} className="flagship-menu" id="flagship-menu" aria-label="Primary navigation" onCancel={e => { e.preventDefault(); setOpen(false); }} onClick={e => { if (e.target === e.currentTarget) { const box = e.currentTarget.getBoundingClientRect(); if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) setOpen(false); } }} onKeyDown={e => {
+      if (e.key !== 'Tab') return;
+      const items = e.currentTarget.querySelectorAll<HTMLElement>('button:not([disabled]), a[href]');
+      const first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last?.focus(); }
+      if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first?.focus(); }
+    }}>
+      <div className="flagship-menu-top"><span>DJ YS</span><button ref={closeButton} type="button" aria-label="Close primary navigation" onClick={() => setOpen(false)}><X aria-hidden="true" strokeWidth={1.5}/></button></div>
+      <nav aria-label="Artists, services and information">{links(true)}</nav>
+      <Link className="flagship-menu-booking" href={href} onClick={() => setOpen(false)}>Check your date <span aria-hidden="true">↗</span></Link>
+    </dialog>
   </header>;
 }

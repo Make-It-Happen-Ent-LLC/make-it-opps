@@ -36,6 +36,8 @@ import './cinema-sequence.css';
 import './artist-world.css';
 import './brand-media.css';
 import './launch-polish.css';
+import './flagship-national.css';
+import { FlagshipScrollReset } from './components/FlagshipScrollReset';
 
 export const metadata: Metadata = {
   metadataBase: new URL(publicSiteUrl()),
@@ -51,5 +53,5 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#07050b' };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>{children}<RoomContext /><ConversionEvents /></body></html>;
+  return <html lang="en"><body>{children}<FlagshipScrollReset /><RoomContext /><ConversionEvents /></body></html>;
 }

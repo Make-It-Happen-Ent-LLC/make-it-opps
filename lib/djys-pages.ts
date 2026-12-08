@@ -245,8 +245,8 @@ export const djYsPages: Record<string, DjYsPage> = {
         "body": "Include the date, venue, audience, event format, production contact, travel requirements, media usage and decision deadline."
       }
     ],
-    "cta": "Request press materials",
-    "ctaHref": "/booking",
+    "cta": "Check your date ↗",
+    "ctaHref": "/booking?event=press",
     "theme": "editorial"
   },
   "contact": {

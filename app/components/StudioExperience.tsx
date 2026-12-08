@@ -1,3 +1,4 @@
+import { RoomEnergy } from './RoomEnergy';
 import Image from 'next/image';
 import { StudioPhoto, type StudioPhotoName } from './StudioPhoto';
 import Link from 'next/link';
@@ -29,7 +30,7 @@ export function StudioExperience({routeKey,page,art}:{routeKey:string;page:DjYsP
   <section id="the-experience" className="st-route-intro st-paper"><StudioLabel number="01">{art.proofLabel}</StudioLabel><h2>{art.proofTitle}</h2><p>{page.proof}</p></section>
   {art.visuals.length>0&&<section className="st-route-gallery st-paper" aria-label="Inside the experience">{art.visuals.map((visual,index)=><figure key={visual.src} className={routeKey==='sports'&&visual.src==='/media/field-notes/arena-booth.webp'?'st-arena-booth':undefined}><div>{visual.kind==='video'?<ScrollVideo src={visual.src} poster={visual.poster??art.hero} label={visual.alt}/>:<Image src={visual.src} alt={visual.alt} fill unoptimized sizes={index===0?'(max-width:760px) 100vw, 60vw':'(max-width:760px) 100vw, 40vw'}/>}</div><figcaption><span>0{index+1}</span>{visual.label}</figcaption></figure>)}</section>}
   {routeKey==='music'&&<><OfficialVideoSelections kind="mix"/><MediaArchive/></>}
-  {routeKey==='corporate-events'&&<OfficialVideoSelections kind="corporate"/>}
+  {routeKey==='corporate-events'&&<><RoomEnergy kind="corporate"/><OfficialVideoSelections kind="corporate"/></>}
   <section className="st-route-details st-paper"><StudioLabel number="02">{art.detailKicker}</StudioLabel><div>{page.sections.map((section,index)=><article key={section.title}><span>0{index+1}</span><h2>{section.title}</h2><div><p>{section.body}</p>{section.points&&<ul>{section.points.map(point=><li key={point}>{point}</li>)}</ul>}</div></article>)}</div></section>
   {routeKey==='press'&&<PublishedCredentials/>}
   <section className="st-route-conviction"><StudioLabel number="03">The approach</StudioLabel><h2>{art.convictionTitle}{' '}<em>{art.convictionAccent}</em></h2><p>{art.convictionBody}</p>{routeKey.startsWith('weddings')&&<nav aria-label="Wedding planning"><Link className="st-text-link" href="/weddings/planning-process">The planning process<ArrowUpRight aria-hidden="true"/></Link><Link className="st-text-link" href="/weddings/planners-and-venues">For planners & venues<ArrowUpRight aria-hidden="true"/></Link></nav>}</section>
