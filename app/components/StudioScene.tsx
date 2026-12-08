@@ -1,6 +1,8 @@
 'use client';
 /* eslint-disable @next/next/no-img-element -- Local original-derived posters with explicit cinematic framing. */
 import { HearTheRoom, useRoomAudioSwitch } from './FlagshipAudio';
+import { CampaignOptics } from './CampaignOptics';
+import { HeroBooking } from './HeroBooking';
 import { FlagshipPlanner } from './FlagshipPlanner';
 import { flagshipAuthority } from './EditorialProof';
 import { bookingReassurance } from './PrincipalGuarantee';
@@ -39,7 +41,7 @@ function subscribe(update:()=>void){
 function staticPreference(){return window.matchMedia('(prefers-reduced-motion: reduce)').matches||Boolean((navigator as Navigator & {connection?:{saveData?:boolean}}).connection?.saveData)}
 
 /** A native-scroll film title sequence. Copy and booking remain independent of media. */
-export function StudioScene(){
+export function StudioScene({campaignPreview=false}:{campaignPreview?:boolean}={}){
  const switchAudio=useRoomAudioSwitch();
  const [scene,setScene]=useState(0);
  const [mediaReady,setMediaReady]=useState(false);
@@ -232,12 +234,13 @@ export function StudioScene(){
       {!reduce&&playing&&!opening&&<div className="cn-slices">{[0,1,2,3,4].map(band=><span className="cn-slice" key={band} style={{clipPath:`inset(${band*20}% 0 ${80-band*20}% 0)`}}><img src={media.poster} alt="" style={mediaStyle}/></span>)}</div>}
      </div>;
     })}</div></div>
+    {campaignPreview&&scene===index&&<CampaignOptics variant={(['sports','wedding','live','corporate'] as const)[index]??'live'}/>}
     <div className="cn-headline" aria-label={item.words.join(' ')}>
      {item.words.map((word,wordIndex)=><div className={`cn-word cn-word-${wordIndex}`} key={word}><span className="cn-word-inner">{word}</span></div>)}
-     <p className="cn-intro">{index===0?flagshipAuthority:'DJ & emcee / Twin Cities + beyond'}</p><div className="cn-links"><Link className="cn-date" href={bookingHref(rooms[index])}>Check your date <svg className="flagship-cta-arrow" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3.5 12.5l9-9m-6 0h6v6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></Link><Link className="cn-scene-link" href={item.href}>{item.link}<ArrowUpRight aria-hidden="true"/></Link></div><p className="cn-reassurance">{bookingReassurance}</p>{scene===index&&<HearTheRoom room={rooms[index]}/>}
+     <p className="cn-intro">{index===0?flagshipAuthority:'DJ & emcee / Twin Cities + beyond'}</p><div className="cn-links">{campaignPreview&&scene===index?<HeroBooking initialRoom={rooms[index]} onOpenChange={handlePlannerOpen}/>:<Link className="cn-date" href={bookingHref(rooms[index])}>Check your date <svg className="flagship-cta-arrow" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3.5 12.5l9-9m-6 0h6v6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></Link>}<Link className="cn-scene-link" href={item.href}>{item.link}<ArrowUpRight aria-hidden="true"/></Link></div><p className="cn-reassurance">{bookingReassurance}</p>{scene===index&&<HearTheRoom room={rooms[index]}/>}
     </div>
    </div>)}
-   <div className="cn-flagship-planner"><FlagshipPlanner home onOpenChange={handlePlannerOpen}/></div>
+   {!campaignPreview&&<div className="cn-flagship-planner"><FlagshipPlanner home onOpenChange={handlePlannerOpen}/></div>}
    <div className="cn-bottom">
     <div className="cn-identity"><h1 className="cn-signature">DJ YS</h1><span className="cn-mih">{mediaReady?<img fetchPriority="low" src="/media/owner-selects/mih-chrome-320.png" alt="Make It Happen Entertainment" width="320" height="289"/>:<span className="sr-only">Make It Happen Entertainment</span>}</span></div>
     <div className="cn-controls"><div className="cn-moment-controls"><span key={`${scene}-${moment}`} className="cn-moment-caption">{currentMoment.label}</span><div role="group" aria-label="Moments in this scene">{active.moments.map((media,index)=><button key={media.poster} type="button" aria-label={`Show moment ${index+1}: ${media.label}`} aria-pressed={moment===index} onClick={()=>{cycle.current?.progress((index+.02)/3,true);setPaused(true);transfer.current(scene,index)}}><span/></button>)}</div><span className="cn-moment-count">{String(moment+1).padStart(2,'0')} / 03</span></div><div className="cn-clock"><span>{String(scene+1).padStart(2,'0')} / {active.name}</span><div className="cn-progress"><span ref={progress}/></div><button type="button" className="cn-pause" disabled={reduce} aria-label={reduce?'Motion disabled by your preferences':paused?'Play scene motion':'Pause scene motion'} onClick={()=>{setFocusWithin(false);togglePaused(!paused)}}>{paused||reduce?<Play aria-hidden="true"/>:<Pause aria-hidden="true"/>}</button></div>
@@ -248,3 +251,4 @@ export function StudioScene(){
   </div>
  </section>;
 }
+
