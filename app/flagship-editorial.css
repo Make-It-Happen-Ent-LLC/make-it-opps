@@ -189,3 +189,12 @@
     padding-inline:8px; gap:5px;
   }
 }
+/* Reserve a stable editorial copy band for authority, reassurance and room playback. */
+@media (max-width:760px) {
+  .studio-site .cn-sequence { --flagship-reel-height:clamp(280px,48svh,390px); --flagship-stage-height:max(100svh,calc(var(--flagship-reel-height) + 530px)); }
+  .studio-site .cn-sequence,.studio-site .cn-stage { min-height:var(--flagship-stage-height); }
+  .studio-site .cn-stage { height:var(--flagship-stage-height); }
+  .studio-site .cn-film-field { height:var(--flagship-reel-height); }
+  .studio-site .cn-headline { top:var(--flagship-reel-height); }
+  .studio-site .cn-bottom .cn-identity { bottom:calc(var(--flagship-stage-height) - var(--flagship-reel-height) + 8px); }
+}
