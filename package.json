@@ -27,7 +27,8 @@
     "verify:eve": "DJYS_EVE_ENABLED=false OMNIROUTE_BASE_URL=https://compile-only.invalid/v1 OMNIROUTE_API_KEY=compile-placeholder OMNIROUTE_MODEL=compile-placeholder eve build && node scripts/check-eve-tooling.mjs",
     "db:generate:neon": "drizzle-kit generate --config drizzle.neon.config.ts",
     "verify:omniroute": "node scripts/check-omniroute.mjs",
-    "test:flagship": "node --test tests/flagship-*.test.mjs"
+    "test:flagship": "node --test tests/flagship-*.test.mjs",
+    "eval:flagship": "node scripts/eval-flagship.mjs"
   },
   "dependencies": {
     "@ai-sdk/openai-compatible": "3.0.84",

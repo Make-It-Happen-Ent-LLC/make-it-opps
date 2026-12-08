@@ -135,9 +135,23 @@
   .studio-site .st-experience-3 .st-experience-photo { grid-row:span 2; }
 }
 @media(min-width:761px) {
-  .studio-site .cn-film-field { width:76%; }
-  .studio-site .cn-headline { width:44%; padding:clamp(14px,2.1vw,32px); background:var(--st-ink); border-inline-start:1px solid var(--flagship-dark-rule); }
-  .studio-site .cn-controls { padding:12px clamp(10px,1.5vw,22px); background:var(--st-ink); }
+  .studio-site .cn-stage { --flagship-photo-rail:clamp(340px,36vw,580px); --flagship-console-height:160px; }
+  .studio-site .cn-film-field {
+    left:var(--flagship-photo-rail); right:0; width:auto;
+    inset-block:0 var(--flagship-console-height);
+  }
+  .studio-site .cn-headline {
+    top:23%; left:var(--st-pad); width:calc(var(--flagship-photo-rail) - var(--st-pad) - 24px);
+    padding:0; background:transparent; border:0;
+  }
+  .studio-site .cn-headline .cn-word { font-size:clamp(45px,5.15vw,82px); }
+  .studio-site .cn-bottom { grid-template-columns:calc(var(--flagship-photo-rail) - var(--st-pad)) minmax(0,1fr); gap:0; bottom:20px; }
+  .studio-site .cn-controls { padding:9px 0 0 16px; border-top:1px solid var(--flagship-dark-rule); background:transparent; }
+  .studio-site .cn-bottom .cn-signature { font-size:clamp(74px,10.75vw,170px); }
+  .studio-site .cn-bottom .cn-mih { max-width:50px; }
+  .studio-site .cn-flagship-planner { top:10%; }
+  .studio-site .flagship-planner-trigger { border:0; border-bottom:1px solid var(--flagship-dark-rule); background:transparent; padding-inline:0; }
+  .studio-site .cn-film-field,.studio-site .cn-film { border-radius:0; }
 }
 @media(max-width:760px) {
   .studio-site .cn-stage { height:max(740px,100svh); min-height:740px; overflow:clip; }
@@ -197,4 +211,15 @@
   .studio-site .cn-film-field { height:var(--flagship-reel-height); }
   .studio-site .cn-headline { top:var(--flagship-reel-height); }
   .studio-site .cn-bottom .cn-identity { bottom:calc(var(--flagship-stage-height) - var(--flagship-reel-height) + 8px); }
+}
+.studio-site .flagship-cta-arrow { width:.95em; height:.95em; flex:none; display:inline-block; vertical-align:-.08em; }
+@media(prefers-reduced-motion:no-preference) {
+  .studio-site :is(.cn-date,.st-button,.flagship-header-booking):hover .flagship-cta-arrow { transform:translate(2px,-2px); }
+  .studio-site .flagship-cta-arrow { transition:transform 150ms ease-out; }
+}
+@media(min-width:761px) {
+  .studio-site .cn-sequence .cn-stage { height:max(740px,calc(100svh - 72px)); min-height:740px; }
+  .studio-site .cn-sequence[data-static=true] { height:auto; min-height:0; }
+  .studio-site .cn-controls .cn-scene-thumb { height:clamp(42px,6.2svh,58px); aspect-ratio:auto; }
+  .studio-site .cn-controls .cn-scene-thumb img { width:100%; height:100%; object-fit:cover; }
 }

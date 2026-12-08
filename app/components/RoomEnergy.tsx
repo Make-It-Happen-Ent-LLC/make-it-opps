@@ -10,28 +10,28 @@ const phases = [
     mode: 'Conversational',
     level: [68, 72],
     bpm: [92, 108],
-    detail: 'Warm soul edits, nu-disco and jazz-inflected R&B give arrivals a pulse without making conversation compete with the music.',
+    detail: { wedding: 'Warm soul and jazz-inflected R&B welcome guests moving from the ceremony to cocktails, with room to greet each other.', corporate: 'Warm soul and nu-disco give check-in and networking a pace while guests can still hear names and introductions.' },
   },
   {
     name: 'Dinner & Toasts',
     mode: 'Speech first',
     level: [64, 70],
     bpm: [88, 104],
-    detail: 'Music stays underneath conversation. Jordan checks microphone handoffs and balances speech and music with the room’s sound team.',
+    detail: { wedding: 'Jordan keeps dinner music underneath conversation and checks the microphone handoff before each toast.', corporate: 'Jordan coordinates the podium and wireless handoffs with the producer, then brings music back between speakers.' },
   },
   {
     name: 'Formalities',
     mode: 'Cue-led',
     level: null,
     bpm: null,
-    detail: 'Jordan coordinates introductions and the first dance or walk-up music against the run of show, then cues each moment with the planner or producer.',
+    detail: { wedding: 'Grand entrances and the first dance follow the planner’s cue, with introductions and song edits confirmed before guests arrive.', corporate: 'Speaker walk-ons, award presentations and the cue back to music follow the producer’s run of show.' },
   },
   {
     name: 'Peak Dance Floor',
     mode: 'Full floor',
     level: [90, 94],
     bpm: [100, 128],
-    detail: 'Open-format blends move between R&B, hip-hop, house, funk and current favorites, following the people actually on the floor.',
+    detail: { wedding: 'Open-format blends move from family favorites into R&B, hip-hop and house, building the set around the guests on the floor.', corporate: 'If the program continues into a reception, Jordan shifts from stage cues to an open-format set that follows the crowd.' },
   },
 ] as const;
 
@@ -88,12 +88,12 @@ function EnergyChart({ active }: { active: number }) {
   );
 }
 
-function PhaseReadout({ phase, index }: { phase: Phase; index: number }) {
+function PhaseReadout({ phase, index, kind }: { phase: Phase; index: number; kind: Kind }) {
   return (
     <>
       <p className="room-energy-meta">{phaseNumber(index)} / {phase.mode}</p>
       <h3>{phase.name}</h3>
-      <p>{phase.detail}</p>
+      <p>{phase.detail[kind]}</p>
       <dl className="room-energy-telemetry">
         <div>
           <dt>{phase.level ? 'Illustrative level' : 'Cue precision'}</dt>
@@ -128,7 +128,7 @@ export function RoomEnergy({ kind }: { kind: Kind }) {
       <header className="room-energy-intro">
         <p className="room-energy-meta">The run of show</p>
         <h2 id={`${id}-title`}>{kind === 'wedding' ? 'How does DJ YS structure a wedding reception?' : 'How does DJ YS pace a corporate program and reception?'}</h2>
-        <p>Jordan plans the reception in four phases, from arrival to the peak of the dance floor. He adjusts music levels around conversation, checks mic handoffs and mixes live to build momentum as the room changes.</p>
+        <p>{kind === 'wedding' ? 'Jordan takes the reception from cocktails and toasts to the first dance and a full floor. The planner and DJ agree on cues; Jordan reads the room as it fills.' : 'Jordan sets the pace from arrivals and networking to speakers and awards, then shifts into live mixing if the event calls for a dance floor.'}</p>
       </header>
       <div className="room-energy-workspace">
         <div className="room-energy-tabs" role="tablist" aria-label="Event phases" aria-orientation="horizontal">
@@ -150,7 +150,6 @@ export function RoomEnergy({ kind }: { kind: Kind }) {
             </button>
           ))}
         </div>
-        <EnergyChart active={active} />
         {phases.map((phase, index) => (
           <div
             className="room-energy-panel"
@@ -161,9 +160,10 @@ export function RoomEnergy({ kind }: { kind: Kind }) {
             tabIndex={0}
             key={phase.name}
           >
-            <PhaseReadout phase={phase} index={index} />
+            <PhaseReadout phase={phase} index={index} kind={kind} />
           </div>
         ))}
+        <EnergyChart active={active} />
       </div>
       <p className="room-energy-note">Levels and tempos are examples, not specifications or guarantees. The venue’s limits, sound check and audience determine the actual settings.</p>
       <PrincipalGuarantee />

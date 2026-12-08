@@ -54,3 +54,18 @@ test('four-phase design respects reduced motion and minimum target width', () =>
   assert.match(css,/@media \(prefers-reduced-motion: reduce\)\s*{\s*\.room-energy-panel\s*{\s*animation:\s*none/);
   assert.doesNotMatch(css,/gradient\(/);
 });
+
+test('names real service-specific moments instead of reusing wedding copy on corporate', () => {
+  const wedding = render('wedding');
+  const corporate = render('corporate');
+  assert.match(wedding,/first dance follow the planner/);
+  assert.match(corporate,/Speaker walk-ons, award presentations/);
+  assert.doesNotMatch(corporate,/first dance/i);
+  assert.doesNotMatch(wedding,/award presentations/i);
+});
+test('mobile puts the response directly below the tabs, with chart as secondary evidence', () => {
+  const html = render('wedding');
+  assert.ok(html.indexOf('role="tabpanel"')<html.indexOf('<figure class="room-energy-graph">'));
+  assert.match(css,/grid-template-areas:\s*'tabs' 'active' 'graph'/);
+  assert.match(css,/grid-template-areas:\s*'tabs tabs' 'graph active'/);
+});

@@ -1,0 +1,14 @@
+{
+  "sha": "a997817660204ccdd6b0d8812adeb87d668c9ef1",
+  "preview": "https://dj-ys-official-m7jgnydvt-make-it-happen-ent-llc.vercel.app/",
+  "baseline": "https://dj-ys-sites-migration.vercel.app/",
+  "browser": {"desktop":true,"mobile":false,"firstTwoSeconds":false,"exactHostedCandidate":true},
+  "passes":[
+    {"id":1,"outcome":"fail","evidence":"Desktop matched Arena frame: floating opaque copy and controls obscure the photograph."},
+    {"id":2,"outcome":"fail","evidence":"Desktop hosted CTA rendered a blue-square glyph despite text variation selector."},
+    {"id":8,"outcome":"pass","evidence":"Chromium 390x844 exact source fixture; three intercepted POSTs across success/recovery and Press; actual rider download and no external writes."}
+  ],
+  "scores":{"firstImpression":1,"brand":0,"conversion":2,"motionAndAccess":1,"speed":0},
+  "lab":{},
+  "liveChanged":false
+}
