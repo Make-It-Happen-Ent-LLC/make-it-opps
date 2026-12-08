@@ -55,13 +55,15 @@ export function StudioScene(){
   try { if (localStorage.getItem('djys_motion_paused') === 'true') setPaused(true); } catch {/* Optional storage. */}
  }, []);
  const [loading,setLoading]=useState(false);
+ const [plannerOpen,setPlannerOpen]=useState(false);
+ const [sceneChanged,setSceneChanged]=useState(false);
  const [headlineOut,setHeadlineOut]=useState(false);
  const [mediaNotice,setMediaNotice]=useState('');
  const transitionId=useRef(0);
- const transfer=useRef<(nextScene:number,nextMoment:number)=>void>(()=>{});
+ const transfer=useRef<(nextScene:number,nextMoment:number,manual?:boolean)=>void>(()=>{});
  useEffect(()=>()=>{transitionId.current++;},[]);
  const togglePaused=(value:boolean)=>{setPaused(value);try{localStorage.setItem('djys_motion_paused',String(value))}catch{/* Optional storage. */}};
- const stopped=paused||reduce||!visible||!pageVisible||focusWithin||loading||!readyMoments.includes(`${scene}-${moment}`);
+ const stopped=paused||reduce||!visible||!pageVisible||focusWithin||plannerOpen||loading||!readyMoments.includes(`${scene}-${moment}`);
  const root=useRef<HTMLElement>(null);
  const stage=useRef<HTMLDivElement>(null);
  const videos=useRef<Array<HTMLVideoElement|null>>([]);
@@ -74,8 +76,11 @@ export function StudioScene(){
  const showMoment=(index:number,sceneIndex=scene)=>{momentRef.current=index;setMoment(index);setSeenMoments(values=>values.includes(`${sceneIndex}-${index}`)?values:[...values,`${sceneIndex}-${index}`])};
 
  useEffect(()=>{
-  transfer.current=(nextScene,nextMoment)=>{
-   if(nextScene===scene && nextMoment===moment && !loading)return;
+  transfer.current=(nextScene,nextMoment,manual=false)=>{
+   if(nextScene===scene && nextMoment===moment){
+    if(loading){transitionId.current++;setLoading(false);setHeadlineOut(false);}
+    return;
+   }
    const id=++transitionId.current;
    const changeScene=nextScene!==scene;
    setHeadlineOut(false);
@@ -106,6 +111,10 @@ export function StudioScene(){
     if(id!==transitionId.current)return;
     markReady(nextScene,nextMoment);
     showMoment(nextMoment,nextScene);
+    if(changeScene){
+     setSceneChanged(true);
+     if(manual){const room=rooms[nextScene];if(room)switchAudio(room);}
+    }
     setScene(nextScene);
     setHeadlineOut(false);
     setLoading(false);
@@ -201,8 +210,8 @@ export function StudioScene(){
   return()=>{cancelled=true;context?.revert()};
  },[reduce,mediaReady]);
 
- const choose=(index:number)=>{if(index!==scene){transfer.current(index,0);const room=rooms[index];if(room)switchAudio(room)}else if(moment!==0){cycle.current?.progress(0,true);transfer.current(index,0)}};
- return <section ref={root} className="cn-sequence" aria-label="DJ YS performance films" data-static={reduce} data-paused={stopped} data-headline-out={headlineOut}
+ const choose=(index:number)=>{if(index===scene&&moment!==0)cycle.current?.progress(0,true);transfer.current(index,0,true);};
+ return <section ref={root} className="cn-sequence" aria-label="DJ YS performance films" data-static={reduce} data-paused={stopped} data-headline-out={headlineOut} data-scene-changed={sceneChanged}
   onFocusCapture={event=>setFocusWithin(event.target.matches(':focus-visible'))} onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget))setFocusWithin(false)}}>
   <div ref={stage} className="cn-stage">
    {mediaNotice&&<p role="status" className="cn-load-notice">{mediaNotice}</p>}
@@ -225,7 +234,7 @@ export function StudioScene(){
      <p className="cn-intro">{index===0?flagshipAuthority:'DJ & emcee / Twin Cities + beyond'}</p><div className="cn-links"><Link className="cn-date" href={bookingHref(rooms[index])}>Check your date <svg className="flagship-cta-arrow" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3.5 12.5l9-9m-6 0h6v6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></Link><Link className="cn-scene-link" href={item.href}>{item.link}<ArrowUpRight aria-hidden="true"/></Link></div><p className="cn-reassurance">{bookingReassurance}</p>{scene===index&&<HearTheRoom room={rooms[index]}/>}
     </div>
    </div>)}
-   <div className="cn-flagship-planner"><FlagshipPlanner home/></div>
+   <div className="cn-flagship-planner"><FlagshipPlanner home onOpenChange={setPlannerOpen}/></div>
    <div className="cn-bottom">
     <div className="cn-identity"><h1 className="cn-signature">DJ YS</h1><span className="cn-mih">{mediaReady?<img fetchPriority="low" src="/media/owner-selects/mih-chrome-320.png" alt="Make It Happen Entertainment" width="320" height="289"/>:<span className="sr-only">Make It Happen Entertainment</span>}</span></div>
     <div className="cn-controls"><div className="cn-moment-controls"><span key={`${scene}-${moment}`} className="cn-moment-caption">{currentMoment.label}</span><div role="group" aria-label="Moments in this scene">{active.moments.map((media,index)=><button key={media.poster} type="button" aria-label={`Show moment ${index+1}: ${media.label}`} aria-pressed={moment===index} onClick={()=>{cycle.current?.progress((index+.02)/3,true);setPaused(true);transfer.current(scene,index)}}><span/></button>)}</div><span className="cn-moment-count">{String(moment+1).padStart(2,'0')} / 03</span></div><div className="cn-clock"><span>{String(scene+1).padStart(2,'0')} / {active.name}</span><div className="cn-progress"><span ref={progress}/></div><button type="button" className="cn-pause" disabled={reduce} aria-label={reduce?'Motion disabled by your preferences':paused?'Play scene motion':'Pause scene motion'} onClick={()=>{setFocusWithin(false);togglePaused(!paused)}}>{paused||reduce?<Play aria-hidden="true"/>:<Pause aria-hidden="true"/>}</button></div>

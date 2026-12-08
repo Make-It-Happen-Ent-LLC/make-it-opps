@@ -22,3 +22,11 @@ test('booking CTA chrome cannot fall back to a colored emoji glyph', () => {
     assert.doesNotMatch(code, /\\uFE0E/);
   }
 });
+
+test('the open planner holds the scene and a user can cancel pending selection',()=>{
+  const code=read('app/components/StudioScene.tsx');
+  assert.match(code,/plannerOpen\|\|loading/);
+  assert.match(code,/onOpenChange=\{setPlannerOpen\}/);
+  assert.match(code,/if\(loading\)\{transitionId\.current\+\+;setLoading\(false\);setHeadlineOut\(false\);\}/);
+  assert.match(code,/markReady\(nextScene,nextMoment\)[\s\S]*if\(manual\)[\s\S]*setScene\(nextScene\)/);
+});

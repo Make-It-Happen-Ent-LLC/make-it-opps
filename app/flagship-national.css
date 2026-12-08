@@ -52,7 +52,7 @@
 .studio-site .cn-headline { max-width:35.5rem; }
 .studio-site .cn-frame .cn-headline { opacity:0; visibility:hidden; }
 .studio-site .cn-frame[data-active="true"] .cn-headline { opacity:1; visibility:visible; animation:flagship-headline-in 200ms cubic-bezier(.16,1,.3,1) both; }
-.studio-site .cn-frame[data-scene="0"][data-active="true"] .cn-headline { animation:none; }
+.studio-site .cn-sequence[data-scene-changed="false"] .cn-frame[data-scene="0"][data-active="true"] .cn-headline { animation:none; }
 .studio-site .cn-sequence[data-headline-out="true"] .cn-frame[data-active="true"] .cn-headline { animation:flagship-headline-out 150ms ease-in both; }
 .studio-site .cn-word { overflow:visible; }
 .studio-site .cn-shot[data-full-portrait] { background:#141310; }

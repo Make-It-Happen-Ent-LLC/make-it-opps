@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { blueprintSummary, makeBlueprint, plannerTypes, vibes, bookingDraftKey, bookingDraftWithBlueprint, readBookingDraft, type Blueprint, type Vibe } from '@/lib/flagship-planner';
 
-export function FlagshipPlanner({ home = false }: { home?: boolean }) {
+export function FlagshipPlanner({ home = false, onOpenChange }: { home?: boolean; onOpenChange?: (open: boolean)=>void }) {
   const [event,setEvent]=useState<typeof plannerTypes[number]>('Wedding');
   const [scale,setScale]=useState<'Intimate' | 'Mid-size' | 'Large'>('Mid-size');
   const [selected,setSelected]=useState<Vibe[]>([]);
@@ -20,6 +20,7 @@ export function FlagshipPlanner({ home = false }: { home?: boolean }) {
   const opener=useRef<HTMLButtonElement>(null);
   const close=useRef<HTMLButtonElement>(null);
   const [open,setOpen]=useState(false);
+  useEffect(()=>{ onOpenChange?.(open); },[open,onOpenChange]);
   useEffect(()=>{
     const node=dialog.current;
     if(!open||!node)return;

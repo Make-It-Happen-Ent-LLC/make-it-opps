@@ -1,3 +1,4 @@
+import { PreviewProbe } from './flagship-review/preview-probe';
 import type { Metadata } from 'next';
 import { StudioHome } from './components/StudioHome';
 import { EveLauncher } from './components/eve/EveLauncher';
@@ -11,7 +12,7 @@ export default function Home() {
   return <div className="public-site studio-site">
     <a className="skip-link" href="#main">Skip to content</a>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:serializeJsonLd(publicPageGraph('', 'DJ YS'))}}/>
-    <StudioHome showCredentialAssets={showCredentialAssets}/>
+    {process.env.VERCEL_ENV==='preview'&&<PreviewProbe/>}<StudioHome showCredentialAssets={showCredentialAssets}/>
     <EveLauncher channel="customer" enabled={process.env.DJYS_EVE_ENABLED === 'true'}/>
   </div>;
 }
