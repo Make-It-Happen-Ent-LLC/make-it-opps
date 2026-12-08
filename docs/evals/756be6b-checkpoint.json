@@ -1,0 +1,79 @@
+{
+  "sha": "756be6bde716e67cd13bcc4df9b380cb7eeaa461",
+  "preview": "https://dj-ys-official-nwlupn3rm-make-it-happen-ent-llc.vercel.app/",
+  "baseline": "https://dj-ys-sites-migration.vercel.app/",
+  "browser": {
+    "desktop": true,
+    "mobile": true,
+    "firstTwoSeconds": true,
+    "exactHostedCandidate": true
+  },
+  "passes": [
+    {
+      "id": 1,
+      "outcome": "pass",
+      "evidence": "Hosted desktop matching Arena shot; transparent copy and console; original decoded."
+    },
+    {
+      "id": 2,
+      "outcome": "pass",
+      "evidence": "Hosted desktop and handheld CTA uses monochrome inline SVG."
+    },
+    {
+      "id": 3,
+      "outcome": "pass",
+      "evidence": "Hosted 390px planner opens; four phases; no AI button when unconfigured."
+    },
+    {
+      "id": 4,
+      "outcome": "pass",
+      "evidence": "Hosted desktop signature inside the viewport; local layout sweep."
+    },
+    {
+      "id": 5,
+      "outcome": "pass",
+      "evidence": "Exact-source Chromium mobile layout; phase appears immediately below tabs."
+    },
+    {
+      "id": 6,
+      "outcome": "pass",
+      "evidence": "Hosted Corporate Formalities describes speaker, award and producer cues."
+    },
+    {
+      "id": 7,
+      "outcome": "pass",
+      "evidence": "Hosted accessibility tree places verified client/event evidence before roster."
+    },
+    {
+      "id": 8,
+      "outcome": "pass",
+      "evidence": "Chromium desktop and phone booking close fixture confirms compact guarantee, no unsupported promises."
+    },
+    {
+      "id": 9,
+      "outcome": "pass",
+      "evidence": "Hosted previously 388px dialog held stage motion; latest planner opens and closes."
+    },
+    {
+      "id": 10,
+      "outcome": "blocked",
+      "evidence": "Cancellation is coded and unit guarded; controlled delayed-image race has not been replayed against exact hosted candidate."
+    }
+  ],
+  "scores": {
+    "firstImpression": 1,
+    "brand": 2,
+    "conversion": 2,
+    "motionAndAccess": 1,
+    "speed": 1
+  },
+  "lab": {
+    "lcpMs": 632,
+    "cls": 0.0114,
+    "width": 390,
+    "sampleWindowMs": 2001,
+    "networkThrottled": false,
+    "cpuThrottled": false
+  },
+  "liveChanged": false
+}

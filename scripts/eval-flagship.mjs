@@ -24,6 +24,8 @@ if (gate) {
   if (!review.browser?.exactHostedCandidate) problems.push('An offline fixture cannot replace exact hosted candidate evidence.');
   if (axes.some(k=>![1,2].includes(review.scores?.[k]))||score<8||review.scores?.brand!==2||review.scores?.firstImpression!==2) problems.push('Taste and quality thresholds not met (or not scored).');
   if (!Number.isFinite(review.lab?.lcpMs)||review.lab.lcpMs>2500||!Number.isFinite(review.lab?.cls)||review.lab.cls>.1) problems.push('Measured mobile LCP/CLS hard ceilings not met or not verified.');
+  if (review.lab?.networkThrottled!==true||review.lab?.cpuThrottled!==true) problems.push('Unthrottled preview measurements cannot satisfy the mobile release gate.');
+  if (review.roomAudioRightsVerified!==true||review.roomAudioPlaybackVerified!==true) problems.push('Cleared real room media and hosted playback are not verified.');
   if (review.fixtureOnly||review.privateDataSent||review.liveChanged) problems.push('Unsafe or fixture-only release evidence.');
 }
 console.log(JSON.stringify({sha:review.sha,recorded:review.passes?.length??0,accepted:accepted.length,score,mode:gate?'release':'checkpoint',problems},null,2));
