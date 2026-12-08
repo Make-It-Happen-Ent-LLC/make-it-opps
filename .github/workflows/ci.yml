@@ -1,0 +1,38 @@
+name: DJ YS quality gate
+
+on:
+  push:
+    branches:
+      - "foreman-ci/**"
+      - "factory/**"
+  pull_request:
+    branches:
+      - main
+      - studio-launch-polish
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: djys-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Typecheck and offline Next.js tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      CI: "true"
+      NEXT_TELEMETRY_DISABLED: "1"
+      DJYS_EVE_ENABLED: "false"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run verify:next
