@@ -60,3 +60,40 @@
 .cn-shot[data-full-portrait] { background: radial-gradient(ellipse at 66% 50%,#201e22 0%,#08090a 73%); }
 .cn-shot[data-full-portrait] img { inset:4% 4% auto auto; width:min(87%,69svh); height:92%; object-fit:contain; object-position:center!important; }
 @media(max-width:760px){.cn-shot[data-full-portrait] img{inset:2% 3% auto; width:94%; height:91%;}}
+
+.studio-site .cn-sequence :is(.cn-clock,.cn-moment-controls,.cn-scene-nav button,.cn-scene-link,.cn-date) {
+  font-size:clamp(.8125rem,1vw,.9375rem);
+  line-height:1.42;
+}
+.studio-site .cn-sequence .cn-moment-controls button {width:36px;height:44px;}
+.studio-site .cn-sequence .cn-moment-controls button span {width:65%;background:#ffffff9c;}
+.studio-site .cn-sequence .cn-moment-controls button[aria-pressed=true] span {background:#fff;}
+.studio-site .cn-sequence :is(button,a):focus-visible {
+  outline:2px solid #fff;
+  outline-offset:3px;
+  box-shadow:0 0 0 3px #08090a;
+}
+.studio-site main:has(> .cn-sequence) > :is(.st-approach,.st-experiences,.aw-artist,.st-process,.st-close) .st-label {
+  font-size:.8125rem;
+  line-height:1.55;
+  letter-spacing:.09em;
+}
+.studio-site .cn-sequence + .st-approach h2 {margin-block-start:clamp(27px,3.4svh,36px);}
+.studio-site main:has(> .cn-sequence) .st-approach-foot > span {
+  text-transform:none;
+  font-size:.875rem;
+  letter-spacing:.02em;
+}
+.studio-site main:has(> .cn-sequence) .st-approach-foot .st-text-link,
+.studio-site main:has(> .cn-sequence) .aw-actions .st-text-link,
+.studio-site main:has(> .cn-sequence) .aw-motion {
+  font-size:.875rem;
+  min-height:44px;
+}
+.studio-site main:has(> .cn-sequence) .st-experience h3 {line-height:1.28;}
+@media(max-width:760px){
+  .studio-site .cn-sequence .cn-moment-controls > div {gap:2px;}
+  .studio-site .cn-sequence .cn-moment-controls button {width:32px;}
+  .studio-site .cn-sequence .cn-scene-nav {gap:7px;}
+  .studio-site .cn-sequence .cn-scene-nav button {overflow-wrap:normal;}
+}
