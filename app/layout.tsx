@@ -40,6 +40,7 @@ import './brand-media.css';
 import './launch-polish.css';
 import './flagship-national.css';
 import './flagship-editorial.css';
+import './flagship-hero-recovery.css';
 import { FlagshipScrollReset } from './components/FlagshipScrollReset';
 
 export const metadata: Metadata = {

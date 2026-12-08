@@ -94,7 +94,7 @@ export function StudioScene(){
      const candidate=new Image();
      if(nextScene===0&&nextMoment===0){
       candidate.srcset='/media/owner-selects/arena-jersey-768.jpg 768w, /media/owner-selects/arena-jersey.jpeg 1290w';
-      candidate.sizes='(max-width:760px) 100vw, (max-width:944px) calc(100vw - 340px), 64vw';
+      candidate.sizes='(max-width:760px) 100vw, 84vw';
      }
      candidate.src=scenes[nextScene].moments[nextMoment].poster;
      let timeout:number|undefined;
@@ -227,7 +227,7 @@ export function StudioScene(){
      const mediaStyle={...(media.overscan?{width:'110%',height:'110%',left:'-5%',top:'-5%'}:{}),objectPosition:media.position,'--moment-mobile-position':media.mobilePosition??media.position} as React.CSSProperties;
      return <div className="cn-shot" key={media.poster} data-moment={momentIndex} data-active={playing} data-full-portrait={media.fullPortrait||undefined}>
       {opening&&!readyMoments.includes('0-0')&&<img className="cn-opening-poster-fallback" src={openingArenaPreview} alt="" style={mediaStyle}/>}
-      {shown&&<img className="cn-shot-image" onLoad={()=>{if(!opening)markReady(index,momentIndex)}} src={media.poster} srcSet={source} sizes="(max-width:760px) 100vw, (max-width:944px) calc(100vw - 340px), 64vw" alt="" fetchPriority={opening?'high':undefined} loading={opening?'eager':'lazy'} style={mediaStyle}/>}
+      {shown&&<img className="cn-shot-image" onLoad={()=>{if(!opening)markReady(index,momentIndex)}} src={media.poster} srcSet={source} sizes="(max-width:760px) 100vw, 84vw" alt="" fetchPriority={opening?'high':undefined} loading={opening?'eager':'lazy'} style={mediaStyle}/>}
       {!reduce&&media.film&&playing&&<video ref={node=>{videos.current[index]=node}} src={media.film} poster={media.poster} muted loop playsInline preload="metadata" style={mediaStyle}/>}
       {!reduce&&playing&&!opening&&<div className="cn-slices">{[0,1,2,3,4].map(band=><span className="cn-slice" key={band} style={{clipPath:`inset(${band*20}% 0 ${80-band*20}% 0)`}}><img src={media.poster} alt="" style={mediaStyle}/></span>)}</div>}
      </div>;

@@ -96,7 +96,7 @@ export function FlagshipPlanner({ home = false, onOpenChange, aiSuggestionsEnabl
     </div>}
     <p role="status">{notice}</p>
   </form>;
-  return home?<><button type="button" ref={opener} className="flagship-planner-trigger" onClick={()=>setOpen(true)}>Shape your night <svg className="flagship-cta-arrow" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3.5 12.5l9-9m-6 0h6v6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></button><dialog className="flagship-menu flagship-planner-dialog" aria-labelledby="architect-title" ref={dialog} aria-modal="true" onKeyDown={e=>{
+  return home?<><button type="button" ref={opener} className="flagship-planner-trigger" aria-haspopup="dialog" aria-expanded={open} aria-controls="flagship-architect-dialog" onClick={()=>setOpen(true)}>Shape your night <svg className="flagship-cta-arrow" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3.5 12.5l9-9m-6 0h6v6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></button><dialog className="flagship-menu flagship-planner-dialog" id="flagship-architect-dialog" aria-labelledby="architect-title" ref={dialog} aria-modal="true" onKeyDown={e=>{
     if(e.key!=='Tab')return;
     const items=e.currentTarget.querySelectorAll<HTMLElement>('button:not([disabled]), [href], input:not([disabled]), select:not([disabled])');
     const first=items[0],last=items[items.length-1];

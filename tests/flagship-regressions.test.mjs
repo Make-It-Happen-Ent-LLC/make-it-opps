@@ -38,7 +38,7 @@ test('the full-size Arena original keeps a small same-photo fallback and respons
   assert.ok(bytes.length<12000);
   const scene=read('app/components/StudioScene.tsx');
   assert.match(scene,/cn-opening-poster-fallback/);
-  assert.match(scene,/100vw - 340px/);
+  assert.match(scene,/100vw, 84vw/);
   assert.match(scene,/arena-jersey.jpeg 1290w/);
   assert.doesNotMatch(scene,/onError=\{\(\)=>markReady/);
 });
