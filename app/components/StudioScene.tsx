@@ -39,6 +39,8 @@ export function StudioScene(){
  const [mediaReady,setMediaReady]=useState(false);
  const [moment,setMoment]=useState(0);
  const momentRef=useRef(0);
+ const cutRequest=useRef(0);
+ const [cutStatus,setCutStatus]=useState('');
  const [seenMoments,setSeenMoments]=useState<string[]>(['0-0']);
  const [readyMoments,setReadyMoments]=useState<string[]>([]);
  const [paused,setPaused]=useState(true);
@@ -141,7 +143,19 @@ export function StudioScene(){
   return()=>{cancelled=true;context?.revert()};
  },[reduce,mediaReady]);
 
- const choose=(index:number)=>{cycle.current?.pause().progress(0,true);showMoment(0,index);setScene(index);setPaused(true)};
+ const selectShot=(sceneIndex:number,momentIndex:number)=>{
+  const request=++cutRequest.current;
+  setPaused(true);cycle.current?.pause();
+  const commit=()=>{
+   if(request!==cutRequest.current||!root.current)return;
+   if(sceneIndex===scene)cycle.current?.progress(momentIndex===0?0:(momentIndex+.02)/3,true);
+   showMoment(momentIndex,sceneIndex);setScene(sceneIndex);setCutStatus('');
+  };
+  if(readyMoments.includes(`${sceneIndex}-${momentIndex}`)){commit();return;}
+  setCutStatus('Loading next shot');
+  const image=new Image();image.src=scenes[sceneIndex].moments[momentIndex].poster;
+  void image.decode().then(()=>{if(request===cutRequest.current&&root.current){markReady(sceneIndex,momentIndex);commit();}},()=>{if(request===cutRequest.current&&root.current)setCutStatus('That shot could not load. Try again.');});
+ };
  return <section ref={root} className="cn-sequence" aria-label="DJ YS performance films" data-static={reduce} data-paused={stopped}
   onFocusCapture={event=>setFocusWithin(event.target.matches(':focus-visible'))} onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget))setFocusWithin(false)}}>
   <div className="cn-stage">
@@ -166,8 +180,8 @@ export function StudioScene(){
    </div>)}
    <div className="cn-bottom">
     <div className="cn-identity"><h1 className="cn-signature">DJ YS</h1><span className="cn-mih">{mediaReady?<img fetchPriority="low" src="/media/owner-selects/mih-chrome-320.png" alt="Make It Happen Entertainment" width="320" height="289"/>:<span className="sr-only">Make It Happen Entertainment</span>}</span></div>
-    <div className="cn-controls"><div className="cn-moment-controls"><LazyMotion features={domAnimation} strict><m.span key={`${scene}-${moment}`} className="cn-moment-caption" initial={reduce?false:{opacity:.35,y:4}} animate={{opacity:1,y:0}} transition={{duration:reduce?0:.22,ease:[.2,.7,.25,1]}}>{currentMoment.label}</m.span></LazyMotion><div role="group" aria-label="Moments in this scene">{active.moments.map((media,index)=><button key={media.poster} type="button" aria-label={`Show moment ${index+1}: ${media.label}`} aria-pressed={moment===index} onClick={()=>{showMoment(index);cycle.current?.pause().progress((index+.02)/3,true);setPaused(true)}}><span/></button>)}</div><span className="cn-moment-count">{String(moment+1).padStart(2,'0')} / 03</span></div><div className="cn-clock"><span>{String(scene+1).padStart(2,'0')} / {active.name}</span><div className="cn-progress"><span ref={progress}/></div><button type="button" className="cn-pause" disabled={reduce} aria-label={reduce?'Motion disabled by your preferences':paused?'Play scene motion':'Pause scene motion'} onClick={()=>{setFocusWithin(false);setPaused(value=>!value)}}>{paused||reduce?<Play aria-hidden="true"/>:<Pause aria-hidden="true"/>}</button></div>
-     <nav className="cn-scene-nav" aria-label="Choose an experience scene">{scenes.map((item,index)=><button type="button" key={item.name} onClick={()=>choose(index)} aria-label={`Show ${item.name} scene`} aria-pressed={scene===index}><span className="cn-scene-thumb" aria-hidden="true">{mediaReady&&<img src={`/media/cinema/scene-thumb-${index}.jpg`} alt="" loading="lazy" fetchPriority="low" width="120" height="68"/>}</span><span>{item.name}</span></button>)}</nav>
+    <div className="cn-controls"><div className="cn-moment-controls"><LazyMotion features={domAnimation} strict><m.span key={`${scene}-${moment}`} className="cn-moment-caption" initial={reduce?false:{opacity:.35,y:4}} animate={{opacity:1,y:0}} transition={{duration:reduce?0:.22,ease:[.2,.7,.25,1]}}>{currentMoment.label}</m.span></LazyMotion><div role="group" aria-label="Moments in this scene">{active.moments.map((media,index)=><button key={media.poster} type="button" aria-label={`Show moment ${index+1}: ${media.label}`} aria-pressed={moment===index} onClick={()=>selectShot(scene,index)}><span/></button>)}</div><span className="cn-moment-count">{String(moment+1).padStart(2,'0')} / 03</span></div><div className="cn-clock"><span>{String(scene+1).padStart(2,'0')} / {active.name}</span><div className="cn-progress"><span ref={progress}/></div><button type="button" className="cn-pause" disabled={reduce} aria-label={reduce?'Motion disabled by your preferences':paused?'Play scene motion':'Pause scene motion'} onClick={()=>{setFocusWithin(false);setPaused(value=>!value)}}>{paused||reduce?<Play aria-hidden="true"/>:<Pause aria-hidden="true"/>}</button></div>
+     <span className="sr-only" role="status">{cutStatus}</span><nav className="cn-scene-nav" aria-label="Choose an experience scene">{scenes.map((item,index)=><button type="button" key={item.name} onClick={()=>selectShot(index,0)} aria-label={`Show ${item.name} scene`} aria-pressed={scene===index}><span className="cn-scene-thumb" aria-hidden="true">{mediaReady&&<img src={`/media/cinema/scene-thumb-${index}.jpg`} alt="" loading="lazy" fetchPriority="low" width="120" height="68"/>}</span><span>{item.name}</span></button>)}</nav>
     </div>
    </div>
    <a className="cn-scroll-cue" href="#cinema-approach">Scroll to feel the shift<ArrowDown aria-hidden="true"/></a>
