@@ -12,7 +12,7 @@ export function ProducerRider() {
     const url=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));
     const link=document.createElement('a');
     link.href=url;link.download='DJ-YS-Producer-Summary.txt';
-    document.body.append(link);link.click();link.remove();
+    document.body.appendChild(link);link.click();link.remove();
     setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
   return <section className="flagship-producer" aria-label="Producer and technical summary">
