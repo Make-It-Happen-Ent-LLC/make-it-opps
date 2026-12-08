@@ -22,7 +22,7 @@ const scenes:ReadonlyArray<{name:string;words:readonly string[];href:string;link
  {name:'Corporate',words:['Good energy.','Well timed.'],href:'/corporate-events',link:'Corporate & special events',moments:[
   {poster:'/media/owner-selects/redbull-vehicle.jpeg',position:'center 50%',label:'Beyond the ballroom'},
   {poster:'/media/owner-selects/corporate-delta-tarmac.webp',position:'center 48%',mobilePosition:'64% center',label:'On the tarmac'},
-  {poster:'/media/owner-selects/live-microphone.webp',position:'center 36%',label:'Own the moment'}]},
+  {poster:'/media/owner-selects/corporate-fox9-fair.webp',position:'center 44%',mobilePosition:'43% center',label:'Fox 9 at the State Fair'}]},
 ];
 function subscribe(update:()=>void){
  const preference=window.matchMedia('(prefers-reduced-motion: reduce)');
