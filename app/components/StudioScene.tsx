@@ -167,9 +167,9 @@ export function StudioScene(){
      const mediaStyle={...(media.overscan?{width:'110%',height:'110%',left:'-5%',top:'-5%'}:{}),objectPosition:media.position,'--moment-mobile-position':media.mobilePosition??media.position} as React.CSSProperties;
      return <div className="cn-shot" key={media.poster} data-moment={momentIndex} data-active={playing} data-full-portrait={media.fullPortrait||undefined}>
       {shown&&<img className="cn-shot-image" onLoad={()=>markReady(index,momentIndex)} onError={()=>markReady(index,momentIndex)} src={media.poster} srcSet={source} sizes="(max-width:760px) 100vw, 76vw" alt="" fetchPriority={opening?'high':undefined} loading={opening?'eager':'lazy'} style={mediaStyle}/>}
-      {opening&&mediaReady&&<>
+      {opening&&<>
        <span className="cn-poster-title" aria-hidden="true">DJ YS</span>
-       <img className="cn-poster-cutout" src="/media/owner-selects/arena-subject-poster.webp" onLoad={()=>setPosterReady(true)} alt="" aria-hidden="true" style={mediaStyle}/>
+       <img className="cn-poster-cutout" src="/media/owner-selects/arena-subject-poster.webp" fetchPriority="low" onLoad={()=>setPosterReady(true)} alt="" aria-hidden="true" style={mediaStyle}/>
       </>}
       {!reduce&&media.film&&playing&&<video ref={node=>{videos.current[index]=node}} src={media.film} poster={media.poster} muted loop playsInline preload="metadata" style={mediaStyle}/>}
       {!reduce&&playing&&!opening&&<div className="cn-slices">{[0,1,2,3,4].map(band=><span className="cn-slice" key={band} style={{clipPath:`inset(${band*20}% 0 ${80-band*20}% 0)`}}><img src={media.poster} alt="" style={mediaStyle}/></span>)}</div>}
