@@ -2,6 +2,7 @@
 /* eslint-disable @next/next/no-img-element -- Local original-derived posters with explicit cinematic framing. */
 import { gsap } from 'gsap';
 import Link from 'next/link';
+import { LazyMotion, domAnimation, m } from 'motion/react';
 import { Pause, Play, ArrowUpRight, ArrowDown } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 
@@ -40,15 +41,14 @@ export function StudioScene(){
  const momentRef=useRef(0);
  const [seenMoments,setSeenMoments]=useState<string[]>(['0-0']);
  const [readyMoments,setReadyMoments]=useState<string[]>([]);
- const [paused,setPaused]=useState(false);
+ const [paused,setPaused]=useState(true);
  const [visible,setVisible]=useState(true);
  const [pageVisible,setPageVisible]=useState(true);
  const [focusWithin,setFocusWithin]=useState(false);
  const reduce=useSyncExternalStore(subscribe,staticPreference,()=>true);
- const stopped=paused||reduce||!visible||!pageVisible||focusWithin||!readyMoments.includes(`${scene}-${moment}`);
+ const cutReady=readyMoments.includes(`${scene}-${moment}`);
+ const stopped=paused||reduce||!visible||!pageVisible||focusWithin||!cutReady;
  const root=useRef<HTMLElement>(null);
- const stage=useRef<HTMLDivElement>(null);
- const frames=useRef<Array<HTMLDivElement|null>>([]);
  const videos=useRef<Array<HTMLVideoElement|null>>([]);
  const progress=useRef<HTMLSpanElement>(null);
  const cycle=useRef<gsap.core.Tween|null>(null);
@@ -103,29 +103,20 @@ export function StudioScene(){
  },[scene,moment,stopped]);
 
  useLayoutEffect(()=>{
-  const frame=frames.current[scene];if(!frame||reduce)return;
-  const context=gsap.context(()=>{
-   gsap.timeline().addLabel('shutter')
-    .fromTo('.cn-film',scene===0?{scale:1.03}:{clipPath:'inset(0% 0% 100% 0%)',scale:1.06},{clipPath:'inset(0% 0% 0% 0%)',scale:1,duration:1.15,ease:'power3.inOut'},'shutter')
-    .addLabel('language',.12)
-    .fromTo('.cn-word-inner',{yPercent:115,rotate:4},{yPercent:0,rotate:0,stagger:.13,duration:1.05,ease:'power4.out'},'language')
-    .fromTo('.cn-scene-link',{opacity:0,y:12},{opacity:1,y:0,duration:.6},.65);
-  },frame);
-  return()=>context.revert();
- },[scene,reduce]);
-
- useLayoutEffect(()=>{
-  if(reduce)return;
-  const node=root.current?.querySelector(`[data-scene="${scene}"] [data-moment="${moment}"]`);
+  if(reduce||!cutReady)return;
+  const node=root.current?.querySelector<HTMLElement>(`[data-scene="${scene}"] [data-moment="${moment}"]`);
   if(!node)return;
   const context=gsap.context(()=>{
-   drift.current=gsap.fromTo('.cn-shot-image',{scale:1.055},{scale:1,duration:4.4,ease:'none',paused:true});
-   if(scene!==0||moment!==0){
-    gsap.fromTo('.cn-slice',{xPercent:index=>index%2?12:-12,opacity:1},{xPercent:0,opacity:0,stagger:.065,duration:.85,ease:'power3.inOut'});
-   }
+   if(scene===0&&moment===0)return;
+   const portrait=window.matchMedia('(max-width: 760px)').matches;
+   const edge=portrait?8:14;
+   gsap.timeline({defaults:{ease:'power3.out'}})
+    .fromTo(node,{clipPath:`inset(0 ${edge}% 0 0)`},{clipPath:'inset(0 0% 0 0)',duration:.48,clearProps:'clipPath'},0)
+    .fromTo('.cn-slice',{xPercent:index=>index%2?6:-6,opacity:.86},{xPercent:0,opacity:0,stagger:.032,duration:.32,clearProps:'transform'},0);
+   drift.current=gsap.fromTo('.cn-shot-image',{scale:1.024},{scale:1,duration:4,ease:'sine.out',paused:true});
   },node);
   return()=>{context.revert();drift.current=null};
- },[scene,moment,reduce]);
+ },[scene,moment,reduce,cutReady]);
  useEffect(()=>{drift.current?.paused(stopped)},[stopped,scene,moment]);
 
  useEffect(()=>{
@@ -139,25 +130,23 @@ export function StudioScene(){
    context=gsap.context(()=>{
    gsap.timeline({scrollTrigger:{trigger:root.current,start:'top top',end:'bottom bottom',scrub:.5,invalidateOnRefresh:true}})
     .addLabel('presence')
-    .to('.cn-headline',{yPercent:-8,xPercent:-2,scale:.98,ease:'none'},'presence')
     .to('.cn-film-field',{xPercent:2,scale:1.025,ease:'none'},'presence')
-    .to('.cn-signature',{xPercent:2,letterSpacing:'-.035em',ease:'none'},'presence')
     .addLabel('handoff')
     .to('.cn-scroll-cue',{opacity:0,ease:'none'},'presence');
    gsap.utils.toArray<HTMLElement>('.st-approach h2,.st-experiences>h2,.st-artist h2').forEach(heading=>{
-    gsap.fromTo(heading,{y:32},{y:0,ease:'none',scrollTrigger:{trigger:heading,start:'top 95%',end:'top 55%',scrub:.5}});
+    gsap.fromTo(heading,{y:16},{y:0,duration:.52,ease:'power2.out',scrollTrigger:{trigger:heading,start:'top 88%',once:true}});
    });
    },root.current.parentElement??root.current);
   }).catch(()=>{/* Native scrolling, scene motion and booking remain available. */});
   return()=>{cancelled=true;context?.revert()};
  },[reduce,mediaReady]);
 
- const choose=(index:number)=>{cycle.current?.progress(0);showMoment(0,index);setScene(index);setPaused(false)};
+ const choose=(index:number)=>{cycle.current?.pause().progress(0,true);showMoment(0,index);setScene(index);setPaused(true)};
  return <section ref={root} className="cn-sequence" aria-label="DJ YS performance films" data-static={reduce} data-paused={stopped}
   onFocusCapture={event=>setFocusWithin(event.target.matches(':focus-visible'))} onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget))setFocusWithin(false)}}>
-  <div ref={stage} className="cn-stage">
+  <div className="cn-stage">
    <div className="cn-grid" aria-hidden="true"/>
-   {scenes.map((item,index)=><div key={item.name} ref={node=>{frames.current[index]=node}} className="cn-frame" data-active={scene===index} data-scene={index} aria-hidden={scene!==index} inert={scene!==index}>
+   {scenes.map((item,index)=><div key={item.name} className="cn-frame" data-active={scene===index} data-scene={index} aria-hidden={scene!==index} inert={scene!==index}>
     <div className="cn-film-field" aria-hidden="true"><div className="cn-film">{item.moments.map((media,momentIndex)=>{
      const opening=index===0&&momentIndex===0;
      const shown=seenMoments.includes(`${index}-${momentIndex}`);
@@ -172,12 +161,12 @@ export function StudioScene(){
     })}</div></div>
     <div className="cn-headline" aria-label={item.words.join(' ')}>
      {item.words.map((word,wordIndex)=><div className={`cn-word cn-word-${wordIndex}`} key={word}><span className="cn-word-inner">{word}</span></div>)}
-     <p className="cn-intro">DJ & emcee / Twin Cities + beyond</p><div className="cn-links"><Link className="cn-date" href="/booking">Check your date<ArrowUpRight aria-hidden="true"/></Link><Link className="cn-scene-link" href={item.href}>{item.link}<ArrowUpRight aria-hidden="true"/></Link></div>
+     <p className="cn-intro">DJ & emcee / Twin Cities + beyond</p><div className="cn-links"><Link className="cn-date" href="/booking" onPointerDown={()=>setPaused(true)} onFocus={()=>setPaused(true)}>Check your date<ArrowUpRight aria-hidden="true"/></Link><Link className="cn-scene-link" href={item.href}>{item.link}<ArrowUpRight aria-hidden="true"/></Link></div>
     </div>
    </div>)}
    <div className="cn-bottom">
     <div className="cn-identity"><h1 className="cn-signature">DJ YS</h1><span className="cn-mih">{mediaReady?<img fetchPriority="low" src="/media/owner-selects/mih-chrome-320.png" alt="Make It Happen Entertainment" width="320" height="289"/>:<span className="sr-only">Make It Happen Entertainment</span>}</span></div>
-    <div className="cn-controls"><div className="cn-moment-controls"><span key={`${scene}-${moment}`} className="cn-moment-caption">{currentMoment.label}</span><div role="group" aria-label="Moments in this scene">{active.moments.map((media,index)=><button key={media.poster} type="button" aria-label={`Show moment ${index+1}: ${media.label}`} aria-pressed={moment===index} onClick={()=>{showMoment(index);cycle.current?.progress((index+.02)/3);setPaused(true)}}><span/></button>)}</div><span className="cn-moment-count">{String(moment+1).padStart(2,'0')} / 03</span></div><div className="cn-clock"><span>{String(scene+1).padStart(2,'0')} / {active.name}</span><div className="cn-progress"><span ref={progress}/></div><button type="button" className="cn-pause" disabled={reduce} aria-label={reduce?'Motion disabled by your preferences':paused?'Play scene motion':'Pause scene motion'} onClick={()=>{setFocusWithin(false);setPaused(value=>!value)}}>{paused||reduce?<Play aria-hidden="true"/>:<Pause aria-hidden="true"/>}</button></div>
+    <div className="cn-controls"><div className="cn-moment-controls"><LazyMotion features={domAnimation} strict><m.span key={`${scene}-${moment}`} className="cn-moment-caption" initial={reduce?false:{opacity:.35,y:4}} animate={{opacity:1,y:0}} transition={{duration:reduce?0:.22,ease:[.2,.7,.25,1]}}>{currentMoment.label}</m.span></LazyMotion><div role="group" aria-label="Moments in this scene">{active.moments.map((media,index)=><button key={media.poster} type="button" aria-label={`Show moment ${index+1}: ${media.label}`} aria-pressed={moment===index} onClick={()=>{showMoment(index);cycle.current?.pause().progress((index+.02)/3,true);setPaused(true)}}><span/></button>)}</div><span className="cn-moment-count">{String(moment+1).padStart(2,'0')} / 03</span></div><div className="cn-clock"><span>{String(scene+1).padStart(2,'0')} / {active.name}</span><div className="cn-progress"><span ref={progress}/></div><button type="button" className="cn-pause" disabled={reduce} aria-label={reduce?'Motion disabled by your preferences':paused?'Play scene motion':'Pause scene motion'} onClick={()=>{setFocusWithin(false);setPaused(value=>!value)}}>{paused||reduce?<Play aria-hidden="true"/>:<Pause aria-hidden="true"/>}</button></div>
      <nav className="cn-scene-nav" aria-label="Choose an experience scene">{scenes.map((item,index)=><button type="button" key={item.name} onClick={()=>choose(index)} aria-label={`Show ${item.name} scene`} aria-pressed={scene===index}><span className="cn-scene-thumb" aria-hidden="true">{mediaReady&&<img src={`/media/cinema/scene-thumb-${index}.jpg`} alt="" loading="lazy" fetchPriority="low" width="120" height="68"/>}</span><span>{item.name}</span></button>)}</nav>
     </div>
    </div>
