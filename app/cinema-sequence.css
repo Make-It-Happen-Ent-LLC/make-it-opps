@@ -1,5 +1,5 @@
 /* Cinematic experience selector: one brand signature, clear booking, original media. */
-.studio-site .cn-sequence{position:relative;height:115svh;min-height:820px;background:#08090a;color:#f5f6f7;isolation:isolate}
+.studio-site .cn-sequence{position:relative;height:calc(min(100svh,1250px) + clamp(26px,5svh,60px));min-height:820px;background:#08090a;color:#f5f6f7;isolation:isolate}
 .cn-stage{position:sticky;top:0;height:100svh;min-height:820px;max-height:1250px;overflow:hidden;background:#08090a}
 .cn-grid{display:none}
 .cn-frame{position:absolute;inset:0;visibility:hidden;opacity:0;transition:opacity .7s,visibility .7s}
@@ -53,3 +53,6 @@
 @keyframes cn-caption-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:760px){.cn-shot :is(img,video){object-position:var(--moment-mobile-position,center)!important}.cn-moment-controls{margin-bottom:2px;gap:10px}.cn-clock{margin-bottom:9px}.cn-moment-controls button{width:22px}}
 @media(prefers-reduced-motion:reduce){.cn-shot{transition:none}.cn-slices{display:none}.cn-moment-caption{animation:none}.cn-shot img{transform:none!important}.cn-moment-controls button span{transition:none}}
+
+.studio-site .cn-sequence + .st-approach{padding-block-start:clamp(30px,5svh,54px)}
+.studio-site .cn-sequence + .st-approach h2{margin-block-start:clamp(20px,3svh,32px)}
