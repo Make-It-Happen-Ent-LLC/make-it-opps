@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Pause, Play, ArrowUpRight, ArrowDown } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 
-type Moment={overscan?:boolean;poster:string;film?:string;position:string;mobilePosition?:string;label:string};
+type Moment={overscan?:boolean;fullPortrait?:boolean;poster:string;film?:string;position:string;mobilePosition?:string;label:string};
 const scenes:ReadonlyArray<{name:string;words:readonly string[];href:string;link:string;moments:readonly Moment[]}>= [
  {name:'Arena energy',words:['Make it','happen.'],href:'/sports',link:'Sports & arena experience',moments:[
   {poster:'/media/owner-selects/arena-jersey.jpeg',position:'center 45%',mobilePosition:'center 36%',label:'Before the lights'},
@@ -16,9 +16,9 @@ const scenes:ReadonlyArray<{name:string;words:readonly string[];href:string;link
   {poster:'/media/owner-selects/wedding-couple-and-room.webp',position:'center 45%',mobilePosition:'center 45%',label:'Love at full volume'},
   {poster:'/media/studio-originals/wedding-close-dance-poster.webp',film:'/media/studio-originals/wedding-close-dance.mp4',position:'center 35%',mobilePosition:'center 38%',label:'Just the two of you'}]},
  {name:'On stage',words:['Live in','the moment.'],href:'/live-music',link:'Artists & live performance',moments:[
+  {poster:'/media/owner-selects/live-microphone.webp',position:'center',mobilePosition:'center',fullPortrait:true,label:'Behind the sound'},
   {poster:'/media/cinema/stage-poster.webp',film:'/media/cinema/stage.mp4',position:'center 42%',label:'Turn it up'},
-  {poster:'/media/owner-selects/live-original-1800.jpg',position:'center 32%',mobilePosition:'center 30%',label:'Meet the energy'},
-  {poster:'/media/owner-selects/live-microphone.webp',position:'center 20%',mobilePosition:'center 18%',label:'Behind the sound'}]},
+  {poster:'/media/owner-selects/live-original-1800.jpg',position:'center 32%',mobilePosition:'center 30%',label:'Meet the energy'}]},
  {name:'Corporate',words:['Good energy.','Well timed.'],href:'/corporate-events',link:'Corporate & special events',moments:[
   {poster:'/media/owner-selects/redbull-vehicle.jpeg',position:'center 50%',label:'Beyond the ballroom'},
   {poster:'/media/owner-selects/corporate-delta-tarmac.webp',position:'center 48%',mobilePosition:'64% center',label:'On the tarmac'},
@@ -164,7 +164,7 @@ export function StudioScene(){
      const playing=index===scene&&momentIndex===moment;
      const source=opening?'/media/owner-selects/arena-jersey-768.jpg 768w, /media/owner-selects/arena-jersey.jpeg 1290w':undefined;
      const mediaStyle={...(media.overscan?{width:'110%',height:'110%',left:'-5%',top:'-5%'}:{}),objectPosition:media.position,'--moment-mobile-position':media.mobilePosition??media.position} as React.CSSProperties;
-     return <div className="cn-shot" key={media.poster} data-moment={momentIndex} data-active={playing}>
+     return <div className="cn-shot" key={media.poster} data-moment={momentIndex} data-active={playing} data-full-portrait={media.fullPortrait||undefined}>
       {shown&&<img className="cn-shot-image" onLoad={()=>markReady(index,momentIndex)} onError={()=>markReady(index,momentIndex)} src={media.poster} srcSet={source} sizes="(max-width:760px) 100vw, 76vw" alt="" fetchPriority={opening?'high':undefined} loading={opening?'eager':'lazy'} style={mediaStyle}/>}
       {!reduce&&media.film&&playing&&<video ref={node=>{videos.current[index]=node}} src={media.film} poster={media.poster} muted loop playsInline preload="metadata" style={mediaStyle}/>}
       {!reduce&&playing&&!opening&&<div className="cn-slices">{[0,1,2,3,4].map(band=><span className="cn-slice" key={band} style={{clipPath:`inset(${band*20}% 0 ${80-band*20}% 0)`}}><img src={media.poster} alt="" style={mediaStyle}/></span>)}</div>}
