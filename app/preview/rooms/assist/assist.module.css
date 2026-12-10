@@ -1,0 +1,13 @@
+.page{min-height:100svh;background:#f5f6f7;color:#151512;padding:clamp(24px,5vw,76px);font-family:"MIH Instrument Sans",Arial,sans-serif}
+.back,.direct{display:inline-flex;min-height:44px;align-items:center;gap:12px;font-size:14px;text-decoration:underline;text-underline-offset:5px}
+.spread{margin:clamp(38px,8vw,115px) auto 0;max-width:1060px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.73fr);align-items:start;gap:clamp(28px,7vw,104px)}
+.kicker{font:400 11px/1.55 "MIH DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+.spread h1{font:400 clamp(58px,9vw,128px)/.91 "MIH Instrument Serif",Georgia,serif;letter-spacing:-.06em;margin:.22em 0 .2em}
+.spread header p:last-child{max-width:35ch;font-size:clamp(16px,2.1vw,23px);line-height:1.5}
+.form{display:grid;gap:10px;border-top:1px solid #17171155;padding-top:20px}
+.form label{font-size:15px;font-weight:600}.form select{color:#151512;background:#fff;border:1px solid #17171169;border-radius:0;padding:10px 13px;margin-bottom:7px;min-height:46px;width:100%}
+.action,.submit{display:inline-flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 17px;min-height:46px;background:#151512;color:#fff;border:1px solid #151512;width:max-content;max-width:100%}
+.submit:disabled{opacity:.62;cursor:wait}.result{border-block:1px solid #17171155;margin-top:28px;padding:17px 0}
+.result h2{font:400 34px/1.08 "MIH Instrument Serif",Georgia,serif;margin:0}.result p{margin:7px 0 14px;font-size:15px;line-height:1.5}
+.direct{margin-top:14px}.page :focus-visible{outline:2px solid #5c4831;outline-offset:4px}
+@media(max-width:700px){.spread{grid-template-columns:minmax(0,1fr)}}
