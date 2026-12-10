@@ -9,7 +9,8 @@ test('gallery images are lazy, low-priority SSR markup with the existing Arena c
   assert.doesNotMatch(component,/'use client'|useEffect\(|IntersectionObserver|<Image\b/);
   assert.match(component,/<img src=\{item\.image\}[^>]*srcSet=\{item\.srcSet\}[^>]*alt=\{item\.alt\} loading="lazy" decoding="async" fetchPriority="low"\s*\/>/);
   assert.match(component,/arena-jersey-768\.jpg 768w, \/media\/owner-selects\/arena-jersey\.jpeg 1290w/);
-  assert.match(component,/<StudioScene\s*\/>/);
+  assert.match(component,/<StudioScene\s+campaignPreview=\{process\.env\.VERCEL_ENV\s*===\s*['"]preview['"]\}\s*\/>/);
+  assert.equal((component.match(/<StudioScene\b/g) ?? []).length, 1);
   assert.match(css,/\.st-experience-photo-deferred\s*\{[^}]*content-visibility:auto;/s);
   assert.doesNotMatch(css,/\.cn-|visibility:hidden|display:none/);
 });
