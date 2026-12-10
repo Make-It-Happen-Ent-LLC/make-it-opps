@@ -36,7 +36,7 @@ function RoomAction({room}:{room:Room}){
   return <JSONUIProvider registry={registry}><Renderer spec={spec} registry={registry}/></JSONUIProvider>;
 }
 
-function RoomPanel({room,index,playing}:{room:Room;index:number;playing:boolean}){
+function RoomPanel({room,index,playing,shaderActive}:{room:Room;index:number;playing:boolean;shaderActive:boolean}){
   const film=useRef<HTMLVideoElement>(null);
   const [phase,setPhase]=useState(false);
   const [settled,setSettled]=useState(false);
@@ -51,6 +51,9 @@ function RoomPanel({room,index,playing}:{room:Room;index:number;playing:boolean}
   useEffect(()=>{ if(!playing)setPhase(false); },[playing]);
   return <section id={room.id} className={styles.room} aria-labelledby={room.id+"-title"} data-room={room.id}>
     <div className={styles.viewport}>
+      <div className={styles.shaderBand} data-shader-band="" aria-hidden="true">
+        {shaderActive && <RoomShader room={room.id} enabled={playing} className={styles.shader}/>}
+      </div>
       <div className={styles.back} aria-hidden="true">
         {/* These are same-origin, owned editorial assets, not generated people. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -145,8 +148,7 @@ export function Rooms(){
   return <MotionConfig reducedMotion="user"><main ref={root} className={styles.root} data-static={reduced?"yes":"no"}>
     <a href="#arena" className={styles.skip}>Skip to rooms</a>
     <h1 className={styles.sr}>DJ YS: The Rooms</h1>
-    {rooms.map((room,i)=><RoomPanel key={room.id} room={room} index={i} playing={active===room.id&&!paused&&!reduced}/>)}
-    <RoomShader room={active} enabled={!paused&&!reduced} className={styles.shader}/>
+    {rooms.map((room,i)=><RoomPanel key={room.id} room={room} index={i} playing={active===room.id&&!paused&&!reduced} shaderActive={active===room.id}/>)}
     <nav className={styles.rail} aria-label="Jump to a room">
       {rooms.map((room,i)=><motion.a key={room.id} href={"#"+room.id} aria-current={active===room.id?"location":undefined} whileTap={reduced?undefined:{scale:.97}}><span aria-hidden="true">{String(i+1).padStart(2,"0")}</span>{room.label}</motion.a>)}
       <motion.button type="button" aria-pressed={paused||Boolean(reduced)} disabled={Boolean(reduced)} onClick={()=>setPaused(!paused)} whileTap={reduced?undefined:{scale:.97}}>{reduced?"Reduced motion":paused?"Play motion":"Pause motion"}</motion.button>

@@ -1,10 +1,10 @@
 "use client";
 import {useEffect,useRef} from "react";
 export const shaderProfiles={
- arena:{hue:[.36,.81,1],mode:0},
- weddings:{hue:[1,.83,.55],mode:1},
- live:{hue:[.65,1,.35],mode:2},
- corporate:{hue:[1,.59,.24],mode:3},
+ arena:{hue:[.67,.75,.85],offset:0},
+ weddings:{hue:[.95,.88,.76],offset:.37},
+ live:{hue:[.73,.67,.83],offset:.62},
+ corporate:{hue:[.68,.78,.75],offset:.81},
 } as const;
 export type ShaderRoom=keyof typeof shaderProfiles;
 const VERTEX=`#version 300 es
@@ -14,25 +14,15 @@ precision mediump float;
 uniform vec2 u_size;
 uniform vec3 u_hue;
 uniform float u_time;
-uniform float u_mode;
+uniform float u_offset;
 out vec4 color;
 void main(){
  vec2 p=gl_FragCoord.xy/u_size;
- vec2 r=p-vec2(.75,.43);
- float right=smoothstep(.40,.78,p.x)*(1.-smoothstep(.84,1.,p.y));
- float drifting=.5+.5*sin(u_time*.47);
- float light=0.;
- if(u_mode<.5){
-   light=(1.-smoothstep(.12,.64,length(r*vec2(1.,1.4))))*(.23+drifting*.22);
-   light+=.17*pow(.5+.5*sin(27.*length(r)-u_time*.9),15.);
- }else if(u_mode<1.5){
-   light=.52*exp(-19.*pow(length(r*vec2(1.,.73))-.25-drifting*.013,2.));
- }else if(u_mode<2.5){
-   light=.62*pow(.5+.5*sin(p.x*31.+p.y*11.-u_time*1.8),7.)*smoothstep(.18,.45,p.y);
- }else{
-   light=.48*pow(.5+.5*sin(15.*p.x-6.*p.y-u_time*.57),11.);
- }
- color=vec4(u_hue,max(0.,light)*right*.19);
+ float fadeX=smoothstep(.12,.30,p.x)*(1.-smoothstep(.76,.92,p.x));
+ float fadeY=smoothstep(.07,.34,p.y)*(1.-smoothstep(.66,.93,p.y));
+ float center=.52+.13*sin(u_time*.24+u_offset);
+ float sheen=1.-smoothstep(.015,.30,abs(p.x-center));
+ color=vec4(u_hue,fadeX*fadeY*sheen*.027);
 }`;
 
 function compile(gl:WebGL2RenderingContext,type:number,src:string){
@@ -42,7 +32,7 @@ function compile(gl:WebGL2RenderingContext,type:number,src:string){
  if(gl.getShaderParameter(shader,gl.COMPILE_STATUS))return shader;
  gl.deleteShader(shader);return null;
 }
-const PROFILE_WAIT=1000/30, SAMPLE_COUNT=48, MAX_PIXELS=540000, FRAME_BUDGET=85;
+const PROFILE_WAIT=1000/24, SAMPLE_COUNT=48, MAX_PIXELS=24000, FRAME_BUDGET=110;
 export function RoomShader({room,enabled,className}:{room:ShaderRoom;enabled:boolean;className:string}){
  const ref=useRef<HTMLCanvasElement>(null);
  const roomRef=useRef(room);
@@ -71,7 +61,7 @@ export function RoomShader({room,enabled,className}:{room:ShaderRoom;enabled:boo
   gl.attachShader(program,v);gl.attachShader(program,f);gl.linkProgram(program);
   if(!gl.getProgramParameter(program,gl.LINK_STATUS)){free();canvas.dataset.shader="fallback";return;}
   gl.useProgram(program);gl.bindVertexArray(vao);
-  const size=gl.getUniformLocation(program,"u_size"),time=gl.getUniformLocation(program,"u_time"),hue=gl.getUniformLocation(program,"u_hue"),mode=gl.getUniformLocation(program,"u_mode");
+  const size=gl.getUniformLocation(program,"u_size"),time=gl.getUniformLocation(program,"u_time"),hue=gl.getUniformLocation(program,"u_hue"),offset=gl.getUniformLocation(program,"u_offset");
   function resize(){
    if(!canvas||!gl||contextLost)return;
    const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight);
@@ -85,7 +75,7 @@ export function RoomShader({room,enabled,className}:{room:ShaderRoom;enabled:boo
    if(last&&t-last<PROFILE_WAIT-2)return;
    if(!began)began=t;
    const start=performance.now(),p=shaderProfiles[roomRef.current];
-   gl.uniform1f(time,(t-began)/1000);gl.uniform1f(mode,p.mode);
+   gl.uniform1f(time,(t-began)/1000);gl.uniform1f(offset,p.offset);
    gl.uniform3f(hue,p.hue[0],p.hue[1],p.hue[2]);gl.drawArrays(gl.TRIANGLES,0,3);
    if(canvas.dataset.shaderMode!==roomRef.current)canvas.dataset.shaderMode=roomRef.current;
    if(last&&cpu.length<SAMPLE_COUNT){
