@@ -27,3 +27,25 @@ test('explicit selection permits the dedicated private media bucket only alongsi
    assert.throws(()=>readPrivateStorageConfig({...r2,DJYS_R2_BUCKET:bucket}),/bucket name/);
  }
 });
+
+test('Vercel Preview uses the dedicated bucket only, even when NODE_ENV is production',()=>{
+ const config=readPrivateStorageConfig({...r2,VERCEL_ENV:'preview',NODE_ENV:'production',DJYS_R2_BUCKET:'dj-ys-preview-private'});
+ assert.equal(config.provider,'r2');
+ assert.equal(config.bucket,'dj-ys-preview-private');
+ assert.equal(config.endpoint,'https://0123456789abcdef0123456789abcdef.r2.cloudflarestorage.com/');
+ for (const bucket of [undefined,'','dj-ys-files','dj-ys-media','dj-ys-preview-private ','another-bucket']) {
+   assert.throws(()=>readPrivateStorageConfig({...r2,VERCEL_ENV:'preview',DJYS_R2_BUCKET:bucket}),/Preview requires the dedicated R2 bucket name/);
+ }
+});
+test('all non-Preview contexts reject the Preview bucket without changing legacy R2 support',()=>{
+ for (const env of [undefined,'production','development','PREVIEW',' preview','staging']) {
+   assert.throws(()=>readPrivateStorageConfig({...r2,VERCEL_ENV:env,DJYS_R2_BUCKET:'dj-ys-preview-private'}),/Unsupported DJ YS R2 bucket name/);
+   assert.equal(readPrivateStorageConfig({...r2,VERCEL_ENV:env}).bucket,'dj-ys-files');
+   assert.equal(readPrivateStorageConfig({...r2,VERCEL_ENV:env,DJYS_R2_BUCKET:'dj-ys-media'}).bucket,'dj-ys-media');
+ }
+});
+test('Preview without explicit R2 selection retains the Neon provider rules',()=>{
+ const config=readPrivateStorageConfig({VERCEL_ENV:'preview',AWS_ENDPOINT_URL_S3:'https://objects.neon.tech',AWS_ACCESS_KEY_ID:'test',AWS_SECRET_ACCESS_KEY:'test'});
+ assert.equal(config.provider,'neon');
+ assert.equal(config.bucket,'dj-ys-private');
+});

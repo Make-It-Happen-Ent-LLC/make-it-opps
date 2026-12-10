@@ -13,8 +13,16 @@ export function readPrivateStorageConfig(env: StorageEnv = process.env): Private
     if (!/^[a-f0-9]{32}$/i.test(id)) throw new Error("A verified Cloudflare account ID is required for DJ YS R2.");
     if (zone && !["eu", "us", "fedramp"].includes(zone)) throw new Error("Unsupported DJ YS R2 bucket jurisdiction.");
     if (!accessKeyId || !secretAccessKey) throw new Error("DJ YS R2 credentials are not configured.");
-    const bucket = env.DJYS_R2_BUCKET ?? "dj-ys-files";
-    if (bucket !== "dj-ys-files" && bucket !== "dj-ys-media") throw new Error("Unsupported DJ YS R2 bucket name.");
+    // Vercel sets VERCEL_ENV at runtime; NODE_ENV cannot distinguish Preview from Production.
+    const isVercelPreview = env.VERCEL_ENV === "preview";
+    const bucket = env.DJYS_R2_BUCKET ?? (isVercelPreview ? "" : "dj-ys-files");
+    if (isVercelPreview) {
+      if (bucket !== "dj-ys-preview-private") {
+        throw new Error("DJ YS Vercel Preview requires the dedicated R2 bucket name.");
+      }
+    } else if (bucket !== "dj-ys-files" && bucket !== "dj-ys-media") {
+      throw new Error("Unsupported DJ YS R2 bucket name.");
+    }
     const endpoint = new URL("https://" + id + (zone ? "." + zone : "") + ".r2.cloudflarestorage.com/");
     return { provider, bucket, endpoint: endpoint.href, region: "auto", accessKeyId, secretAccessKey };
   }
