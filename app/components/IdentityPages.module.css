@@ -32,7 +32,7 @@
 .actions .gold { min-height: 54px; padding: .45rem .45rem .45rem 1.1rem; border-radius: 99rem; background: var(--gold); color: #16110a; }
 .gold span { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 100%; background: #201910; color: #fff4de; }
 .artistOpening { position: relative; isolation: isolate; overflow: clip; min-height: clamp(630px, 95svh, 910px); padding: 8rem var(--gutter) 5.5rem; display: grid; align-items: end; background: #12110e; }
-.artistPortrait { position: absolute; z-index: -1; inset: 0 -4.5% 0 31%; }
+.artistPortrait { position: absolute; z-index: -1; inset: clamp(2rem, 4.7vw, 4.35rem) -4.5% 0 31%; }
 .artistPortrait img { object-fit: cover; object-position: 52% 2%; }
 .artistPortrait::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg,#12110e 0%,#12110ea0 20%,transparent 59%), linear-gradient(0deg,#100d0ba0,transparent 26%); }
 .artistTitle { position: relative; width: fit-content; max-width: 100%; }
@@ -84,7 +84,7 @@
 }
 @media (max-width: 760px) {
   .artistOpening { min-height: 620px; min-height: max(620px, 94svh); padding: 9rem var(--gutter) 4.5rem; }
-  .artistPortrait { inset-inline: 0; }
+  .artistPortrait { inset-inline: 0; inset-block-start: 76px; }
   .artistPortrait img { object-position: 45% 37%; }
   .artistPortrait::after { background: linear-gradient(0deg,#12110efa,#12110d8f 32%,transparent 73%); }
   .artistTitle h1 { font-size: clamp(4.5rem, 17vw, 7.25rem); }
