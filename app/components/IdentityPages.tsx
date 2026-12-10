@@ -56,8 +56,16 @@ export function AboutJordan() {
       </figure>
     </section>
 
+    <section className={styles.earlyArchive} aria-labelledby="early-archive-title">
+      <div className={styles.archiveLead}><Chapter number="02">From the archive</Chapter><h2 id="early-archive-title">Back in <em>2012.</em></h2><p>Two photos from Jordan’s own posts: a rehearsal with Justin Bieber, and a view from the decks during an opening set.</p></div>
+      <div className={styles.archiveShots}>
+        <figure><div className={styles.rehearsal}><Image src="/media/review/djys/about/2012-rehearsal.jpeg" alt="Archival rehearsal photo shared by DJ YS" width={1442} height={2048} unoptimized /></div><figcaption><time dateTime="2012-10-18">Posted October 18, 2012</time><span>Rehearsal with Justin Bieber</span></figcaption></figure>
+        <figure><div className={styles.openingSet}><Image src="/media/review/djys/about/2012-opening.jpg" alt="DJ YS at the decks, seen from behind, facing an outdoor crowd" width={1055} height={1536} unoptimized /></div><figcaption><time dateTime="2012-11-08">Posted November 8, 2012</time><span>Opening set, as described in Jordan’s post</span></figcaption></figure>
+      </div>
+    </section>
+
     <section className={styles.artistEnd} aria-labelledby="artist-next-title">
-      <Chapter number="02">On stage &amp; behind the decks</Chapter>
+      <Chapter number="03">On stage &amp; behind the decks</Chapter>
       <div><h2 id="artist-next-title">See him <em>at work.</em></h2><Link className={styles.lineLink} href="/press">Career sources &amp; press <Arrow /></Link></div>
       <nav className={styles.pathways} aria-label="See DJ YS at work">
         <Link href="/sports"><span>01</span>Sports &amp; arena<Arrow /></Link>

@@ -1,9 +1,10 @@
-import { notFound } from 'next/navigation';
-import { IdentityRoute, identityMetadata } from '@/app/components/IdentityPages';
-import { roomsPreviewEnabled } from '@/lib/rooms-booking';
+import { redirect } from 'next/navigation';
+import { legacyReviewHref } from '@/lib/review-navigation';
+import ReviewContent from './content';
+export { metadata } from './content';
 export const dynamic = 'force-dynamic';
-export const metadata = { ...identityMetadata('make-it-happen'), robots: { index: false, follow: false } };
-export default function Page() {
-  if (!roomsPreviewEnabled(process.env.VERCEL_ENV, process.env.NODE_ENV)) notFound();
-  return <IdentityRoute page="make-it-happen" />;
+export default function LegacyPage() {
+  const destination = legacyReviewHref("company", process.env.VERCEL_ENV, process.env.VERCEL_GIT_COMMIT_REF);
+  if (destination) redirect(destination);
+  return <ReviewContent />;
 }

@@ -1,12 +1,18 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import {integratedReviewHref,reviewBranch} from "../lib/review-navigation.ts";
-test("one protected branch has coherent event links, other surfaces unchanged",()=>{
- for (const [key,href] of Object.entries({"corporate-events":"corporate",weddings:"weddings",sports:"arena",live:"live",music:"music",about:"about","make-it-happen":"company"})){
-   assert.equal(integratedReviewHref(key,"preview",reviewBranch),"/preview/rooms/"+href);
-   assert.equal(integratedReviewHref(key,"production",reviewBranch),null);
-   assert.equal(integratedReviewHref(key,"preview","studio-launch-polish"),null);
-   assert.equal(integratedReviewHref(key,"preview",undefined),null);
+import {isCanonicalReviewPage,legacyReviewHref,reviewBranch,reviewRoutes} from "../lib/review-navigation.ts";
+test("one canonical URL for every destination; legacy aliases only in protected integration",()=>{
+ for (const [key,slug] of Object.entries(reviewRoutes)) {
+  assert.equal(isCanonicalReviewPage(key,"preview",reviewBranch),true);
+  assert.equal(legacyReviewHref(slug,"preview",reviewBranch),"/"+key);
+  assert.equal(isCanonicalReviewPage(key,"production",reviewBranch),false);
+  assert.equal(legacyReviewHref(slug,"production",reviewBranch),null);
+  assert.equal(legacyReviewHref(slug,"preview","studio-launch-polish"),null);
+  assert.equal(isCanonicalReviewPage(key,"preview",undefined),false);
  }
- for (const key of ["live-music","booking","admin", "toString","constructor","__proto__","weddings/pricing"]) assert.equal(integratedReviewHref(key,"preview",reviewBranch),null);
+ assert.equal(legacyReviewHref("corporate/delta","preview",reviewBranch),"/corporate-events#delta");
+ assert.equal(legacyReviewHref("","preview",reviewBranch),"/#experiences");
+ assert.equal(isCanonicalReviewPage("live-music","preview",reviewBranch),false);
+ assert.equal(isCanonicalReviewPage("__proto__","preview",reviewBranch),false);
+ assert.equal(legacyReviewHref("booking","preview",reviewBranch),null);
 });
