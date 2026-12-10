@@ -42,6 +42,7 @@
 .editorial h2,.booking h2 {font:400 clamp(2.4rem,5vw,5.4rem)/.93 var(--display);letter-spacing:-.055em;margin:0;text-wrap:balance}
 .editorial p {max-width:43ch;margin-top:1.4rem;font-size:clamp(1rem,1.35vw,1.25rem);line-height:1.7}
 .feature :is(video,img) {width:100%;aspect-ratio:16/9;display:block;object-fit:contain;background:#171716}
+.page[data-scene="corporate"] .feature img {aspect-ratio:4/3}
 .services {grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:1.5rem}
 .services h3 {font:400 1.7rem/1.1 var(--display);margin:.9rem 0 0}
 .services ol {padding:0;margin:0;list-style:none}

@@ -52,7 +52,7 @@ export const roomContent: Record<RoomId, Room> = {
     story: "A brand activation and an awards dinner don’t need the same set. Make It Happen Entertainment works from your run of show, gets the handoffs straight with production, and mixes live when the room calls for it.",
     services: ["Brand activations & trade shows", "Walk-ons, awards & transitions", "Corporate parties & team game shows"],
     hero: { path: "/media/selected/redbull-vehicle-original.jpeg", alt: "A Red Bull event vehicle at an outdoor brand activation", caption: "Red Bull / outdoor activation", position: "49% 50%" },
-    feature: { path: "/media/selected/corporate-namm-booth-poster.jpg", alt: "DJ booth at a separate NAMM show-floor event", caption: "NAMM / separate show-floor assignment", film: "/media/selected/corporate-namm-booth.mp4" },
+    feature: { path: "/media/rooms-preview/corporate-delta-tarmac.webp", alt: "Jordan Townsend on the tarmac next to a Delta aircraft", caption: "Delta / on the tarmac" },
     event: "corporate", inquiry: "Show us the brief or the run of show."
   }
 };
