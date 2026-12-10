@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import { journalEntries, type JournalEntry } from '@/lib/djys-journal';
+import { readPublishedJournal, type JournalEntry } from '@/lib/djys-journal';
 import styles from './StudioJournal.module.css';
 
 function JournalImage({ entry, sizes }: { entry: JournalEntry; sizes: string }) {
@@ -13,9 +13,12 @@ function JournalImage({ entry, sizes }: { entry: JournalEntry; sizes: string }) 
 }
 
 export function StudioJournal({ standalone = false }: { standalone?: boolean }) {
-  const [feature, ...notes] = journalEntries;
+  const [feature, ...notes] = readPublishedJournal();
   const Heading = standalone ? 'h1' : 'h2';
   const EntryHeading = standalone ? 'h2' : 'h3';
+  if (!feature) {
+    return standalone ? <section id="journal" className={`st-paper ${styles.section} ${styles.standalone}`}><h1>Room notes.</h1><p>No stories have been published yet.</p></section> : null;
+  }
   return (
     <section id="journal" aria-labelledby="journal-heading" className={`st-paper ${styles.section} ${standalone ? styles.standalone : ''}`}>
       <div className={styles.masthead}>
@@ -72,13 +75,21 @@ export function JournalArticle({ entry }: { entry: JournalEntry }) {
       </header>
       <JournalImage entry={entry} sizes="(max-width: 850px) 100vw, 1100px" />
       <div className={styles.articleBody}>
-        {entry.sections.map((section) => (
-          <section key={section.heading}>
+        {entry.sections.map((section, sectionIndex) => (
+          <section key={sectionIndex}>
             <h2>{section.heading}</h2>
-            <p>{section.copy}</p>
+            {section.blocks.map((block, index) => {
+              if (block.type === 'paragraph') return <p key={index}>{block.text}</p>;
+              if (block.type === 'quote') return <blockquote key={index}>{block.text}</blockquote>;
+              if (block.type === 'list') {
+                const List = block.ordered ? 'ol' : 'ul';
+                return <List key={index}>{block.items.map((item, itemIndex) => <li key={itemIndex}>{item}</li>)}</List>;
+              }
+              return null;
+            })}
           </section>
         ))}
-        <Link className="st-text-link" href={entry.href}>{entry.related} <ArrowUpRight aria-hidden="true" /></Link>
+        <Link className="st-text-link" href={entry.href}>{entry.relatedLabel} <ArrowUpRight aria-hidden="true" /></Link>
       </div>
     </article>
   );

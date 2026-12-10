@@ -1,52 +1,91 @@
-export const journalEntries = [
-  {
-    slug: 'give-the-first-dance-room',
-    category: 'Weddings',
-    title: 'Give the first dance room.',
-    description: 'A good first dance starts before the first note. A few small cues can give the couple a moment that feels entirely theirs.',
-    image: '/media/owner-selects/wedding-couple-and-room.webp',
-    alt: 'A newlywed couple dancing with guests around the floor',
-    imagePosition: 'center 56%',
-    href: '/weddings',
-    related: 'Explore weddings',
-    sections: [
-      { heading: 'Give the room one clear cue.', copy: 'Decide who introduces the first dance, where the couple will enter, and what the photographer needs before the track starts. A short check with the planner, photographer, and DJ beats trying to coordinate it from three corners of the room.' },
-      { heading: 'Choose the ending as well as the song.', copy: 'Pick the exact version and decide whether to play it in full, fade at a particular lyric, or bring guests onto the floor. A planned ending gives everyone something to respond to instead of guessing when to applaud or move.' },
-      { heading: 'Leave a beat before the next thing.', copy: 'Once the song ends, let the room react. A few seconds for applause, a hug, or an unplanned photo can do more for the moment than rushing straight into the next announcement.' },
-    ],
-  },
-  {
-    slug: 'what-an-arena-cue-has-to-do',
-    category: 'Sports & arenas',
-    title: 'What an arena cue has to do.',
-    description: 'In a room that big, the choice is only half the job. The other half is when it lands.',
-    image: '/media/owner-selects/arena-jersey.jpeg',
-    alt: 'DJ YS looking out over the ice arena',
-    imagePosition: 'center 42%',
-    href: '/sports',
-    related: 'Explore sports & arenas',
-    sections: [
-      { heading: 'Give each cue one job.', copy: 'A walk-on, a time-out, and a sponsor read do not need the same kind of energy. Decide whether the moment should build anticipation, invite participation, or leave the announcer room to speak.' },
-      { heading: 'Know the handoff.', copy: 'Agree on who calls the cue, what confirms it, and when it should end. A short, clear handoff matters more than choosing a track with the perfect long intro.' },
-      { heading: 'Have an exit ready.', copy: 'Live schedules move. Pick an edit that can land quickly and know where to cut or fade if the next cue comes early. Silence, used deliberately, is a tool too.' },
-    ],
-  },
-  {
-    slug: 'start-with-the-run-of-show',
-    category: 'Corporate & live',
-    title: 'Start with the run of show.',
-    description: 'The easiest way to make a room feel loose is to get the important transitions right first.',
-    image: '/media/owner-selects/redbull-vehicle.jpeg',
-    alt: 'DJ YS at a branded event beside a Red Bull vehicle',
-    imagePosition: 'center 45%',
-    href: '/corporate-events',
-    related: 'Explore corporate events',
-    sections: [
-      { heading: 'Mark what cannot move.', copy: 'Start with hard times: doors, remarks, awards, and venue curfew. Then mark the windows where the team can extend a song, shorten a break, or hold the room while a speaker gets into position.' },
-      { heading: 'Write the transitions down.', copy: 'Identify who has the mic, who gives the go-ahead, and what the audience should hear or see immediately after each change. A useful run of show tells people what happens between agenda items, not just what starts at 7:30.' },
-      { heading: 'Rehearse the awkward part.', copy: 'Spend the soundcheck on the first walk-on, the busiest handoff, and the backup plan for a late speaker. Those are the moments most likely to benefit from a thirty-second rehearsal.' },
-    ],
-  },
-] as const;
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import matter from 'gray-matter';
+import { marked, type Token } from 'marked';
+import { journalFrontmatter, journalRelated } from './journal-schema.ts';
 
-export type JournalEntry = (typeof journalEntries)[number];
+const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const maxFileBytes = 64 * 1024;
+type JournalBlock =
+  | { type: 'paragraph' | 'quote'; text: string }
+  | { type: 'list'; ordered: boolean; items: string[] };
+type JournalSection = { heading: string; blocks: JournalBlock[] };
+type JournalData = ReturnType<typeof journalFrontmatter.parse>;
+export type JournalEntry = JournalData & {
+  slug: string;
+  href: string;
+  relatedLabel: string;
+  sections: JournalSection[];
+};
+
+function inlineText(tokens: Token[], slug: string): string {
+  return tokens.map((token) => {
+    // Text-only output: React escapes every string. Reject embedded HTML and
+    // images; ordinary inline emphasis and links keep their visible label.
+    if (token.type === 'html' || token.type === 'image') {
+      throw new Error(`[Room Notes] ${slug}: unsupported inline Markdown (${token.type}).`);
+    }
+    if (token.type === 'br') return '\n';
+    if ('tokens' in token && Array.isArray(token.tokens)) return inlineText(token.tokens, slug);
+    return 'text' in token && typeof token.text === 'string' ? token.text : '';
+  }).join('');
+}
+
+function splitSections(slug: string, markdown: string): JournalSection[] {
+  const sections: JournalSection[] = [];
+  for (const token of marked.lexer(markdown)) {
+    if (token.type === 'space') continue;
+    if (token.type === 'heading' && token.depth === 2) {
+      const heading = inlineText(token.tokens, slug).trim();
+      if (!heading) throw new Error(`[Room Notes] ${slug}: empty section heading.`);
+      sections.push({ heading, blocks: [] });
+      continue;
+    }
+    const section = sections.at(-1);
+    if (!section) throw new Error(`[Room Notes] ${slug}: start the body with a level-two heading (##).`);
+    if (token.type === 'paragraph') {
+      section.blocks.push({ type: 'paragraph', text: inlineText(token.tokens, slug) });
+    } else if (token.type === 'blockquote') {
+      section.blocks.push({ type: 'quote', text: inlineText(token.tokens, slug) });
+    } else if (token.type === 'list' && token.items.every((item: { tokens: Token[] }) => item.tokens.every((part) => ['text', 'paragraph', 'space'].includes(part.type)))) {
+      section.blocks.push({ type: 'list', ordered: token.ordered, items: token.items.map((item: { tokens: Token[] }) => inlineText(item.tokens, slug).trim()) });
+    } else {
+      throw new Error(`[Room Notes] ${slug}: unsupported Markdown block (${token.type}).`);
+    }
+  }
+  if (sections.length === 0 || sections.some(({ blocks }) => blocks.length === 0)) {
+    throw new Error(`[Room Notes] ${slug}: each story section must have content.`);
+  }
+  return sections;
+}
+
+export function parseJournalEntry(slug: string, source: string): JournalEntry | undefined {
+  if (!slugPattern.test(slug) || Buffer.byteLength(source) > maxFileBytes) {
+    throw new Error('[Room Notes] Invalid article filename or size.');
+  }
+  const { data, content } = matter(source);
+  // Do not validate, compile or emit drafts. Only an exact published status is
+  // eligible; absent or unrecognized values fail closed.
+  if (data.status !== 'published') return undefined;
+  const parsed = journalFrontmatter.safeParse(data);
+  if (!parsed.success) {
+    const issues = parsed.error.issues.map(({ path, message }) => `${path.join('.')}: ${message}`).join('; ');
+    throw new Error(`[Room Notes] ${slug}: ${issues}`);
+  }
+  const item = parsed.data;
+  const related = journalRelated[item.related];
+  return { ...item, slug, href: related.href, relatedLabel: related.label, sections: splitSections(slug, content) };
+}
+
+export function readPublishedJournal(directory = join(process.cwd(), '.v0-cms', 'blog')): JournalEntry[] {
+  return readdirSync(directory, { withFileTypes: true })
+    .filter((file) => file.isFile() && file.name.endsWith('.md') && slugPattern.test(file.name.slice(0, -3)))
+    .flatMap((file) => {
+      const entry = parseJournalEntry(file.name.slice(0, -3), readFileSync(join(directory, file.name), 'utf8'));
+      return entry ? [entry] : [];
+    })
+    .sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug, 'en'));
+}
+
+export const findPublishedJournal = (slug: string) =>
+  slugPattern.test(slug) ? readPublishedJournal().find((entry) => entry.slug === slug) : undefined;
