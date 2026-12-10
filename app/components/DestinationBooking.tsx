@@ -1,97 +1,145 @@
 'use client';
 
-import { useEffect, useId, useRef, useState } from 'react';
-import { AvailabilityForm } from './AvailabilityForm';
+import { defineRegistry, JSONUIProvider, Renderer } from '@json-render/react';
+import { ArrowUpRight } from 'lucide-react';
+import { type FormEvent, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { trackConversion } from './ConversionEvents';
-import { dateInCentralTime, destinationBooking, isRequestDate, monthDates, moveMonth, type DestinationBookingVariant } from '../../lib/destination-booking';
+import { dateInCentralTime, destinationBooking, type DestinationBookingVariant } from '../../lib/destination-booking';
+import { allowedInquiryEvent, buildCompactInquirySpec, compactInquiryCatalog, inquiryEvents, inquirySubmissionKey, prepareCompactInquiry, type CompactInquiryProfile } from '../../lib/compact-inquiry-spec';
 import s from './DestinationBooking.module.css';
 
-type Selection = { date: string; format: string };
-const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-const dateLabel = new Intl.DateTimeFormat('en-US', { dateStyle: 'full', timeZone: 'UTC' });
+function DateField({ label }: {label:string}) {
+  const [date,setDate] = useState('');
+  const [flexible,setFlexible] = useState(false);
+  const dateInput = useRef<HTMLInputElement>(null);
+  const min = useRef('');
+  useEffect(() => {
+    min.current = dateInCentralTime();
+    if(dateInput.current) dateInput.current.min = min.current;
+  },[]);
+  return <div className={s.dateGroup}>
+    <label className={s.field}><span>{label} <small>Optional</small></span>
+      <input name="eventDate" type="date" ref={dateInput} value={date} onChange={e => {setDate(e.currentTarget.value);setFlexible(false)}} />
+    </label>
+    <button className={s.flexible} aria-pressed={flexible} type="button" onClick={() => {setDate('');setFlexible(true)}}><svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none"><path d={flexible ? 'm3 8 3 3 7-7' : 'M4 3v7h8m-3-3 3 3-3 3'} stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg> Date flexible</button>
+  </div>;
+}
 
-export function DestinationBooking({ variant }: { variant: DestinationBookingVariant }) {
-  const profile = destinationBooking[variant];
-  const [today, setToday] = useState('');
-  const [month, setMonth] = useState('');
-  const [date, setDate] = useState('');
-  const [format, setFormat] = useState('');
-  const [selection, setSelection] = useState<Selection | null>(null);
-  const [editing, setEditing] = useState(false);
-  const [sending, setSending] = useState(false);
+const { registry } = defineRegistry(compactInquiryCatalog,{
+  components:{
+    Fields:({children}) => <div className={s.fields}>{children}</div>,
+    EventBadge:({props}) => <div className={s.badge}><span aria-hidden="true" />{props.event}</div>,
+    EventSelect:({props}) => <label className={s.field}><span>Event type <small>Required</small></span><select required name="eventType" key={props.initialEvent ?? 'generic'} defaultValue={props.initialEvent ?? ''}><option value="" disabled>Choose an event</option>{inquiryEvents.map(value => <option key={value}>{value}</option>)}</select></label>,
+    DateField:({props}) => <DateField label={props.label}/>,
+    FormatSelect:({props}) => <label className={s.field}><span>{props.label} <small>Optional</small></span><select name="format" defaultValue=""><option value="">Still deciding</option>{props.options.map(value => <option key={value}>{value}</option>)}</select></label>,
+    ContactFields:() => <div className={s.contact}>
+      <label className={s.field}><span>First name <small>Required</small></span><input autoComplete="given-name" maxLength={80} name="firstName" placeholder="Your first name" required /></label>
+      <label className={s.field}><span>Email <small>Required</small></span><input autoComplete="email" maxLength={200} name="email" placeholder="you@example.com" type="email" required /></label>
+    </div>,
+    OptionalDetails:({props}) => <details className={s.details}><summary>Add venue or details <small>Optional</small></summary><div className={s.detailsBody}>
+      <label className={s.field}><span>{props.venueLabel}</span><input maxLength={240} name="venue" placeholder={props.venuePlaceholder} /></label>
+      <label className={s.field}><span>{props.detailsLabel}</span><textarea maxLength={4500} name="details" placeholder={props.detailsPlaceholder} rows={3} /></label>
+    </div></details>,
+    Consent:() => <label className={s.consent}><input name="consent" required type="checkbox"/><span>DJ YS may contact me about this request. <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy notice</a>.</span></label>,
+  },
+});
+
+const publicProfile = { kicker:'Book DJ YS', title:'Make it happen.', description:'Tell Jordan what you’re planning. A date helps if you have one, but you can start without it.', dateLabel:'Event date', intentLabel:'Event type', formats:[], venueLabel:'Where is it happening?', venuePlaceholder:'Venue or city, if you know it', detailsLabel:'What should Jordan know?', detailsPlaceholder:'Tell us what you’re planning.' } satisfies CompactInquiryProfile & { kicker:string; title:string; description:string };
+
+const introductions: Record<DestinationBookingVariant,{title:string;description:string}> = {
+  corporate:{title:'Tell us the brief.',description:'Planning a launch, awards night, or company party? Start with the date or tell Jordan what’s taking shape.'},
+  weddings:{title:'Let’s talk dates.',description:'Share a date if you have one. If you’re choosing a venue, you can still get the conversation started.'},
+  sports:{title:'Let’s talk game day.',description:'Send the game or series date if it’s set. Jordan can review your schedule and game-presentation cues.'},
+  live:{title:'Tell us about the show.',description:'Share the date or what’s taking shape: a club set, an opening slot, or artist support.'},
+};
+type Status = { kind: 'idle' | 'sending' } | {kind:'error'|'success'; message:string };
+const subscribeHydration = () => () => {};
+const clientSnapshot = () => true;
+const serverSnapshot = () => false;
+
+export function CompactPublicInquiry({ variant = 'public', anchor = 'availability', initialEventType }: { variant?:DestinationBookingVariant | 'public'; anchor?:string; initialEventType?:string }) {
+  const approvedInitial = allowedInquiryEvent(initialEventType);
+  const profile = useMemo(() => variant === 'public' ? {...publicProfile,initialEventType:approvedInitial} : destinationBooking[variant],[variant,approvedInitial]);
+  const copy = variant === 'public' ? publicProfile : introductions[variant];
+  const spec = useMemo(() => buildCompactInquirySpec(profile), [profile]);
   const heading = useId();
-  const monthHeading = useId();
-  const formRegion = useRef<HTMLDivElement>(null);
-  const pickerRegion = useRef<HTMLDivElement>(null);
-
+  const noteId = useId();
+  const errorRef = useRef<HTMLParagraphElement>(null);
+  const submittedRef = useRef<HTMLDivElement>(null);
+  const pending = useRef(false);
+  const startedAt = useRef<number|null>(null);
+  const prior = useRef<{fingerprint:string;key:string}|null>(null);
+  const controllerRef = useRef<AbortController|null>(null);
+  const [status,setStatus]=useState<Status>({kind:'idle'});
+  const hydrated = useSyncExternalStore(subscribeHydration, clientSnapshot, serverSnapshot);
+  useEffect(() => () => {controllerRef.current?.abort()},[]);
   useEffect(() => {
-    const initialize = window.setTimeout(() => {
-      const value = dateInCentralTime();
-      setToday(value);
-      setMonth(value.slice(0, 7));
-    }, 0);
-    return () => window.clearTimeout(initialize);
-  }, []);
-  useEffect(() => {
-    if (editing) pickerRegion.current?.focus();
-    else if (selection) formRegion.current?.focus();
-  }, [selection, editing]);
+    if (status.kind === 'error') errorRef.current?.focus();
+    if (status.kind === 'success') submittedRef.current?.focus();
+  },[status.kind]);
 
-  const firstMonth = today.slice(0, 7);
-  const lastMonth = firstMonth ? moveMonth(firstMonth, 36) : '';
-  const calendar = month ? monthDates(month) : null;
-  function confirm(nextDate: string) {
-    if (!selection) trackConversion('booking_started');
-    setSelection({ date: nextDate, format });
-    setEditing(false);
+  function begin() {
+    if (startedAt.current !== null) return;
+    startedAt.current = Date.now();
   }
-  function revise() {
-    if (!selection) return;
-    setDate(selection.date);
-    if (selection.date) setMonth(selection.date.slice(0, 7));
-    setFormat(selection.format);
-    setEditing(true);
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!hydrated || pending.current) return;
+    const form = event.currentTarget;
+    const payload = prepareCompactInquiry(new FormData(form),profile,{
+      sourcePage:window.location.pathname, referrer:document.referrer, search:window.location.search,
+      startedAt:startedAt.current, today:dateInCentralTime(),
+    });
+    if (!payload) {
+      setStatus({kind:'error',message:'Check your name, email, and contact permission. You can also leave the date blank.'});
+      return;
+    }
+    pending.current = true;
+    setStatus({kind:'sending'});
+    const controller=new AbortController();
+    controllerRef.current=controller;
+    const timer=window.setTimeout(() => controller.abort(),20000);
+    try {
+      const fingerprint=JSON.stringify(payload);
+      if (!prior.current) trackConversion('booking_started');
+      prior.current=inquirySubmissionKey(prior.current,fingerprint,()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join(''));
+      const response = await fetch('/api/inquiries',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...payload,submissionKey:prior.current.key}),signal:controller.signal});
+      const result:unknown=await response.json();
+      if (!response.ok || !result || typeof result !== 'object' || !('ok' in result) || result.ok !== true || !('leadId' in result) || !(typeof result.leadId === 'number' && Number.isSafeInteger(result.leadId) && result.leadId > 0)) throw new Error('No durable receipt');
+      trackConversion('booking_completed');
+      prior.current=null;
+      startedAt.current=null;
+      setStatus({kind:'success',message:'Jordan will review your request and contact you. Your date is not reserved.'});
+    } catch {
+      setStatus({kind:'error',message:'We couldn’t confirm receipt. Your details are still here; retry with the same details.'});
+    } finally {
+      window.clearTimeout(timer);
+      controllerRef.current=null;
+      pending.current=false;
+    }
   }
 
-  return <section id="booking-dates" className={s.section} data-booking-variant={variant} aria-labelledby={heading}>
-    <div className={s.summary}>
-      <p className={s.kicker}>{profile.kicker}</p>
-      <h2 id={heading}>{profile.title}</h2>
-      <p>{profile.description}</p>
-      <p className={s.disclaimer}>This calendar lets you request a date. It does not show availability or hold a date.</p>
-      <noscript><p><a href="/booking">Open the booking form</a> to request your date.</p></noscript>
+  return <section id={anchor} className={s.section} data-booking-variant={variant} aria-labelledby={heading}>
+    <div className={s.intro}>
+      <p className={s.kicker}><span aria-hidden="true"/> {profile.kicker}</p>
+      <h2 id={heading}>{copy.title}</h2>
+      <p className={s.description}>{copy.description}</p>
+      <p id={noteId} className={s.note}>An inquiry doesn’t reserve a date.</p>
     </div>
-    <div className={s.body}>
-      {selection && <div className={s.request} hidden={editing} ref={formRegion} tabIndex={-1} aria-label={`${profile.kicker} details`}>
-        <div className={s.selection}><p><strong>{selection.date ? dateLabel.format(new Date(`${selection.date}T00:00:00Z`)) : 'Date flexible'}</strong>{selection.format ? ` · ${selection.format}` : ''}</p><button type="button" disabled={sending} onClick={revise}>Change date or format</button></div>
-        <AvailabilityForm initialEventType={profile.eventType} destination={{ profile, date: selection.date, format: selection.format, onSendingChange: setSending }} />
-      </div>}
-      {(!selection || editing) && <div className={s.picker} ref={pickerRegion} tabIndex={-1} aria-label="Choose date and format">
-        <label className={s.intent}>{profile.intentLabel}
-          <select value={format} onChange={event => setFormat(event.target.value)}>
-            <option value="">Still deciding</option>
-            {profile.formats.map(option => <option key={option}>{option}</option>)}
-          </select>
-        </label>
-        <p className={s.dateLabel}>{profile.dateLabel} <span>Optional</span></p>
-        {calendar && <div className={s.calendar} role="group" aria-labelledby={monthHeading}>
-          <div className={s.monthBar}>
-            <button type="button" aria-label="Previous month" disabled={month <= firstMonth} onClick={() => setMonth(moveMonth(month, -1))}>←</button>
-            <strong id={monthHeading} aria-live="polite">{calendar.name}</strong>
-            <button type="button" aria-label="Next month" disabled={month >= lastMonth} onClick={() => setMonth(moveMonth(month, 1))}>→</button>
-          </div>
-          <div className={s.days}>
-            {weekdays.map(day => <span key={day} className={s.weekday}>{day}</span>)}
-            {Array.from({ length: calendar.leading }, (_, index) => <span aria-hidden="true" key={`pad-${index}`} />)}
-            {calendar.days.map(day => <button type="button" key={day} disabled={day < today} aria-pressed={date === day} aria-label={dateLabel.format(new Date(`${day}T00:00:00Z`))} onClick={() => setDate(day)}>{Number(day.slice(-2))}</button>)}
-          </div>
-        </div>}
-        <div className={s.actions}>
-          <button type="button" disabled={!isRequestDate(date, today, lastMonth)} onClick={() => confirm(date)}>Continue with date <span aria-hidden="true">↗</span></button>
-          <button type="button" onClick={() => confirm('')}>My date is flexible</button>
-          {editing && <button type="button" onClick={() => setEditing(false)}>Keep current selection</button>}
-        </div>
-      </div>}
-    </div>
+    {status.kind === 'success' ? <div className={s.panel} ref={submittedRef} role="status" tabIndex={-1}><h3>Request received.</h3><p>{status.message}</p></div> : spec ?
+      <form className={s.panel} method="post" action="/api/inquiries" onFocus={begin} onSubmit={submit} aria-busy={status.kind === 'sending'} aria-describedby={noteId}>
+        {status.kind === 'error' && <p className={s.error} ref={errorRef} role="alert" tabIndex={-1}>{status.message}</p>}
+        <fieldset className={s.controls} disabled={!hydrated || status.kind === 'sending'}>
+          <legend className={s.sr}>Event request</legend>
+          <JSONUIProvider registry={registry}><Renderer spec={spec} registry={registry}/></JSONUIProvider>
+          <label className={s.honey} aria-hidden="true">Leave blank<input name="website" tabIndex={-1} autoComplete="off"/></label>
+          <button className={s.submit} type="submit">{status.kind === 'sending' ? 'Sending…' : 'Send inquiry'} <span><ArrowUpRight aria-hidden="true" /></span></button>
+        </fieldset>
+        <noscript><p>Enable JavaScript to send an inquiry.</p></noscript>
+      </form> : <p className={s.panel}>The inquiry form is unavailable. Please refresh and try again.</p>}
   </section>;
+}
+
+export function DestinationBooking({ variant }: {variant:DestinationBookingVariant}) {
+  return <CompactPublicInquiry variant={variant} anchor="booking-dates"/>;
 }

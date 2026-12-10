@@ -1,86 +1,108 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import s from "../performance-pages.module.css";
+import s from "./live-scroll.module.css";
 
 const media = "/media/review/djys/live";
-const studies = [
-  { file: "01-mic-subject", alt: "White-background source portrait of DJ YS holding a microphone", label: "Microphone / portrait reference", paper: true },
-  { file: "02-booth-plate", alt: "The DJ equipment and the pink and green venue lighting, without a figure", label: "The booth / environment", paper: false },
-  { file: "02-booth-subject", alt: "White-background source portrait of DJ YS in purple lighting", label: "The booth / portrait reference", paper: true },
-  { file: "03-warm-plate", alt: "Amber light wall and the edge of a DJ controller, without a figure", label: "After dark / environment", paper: false },
-  { file: "03-warm-subject", alt: "White-background source portrait of DJ YS making peace signs", label: "After dark / portrait reference", paper: true },
+const scenes = [
+  { id:"stage", index:"01", label:"Mic", file:"01-mic-master", kicker:"DJ YS / Live performance", title:"On", accent:"stage.", details:"Artist support, opening sets, and late nights shaped by the people in front of the decks.", alt:"DJ YS on the microphone beside the decks, with a crowd behind him" },
+  { id:"booth", index:"02", label:"Booth", file:"01-mic-plate", kicker:"02 / From the booth", title:"Before", accent:"the drop.", details:"Look past the decks. The crowd tells you when to hold a record and when to move.", alt:"Turntables in the foreground and the audience beyond the same stage" },
+  { id:"decks", index:"03", label:"Decks", file:"02-booth-master", kicker:"03 / At the decks", title:"The next", accent:"record.", details:"A good opening set leaves the next artist an audience that’s already listening.", alt:"DJ YS adjusting his cap and headphones behind the decks under pink and green lights" },
+  { id:"after-dark", index:"04", label:"After dark", file:"03-warm-master", kicker:"04 / After dark", title:"Find your", accent:"second wind.", details:"A late set can turn on one record. Leave space for the thing nobody heard coming.", alt:"DJ YS making two peace signs behind the decks against an amber light wall" },
 ] as const;
-
-function Icon({ direction }: { direction: "down" | "out" }) {
-  return <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d={direction === "down" ? "M8 2v11m-5-5 5 5 5-5" : "M3 13 13 3M5 3h8v8"} stroke="currentColor"/></svg>;
-}
+const studies = [
+  { file:"01-mic-subject", alt:"White-background portrait reference of DJ YS holding a microphone", label:"Microphone / portrait reference", paper:true },
+  { file:"02-booth-plate", alt:"The equipment and pink-and-green venue lights, without a figure", label:"The booth / environment", paper:false },
+  { file:"02-booth-subject", alt:"White-background portrait reference of DJ YS in purple light", label:"The booth / portrait reference", paper:true },
+  { file:"03-warm-plate", alt:"Amber light wall and the edge of a DJ controller, without a figure", label:"After dark / environment", paper:false },
+  { file:"03-warm-subject", alt:"White-background portrait reference of DJ YS making peace signs", label:"After dark / portrait reference", paper:true },
+] as const;
+const stageStudies = [
+  { file:"stage-empty.jpg", alt:"DJ decks on an empty stage under purple light", label:"Purple stage / environment", paper:false },
+  { file:"stage-duo.jpeg", alt:"Two performers side by side on a white background", label:"Purple stage / duo reference", paper:true },
+  { file:"stage-left.jpeg", alt:"Isolated left-hand performer on a white background", label:"Purple stage / left portrait reference", paper:true },
+  { file:"stage-right.jpeg", alt:"Isolated right-hand performer on a white background", label:"Purple stage / right portrait reference", paper:true },
+] as const;
 
 export function LiveStory() {
   const root = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
   useLayoutEffect(() => {
-    if (!root.current) return;
+    const section = root.current;
+    if (!section) return;
     gsap.registerPlugin(ScrollTrigger);
-    const mm = gsap.matchMedia(root.current);
-    mm.add({ motion: "(prefers-reduced-motion: no-preference)", wide: "(min-width: 800px)" }, ctx => {
-      if (!ctx.conditions?.motion) return;
-      for (const [i, scene] of gsap.utils.toArray<HTMLElement>("[data-live-scene]").entries()) {
-        const image = scene.querySelector("img");
-        if (!image) continue;
-        const shift = ctx.conditions.wide ? 2.2 : 1.15;
-        gsap.fromTo(image, { yPercent: i % 2 ? -shift : shift, scale: 1.055 }, {
-          yPercent: i % 2 ? shift : -shift, scale: 1.055, ease: "none",
-          scrollTrigger: { trigger: scene, start: "top bottom", end: "bottom top", scrub: 1.25 },
-        });
+    const mm = gsap.matchMedia(section);
+    mm.add({ animate:"(prefers-reduced-motion: no-preference)", mobile:"(max-width: 759px)" }, context => {
+      if (!context.conditions?.animate) return;
+      const mobile = !!context.conditions.mobile;
+      const stages = gsap.utils.toArray<HTMLElement>("[data-live-scene]", section);
+      const layers = stages.map(stage => stage.querySelector<HTMLElement>("[data-live-layer]"));
+      const images = layers.map(layer => layer?.querySelector("img"));
+      const copy = stages.map(stage => stage.querySelector<HTMLElement>("[data-live-copy]"));
+      if (layers.some(layer=>!layer) || images.some(image=>!image) || copy.some(element=>!element)) return;
+      images.forEach(image=>{if(image?.complete && image.naturalWidth) image.parentElement?.setAttribute("data-image-ready","true");});
+      section.dataset.scrollScene = "active";
+      const timeline = gsap.timeline({
+        defaults:{ ease:"none" },
+        scrollTrigger:{ trigger:section,start:"top top",end:()=>`+=${Math.max(0, section.offsetHeight - window.innerHeight)}`,scrub:mobile ? .2 : .38,invalidateOnRefresh:true },
+      });
+      for (let i=0;i<layers.length;i++) {
+        const layer=layers[i]!, text=copy[i]!;
+        const mask=i===1?"inset(0% 0% 0% 100%)":"inset(100% 0% 0% 0%)";
+        gsap.set(layer,{clipPath:i===0?"inset(0% 0% 0% 0%)":mask});
+        gsap.set(text,{autoAlpha:i===0?1:0,y:i===0?0:mobile?12:25,visibility:i===0?"visible":"hidden"});
+        timeline.fromTo(images[i]!,{scale:1.025,yPercent:0},{scale:1.07,yPercent:i%2?1.4:-1.4,duration:1,immediateRender:false},i);
+        if(i>0){
+          const start=i-.28;
+          timeline.to(layer,{clipPath:"inset(0% 0% 0% 0%)",duration:.44,ease:"power2.inOut"},start);
+          timeline.to(copy[i-1],{autoAlpha:0,y:mobile?-8:-16,duration:.2},start);
+          timeline.to(text,{autoAlpha:1,y:0,duration:.22,ease:"power2.out"},i-.12);
+        }
       }
+      let last = -1;
+      timeline.eventCallback("onUpdate",()=>{
+        const next=Math.min(scenes.length-1,Math.max(0,Math.floor(timeline.time()+.12)));
+        if(next!==last){last=next;setActive(next);}
+      });
+      return ()=>{delete section.dataset.scrollScene;};
     });
-    return () => mm.revert();
+    return ()=>mm.revert();
   }, []);
-  return <div ref={root} className={s.liveStory}>
-    <section className={s.liveHero} data-live-scene="mic" aria-labelledby="live-title">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className={s.micPhoto} src={`${media}/01-mic-master.jpeg`} alt="DJ YS holding a microphone beside the decks, with a crowd behind him" width={2048} height={1152} fetchPriority="high" />
-      <div className={s.heroText}>
-        <p className={s.kicker}>DJ YS / Live performance</p>
-        <h1 id="live-title">On<br/><em>stage.</em></h1>
-        <p className={s.deck}>Artist support, opening sets and late nights. The set starts with the people in front of it.</p>
-        <div className={s.actions}><a className={s.gold} href="#booking-dates">Discuss a live set <Icon direction="out" /></a><a href="#from-the-booth">Go behind the decks <Icon direction="down" /></a></div>
+  return <div className={s.story}>
+    <div ref={root} className={s.reel} aria-label="Live performance sequence">
+      <div className={s.viewport}>
+        {scenes.map((scene,i)=><article className={s.scene} data-live-scene={scene.id} key={scene.id} aria-labelledby={`live-title-${scene.id}`}>
+          <figure className={s.layer} data-live-layer>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`${media}/${scene.file}.jpeg`} alt={scene.alt} width={2048} height={1152} fetchPriority={i===0?"high":"low"} loading={i<2?"eager":"lazy"} onLoad={event=>event.currentTarget.parentElement?.setAttribute("data-image-ready","true")}/>
+          </figure>
+          <div className={s.copy} data-live-copy>
+            <p className={s.kicker}>{scene.kicker}</p>
+            {i===0?<h1 id={`live-title-${scene.id}`}>{scene.title}<br/><em>{scene.accent}</em></h1>:<h2 id={`live-title-${scene.id}`}>{scene.title}<br/><em>{scene.accent}</em></h2>}
+            <p className={s.description}>{scene.details}</p>
+          </div>
+        </article>)}
+        <div className={s.rail}>
+          <p className={s.progress} aria-hidden="true"><b className={s.count}>{scenes[active].index}/04</b><span>{scenes[active].label}</span></p>
+          <a className={s.book} href="#booking-dates">Discuss a live set <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" stroke="currentColor"/></svg></a>
+          <a className={s.explore} href="/music">Explore Music <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" stroke="currentColor"/></svg></a>
+        </div>
       </div>
-      <nav className={s.chapterRail} aria-label="Live chapters"><a href="#live-title">01 <span>Stage</span></a><a href="#from-the-booth">02 <span>Booth</span></a><a href="#at-the-decks">03 <span>Decks</span></a><a href="#after-dark">04 <span>After dark</span></a></nav>
-    </section>
-
-    <section id="from-the-booth" className={s.boothPlate} aria-labelledby="booth-title" data-live-scene="booth">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`${media}/01-mic-plate.jpeg`} alt="Turntables in the foreground and the audience beyond the same stage" width={2048} height={1152} loading="lazy" />
-      <div className={s.boothText}><p className={s.kicker}>02 / From the booth</p><h2 id="booth-title">The view<br/><em>from here.</em></h2></div>
-    </section>
-
-    <section id="at-the-decks" className={s.decks} aria-labelledby="decks-title">
-      <div className={s.decksMedia} data-live-scene="decks">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`${media}/02-booth-master.jpeg`} alt="DJ YS smiling as he adjusts his cap and headphones behind the decks" width={2048} height={1152} loading="lazy" />
-      </div>
-      <div className={s.decksText}>
-        <p className={s.kicker}>03 / At the decks</p>
-        <h2 id="decks-title">Read the<br/><em>crowd.</em></h2>
-        <p>A good opening set leaves the next artist an audience that’s already listening. On the mic or behind the decks, the handoff matters as much as the record.</p>
-      </div>
-    </section>
-
-    <section id="after-dark" className={s.afterDark} aria-labelledby="after-title" data-live-scene="warm">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`${media}/03-warm-master.jpeg`} alt="DJ YS making two peace signs behind the decks against an amber light wall" width={2048} height={1152} loading="lazy" />
-      <div className={s.afterText}><p className={s.kicker}>04 / After dark</p><h2 id="after-title">The night<br/><em>opens up.</em></h2><p>Clubs and late sets need room to change course. Hear a full session or browse the performance archive.</p><a className={s.outline} href="/preview/rooms/music">Explore Music <Icon direction="out" /></a></div>
-    </section>
-
+    </div>
     <details className={s.studies}>
-      <summary><span><span className={s.kicker}>From the archive</span><strong>Stage and portrait studies</strong></span><Icon direction="down" /></summary>
-      <p>See the stage plates and white-background portraits behind these three scenes.</p>
-      <div className={s.studyGrid}>{studies.map(study => <figure key={study.file} data-paper={study.paper ? "true" : undefined}>
+      <summary><span><span className={s.kicker}>Source notes</span><strong>Stage and portrait studies</strong></span><span aria-hidden="true">↓</span></summary>
+      <p>Original stage plates and white-background portrait references, including a separate two-performer setup.</p>
+      <div className={s.studyGrid}>{studies.map(study=><figure key={study.file} data-paper={study.paper?"true":undefined}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`${media}/${study.file}.jpeg`} alt={study.alt} width={2048} height={1152} loading="lazy" />
+        <img src={`${media}/${study.file}.jpeg`} alt={study.alt} width={2048} height={1152} loading="lazy"/>
+        <figcaption>{study.label}</figcaption>
+      </figure>)}</div>
+      <h3 className={s.studiesSubheading}>Purple stage setup</h3>
+      <div className={s.studyGrid}>{stageStudies.map(study=><figure key={study.file} data-paper={study.paper?"true":undefined}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`${media}/${study.file}`} alt={study.alt} width={2048} height={1152} loading="lazy"/>
         <figcaption>{study.label}</figcaption>
       </figure>)}</div>
     </details>

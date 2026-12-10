@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { SiteFooter } from './SiteFooter';
 import { SiteHeader } from './SiteHeader';
 import { EveLauncher } from './eve/EveLauncher';
+import { careerSources, documentedCareer } from '@/lib/djys-about-sources';
 import { djYsPages } from '@/lib/djys-pages';
 import { metadataForPage, publicIdentityGraph, serializeJsonLd } from '@/lib/public-seo';
 import styles from './IdentityPages.module.css';
@@ -37,31 +38,35 @@ export function AboutJordan() {
         <p className={styles.kicker}>DJ YS <span> / </span> Twin Cities</p>
         <h1 id="about-title">Jordan <em>Townsend.</em></h1>
         <p>DJ and emcee. Formerly DJ YoungStar.</p>
-        <div className={styles.actions}><GoldAction href={artist.ctaHref} text={artist.cta} /><Link href="#artist-story">Meet Jordan <Arrow down /></Link></div>
+        <div className={styles.actions}><GoldAction href={artist.ctaHref} text={artist.cta} /><Link href="#early-archive">Career archive <Arrow down /></Link></div>
       </div>
       <p className={styles.artistCaption}>DJ YS <span> / </span> In the studio</p>
     </section>
 
-    <section id="artist-story" className={styles.artistStory} aria-labelledby="artist-story-title">
-      <div className={styles.artistCopy}>
-        <Chapter number="01">The artist</Chapter>
-        <h2 id="artist-story-title">Listen before <em>you play.</em></h2>
-        <p>{artist.intro}</p>
-        <p>{artist.sections[0].body}</p>
-        <Link className={styles.lineLink} href="/#career">See career highlights <Arrow /></Link>
+    <section id="early-archive" className={styles.earlyArchive} aria-labelledby="early-archive-title">
+      <div className={styles.archiveLead}>
+        <Chapter number="01">The early years</Chapter>
+        <h2 id="early-archive-title">From the <em>2012 archive.</em></h2>
+        <p>Before DJ YS, Jordan performed as DJ YoungStar. In two throwback posts shared in 2012, he recalled a rehearsal with Justin Bieber and an opening set while on tour with him.</p>
+        <ul className={styles.claimSources}>
+          <li><Link href={careerSources.archives}>Photos from Jordan’s archive</Link></li>
+          <li><Link href={careerSources.sportInterview}>Jordan on his early tour work</Link></li>
+        </ul>
       </div>
-      <figure className={styles.artistProof}>
-        <Image src="/media/field-notes/first-avenue-clean.webp" alt="DJ YS on the microphone at First Avenue under blue and yellow lighting" fill sizes="(max-width: 760px) 100vw, 37vw" unoptimized />
-        <figcaption>First Avenue <span> / </span> Live performance</figcaption>
-      </figure>
+      <div className={styles.archiveShots}>
+        <figure><div className={`${styles.rehearsal} ${styles.archiveShot}`}><Image src="/media/review/djys/about/2012-rehearsal.jpeg" alt="DJ YoungStar and Justin Bieber during a rehearsal, as identified in Jordan’s throwback post" width={1442} height={2048} unoptimized /></div><figcaption><time dateTime="2012-10-18">Posted October 18, 2012</time><span>Rehearsal with Justin Bieber, from Jordan’s archive</span></figcaption></figure>
+        <figure><div className={`${styles.openingSet} ${styles.archiveShot}`}><Image src="/media/review/djys/about/2012-opening.jpg" alt="DJ YoungStar at the decks looking out onto an outdoor crowd" width={1055} height={1536} unoptimized /></div><figcaption><time dateTime="2012-11-08">Posted November 8, 2012</time><span>Opening set on tour with Justin Bieber, as described in Jordan’s post</span></figcaption></figure>
+      </div>
     </section>
 
-    <section className={styles.earlyArchive} aria-labelledby="early-archive-title">
-      <div className={styles.archiveLead}><Chapter number="02">From the archive</Chapter><h2 id="early-archive-title">Back in <em>2012.</em></h2><p>Two photos from Jordan’s own posts: a rehearsal with Justin Bieber, and a view from the decks during an opening set.</p></div>
-      <div className={styles.archiveShots}>
-        <figure><div className={styles.rehearsal}><Image src="/media/review/djys/about/2012-rehearsal.jpeg" alt="Archival rehearsal photo shared by DJ YS" width={1442} height={2048} unoptimized /></div><figcaption><time dateTime="2012-10-18">Posted October 18, 2012</time><span>Rehearsal with Justin Bieber</span></figcaption></figure>
-        <figure><div className={styles.openingSet}><Image src="/media/review/djys/about/2012-opening.jpg" alt="DJ YS at the decks, seen from behind, facing an outdoor crowd" width={1055} height={1536} unoptimized /></div><figcaption><time dateTime="2012-11-08">Posted November 8, 2012</time><span>Opening set, as described in Jordan’s post</span></figcaption></figure>
-      </div>
+    <section className={styles.milestones} aria-labelledby="career-title">
+      <header><Chapter number="02">Career notes</Chapter><h2 id="career-title">On the <em>record.</em></h2></header>
+      <ol>
+        {documentedCareer.map(moment => <li key={moment.date}>
+          <time dateTime={moment.date}>{moment.time}</time>
+          <div><h3>{moment.title}</h3><p>{moment.copy}</p><ul className={styles.claimSources}>{moment.sources.map(source => <li key={source.href}><Link href={source.href}>{source.label}</Link></li>)}</ul></div>
+        </li>)}
+      </ol>
     </section>
 
     <section className={styles.artistEnd} aria-labelledby="artist-next-title">
@@ -82,13 +87,12 @@ export function MakeItHappenCompany() {
       <div className={styles.companyTitle}>
         <p className={styles.kicker}>The company <span> / </span> Twin Cities</p>
         <h1 id="company-title">Make It Happen <em>Entertainment</em></h1>
-        <p>DJ and emcee services for weddings and company events. We plan the music, sound, and handoffs with the people running your event.</p>
+        <p>The Twin Cities company behind DJ YS’s wedding and corporate work. We plan the music and microphone cues with the people running your event, then Jordan takes it from there.</p>
         <div className={styles.actions}><GoldAction href={company.ctaHref} text={company.cta} /><Link href="#company-process">How we work <Arrow down /></Link></div>
       </div>
-      <figure className={styles.companyImage}>
-        <Image src="/media/reference/turntables.jpg" alt="DJ YS’s turntables and laptop set up for an event" fill sizes="(max-width: 760px) 100vw, 46vw" priority unoptimized />
-        <figcaption>Make It Happen Entertainment <span> / </span> At the decks</figcaption>
-      </figure>
+      <div className={styles.companyMark}>
+        <Image src="/media/mih-demo-logo.png" alt="Original Make It Happen Entertainment logo" width={1658} height={1425} sizes="(max-width: 760px) 86vw, 50vw" priority unoptimized />
+      </div>
     </section>
 
     <section id="company-process" className={styles.companyProcess} aria-labelledby="company-process-title">
@@ -115,7 +119,7 @@ export function MakeItHappenCompany() {
 }
 
 export function IdentityRoute({ page }: { page: IdentityKey }) {
-  return <div className="public-site" data-public-route={page}>
+  return <div className={`public-site ${page === "make-it-happen" ? styles.companyFrame : ""}`} data-public-route={page}>
     <a className="skip-link" href="#main">Skip to content</a>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(publicIdentityGraph()) }} />
     <SiteHeader activePath={`/${page}`} surface={page === 'make-it-happen' ? 'paper' : undefined} />
@@ -124,4 +128,5 @@ export function IdentityRoute({ page }: { page: IdentityKey }) {
     <EveLauncher channel="customer" enabled={process.env.DJYS_EVE_ENABLED === 'true'} />
   </div>;
 }
+
 

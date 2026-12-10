@@ -1,10 +1,11 @@
 import Link from 'next/link';
-import { articleHref, editorialArchiveHref, editorialDate, editorialEditions, pickEditorialPosts, type EditorialCategory, type EditorialPost } from '@/lib/djys-editorial';
+import { articleHref, editorialArchiveHref, editorialDate, editorialEditions, type EditorialCategory, type EditorialPost } from '@/lib/djys-editorial';
+import { fieldNotesForDisplay } from '@/lib/field-notes-display';
 import styles from './vertical-editorial.module.css';
 
-export function VerticalEditorial({ category, posts }: { category: EditorialCategory; posts: readonly EditorialPost[] }) {
+export async function VerticalEditorial({ category, posts }: { category: EditorialCategory; posts: readonly EditorialPost[] }) {
   const edition = editorialEditions[category];
-  const selected = pickEditorialPosts(posts, category, 3);
+  const selected = await fieldNotesForDisplay(posts, category, 3);
   return <section id="journal" className={styles.section} aria-labelledby={`editorial-${category}`} data-editorial={category}>
     <header className={styles.header}>
       <p className={styles.kicker}>DJ YS <span aria-hidden="true">/</span> {edition.label}</p>
@@ -18,6 +19,7 @@ export function VerticalEditorial({ category, posts }: { category: EditorialCate
           <article>
             <span className={styles.number} aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
             <div>
+              {post.draft && <span className={styles.date}>Review draft</span>}
               {date && <time className={styles.date} dateTime={date.iso}>{date.label}</time>}
               <h3><Link href={articleHref(post.slug)}>{post.title}<span aria-hidden="true">↗</span></Link></h3>
               <p>{post.excerpt}</p>
@@ -29,4 +31,5 @@ export function VerticalEditorial({ category, posts }: { category: EditorialCate
     {selected.length > 0 && <Link href={editorialArchiveHref(category)} className={styles.archive}>All {edition.label} articles <span aria-hidden="true">↗</span></Link>}
   </section>;
 }
+
 

@@ -66,5 +66,12 @@ export function CorporateCampaign() {
       <div><p className={styles.eyebrow}>03 / Production</p><h2 id="production-title">Know the cues.<br/><em>Bring the energy.</em></h2><p>We work from your run of show, coordinate with production, and follow the crowd when the program gives way to the dance floor.</p><a className={styles.gold} href={booking}>Check your date <ArrowUpRight aria-hidden="true"/></a></div>
       <dl><div><dt>01 / Brand activations</dt><dd>Music built around the live audience and the product moment.</dd></div><div><dt>02 / Awards &amp; live programs</dt><dd>Walk-ons, transitions, and timing synced with your show caller.</dd></div><div><dt>03 / Company parties &amp; game shows</dt><dd>A live set that follows your guests, from the first cue to the last track.</dd></div></dl>
     </section>
+    <details className={styles.fieldStills}><summary>Red Bull / From the field</summary><div>{/* eslint-disable @next/next/no-img-element */}
+<figure><img src="/media/review/djys/corporate/red-bull-full.jpg" alt="Full setup in front of the Ordway" loading="lazy" /><figcaption>Full setup in front of the Ordway</figcaption></figure>
+<figure><img src="/media/review/djys/corporate/red-bull-truck.jpg" alt="Red Bull vehicle detail" loading="lazy" /><figcaption>Red Bull vehicle detail</figcaption></figure>
+<figure><img src="/media/review/djys/corporate/red-bull-b.jpg" alt="DJ and speaker setup" loading="lazy" /><figcaption>DJ and speaker setup</figcaption></figure>
+<figure><img src="/media/review/djys/corporate/red-bull-booth.jpg" alt="DJ booth detail" loading="lazy" /><figcaption>DJ booth detail</figcaption></figure>
+<figure><img src="/media/review/djys/corporate/red-bull-a.jpg" alt="Location foreground detail" loading="lazy" /><figcaption>Location foreground detail</figcaption></figure>
+{/* eslint-enable @next/next/no-img-element */}</div></details>
   </div>;
 }

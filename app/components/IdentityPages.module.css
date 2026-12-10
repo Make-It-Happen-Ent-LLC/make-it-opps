@@ -106,3 +106,39 @@
 
 
 .earlyArchive{background:#10100e;color:#f3ede3;padding:clamp(3.5rem,8vw,8rem) clamp(1.3rem,5vw,5rem)}.archiveLead{max-width:45rem;margin-bottom:clamp(1.6rem,4vw,4rem)}.archiveLead h2{font:400 clamp(3.8rem,10vw,10rem)/.84 "MIH Anton",Impact,sans-serif;text-transform:uppercase;margin:.18em 0 .33em}.archiveLead h2 em{font:italic 400 .9em/.85 "MIH Instrument Serif",Georgia,serif;text-transform:none}.archiveLead p:last-child{max-width:48ch}.archiveShots{display:grid;grid-template-columns:1fr .85fr;gap:clamp(.75rem,2.8vw,2.8rem);align-items:end}.archiveShots figure{margin:0;min-width:0}.archiveShots figure>div{position:relative;overflow:hidden;isolation:isolate;background:#28201d}.archiveShots img{position:absolute;display:block;top:0;left:0;width:100%;max-width:none;height:auto}.archiveShots .rehearsal{aspect-ratio:1}.archiveShots .rehearsal img{transform:translateY(-10.9%)}.archiveShots .openingSet{aspect-ratio:1}.archiveShots .openingSet img{transform:translateY(-8.9%)}.archiveShots figcaption{color:#e8ded0;border-top:1px solid #cdbfa24a;display:grid;gap:.28rem;margin:0;padding:.75rem 0;font:.8rem/1.5 "MIH Instrument Sans",Arial,sans-serif}.archiveShots figcaption time{color:#e8be6a;font:.66rem/1.5 "MIH DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase}@media(max-width:660px){.archiveShots{grid-template-columns:1fr;gap:1.1rem}.archiveLead h2{font-size:clamp(3.5rem,14vw,7rem)}}
+
+.companyOpening{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.companyTitle{padding-right:0}
+.companyMark{display:grid;align-content:center;justify-items:center;min-width:0;padding:clamp(1rem,3.5vw,4.5rem) clamp(.45rem,2.8vw,3rem) clamp(1.2rem,4vw,5rem) 0}
+.companyMark img{width:min(100%,56rem);height:auto;display:block}
+.companyFrame :global(.site-footer::before){content:none}
+.milestones{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:start;gap:clamp(2rem,7.8vw,9rem);padding:clamp(3.8rem,9vw,9rem) var(--gutter);color:var(--black);background:var(--paper)}
+.milestones .chapter span{color:#795519}
+.milestones h2{margin:.17em 0 .13em}
+.milestones ol{list-style:none;padding:0;border-top:1px solid #21191035}
+.milestones ol>li{display:grid;grid-template-columns:clamp(5.4rem,10vw,10rem) minmax(0,1fr);gap:.45rem;padding:1.25rem 0;border-bottom:1px solid #21191035}
+.milestones time{font:400 .72rem/1.45 var(--mono);color:#795519;letter-spacing:.09em;text-transform:uppercase;padding-top:.3rem}
+.milestones h3{font:650 1.24rem/1.25 var(--body);margin-bottom:.4rem}
+.milestones p:not(.chapter){max-width:54ch;color:#4d4337}
+.claimSources{display:flex;flex-wrap:wrap;gap:0 .8rem;list-style:none;padding:0;margin:.35rem 0 0;font:500 .8rem/1.45 var(--body)}
+.claimSources li{padding:0;margin:0}
+.claimSources a{display:inline-flex;min-height:44px;align-items:center;font-weight:650;text-decoration:underline;text-underline-offset:.22em}
+.archiveLead .claimSources{color:#e8be6a}
+.milestones .claimSources{color:#664718}
+.archiveShot{overflow:hidden}
+@media (prefers-reduced-motion:no-preference){
+ .archiveShot img{scale:1.065;transition:scale .5s ease-out}
+ @media(hover:hover) and (pointer:fine){.archiveShot:hover img{scale:1.09}}
+ @supports(animation-timeline:view()) {
+  .archiveShot img {animation:archive-drift linear both;animation-timeline:view();animation-range:entry 12% exit 65%}
+  @keyframes archive-drift{from{translate:0 .42%}to{translate:0 -.42%}}
+ }
+}
+@media(max-width:760px){
+ .companyOpening,.milestones{grid-template-columns:1fr}
+ .companyTitle{padding-right:var(--gutter);padding-bottom:.65rem}
+ .companyMark{padding:.05rem var(--gutter) 1.45rem}
+ .companyMark img{width:min(100%,31rem)}
+ .milestones ol>li{grid-template-columns:minmax(0,1fr);gap:.3rem}
+}
+

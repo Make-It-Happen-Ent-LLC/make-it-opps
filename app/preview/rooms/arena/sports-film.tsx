@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import styles from "./sports-film.module.css";
 
 const root = "/media/review/djys/sports/";
@@ -17,22 +17,44 @@ const edits = [
   { title: "Gold title plate", image: "IMG_5047.jpeg", alt: "Arena rink and stands in a gold title treatment" },
   { title: "Jordan", image: "IMG_5048-subject.jpeg", alt: "Jordan in a green Wild cap on a white background" },
 ] as const;
-export function SportsFilm() {
+export function SportsFilm({booking}: {booking:ReactNode}) {
   const [index, setIndex] = useState(0);
   const [sequence, setSequence] = useState(false);
   const [full, setFull] = useState(false);
   const frame = edits[index];
+  const inquiry = useRef<HTMLDetailsElement>(null);
+  const focusTarget = useRef<HTMLDivElement>(null);
+  const [opened, setOpened] = useState(false);
+  function openInquiry(){
+    if(!inquiry.current)return;
+    inquiry.current.open=true;
+    setOpened(true);
+    window.requestAnimationFrame(()=>{
+      const target=focusTarget.current;
+      if(!target)return;
+      target.focus({preventScroll:true});
+      target.scrollIntoView({block:"start", behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+    });
+  }
   return <section aria-labelledby="sports-title" className={styles.section}>
     <h1 id="sports-title" className={styles.sr}>DJ YS / Sports &amp; Arena</h1>
     <figure className={styles.frame} data-full={full || undefined} data-portrait={index === edits.length - 1 || undefined}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img key={frame.image} src={root + frame.image} alt={frame.alt} width={index === edits.length - 1 ? 1536 : 2048} height={index === edits.length - 1 ? 864 : 1152} fetchPriority={index === 0 ? "high" : undefined} />
     </figure>
+    <div className={styles.ctaBar}>
+      <button type="button" className={styles.markCta} onClick={openInquiry} aria-expanded={opened} aria-controls="sports-inquiry-form" aria-label="Ask about a sports event">
+        <span className={styles.markDisc}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/media/ys-monogram-gold-trim.webp" alt="" width={602} height={900} />
+        </span>
+        <span>Talk game day <b aria-hidden="true">↗</b></span>
+      </button>
+    </div>
     <div className={styles.track} aria-label="Game night sequence">
       <button type="button" onClick={()=>setIndex(i=>(i+edits.length-1)%edits.length)} aria-label="Previous photo">←</button>
       <p aria-live="polite"><span>{String(index+1).padStart(2,"0")} / {String(edits.length).padStart(2,"0")}</span> {frame.title}</p>
       <button type="button" onClick={()=>setIndex(i=>(i+1)%edits.length)} aria-label="Next photo">→</button>
-      <a className={styles.book} href="#booking-dates">Talk game day <span aria-hidden="true">↗</span></a>
       <button type="button" className={styles.full} aria-pressed={full} onClick={()=>setFull(v=>!v)}>{full?"Fill screen":"Full frame"}</button>
       <button className={styles.show} type="button" aria-expanded={sequence} aria-controls="game-night-frames" onClick={()=>setSequence(v=>!v)}>{sequence?"Hide frames":"All frames"}</button>
     </div>
@@ -42,5 +64,10 @@ export function SportsFilm() {
         <img src={root+edit.image} alt="" loading="lazy" width={230} height={129}/><span>{edit.title}</span>
       </button>)}
     </div>}
+    <details id="sports-inquiry" ref={inquiry} className={styles.inquiry} onToggle={event=>setOpened(event.currentTarget.open)}>
+      <summary>Request a game date <span aria-hidden="true">↓</span></summary>
+      <div id="sports-inquiry-form" ref={focusTarget} tabIndex={-1} className={styles.inquiryBody} aria-label="Sports event inquiry" role="region">{booking}</div>
+    </details>
   </section>;
 }
+

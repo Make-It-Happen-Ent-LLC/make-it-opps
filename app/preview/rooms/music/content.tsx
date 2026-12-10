@@ -2,33 +2,43 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SiteHeader } from "@/app/components/SiteHeader";
 import { SiteFooter } from "@/app/components/SiteFooter";
-import { OfficialVideoSelections } from "@/app/components/OfficialVideoSelections";
-import { MediaArchive } from "@/app/components/MediaArchive";
 import { roomsPreviewEnabled } from "@/lib/rooms-booking";
-import s from "../performance-pages.module.css";
+import s from "./music-edit.module.css";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
-  title: "DJ YS Music",
-  description: "A full-length house mix by DJ YS and the performance archive.",
-  robots: { index: false, follow: false },
+  title:"DJ YS Music",
+  description:"A look at Jordan Townsend’s approach to a set, from the decks to the dance floor.",
+  robots:{index:false,follow:false},
 };
-export default function MusicPreview() {
-  if (!roomsPreviewEnabled(process.env.VERCEL_ENV, process.env.NODE_ENV)) notFound();
+const media="/media/review/djys/live";
+
+export default function MusicPreview(){
+  if (!roomsPreviewEnabled(process.env.VERCEL_ENV,process.env.NODE_ENV)) notFound();
   return <div className="public-site mih-standard">
     <a className="skip-link" href="#main">Skip to content</a>
-    <SiteHeader activePath="/music" bookingAnchor="/preview/rooms/live#booking-dates" />
-    <main id="main" className={s.musicStory}>
-      <section className={s.musicHero} aria-labelledby="music-title">
+    <SiteHeader activePath="/music" bookingAnchor="/live#booking-dates"/>
+    <main id="main" className={s.music}>
+      <section className={s.cover} aria-labelledby="music-title">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/media/review/djys/live/02-booth-master.jpeg" alt="DJ YS in headphones behind the turntables, lit in pink and green" width={2048} height={1152} fetchPriority="high" />
-        <div className={s.musicText}><p className={s.kicker}>DJ YS / Music &amp; archive</p><h1 id="music-title">In the<br/><em>mix.</em></h1><p>A full house session and selected sets from real events.</p><div className={s.actions}><a className={s.gold} href="#listen">Hear the house session <span aria-hidden="true">↓</span></a><a href="#archive">Browse the archive <span aria-hidden="true">↓</span></a></div></div>
-        <p className={s.musicIndex}><span>01</span> House session <span>02</span> Performance archive</p>
+        <img src={`${media}/02-booth-plate.jpeg`} alt="Vinyl and DJ equipment against the night lights outside the booth" width={2048} height={1152} fetchPriority="high"/>
+        <div className={s.title}>
+          <p className={s.kicker}>DJ YS / Music</p>
+          <h1 id="music-title">The next<br/><em>record.</em></h1>
+          <p>What makes a set is the shift from one track to the next, and knowing when to make it.</p>
+          <a href="#selection">How the set takes shape <span aria-hidden="true">↓</span></a>
+        </div>
       </section>
-      <div id="listen" className={s.listen}><OfficialVideoSelections kind="mix" /></div>
-      <MediaArchive />
-      <section className={s.musicClose} aria-labelledby="music-book"><p className={s.kicker}>DJ YS / Live inquiries</p><h2 id="music-book">Bring it to<br/><em>your stage.</em></h2><a className={s.gold} href="/preview/rooms/live#booking-dates">Discuss a live set <span aria-hidden="true">↗</span></a></section>
+      <section className={s.essay} id="selection" aria-labelledby="selection-title">
+        <div className={s.words}><p className={s.kicker}>01 / Selection and timing</p><h2 id="selection-title">Start with<br/><em>the crowd.</em></h2><p>An opener and a late-night set have different jobs. The first gets people listening; the second has to surprise a dance floor that’s already moving. Start with the slot, the people, and what the night needs next.</p><a href="/live">See DJ YS on stage <span aria-hidden="true">↗</span></a></div>
+        <figure>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`${media}/02-booth-master.jpeg`} alt="Jordan Townsend at the turntables in pink and green venue lights" width={2048} height={1152} loading="lazy"/>
+          <figcaption>Selection notes / At the decks</figcaption>
+        </figure>
+      </section>
+      <section className={s.close} aria-labelledby="music-book"><p className={s.kicker}>02 / Booking</p><h2 id="music-book">Tell us about<br/><em>the set.</em></h2><a href="/live#booking-dates">Discuss a live set <span aria-hidden="true">↗</span></a></section>
     </main>
-    <SiteFooter />
+    <SiteFooter/>
   </div>;
 }

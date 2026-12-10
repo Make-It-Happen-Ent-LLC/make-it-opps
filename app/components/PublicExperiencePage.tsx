@@ -1,3 +1,4 @@
+import { CinemaMotion } from './CinemaMotion';
 import { MediaArchive } from './MediaArchive';
 import { PublishedCredentials } from './PublishedCredentials';
 import { OfficialVideoSelections } from './OfficialVideoSelections';
@@ -226,19 +227,19 @@ const destinationLinks: Record<string, { href: string; label: string }> = {
   'make-it-happen': { href: '#experience-intro', label: 'See how we work' },
 };
 
-function ProofBoard({ art, routeKey }: { art: RouteArt; routeKey:string }) {
+function ProofBoard({ art, routeKey, cinematicPreview }: { art: RouteArt; routeKey:string; cinematicPreview:boolean }) {
   return <section className={`px-proof-board px-proof-${art.layout}`} aria-labelledby="proof-board-title">
     <header><h2 id="proof-board-title">{art.proofTitle}</h2></header>
     <div className="px-proof-grid">
       {art.visuals.map((visual, index) => <figure data-media-slot={`${routeKey}-proof-${index}`} key={`${visual.src}-${index}`}>
-        {visual.kind === 'video' ? <ScrollVideo src={visual.src} poster={visual.poster ?? ''} label={visual.alt} captions={visual.src.includes('/archive/') ? '/media/dj-ys-performance-captions.vtt' : visual.src.includes('arena') ? '/media/dj-ys-arena-captions.vtt' : undefined} /> : <picture>{visual.srcSet && <source type="image/webp" srcSet={visual.srcSet} sizes="(max-width: 820px) 100vw, 34vw" />}<Image src={visual.src} alt={visual.alt} fill unoptimized sizes="(max-width: 820px) 100vw, 42vw" /></picture>}
+        {visual.kind === 'video' && cinematicPreview ? (visual.poster ? <CinemaMotion src={visual.src} poster={visual.poster} alt={visual.alt}/> : null) : visual.kind === 'video' ? <ScrollVideo src={visual.src} poster={visual.poster ?? ''} label={visual.alt} captions={visual.src.includes('/archive/') ? '/media/dj-ys-performance-captions.vtt' : visual.src.includes('arena') ? '/media/dj-ys-arena-captions.vtt' : undefined} /> : <picture>{visual.srcSet && <source type="image/webp" srcSet={visual.srcSet} sizes="(max-width: 820px) 100vw, 34vw" />}<Image src={visual.src} alt={visual.alt} fill unoptimized sizes="(max-width: 820px) 100vw, 42vw" /></picture>}
         <figcaption><span>{String(index + 1).padStart(2, '0')}</span>{visual.label}</figcaption>
       </figure>)}
     </div>
   </section>;
 }
 
-export function PublicExperiencePage({ routeKey, page, initialEventType = '' }: { routeKey: string; page: DjYsPage; initialEventType?: string }) {
+export function PublicExperiencePage({ routeKey, page, initialEventType = '', cinematicPreview = false }: { routeKey: string; page: DjYsPage; initialEventType?: string; cinematicPreview?: boolean }) {
   if (routeKey === 'weddings') return <WeddingExperience />;
   if (page.theme === 'legal') return <LegalExperience page={page} />;
   if (routeKey === 'contact' || routeKey === 'booking') return <ContactExperience key={initialEventType} initialEventType={initialEventType} />;
@@ -258,7 +259,7 @@ export function PublicExperiencePage({ routeKey, page, initialEventType = '' }: 
   return <main id="main" className={`px-page px-theme-${page.theme} px-route-${art.layout} px-key-${routeKey.replaceAll("/", "-")}${nextDestination ? ` ${styles.journey}` : ''}${splitHero ? ` ${styles.splitJourney}` : ''}`}>
     <section data-media-slot={`${routeKey}-hero`} className={`px-hero ${!art.hero?'px-hero-type':''}`} aria-labelledby="px-title">
       <div className="px-hero-media">
-        {!art.hero ? null : art.heroVideo ? <HeroVideo src={art.heroVideo} poster={art.hero} /> : <Image src={art.hero} alt={art.heroAlt} fill priority unoptimized sizes={splitHero ? '(max-width: 820px) 100vw, 50vw' : '100vw'} />}
+        {!art.hero ? null : art.heroVideo ? (cinematicPreview ? <CinemaMotion src={art.heroVideo} poster={art.hero} alt={art.heroAlt} priority /> : <HeroVideo src={art.heroVideo} poster={art.hero} />) : <Image src={art.hero} alt={art.heroAlt} fill priority unoptimized sizes={splitHero ? '(max-width: 820px) 100vw, 50vw' : '100vw'} />}
         <div className="px-hero-wash" aria-hidden="true" />
       </div>
       {art.mark && !splitHero ? <Image className="px-hero-mark" src={art.mark} alt="" width={1024} height={1536} unoptimized aria-hidden="true" /> : null}
@@ -277,7 +278,7 @@ export function PublicExperiencePage({ routeKey, page, initialEventType = '' }: 
 
     {art.layout === 'planning' ? <nav className="px-subroute-nav" aria-label="Wedding experience"><Link aria-current={routeKey === 'weddings' ? 'page' : undefined} href="/weddings">Wedding experience</Link><Link aria-current={routeKey === 'weddings/planning-process' ? 'page' : undefined} href="/weddings/planning-process">Planning process</Link><Link aria-current={routeKey === 'weddings/planners-and-venues' ? 'page' : undefined} href="/weddings/planners-and-venues">Planners + venues</Link></nav> : null}
 
-    {routeKey==='music'&&<><OfficialVideoSelections kind="mix"/><MediaArchive/></>}
+    {routeKey==='music'&&!cinematicPreview&&<><OfficialVideoSelections kind="mix"/><MediaArchive/></>}
     <section id="experience-intro" className="px-manifesto">
       <p>{art.proofLabel}</p>
       <h2>{page.proof}</h2>
@@ -288,10 +289,10 @@ export function PublicExperiencePage({ routeKey, page, initialEventType = '' }: 
       <Link href="/corporate-events">Company events<ArrowUpRight aria-hidden="true" /></Link>
     </nav>}
 
-    {art.visuals.length>0&&<div data-media-slot={`${routeKey}-proof`}><ProofBoard art={art} routeKey={routeKey} /></div>}
+    {art.visuals.length>0&&<div data-media-slot={`${routeKey}-proof`}><ProofBoard art={art} routeKey={routeKey} cinematicPreview={cinematicPreview} /></div>}
 
 
-    {routeKey==='corporate-events'&&<OfficialVideoSelections kind="corporate"/>}<section className="px-detail px-detail-text">
+    {routeKey==='corporate-events'&&!cinematicPreview&&<OfficialVideoSelections kind="corporate"/>}<section className="px-detail px-detail-text">
       <div>
         <p className="px-kicker">{art.detailKicker}</p>
         {routeKey === 'live-music' && <article aria-labelledby="one-b-different-credit">

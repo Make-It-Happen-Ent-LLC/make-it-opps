@@ -6,9 +6,9 @@ const read = path => readFileSync(new URL(`../${path}`, import.meta.url),'utf8')
 
 test('only protected noindex routes serve these Live and Music previews',()=>{
   for(const route of ['live','music']){
-    const page = read(`app/preview/rooms/${route}/page.tsx`);
-    assert.match(page,/if \(!roomsPreviewEnabled\(process\.env\.VERCEL_ENV, process\.env\.NODE_ENV\)\) notFound\(\)/);
-    assert.match(page,/robots: \{ index: false, follow: false \}/);
+    const page = read(`app/preview/rooms/${route}/content.tsx`);
+    assert.match(page,/if \(!roomsPreviewEnabled\(process\.env\.VERCEL_ENV,\s*process\.env\.NODE_ENV\)\) notFound\(\)/);
+    assert.match(page,/robots:\s*\{\s*index:\s*false,\s*follow:\s*false\s*\}/);
     assert.match(page,/SiteHeader/);
     assert.match(page,/SiteFooter/);
   }
@@ -16,14 +16,18 @@ test('only protected noindex routes serve these Live and Music previews',()=>{
 
 test('Live stages the exact supplied mic, decks, warm shots in dominant chapters',()=>{
   const story=read('app/preview/rooms/live/live-story.tsx');
-  const stages = [...story.matchAll(/data-live-scene="(\w+)"/g)].map(([,scene])=>scene);
-  assert.deepEqual(stages,['mic','booth','decks','warm']);
+  const stages=[...story.matchAll(/file:"(\d+-\w+-\w+)"/g)].map(([,scene])=>scene);
+  assert.deepEqual(stages.slice(0,4),['01-mic-master','01-mic-plate','02-booth-master','03-warm-master']);
+  assert.equal((story.match(/scrollTrigger:/g)||[]).length,1);
+  assert.match(story,/timeline\.to\(text,\{autoAlpha:1/);
+  assert.match(story,/clipPath:/);
+  assert.match(read('app/preview/rooms/live/live-scroll.module.css'),/position:sticky/);
   assert.match(story,/prefers-reduced-motion: no-preference/);
   assert.match(story,/mm\.revert\(\)/);
   assert.match(story,/href="#booking-dates"/);
   assert.match(story,/<details className=\{s\.studies\}>/);
   assert.match(story,/data-paper=\{study\.paper/);
-  assert.equal((story.match(/fetchPriority="high"/g)||[]).length,1);
+  assert.match(story,/fetchPriority=\{i===0\?"high":"low"\}/);
   const known={
     '01-mic-master':'92602ff6d67723d16ee738d885962b6b869a1cdcecd3c6d3c2d47a0c4e2fd8ed',
     '01-mic-plate':'efa4bafac3295783933a9b6c811187f35d81f71aa71260d882c1b4c7f41c7ee0',
@@ -40,11 +44,24 @@ test('Live stages the exact supplied mic, decks, warm shots in dominant chapters
     assert.equal(createHash('sha256').update(bytes).digest('hex'),expected);
   }
 });
-test('Music reuses official playable sources and can route to the actual Live date flow',()=>{
-  const page=read('app/preview/rooms/music/page.tsx');
-  assert.match(page,/<OfficialVideoSelections kind="mix"/);
-  assert.match(page,/<MediaArchive\s*\/>/);
-  assert.match(page,/href="\/preview\/rooms\/live#booking-dates"/);
-  assert.match(read('app/preview/rooms/live/page.tsx'),/<VerticalEditorial category="live" posts=\{posts\}/);
-  assert.match(read('app/preview/rooms/live/page.tsx'),/<DestinationBooking variant="live"/);
+test('Music uses curated stills, not players and the date flow remains live',()=>{
+  const page=read('app/preview/rooms/music/content.tsx');
+  assert.doesNotMatch(page,/<video|<iframe|OfficialVideoSelections|MediaArchive/);
+  assert.match(page,/02-booth-plate\.jpeg/);
+  assert.match(page,/href="\/live#booking-dates"/);
+  assert.match(read('app/preview/rooms/live/content.tsx'),/<VerticalEditorial category="live" posts=\{posts\}/);
+  assert.match(read('app/preview/rooms/live/content.tsx'),/<DestinationBooking variant="live"/);
 });
+test('Sports preserves display frame, actual logo and single openable inquiry',()=>{
+  const page=read('app/preview/rooms/arena/content.tsx');
+  const film=read('app/preview/rooms/arena/sports-film.tsx');
+  assert.match(film,/title: "Game night", image: "IMG_5056\.jpeg"/);
+  assert.match(film,/src="\/media\/ys-monogram-gold-trim\.webp"/);
+  assert.match(film,/onClick=\{openInquiry\}/);
+  assert.match(film,/inquiry\.current\.open=true/);
+  assert.match(film,/target\.focus/);
+  assert.match(film,/<details id="sports-inquiry"/);
+  assert.equal((page.match(/<DestinationBooking variant="sports"/g)||[]).length,1);
+  assert.doesNotMatch(page,/<video|<iframe/);
+});
+

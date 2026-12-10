@@ -13,7 +13,8 @@ import { SiteFooter } from '@/app/components/SiteFooter';
 import { SiteHeader } from '@/app/components/SiteHeader';
 import { EveLauncher } from '@/app/components/eve/EveLauncher';
 import { djYsPages } from '@/lib/djys-pages';
-import { isCanonicalReviewPage } from '@/lib/review-navigation';
+import { CompactPublicInquiry } from '@/app/components/DestinationBooking';
+import { isCanonicalReviewPage, isIntegratedReview } from '@/lib/review-navigation';
 import { bookingEventType } from '@/lib/booking-context';
 
 import { metadataForPage, publicIdentityGraph, serviceGraph, serializeJsonLd } from '@/lib/public-seo';
@@ -46,13 +47,15 @@ export default async function PublicRoute({ params, searchParams }: Props) {
   const page = djYsPages[key];
   if (!page) notFound();
   const initialEventType = bookingEventType(query.event);
+  const integrated = isIntegratedReview(process.env.VERCEL_ENV, process.env.VERCEL_GIT_COMMIT_REF);
+  if (integrated && key === 'booking') return <div className="public-site mih-standard"><a className="skip-link" href="#main">Skip to content</a><SiteHeader bookingAnchor="#availability"/><main id="main" style={{paddingTop:'90px'}}><CompactPublicInquiry initialEventType={initialEventType}/></main><SiteFooter/></div>;
   const consistentEvent = key.startsWith('weddings') || key === 'corporate-events' || key === 'sports';
   return <div data-public-route={key} className={consistentEvent ? `public-site noma-site event-world ${key.startsWith('weddings') || key === 'corporate-events' ? 'mih-led-world' : ''}` : 'public-site'}>
     {consistentEvent&&<DemoEntrance brand={key==='sports'?'djys':'mih'}/>}<a className="skip-link" href="#main">Skip to content</a>
     {!page.noindex && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(publicIdentityGraph()) }} />}
     {!page.noindex && serviceGraph(key) && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(serviceGraph(key)) }} />}
     <SiteHeader />
-    <PublicExperiencePage routeKey={key} page={page} initialEventType={initialEventType} />
+    <PublicExperiencePage routeKey={key} page={page} initialEventType={initialEventType} cinematicPreview={integrated} />
     <SiteFooter />
     {!['privacy', 'terms', 'accessibility'].includes(key) && <EveLauncher channel="customer" enabled={process.env.DJYS_EVE_ENABLED === 'true'} />}
   </div>;

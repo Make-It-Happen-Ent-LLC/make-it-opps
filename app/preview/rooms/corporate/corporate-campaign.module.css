@@ -10,3 +10,5 @@
 @media(prefers-reduced-motion:reduce){.campaign,.campaign *{scroll-behavior:auto!important}}
 
 .gradientDivider{height:10px;overflow:hidden;isolation:isolate;contain:paint;pointer-events:none;background:#9f8c78 url("/media/rooms-preview/corporate-rem/gradient.jpg") center/100% 100% no-repeat}.gradientDivider canvas{display:block;width:100%;height:100%;opacity:.5;mask-image:linear-gradient(90deg,transparent,#000 11% 89%,transparent)}.gradientDivider canvas:not([data-mode="webgl2"]){visibility:hidden}
+
+.fieldStills{background:#eee6d8;color:#1a1713;padding:0 var(--u) clamp(2rem,5vw,5rem)}.fieldStills summary{min-height:48px;padding:.8rem 0;border-block:1px solid #241c1550;font:600 .82rem/1.55 var(--mono);text-transform:uppercase;cursor:pointer}.fieldStills>div{display:flex;align-items:end;gap:1.1rem;overflow-x:auto;padding-top:1rem}.fieldStills figure{flex:0 0 min(75vw,385px)}.fieldStills figure:first-child{flex-basis:min(86vw,660px)}.fieldStills img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#fff}.fieldStills figcaption{padding:.5rem 0;font:.72rem/1.5 var(--mono);border-bottom:1px solid #241c1550}
