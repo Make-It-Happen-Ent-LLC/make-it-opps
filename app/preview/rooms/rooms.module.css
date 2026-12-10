@@ -144,3 +144,10 @@
  .corporateStill{top:36svh}
 }
 @media(prefers-reduced-motion:reduce){.root .room,.root .room[data-room=arena]{min-height:100svh}}
+
+.liveStill{position:absolute;z-index:2;right:42vw;bottom:11svh;width:clamp(8rem,16vw,17rem);margin:0;padding:.35rem;border:1px solid #dbe4bd55;background:#161121;pointer-events:none;transform-origin:center bottom}
+.liveStill img{display:block;width:100%;height:17svh;object-fit:cover;object-position:center 38%}
+.liveStill figcaption{font:400 .52rem "Rooms Mono",monospace;color:#e3e7ca;text-transform:uppercase;letter-spacing:.04em;padding:.35rem .13rem .06rem;white-space:nowrap}
+@media(max-width:900px) and (min-width:651px){.liveStill{right:49vw;width:15vw}}
+@media(max-width:650px){.liveStill{right:auto;left:var(--room-pad);bottom:auto;top:42svh;width:24vw;padding:.18rem}.liveStill img{height:9svh}.liveStill figcaption{font-size:.37rem;white-space:normal;padding:.2rem .06rem .06rem}}
+@media(max-height:665px) and (max-width:650px){.liveStill{top:36svh}}

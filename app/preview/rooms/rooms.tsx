@@ -1,6 +1,7 @@
 "use client";
 import { Fragment, useEffect, useRef, useState } from "react";
 import {MotionConfig,motion,useReducedMotion} from "motion/react";
+import { Toggle, ToggleIcon } from "@ui-sdk/react/toggle";
 import {defineCatalog} from "@json-render/core";
 import {JSONUIProvider,Renderer,defineRegistry,type Spec} from "@json-render/react";
 import {schema} from "@json-render/react/schema";
@@ -58,7 +59,7 @@ function RoomPanel({room,index,playing,shaderActive}:{room:Room;index:number;pla
       <div className={styles.back} aria-hidden="true">
         {/* These are same-origin, owned editorial assets, not generated people. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={mediaPath(room.poster)} className={styles.poster} alt="" loading={index===0?"eager":"lazy"} fetchPriority={index===0?"high":"auto"} />
+        <img src={mediaPath(room.poster)} className={styles.poster} data-room-poster="" alt="" loading={index===0?"eager":"lazy"} fetchPriority={index===0?"high":"auto"} />
         {arena&&<>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={mediaPath("/media/owner-selects/arena-jersey.jpeg")} className={styles.payoff} alt="" loading="lazy" data-payoff="" />
@@ -71,6 +72,11 @@ function RoomPanel({room,index,playing,shaderActive}:{room:Room;index:number;pla
       <div className={styles.shade} data-shade="" aria-hidden="true" />
       <div className={styles.chrome} aria-hidden="true"><span>DJ YS <b>/</b> THE ROOMS</span><span>{room.edition} <b>/</b> {String(index+1).padStart(2,"0")}</span></div>
       {!arena&&<div className={styles.frameNote} aria-hidden="true"><i/>{room.frameLabel}</div>}
+      {room.id==="live"&&<figure className={styles.liveStill} data-live-still="" aria-hidden="true">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/media/owner-selects/live-microphone.webp" alt="" loading="lazy"/>
+        <figcaption>On the mic / artist portrait</figcaption>
+      </figure>}
       {room.id==="corporate"&&<figure className={styles.corporateStill} data-brand-still="" aria-hidden="true">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/media/selected/redbull-vehicle-original.jpeg" alt="" loading="lazy"/>
@@ -128,6 +134,7 @@ export function Rooms(){
         const framing=n.querySelector("[data-framing]");
         const back=n.querySelector("[data-film]");
         const score=n.querySelector("[data-score-fill]");
+        const poster=n.querySelector("[data-room-poster]");
         tl.to(score,{scaleX:1,duration:1,ease:"none"},0);
         if(i===0){
           const payoff=n.querySelector("[data-payoff]");
@@ -152,12 +159,15 @@ export function Rooms(){
         }else if(i===1){
           tl.fromTo(framing,{clipPath:"inset(0 38% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:.82,ease:"none"},.05);
           tl.to(back,{scale:1.09,duration:1,ease:"none"},0);
+          tl.to(poster,{scale:1.032,duration:1,ease:"none"},0);
         }else if(i===2){
           tl.fromTo(framing,{scaleY:.18},{scaleY:1,duration:1,ease:"none"},0);
           tl.to(back,{scale:1.10,yPercent:-2,duration:1,ease:"none"},0);
+          tl.to(n.querySelector("[data-live-still]"),{yPercent:-11,rotation:-1.2,duration:1,ease:"none"},0);
         }else{
           tl.fromTo(framing,{clipPath:"inset(0 65% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:.86,ease:"none"},0);
           tl.to(back,{scale:1.12,duration:1,ease:"none"},0);
+          tl.to(n.querySelector("[data-brand-still]"),{xPercent:6,yPercent:-9,duration:1,ease:"none"},0);
         }
       }
     });
@@ -169,7 +179,7 @@ export function Rooms(){
     {rooms.map((room,i)=><Fragment key={room.id}><RoomPanel room={room} index={i} playing={active===room.id&&!paused&&!reduced} shaderActive={active===room.id}/>{rooms[i+1]&&<EditorialBridge from={room} to={rooms[i+1]} index={i}/>}</Fragment>)}
     <nav className={styles.rail} aria-label="Jump to a room">
       {rooms.map((room,i)=><motion.a key={room.id} href={"#"+room.id} aria-current={active===room.id?"location":undefined} whileTap={reduced?undefined:{scale:.97}}><span aria-hidden="true">{String(i+1).padStart(2,"0")}</span>{room.label}</motion.a>)}
-      <motion.button type="button" aria-pressed={paused||Boolean(reduced)} disabled={Boolean(reduced)} aria-label={reduced?"Reduced motion":paused?"Play motion":"Pause motion"} onClick={()=>setPaused(!paused)} whileTap={reduced?undefined:{scale:.97}}><span className={styles.motionIcon} aria-hidden="true">{paused?"▶":"Ⅱ"}</span><span className={styles.motionLabel}>{reduced?"Reduced motion":paused?"Play motion":"Pause motion"}</span></motion.button>
+      <Toggle pressed={paused||Boolean(reduced)} disabled={Boolean(reduced)} aria-label={reduced?"Reduced motion":"Pause room motion"} onPressedChange={setPaused}><ToggleIcon className={styles.motionIcon}>{paused?"▶":"Ⅱ"}</ToggleIcon><span className={styles.motionLabel}>{reduced?"Reduced motion":paused?"Play motion":"Pause motion"}</span></Toggle>
     </nav>
   </main></MotionConfig>;
 }
