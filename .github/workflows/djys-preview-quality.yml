@@ -21,6 +21,6 @@ jobs:
         with:
           node-version: '24'
       - run: npm ci --no-audit --no-fund
-      - run: node --experimental-strip-types --test tests/hero-booking-intent.test.mjs tests/inquiry-receipt.test.mjs
+      - run: node --experimental-strip-types --test tests/hero-booking-intent.test.mjs tests/inquiry-receipt.test.mjs tests/sports-cues-framing.test.mjs
       - run: npm run verify:next
       - run: npm run verify:eve
