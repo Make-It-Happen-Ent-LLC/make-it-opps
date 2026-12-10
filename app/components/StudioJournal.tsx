@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import { readPublishedJournal, type JournalEntry } from '@/lib/djys-journal';
+import { readPublishedJournal, type JournalEntry } from '@/lib/journal-published';
 import styles from './StudioJournal.module.css';
 
 function JournalImage({ entry, sizes }: { entry: JournalEntry; sizes: string }) {

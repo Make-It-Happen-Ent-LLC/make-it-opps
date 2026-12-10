@@ -56,3 +56,6 @@ next-env.d.ts
 # Eve agent generated runtime, compile caches and local credentials
 **/.eve/
 **/.output/
+
+# Only validated, published Room Notes are emitted to this build artifact.
+/lib/generated/journal-published.json*

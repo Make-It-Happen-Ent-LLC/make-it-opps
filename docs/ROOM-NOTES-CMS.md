@@ -12,3 +12,5 @@ Room Notes reads versioned `.v0-cms/blog/*.md` through the same typed publisher 
 - Save only on the authorized review branch. Git records edits; this is not simultaneous collaborative editing or presence on a shared document.
 
 Run `npm run test:journal` before submitting a content change. The CMS beta is an editor over Markdown, not an authorization layer or publish approval gate.
+
+`npm run dev` watches the editorial folder and refreshes the public article index. `npm run build` compiles a fresh public-only artifact before Next starts; no raw Markdown or draft bodies are accessed by the deployed application. A published story with invalid metadata or markup fails the build rather than silently shipping partial content.

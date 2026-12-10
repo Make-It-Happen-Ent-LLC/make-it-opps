@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { JournalArticle } from '../../components/StudioJournal';
 import { SiteFooter } from '../../components/SiteFooter';
 import { SiteHeader } from '../../components/SiteHeader';
-import { findPublishedJournal, readPublishedJournal } from '@/lib/djys-journal';
+import { findPublishedJournal, readPublishedJournal } from '@/lib/journal-published';
 import { metadataForPage } from '@/lib/public-seo';
 
 type JournalRoute = { params: Promise<{ slug: string }> };

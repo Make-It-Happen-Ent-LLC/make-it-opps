@@ -26,7 +26,7 @@ function inlineText(tokens: Token[], slug: string): string {
       throw new Error(`[Room Notes] ${slug}: unsupported inline Markdown (${token.type}).`);
     }
     if (token.type === 'br') return '\n';
-    if ('tokens' in token && Array.isArray(token.tokens)) return inlineText(token.tokens, slug);
+    if ('tokens' in token && Array.isArray(token.tokens)) return inlineText(token.tokens ?? [], slug);
     return 'text' in token && typeof token.text === 'string' ? token.text : '';
   }).join('');
 }
@@ -36,7 +36,7 @@ function splitSections(slug: string, markdown: string): JournalSection[] {
   for (const token of marked.lexer(markdown)) {
     if (token.type === 'space') continue;
     if (token.type === 'heading' && token.depth === 2) {
-      const heading = inlineText(token.tokens, slug).trim();
+      const heading = inlineText(token.tokens ?? [], slug).trim();
       if (!heading) throw new Error(`[Room Notes] ${slug}: empty section heading.`);
       sections.push({ heading, blocks: [] });
       continue;
@@ -44,9 +44,9 @@ function splitSections(slug: string, markdown: string): JournalSection[] {
     const section = sections.at(-1);
     if (!section) throw new Error(`[Room Notes] ${slug}: start the body with a level-two heading (##).`);
     if (token.type === 'paragraph') {
-      section.blocks.push({ type: 'paragraph', text: inlineText(token.tokens, slug) });
+      section.blocks.push({ type: 'paragraph', text: inlineText(token.tokens ?? [], slug) });
     } else if (token.type === 'blockquote') {
-      section.blocks.push({ type: 'quote', text: inlineText(token.tokens, slug) });
+      section.blocks.push({ type: 'quote', text: inlineText(token.tokens ?? [], slug) });
     } else if (token.type === 'list' && token.items.every((item: { tokens: Token[] }) => item.tokens.every((part) => ['text', 'paragraph', 'space'].includes(part.type)))) {
       section.blocks.push({ type: 'list', ordered: token.ordered, items: token.items.map((item: { tokens: Token[] }) => inlineText(item.tokens, slug).trim()) });
     } else {
@@ -87,5 +87,3 @@ export function readPublishedJournal(directory = join(process.cwd(), '.v0-cms', 
     .sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug, 'en'));
 }
 
-export const findPublishedJournal = (slug: string) =>
-  slugPattern.test(slug) ? readPublishedJournal().find((entry) => entry.slug === slug) : undefined;

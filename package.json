@@ -7,7 +7,7 @@
   },
   "scripts": {
     "install:ci": "bash scripts/install-ci.sh",
-    "dev": "next dev",
+    "dev": "node --experimental-strip-types scripts/compile-journal.mjs --watch-next",
     "build": "next build",
     "start": "next start",
     "test": "npm run build && node --experimental-loader ./scripts/cloudflare-node-loader.mjs --test tests/rendered-html.test.mjs tests/seo-rendered.test.mjs tests/inquiry-persistence.test.mjs tests/portal-financial-boundary.test.mjs tests/redesign-rendered.test.mjs tests/workflow-qa.test.mjs tests/activity-order.test.mjs tests/business-workflows.test.mjs tests/security-boundaries.test.mjs",
@@ -28,7 +28,10 @@
     "db:generate:neon": "drizzle-kit generate --config drizzle.neon.config.ts",
     "verify:omniroute": "node scripts/check-omniroute.mjs",
     "dev:cms": "v0-cms start",
-    "test:journal": "node --experimental-strip-types --test tests/journal-cms.test.mjs"
+    "test:journal": "node --experimental-strip-types --test tests/journal-cms.test.mjs",
+    "prebuild": "npm run journal:compile",
+    "pretypecheck": "npm run journal:compile",
+    "journal:compile": "node --experimental-strip-types scripts/compile-journal.mjs"
   },
   "dependencies": {
     "@ai-sdk/openai-compatible": "3.0.84",
