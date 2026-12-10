@@ -72,7 +72,7 @@ export function DeltaMatte({ scope }: { scope: React.RefObject<HTMLElement | nul
       el.dataset.mode = "static";
       return;
     }
-    const gl = el.getContext("webgl2", { alpha: true, antialias: false, depth: false, stencil: false, powerPreference: "low-power" });
+    const gl = el.getContext("webgl2", { alpha: true, antialias: false, depth: false, stencil: false, premultipliedAlpha: false, powerPreference: "low-power" });
     if (!gl) { el.dataset.mode = "fallback"; return; }
     const v = compile(gl, gl.VERTEX_SHADER, VERTEX), f = compile(gl, gl.FRAGMENT_SHADER, FRAGMENT);
     const program = gl.createProgram(), vao = gl.createVertexArray();
