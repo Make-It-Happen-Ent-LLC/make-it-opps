@@ -111,6 +111,7 @@ export function Rooms(){
           const payoff=n.querySelector("[data-payoff]");
           const booth=n.querySelector("[data-booth]");
           const subject=n.querySelector("[data-subject]");
+          const wordEnd=n.querySelector("[data-poster-type] span:last-child");
           const quiet=n.querySelector("[data-cue='quiet']");
           const crowd=n.querySelector("[data-cue='crowd']");
           const last=n.querySelector("[data-cue='booth']");
@@ -118,11 +119,13 @@ export function Rooms(){
             .to(payoff,{autoAlpha:1,scale:1.045,duration:.22},.17)
             .to(subject,{autoAlpha:1,scale:1.045,duration:.22},.17)
             .to(crowd,{autoAlpha:1,duration:.14},.24)
+            .to(wordEnd,{x:()=>window.innerWidth*.30,duration:.22,ease:"power2.inOut"},.17)
             .to(title,{xPercent:5,scale:1.12,duration:.31,ease:"power1.inOut"},.18)
             .to(crowd,{autoAlpha:0,duration:.13},.53)
             .to(booth,{autoAlpha:1,scale:1.06,duration:.24},.57)
             .to(subject,{autoAlpha:0,duration:.15},.58)
             .to(last,{autoAlpha:1,duration:.14},.65)
+            .to(wordEnd,{x:0,duration:.20,ease:"power2.inOut"},.59)
             .to(title,{xPercent:0,scale:.93,duration:.25,ease:"power2.inOut"},.62);
         }else if(i===1){
           tl.fromTo(framing,{clipPath:"circle(22% at 78% 52%)"},{clipPath:"circle(85% at 78% 52%)",duration:1,ease:"none"},0);
