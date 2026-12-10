@@ -1,0 +1,146 @@
+"use client";
+import {useEffect,useRef,useState} from "react";
+import {MotionConfig,motion,useReducedMotion} from "motion/react";
+import {defineCatalog} from "@json-render/core";
+import {JSONUIProvider,Renderer,defineRegistry,type Spec} from "@json-render/react";
+import {schema} from "@json-render/react/schema";
+import {z} from "zod";
+import gsap from "gsap";
+import {ScrollTrigger} from "gsap/ScrollTrigger";
+import styles from "./rooms.module.css";
+import { RoomShader } from "./room-shader";
+
+const rooms = [
+  {id:"arena", label:"Arena",title:["DJ","YS"],line:"Hold the room.",detail:"Music on cue. Energy in the stands.",poster:"/media/dj-ys-wild-on-ice.jpeg",video:"/media/arena-hero-original-720.mp4",href:"/sports",event:"sports"},
+  {id:"weddings",label:"Weddings",title:["Your people.","Your night."],line:"Start with the moment.",detail:"From the first dance to the last song.",poster:"/media/redesign/wedding-first-dance-1280.webp",video:"/media/redesign/wedding-first-dance-silent.mp4",href:"/weddings",event:"wedding"},
+  {id:"live",label:"On Stage",title:["When the","room moves."],line:"Read it. Then move it.",detail:"A live set tuned to the room in front of it.",poster:"/media/selected/live-palace-opening-set-poster.jpg",video:"/media/selected/live-palace-opening-set.mp4",href:"/live",event:"nightlife"},
+  {id:"corporate",label:"Corporate",title:["Good energy.","Well executed."],line:"Hit every cue.",detail:"A stage, a schedule, and a room worth moving.",poster:"/media/selected/redbull-vehicle-original.jpeg",video:"/media/selected/corporate-namm-booth.mp4",href:"/corporate-events",event:"corporate"}
+] as const;
+type Room=typeof rooms[number];
+const catalog = defineCatalog(schema, {
+  components:{
+    Booking: {
+      props:z.object({label:z.string(), href:z.enum(["/booking?event=sports","/booking?event=wedding","/booking?event=nightlife","/booking?event=corporate"])}),
+      description:"Safe navigation to the existing booking experience."
+    }
+  },actions:{}
+});
+const {registry}=defineRegistry(catalog,{components:{
+  Booking:({props})=><a className={styles.book} href={props.href}>{props.label}<span aria-hidden="true">↗</span></a>
+}});
+const mediaPrefix = "";
+function mediaPath(path:string){return mediaPrefix+path;}
+function RoomAction({room}:{room:Room}){
+  const spec:Spec={root:"booking",elements:{booking:{type:"Booking",props:{label:"Check your date",href:"/booking?event="+room.event}}}};
+  return <JSONUIProvider registry={registry}><Renderer spec={spec} registry={registry}/></JSONUIProvider>;
+}
+
+function RoomPanel({room,index,playing}:{room:Room;index:number;playing:boolean}){
+  const film=useRef<HTMLVideoElement>(null);
+  const [phase,setPhase]=useState(false);
+  const [settled,setSettled]=useState(false);
+  useEffect(()=>{
+    const video=film.current;
+    if(!video) return;
+    if(!playing){video.pause();return;}
+    video.play().catch(()=>{/* The original poster remains visible with autoplay restrictions. */});
+  },[playing]);
+  const arena=room.id==="arena";
+  const filmPath=arena?"/media/archive/ys-booth-loop.mp4":room.video;
+  useEffect(()=>{ if(!playing)setPhase(false); },[playing]);
+  return <section id={room.id} className={styles.room} aria-labelledby={room.id+"-title"} data-room={room.id}>
+    <div className={styles.viewport}>
+      <div className={styles.back} aria-hidden="true">
+        {/* These are same-origin, owned editorial assets, not generated people. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={mediaPath(room.poster)} className={styles.poster} alt="" loading={index===0?"eager":"lazy"} fetchPriority={index===0?"high":"auto"} />
+        {arena&&<>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={mediaPath("/media/selected/arena-jersey-20.jpeg")} className={styles.payoff} alt="" loading="lazy" data-payoff="" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={mediaPath("/media/field-notes/arena-booth.webp")} className={styles.booth} alt="" loading="lazy" data-booth="" />
+        </>}
+        <video ref={film} className={styles.film} data-film="" data-ready={settled&&playing&&(!arena||phase)?"yes":"no"} src={playing?mediaPath(filmPath):undefined} loop muted playsInline preload="none" onLoadedData={()=>setSettled(true)} onError={()=>setSettled(false)} />
+      </div>
+      {arena && <span className={styles.sr} ref={(node)=>{if(!node)return; const h=(event:Event)=>setPhase((event as CustomEvent<boolean>).detail); node.addEventListener("arena-booth",h); return ()=>node.removeEventListener("arena-booth",h);}} data-arena-phase="">Three arena beats: before the lights, the room ignites, and behind the sound.</span>}
+      <div className={styles.shade} data-shade="" aria-hidden="true" />
+      <div className={styles.chrome} aria-hidden="true"><span>DJ YS / THE ROOMS</span><span>{String(index+1).padStart(2,"0")} / 04</span></div>
+      {arena&&<div className={styles.stageCard} aria-hidden="true"><span data-cue="quiet">01 / BEFORE THE LIGHTS</span><span data-cue="crowd">02 / THE ROOM IGNITES</span><span data-cue="booth">03 / BEHIND THE SOUND</span></div>}
+      <div className={styles.copy}>
+        <h2 id={room.id+"-title"} data-poster-type="" aria-label={room.title.join(" ")}>{room.title.map((word)=><span aria-hidden="true" key={word}>{word}</span>)}</h2>
+        <p className={styles.line}>{room.line}</p><p className={styles.detail}>{room.detail}</p>
+        <div className={styles.ctas}><RoomAction room={room}/><a className={styles.explore} href={room.href}>Explore {room.label}<span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div className={styles.framing} data-framing="" aria-hidden="true"/>
+    </div>
+  </section>;
+}
+export function Rooms(){
+  const root=useRef<HTMLElement>(null);
+  const [active,setActive]=useState<Room["id"]>("arena");
+  const [paused,setPaused]=useState(false);
+  const reduced=useReducedMotion();
+  useEffect(()=>{
+    const scene=root.current;
+    if(!scene) return;
+    const nodes=Array.from(scene.querySelectorAll<HTMLElement>("[data-room]"));
+    const observer=new IntersectionObserver(entries=>{
+      const candidate=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+      const found=rooms.find(r=>r.id===(candidate?.target as HTMLElement|undefined)?.dataset.room);
+      if(found) setActive(found.id);
+    },{rootMargin:"-30% 0px -35% 0px",threshold:0});
+    nodes.forEach(n=>observer.observe(n));
+    if(paused||reduced) return ()=>observer.disconnect();
+    gsap.registerPlugin(ScrollTrigger);
+    const mm=gsap.matchMedia(scene);
+    mm.add("(prefers-reduced-motion: no-preference)",()=>{
+      for(const [i,n] of nodes.entries()){
+        const phaseEl=n.querySelector("[data-arena-phase]");
+        let boothActive=false;
+        const tl=gsap.timeline({scrollTrigger:{trigger:n,start:"top top",end:"bottom bottom",scrub:0.42,invalidateOnRefresh:true,onUpdate:(self)=>{
+          const next=self.progress>.66;
+          if(next!==boothActive){boothActive=next;phaseEl?.dispatchEvent(new CustomEvent("arena-booth",{detail:next}));}
+        }}});
+        const title=n.querySelector("[data-poster-type]");
+        const framing=n.querySelector("[data-framing]");
+        const back=n.querySelector("[data-film]");
+        if(i===0){
+          const payoff=n.querySelector("[data-payoff]");
+          const booth=n.querySelector("[data-booth]");
+          const quiet=n.querySelector("[data-cue='quiet']");
+          const crowd=n.querySelector("[data-cue='crowd']");
+          const last=n.querySelector("[data-cue='booth']");
+          tl.to(quiet,{autoAlpha:0,duration:.13},.15)
+            .to(payoff,{autoAlpha:1,scale:1.045,duration:.22},.17)
+            .to(crowd,{autoAlpha:1,duration:.14},.24)
+            .to(title,{xPercent:5,scale:1.12,duration:.31,ease:"power1.inOut"},.18)
+            .to(crowd,{autoAlpha:0,duration:.13},.53)
+            .to(booth,{autoAlpha:1,scale:1.06,duration:.24},.57)
+            .to(last,{autoAlpha:1,duration:.14},.65)
+            .to(title,{xPercent:0,scale:.93,duration:.25,ease:"power2.inOut"},.62);
+        }else if(i===1){
+          tl.fromTo(framing,{clipPath:"circle(22% at 78% 52%)"},{clipPath:"circle(85% at 78% 52%)",duration:1,ease:"none"},0);
+          tl.to(back,{scale:1.09,duration:1,ease:"none"},0);
+        }else if(i===2){
+          tl.fromTo(title,{xPercent:-3},{xPercent:7,duration:1,ease:"none"},0);
+          tl.fromTo(framing,{xPercent:-36},{xPercent:27,duration:1,ease:"none"},0);
+          tl.to(back,{scale:1.16,yPercent:-3,duration:1,ease:"none"},0);
+        }else{
+          tl.fromTo(framing,{clipPath:"inset(0 46% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:.9,ease:"none"},0);
+          tl.to(back,{xPercent:-4,scale:1.11,duration:1,ease:"none"},0);
+        }
+      }
+    });
+    return ()=>{observer.disconnect();mm.revert();};
+  },[paused,reduced]);
+  return <MotionConfig reducedMotion="user"><main ref={root} className={styles.root} data-static={reduced?"yes":"no"}>
+    <a href="#arena" className={styles.skip}>Skip to rooms</a>
+    <h1 className={styles.sr}>DJ YS: The Rooms</h1>
+    {rooms.map((room,i)=><RoomPanel key={room.id} room={room} index={i} playing={active===room.id&&!paused&&!reduced}/>)}
+    <RoomShader room={active} enabled={!paused&&!reduced} className={styles.shader}/>
+    <nav className={styles.rail} aria-label="Jump to a room">
+      {rooms.map((room,i)=><motion.a key={room.id} href={"#"+room.id} aria-current={active===room.id?"location":undefined} whileTap={reduced?undefined:{scale:.97}}><span aria-hidden="true">{String(i+1).padStart(2,"0")}</span>{room.label}</motion.a>)}
+      <motion.button type="button" aria-pressed={paused||Boolean(reduced)} disabled={Boolean(reduced)} onClick={()=>setPaused(!paused)} whileTap={reduced?undefined:{scale:.97}}>{reduced?"Reduced motion":paused?"Play motion":"Pause motion"}</motion.button>
+    </nav>
+  </main></MotionConfig>;
+}
