@@ -247,6 +247,7 @@ export function AdminCommandCenter({ view, user }: { view: AdminView; user: { di
           const Icon = item.icon;
           return <Link key={item.view} href={item.href} aria-current={view === item.view ? 'page' : undefined} title={viewGuides[item.view].description} className={view === item.view ? 'is-active' : ''} onClick={() => setSidebarOpen(false)}><Icon aria-hidden="true" /><span>{item.label}</span></Link>;
         })}</div>)}
+        {hasStaffCapability(user.role, 'snapshot.sales') ? <div className="command-nav-group"><p>Sales research</p><Link href="/admin/lead-finder" onClick={() => setSidebarOpen(false)}><Search aria-hidden="true" /><span>Lead finder</span></Link></div> : null}
       </nav>
       <div className="sidebar-system"><span className={`system-dot ${loading ? 'is-loading' : snapshot ? 'is-ready' : 'is-offline'}`} aria-hidden="true" /><div><strong>{loading ? 'Loading records' : snapshot ? 'Records loaded' : 'Connection unavailable'}</strong><small>Private · {user.role} access</small></div></div>
       <Link className="sidebar-public-link" href="/">View public website <ArrowUpRight aria-hidden="true" /></Link>
@@ -257,6 +258,7 @@ export function AdminCommandCenter({ view, user }: { view: AdminView; user: { di
         <div className="toolbar-title"><button ref={sidebarToggleRef} className="sidebar-toggle" type="button" aria-label="Open navigation" aria-controls="admin-navigation" aria-expanded={sidebarOpen} onClick={() => setSidebarOpen(true)}><Menu aria-hidden="true" /></button><div><span>DJ YS / PRIVATE WORKSPACE</span><h1>{currentNav.label}</h1><p>{currentGuide.description}</p></div></div>
         <div className="toolbar-actions">
           {hasStaffCapability(user.role, 'snapshot.sales') ? <Link className="admin-button subtle" href="/admin/realtime"><Radio aria-hidden="true" /> Live inquiries</Link> : null}
+          {hasStaffCapability(user.role, 'snapshot.sales') ? <Link className="admin-button subtle" href="/admin/lead-finder">Lead finder</Link> : null}
           {hasStaffCapability(user.role, 'snapshot.sales') || hasStaffCapability(user.role, 'task.write') ? <Link className="admin-button subtle" href="/admin/eve"><Sparkles aria-hidden="true" /> Eve Ops</Link> : null}
           <button className="icon-control" type="button" aria-label="Refresh workspace data" title="Refresh workspace data" onClick={() => void load()} disabled={loading}><RefreshCw aria-hidden="true" className={loading ? 'is-spinning' : ''} /></button>
           {exportKind && canExportAdminKind(user.role, exportKind) ? <a className="admin-button subtle" href={`/api/admin/export?kind=${exportKind}`}><Download aria-hidden="true" /> Export {exportKind.replace('-', ' ')}</a> : null}

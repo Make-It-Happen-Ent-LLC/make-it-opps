@@ -15,7 +15,7 @@ function missing() {
   return new Response(null, { status: 404, headers: { 'cache-control': 'no-store' } });
 }
 
-export default {
+const publicMediaWorker = {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
     if (!Object.hasOwn(publicMediaAssets, pathname)) return missing();
@@ -68,3 +68,5 @@ export default {
     return new Response(object.body, { status: range ? 206 : 200, headers });
   },
 };
+
+export default publicMediaWorker;

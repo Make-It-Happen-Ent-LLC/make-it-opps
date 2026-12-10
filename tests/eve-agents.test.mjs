@@ -39,7 +39,7 @@ test("Eve customer and operations agents have separate tooling, enforced approva
  assert.match(read("../agents/customer/agent.ts"), /defaultTools:\s*false/);
  assert.match(read("../agents/operations/agent.ts"), /defaultTools:\s*false/);
  const customerFiles=["browse_packages","check_event_window","submit_inquiry"];
- const opsFiles=["list_leads","create_followup_task","draft_proposal"];
+ const opsFiles=["list_leads","create_followup_task","draft_proposal","find_businesses"];
  for(const name of customerFiles){
    const source=read(`../agents/customer/tools/${name}.ts`);
    assert.match(source,/defineTool/);

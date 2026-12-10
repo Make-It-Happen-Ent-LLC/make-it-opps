@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 
 const expected = {
   customer: ["browse_packages", "check_event_window", "submit_inquiry"],
-  operations: ["create_followup_task", "draft_proposal", "list_leads"],
+  operations: ["create_followup_task", "draft_proposal", "find_businesses", "list_leads"],
 };
 
 for (const [agent, expectedTools] of Object.entries(expected)) {

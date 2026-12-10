@@ -11,7 +11,7 @@ export const guestListRegistrationSql = `
   )
   AND EXISTS (
     SELECT 1 FROM shows WHERE id = ? AND guest_list_enabled = 1
-      AND status = 'scheduled' AND starts_at > ?
+      AND status = 'scheduled' AND julianday(starts_at) > julianday(?)
   )
   ON CONFLICT(show_id, email) DO UPDATE SET
     name = excluded.name,

@@ -43,8 +43,12 @@ export async function persistNeonInquiry(db: NeonDatabase, input: NeonInquiryInp
         firstName:input.firstName,lastName:input.lastName??"",email,
         phone:input.phone??null,company:input.company??null,city:input.city??null,contactType:"prospect",
       }).onConflictDoUpdate({target:contacts.email,set:{
-        firstName:input.firstName,lastName:input.lastName??"",phone:input.phone??null,
-        company:input.company??null,city:input.city??null,updatedAt:now,
+        firstName:input.firstName,
+        ...(input.lastName?.trim() ? {lastName:input.lastName} : {}),
+        ...(input.phone?.trim() ? {phone:input.phone} : {}),
+        ...(input.company?.trim() ? {company:input.company} : {}),
+        ...(input.city?.trim() ? {city:input.city} : {}),
+        updatedAt:now,
       }}).returning({id:contacts.id});
       const [group] = await tx.insert(clientGroups).values({
         name,primaryContactId:contact.id,eventType:input.eventType,status:"prospect",

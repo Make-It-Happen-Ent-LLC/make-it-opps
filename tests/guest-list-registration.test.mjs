@@ -57,3 +57,15 @@ test('canceled entries do not consume capacity, and a closed show rejects new en
     db.close();
   }
 });
+
+test('show start comparisons handle timestamps with different fractional precision', () => {
+  const db = database();
+  try {
+    db.prepare(`UPDATE shows SET starts_at = '2030-06-01T19:00:00Z' WHERE id = 1`).run();
+    assert.ok(register(db, { email: 'early@example.com', partySize: 1, now: '2030-06-01T18:59:59.999Z' }));
+    assert.equal(register(db, { email: 'at-start@example.com', partySize: 1, now: '2030-06-01T19:00:00.000Z' }), undefined);
+    assert.equal(register(db, { email: 'late@example.com', partySize: 1, now: '2030-06-01T19:00:00.500Z' }), undefined);
+  } finally {
+    db.close();
+  }
+});

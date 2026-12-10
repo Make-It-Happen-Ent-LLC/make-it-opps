@@ -2,6 +2,20 @@
 
 All secrets belong in ChatGPT Sites settings. Never commit or paste real secrets into the package.
 
+## Firecrawl prospect research
+
+Install the Firecrawl Vercel Marketplace integration for the intended project and environment.
+It provides the server-only `FIRECRAWL_API_KEY`. The sales-only lead finder adds DJ request
+terms to an event and location search. It puts snippets with possible request language first;
+this keyword match is not proof of demand, recency, or availability. Results include source
+links, not verified contacts or saved CRM leads. Search terms are sent to Firecrawl; do not
+enter private client information. Staff must verify the source, date, location, relevance,
+contact details, applicable outreach rules and opt-out preferences before contacting anyone.
+Drafts open in the user's mail app and are not sent or recorded by the application.
+
+The back-office Eve `find_businesses` tool uses the same search adapter and sales permission.
+Eve remains independently disabled until its existing security and provider release gates pass.
+
 ## Resend
 
 Environment:

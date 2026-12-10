@@ -42,3 +42,17 @@ test('Neon inquiry database error rolls back all contact, group and lead writes'
  await assert.rejects(persistNeonInquiry(db,{...input,company:null,firstName:'Rollback',submissionKey:'neon-rollback-0002'}), (error) => /constraint/i.test(error.cause?.message ?? ""));
  for(const table of ['contacts','client_groups','leads','tasks','attribution_touches','audit_events']) assert.equal(await count(client,table),0,`${table} rolled back`);
 }));
+
+test('returning inquiries preserve saved optional contact details when left blank', async () => withDatabase(async (client,db) => {
+ await persistNeonInquiry(db,{...input,phone:'555-0100'});
+ await persistNeonInquiry(db,{...input,submissionKey:'test-neon-inquiry-0002',lastName:'',phone:null,company:'',city:undefined});
+ const [contact] = (await client.query('SELECT last_name,phone,company,city FROM contacts')).rows;
+ assert.deepEqual({...contact},{last_name:'Guest',phone:'555-0100',company:'Fixture LLC',city:'Minneapolis'});
+ await persistNeonInquiry(db,{...input,submissionKey:'test-neon-inquiry-space',lastName:'  ',phone:' ',company:' ',city:' '});
+ const [unchanged] = (await client.query('SELECT last_name,phone,company,city FROM contacts')).rows;
+ assert.deepEqual({...unchanged},{...contact});
+ await persistNeonInquiry(db,{...input,submissionKey:'test-neon-inquiry-0003',lastName:'Updated',phone:'555-0101',company:'New company',city:'Chicago'});
+ const [updated] = (await client.query('SELECT last_name,phone,company,city FROM contacts')).rows;
+ assert.deepEqual({...updated},{last_name:'Updated',phone:'555-0101',company:'New company',city:'Chicago'});
+ assert.equal(await count(client,'leads'),4);
+}));
