@@ -26,10 +26,11 @@ const catalog = defineCatalog(schema, {
   },actions:{}
 });
 const {registry}=defineRegistry(catalog,{components:{
-  Booking:({props})=><a className={styles.book} href={props.href}>{props.label}<span aria-hidden="true">↗</span></a>
+  Booking:({props})=><a className={styles.book} href={props.href}>{props.label}<Arrow/></a>
 }});
 const mediaPrefix = "";
 function mediaPath(path:string){return mediaPrefix+path;}
+function Arrow(){return <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round"/></svg>;}
 function RoomAction({room}:{room:Room}){
   const spec:Spec={root:"booking",elements:{booking:{type:"Booking",props:{label:"Check your date",href:"/booking?event="+room.event}}}};
   return <JSONUIProvider registry={registry}><Renderer spec={spec} registry={registry}/></JSONUIProvider>;
@@ -69,7 +70,7 @@ function RoomPanel({room,index,playing}:{room:Room;index:number;playing:boolean}
       <div className={styles.copy}>
         <h2 id={room.id+"-title"} data-poster-type="" aria-label={room.title.join(" ")}>{room.title.map((word)=><span aria-hidden="true" key={word}>{word}</span>)}</h2>
         <p className={styles.line}>{room.line}</p><p className={styles.detail}>{room.detail}</p>
-        <div className={styles.ctas}><RoomAction room={room}/><a className={styles.explore} href={room.href}>Explore {room.label}<span aria-hidden="true">↗</span></a></div>
+        <div className={styles.ctas}><RoomAction room={room}/><a className={styles.explore} href={room.href}>Explore {room.label}<Arrow/></a></div>
       </div>
       <div className={styles.framing} data-framing="" aria-hidden="true"/>
     </div>

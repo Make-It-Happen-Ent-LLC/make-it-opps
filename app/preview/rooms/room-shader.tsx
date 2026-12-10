@@ -42,7 +42,7 @@ function compile(gl:WebGL2RenderingContext,type:number,src:string){
  if(gl.getShaderParameter(shader,gl.COMPILE_STATUS))return shader;
  gl.deleteShader(shader);return null;
 }
-const PROFILE_WAIT=1000/30, SAMPLE_COUNT=48, MAX_PIXELS=540000;
+const PROFILE_WAIT=1000/30, SAMPLE_COUNT=48, MAX_PIXELS=540000, FRAME_BUDGET=85;
 export function RoomShader({room,enabled,className}:{room:ShaderRoom;enabled:boolean;className:string}){
  const ref=useRef<HTMLCanvasElement>(null);
  const roomRef=useRef(room);
@@ -55,12 +55,13 @@ export function RoomShader({room,enabled,className}:{room:ShaderRoom;enabled:boo
   canvas.dataset.frameSample="";
   canvas.dataset.drawCpuMedian="";
   canvas.dataset.frameP95="";
+  canvas.dataset.shaderReason="";
   if(!enabled){canvas.dataset.shader="motion-off";return;}
   // Query control has only one job: exercising no-WebGL fallback without browser flags.
   if(new URLSearchParams(window.location.search).get("gl")==="off"){canvas.dataset.shader="fallback";return;}
   const gl=canvas.getContext("webgl2",{alpha:true,antialias:false,depth:false,stencil:false,premultipliedAlpha:false,powerPreference:"low-power"});
   if(!gl){canvas.dataset.shader="fallback";return;}
-  let frame=0,last=0,began=0,finished=false,contextLost=false;
+  let frame=0,last=0,began=0,finished=false,contextLost=false,underBudget=true,slowConsecutive=0;
   const cpu:number[]=[],intervals:number[]=[];
   const program=gl.createProgram();
   const v=compile(gl,gl.VERTEX_SHADER,VERTEX),f=compile(gl,gl.FRAGMENT_SHADER,FRAGMENT);
@@ -79,7 +80,7 @@ export function RoomShader({room,enabled,className}:{room:ShaderRoom;enabled:boo
    gl.viewport(0,0,canvas.width,canvas.height);gl.uniform2f(size,canvas.width,canvas.height);
   }
   function draw(t:number){
-   if(!canvas||!gl||finished||contextLost||document.hidden)return;
+   if(!canvas||!gl||finished||contextLost||!underBudget||document.hidden)return;
    frame=window.requestAnimationFrame(draw);
    if(last&&t-last<PROFILE_WAIT-2)return;
    if(!began)began=t;
@@ -96,11 +97,13 @@ export function RoomShader({room,enabled,className}:{room:ShaderRoom;enabled:boo
      canvas.dataset.frameP95=d[Math.floor((d.length-1)*.95)].toFixed(1);
     }
    }
+   slowConsecutive=last&&t-last>FRAME_BUDGET?slowConsecutive+1:0;
+   if(slowConsecutive>=8){underBudget=false;window.cancelAnimationFrame(frame);canvas.dataset.shader="fallback";canvas.dataset.shaderReason="frame-budget";}
    last=t;
   }
   canvas.dataset.shader="webgl2";
   const lost=(event:Event)=>{event.preventDefault();contextLost=true;window.cancelAnimationFrame(frame);canvas.dataset.shader="fallback";};
-  const visibility=()=>{window.cancelAnimationFrame(frame);last=0;if(!document.hidden&&!contextLost)frame=window.requestAnimationFrame(draw);};
+  const visibility=()=>{window.cancelAnimationFrame(frame);last=0;slowConsecutive=0;if(!document.hidden&&!contextLost&&underBudget)frame=window.requestAnimationFrame(draw);};
   const resizeObserver=new ResizeObserver(resize);
   resizeObserver.observe(canvas);
   canvas.addEventListener("webglcontextlost",lost);
