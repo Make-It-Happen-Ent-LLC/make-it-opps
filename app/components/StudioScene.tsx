@@ -6,20 +6,20 @@ import { Pause, Play, ArrowUpRight, ArrowDown } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 
 type Moment={overscan?:boolean;poster:string;film?:string;position:string;mobilePosition?:string;label:string};
-const scenes:ReadonlyArray<{name:string;words:readonly string[];href:string;link:string;moments:readonly Moment[]}>= [
- {name:'Arena energy',words:['Make it','happen.'],href:'/sports',link:'Sports & arena experience',moments:[
+const scenes:ReadonlyArray<{name:string;bookingEvent:'sports'|'wedding'|'live'|'corporate';words:readonly string[];href:string;link:string;moments:readonly Moment[]}>= [
+ {name:'Arena energy',bookingEvent:'sports',words:['Make it','happen.'],href:'/sports',link:'Sports & arena experience',moments:[
   {poster:'/media/owner-selects/arena-jersey.jpeg',position:'center 45%',mobilePosition:'center 36%',label:'Before the lights'},
   {poster:'/media/owner-selects/on-ice.jpeg',position:'center 48%',mobilePosition:'center 40%',label:'On the ice'},
   {overscan:true,poster:'/media/owner-selects/arena-colleagues.jpg',position:'center 38%',mobilePosition:'center 30%',label:'In good company'}]},
- {name:'Your night',words:['Your people.','Your night.'],href:'/weddings',link:'The wedding experience',moments:[
+ {name:'Your night',bookingEvent:'wedding',words:['Your people.','Your night.'],href:'/weddings',link:'The wedding experience',moments:[
   {poster:'/media/studio-originals/wedding-dance-poster.webp',film:'/media/studio-originals/wedding-dance-1080.mp4',position:'center',label:'Feel the room'},
   {poster:'/media/owner-selects/wedding-first-dance.webp',position:'center 15%',mobilePosition:'center 15%',label:'Just the two of you'},
   {poster:'/media/owner-selects/wedding-celebration.webp',position:'center 45%',label:'Everyone together'}]},
- {name:'On stage',words:['Live in','the moment.'],href:'/live-music',link:'Artists & live performance',moments:[
+ {name:'On stage',bookingEvent:'live',words:['Live in','the moment.'],href:'/live-music',link:'Artists & live performance',moments:[
   {poster:'/media/cinema/stage-poster.webp',film:'/media/cinema/stage.mp4',position:'center 42%',label:'Turn it up'},
   {poster:'/media/owner-selects/live-original-1800.jpg',position:'center 32%',mobilePosition:'center 30%',label:'Meet the energy'},
   {poster:'/media/owner-selects/live-microphone.webp',position:'center 20%',mobilePosition:'center 18%',label:'Behind the sound'}]},
- {name:'Corporate',words:['Good energy.','Well timed.'],href:'/corporate-events',link:'Corporate & special events',moments:[
+ {name:'Corporate',bookingEvent:'corporate',words:['Good energy.','Well timed.'],href:'/corporate-events',link:'Corporate & special events',moments:[
   {poster:'/media/cinema/corporate-poster.webp',film:'/media/cinema/corporate.mp4',position:'center 60%',label:'Set the atmosphere'},
   {poster:'/media/owner-selects/redbull-vehicle.jpeg',position:'center 50%',label:'Beyond the ballroom'},
   {poster:'/media/owner-selects/live-microphone.webp',position:'center 36%',label:'Own the moment'}]},
@@ -35,6 +35,8 @@ function staticPreference(){return window.matchMedia('(prefers-reduced-motion: r
 /** A native-scroll film title sequence. Copy and booking remain independent of media. */
 export function StudioScene(){
  const [scene,setScene]=useState(0);
+ // A browsing loop must not infer booking intent. Keep automatic and SSR links neutral.
+ const [chosenScene,setChosenScene]=useState<number|null>(null);
  const [mediaReady,setMediaReady]=useState(false);
  const [moment,setMoment]=useState(0);
  const momentRef=useRef(0);
@@ -86,7 +88,7 @@ export function StudioScene(){
  // One actual clock drives the visible progress and scene advance; pausing preserves elapsed time.
  useEffect(()=>{
   const node=progress.current;if(!node)return;
-  const tween=gsap.fromTo(node,{scaleX:0},{scaleX:1,duration:12,ease:'none',paused:true,onUpdate:function(){const index=Math.min(2,Math.floor(this.progress()*3));if(momentRef.current!==index){momentRef.current=index;setMoment(index);setSeenMoments(values=>values.includes(`${scene}-${index}`)?values:[...values,`${scene}-${index}`])}},onComplete:()=>{const next=(scene+1)%scenes.length;momentRef.current=0;setMoment(0);setSeenMoments(values=>values.includes(`${next}-0`)?values:[...values,`${next}-0`]);setScene(next)}});
+  const tween=gsap.fromTo(node,{scaleX:0},{scaleX:1,duration:12,ease:'none',paused:true,onUpdate:function(){const index=Math.min(2,Math.floor(this.progress()*3));if(momentRef.current!==index){momentRef.current=index;setMoment(index);setSeenMoments(values=>values.includes(`${scene}-${index}`)?values:[...values,`${scene}-${index}`])}},onComplete:()=>{const next=(scene+1)%scenes.length;momentRef.current=0;setMoment(0);setSeenMoments(values=>values.includes(`${next}-0`)?values:[...values,`${next}-0`]);setChosenScene(null);setScene(next)}});
   cycle.current=tween;
   return()=>{tween.kill();cycle.current=null};
  },[scene]);
@@ -152,7 +154,7 @@ export function StudioScene(){
   return()=>{cancelled=true;context?.revert()};
  },[reduce,mediaReady]);
 
- const choose=(index:number)=>{cycle.current?.progress(0);showMoment(0,index);setScene(index);setPaused(false)};
+ const choose=(index:number)=>{cycle.current?.progress(0);showMoment(0,index);setChosenScene(index);setScene(index);setPaused(false)};
  return <section ref={root} className="cn-sequence" aria-label="DJ YS performance films" data-static={reduce} data-paused={stopped}
   onFocusCapture={event=>setFocusWithin(event.target.matches(':focus-visible'))} onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget))setFocusWithin(false)}}>
   <div ref={stage} className="cn-stage">
@@ -172,7 +174,7 @@ export function StudioScene(){
     })}</div></div>
     <div className="cn-headline" aria-label={item.words.join(' ')}>
      {item.words.map((word,wordIndex)=><div className={`cn-word cn-word-${wordIndex}`} key={word}><span className="cn-word-inner">{word}</span></div>)}
-     <p className="cn-intro">DJ & emcee / Twin Cities + beyond</p><div className="cn-links"><Link className="cn-date" href="/booking">Check your date<ArrowUpRight aria-hidden="true"/></Link><Link className="cn-scene-link" href={item.href}>{item.link}<ArrowUpRight aria-hidden="true"/></Link></div>
+     <p className="cn-intro">DJ & emcee / Twin Cities + beyond</p><div className="cn-links"><Link className="cn-date" href={chosenScene===index?`/booking?event=${item.bookingEvent}`:'/booking'}>Check your date<ArrowUpRight aria-hidden="true"/></Link><Link className="cn-scene-link" href={item.href}>{item.link}<ArrowUpRight aria-hidden="true"/></Link></div>
     </div>
    </div>)}
    <div className="cn-bottom">

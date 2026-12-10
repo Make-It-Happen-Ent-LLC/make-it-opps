@@ -1,5 +1,6 @@
 'use client';
 
+import { readInquiryReceipt } from '../../lib/inquiry-receipt';
 import { trackConversion } from './ConversionEvents';
 import { ArrowLeft, ArrowRight, CheckCircle2, CircleAlert, Send, ArrowUpRight, Heart, Building2, Trophy, Mic2, Disc3, Sparkles, Users, Plus } from 'lucide-react';
 import Link from 'next/link';
@@ -129,8 +130,7 @@ export function AvailabilityForm({ initialEventType = '', headingAs: Heading = '
         startedAt: startedAtRef.current,
       };
       const response = await fetch('/api/inquiries', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload), signal: controller.signal });
-      const result = await response.json().catch(() => { throw new Error('We could not confirm receipt of your request.'); }) as { message?: string; error?: string };
-      if (!response.ok) throw new Error(result.error ?? 'The request could not be saved.');
+      const result = await readInquiryReceipt(response);
       trackConversion('booking_completed');
       submissionKeyRef.current = null;
       form.reset();
