@@ -1,5 +1,5 @@
 "use client";
-import {useEffect,useRef,useState} from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import {MotionConfig,motion,useReducedMotion} from "motion/react";
 import {defineCatalog} from "@json-render/core";
 import {JSONUIProvider,Renderer,defineRegistry,type Spec} from "@json-render/react";
@@ -11,10 +11,10 @@ import styles from "./rooms.module.css";
 import { RoomShader } from "./room-shader";
 
 const rooms = [
-  {id:"arena", label:"Arena",title:["DJ","YS"],line:"Hold the room.",detail:"Music on cue. Energy in the stands.",poster:"/media/dj-ys-wild-on-ice.jpeg",video:"/media/arena-hero-original-720.mp4",href:"/sports",event:"sports"},
-  {id:"weddings",label:"Weddings",title:["Your people.","Your night."],line:"Start with the moment.",detail:"From the first dance to the last song.",poster:"/media/redesign/wedding-first-dance-1280.webp",video:"/media/redesign/wedding-first-dance-silent.mp4",href:"/weddings",event:"wedding"},
-  {id:"live",label:"On Stage",title:["When the","room moves."],line:"Read it. Then move it.",detail:"A live set tuned to the room in front of it.",poster:"/media/selected/live-palace-opening-set-poster.jpg",video:"/media/selected/live-palace-opening-set.mp4",href:"/live",event:"nightlife"},
-  {id:"corporate",label:"Corporate",title:["Good energy.","Well executed."],line:"Hit every cue.",detail:"A stage, a schedule, and a room worth moving.",poster:"/media/selected/redbull-vehicle-original.jpeg",video:"/media/selected/corporate-namm-booth.mp4",href:"/corporate-events",event:"corporate"}
+  {id:"arena", label:"Arena",title:["DJ","YS"],line:"Hold the room.",detail:"The lights go up. The room becomes an instrument.",edition:"The Arena",frameLabel:"Rinkside / before the lights",poster:"/media/dj-ys-wild-on-ice.jpeg",video:"/media/arena-hero-original-720.mp4",href:"/sports",event:"sports"},
+  {id:"weddings",label:"Weddings",title:["Your people.","Your night."],line:"Some moments need room.",detail:"Make the first dance feel like you. Build the rest of the night around it.",edition:"The Wedding",frameLabel:"From the dance floor",poster:"/media/redesign/wedding-first-dance-1280.webp",video:"/media/redesign/wedding-first-dance-silent.mp4",href:"/weddings",event:"wedding"},
+  {id:"live",label:"On Stage",title:["When the room","moves."],line:"Nothing on autopilot.",detail:"The next record is a decision made with the people in front of the booth.",edition:"The Live Set",frameLabel:"Live room / in motion",poster:"/media/redesign/live-crowd-wide-1280.webp",video:"/media/redesign/live-crowd-wide-silent.mp4",href:"/live",event:"nightlife"},
+  {id:"corporate",label:"Corporate",title:["Good energy.","Well executed."],line:"Read the run of show.",detail:"Walk-ons, live mixing and clean handoffs, with the pace tuned to the room.",edition:"The Brand Room",frameLabel:"From the booth",poster:"/media/selected/corporate-namm-booth-poster.jpg",video:"/media/selected/corporate-namm-booth.mp4",href:"/corporate-events",event:"corporate"}
 ] as const;
 type Room=typeof rooms[number];
 const catalog = defineCatalog(schema, {
@@ -40,6 +40,7 @@ function RoomPanel({room,index,playing,shaderActive}:{room:Room;index:number;pla
   const film=useRef<HTMLVideoElement>(null);
   const [phase,setPhase]=useState(false);
   const [settled,setSettled]=useState(false);
+  const [hasStarted,setHasStarted]=useState(false);
   useEffect(()=>{
     const video=film.current;
     if(!video) return;
@@ -48,7 +49,7 @@ function RoomPanel({room,index,playing,shaderActive}:{room:Room;index:number;pla
   },[playing]);
   const arena=room.id==="arena";
   const filmPath=arena?"/media/archive/ys-booth-loop.mp4":room.video;
-  useEffect(()=>{ if(!playing)setPhase(false); },[playing]);
+  useEffect(()=>{ if(!playing){setPhase(false);setSettled(false);} },[playing]);
   return <section id={room.id} className={styles.room} aria-labelledby={room.id+"-title"} data-room={room.id}>
     <div className={styles.viewport}>
       <div className={styles.shaderBand} data-shader-band="" aria-hidden="true">
@@ -64,23 +65,39 @@ function RoomPanel({room,index,playing,shaderActive}:{room:Room;index:number;pla
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={mediaPath("/media/field-notes/arena-booth.webp")} className={styles.booth} alt="" loading="lazy" data-booth="" />
         </>}
-        <video ref={film} className={styles.film} data-film="" data-ready={settled&&playing&&(!arena||phase)?"yes":"no"} src={playing?mediaPath(filmPath):undefined} loop muted playsInline preload="none" onLoadedData={()=>setSettled(true)} onError={()=>setSettled(false)} />
+        <video ref={film} onPlaying={()=>setHasStarted(true)} className={styles.film} data-film="" data-ready={settled&&hasStarted&&playing&&(!arena||phase)?"yes":"no"} src={playing?mediaPath(filmPath):undefined} loop muted playsInline preload="none" onLoadedData={()=>setSettled(true)} onError={()=>setSettled(false)} />
       </div>
       {arena && <span className={styles.sr} ref={(node)=>{if(!node)return; const h=(event:Event)=>setPhase((event as CustomEvent<boolean>).detail); node.addEventListener("arena-booth",h); return ()=>node.removeEventListener("arena-booth",h);}} data-arena-phase="">Three arena beats: before the lights, the room ignites, and behind the sound.</span>}
       <div className={styles.shade} data-shade="" aria-hidden="true" />
-      <div className={styles.chrome} aria-hidden="true"><span>DJ YS / THE ROOMS</span><span>{String(index+1).padStart(2,"0")} / 04</span></div>
+      <div className={styles.chrome} aria-hidden="true"><span>DJ YS <b>/</b> THE ROOMS</span><span>{room.edition} <b>/</b> {String(index+1).padStart(2,"0")}</span></div>
+      {!arena&&<div className={styles.frameNote} aria-hidden="true"><i/>{room.frameLabel}</div>}
+      {room.id==="corporate"&&<figure className={styles.corporateStill} data-brand-still="" aria-hidden="true">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/media/selected/redbull-vehicle-original.jpeg" alt="" loading="lazy"/>
+        <figcaption>Separate assignment / Red Bull activation</figcaption>
+      </figure>}
       {arena&&<div className={styles.stageCard} aria-hidden="true"><span data-cue="quiet">01 / BEFORE THE LIGHTS</span><span data-cue="crowd">02 / THE ROOM IGNITES</span><span data-cue="booth">03 / BEHIND THE SOUND</span></div>}
       <div className={styles.copy}>
         <h2 id={room.id+"-title"} data-poster-type="" aria-label={room.title.join(" ")}>{room.title.map((word)=><span aria-hidden="true" key={word}>{word}</span>)}</h2>
+        <div className={styles.copyRule}/>
         <p className={styles.line}>{room.line}</p><p className={styles.detail}>{room.detail}</p>
         <div className={styles.ctas}><RoomAction room={room}/><a className={styles.explore} href={room.href}>Explore {room.label}<Arrow/></a></div>
       </div>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       {arena&&<img src="/media/owner-selects/arena-subject-poster.webp" className={styles.subject} alt="" aria-hidden="true" loading="lazy" data-subject="" />}
       <div className={styles.framing} data-framing="" aria-hidden="true"/>
+      <div className={styles.score} aria-hidden="true"><span data-score-fill=""/></div>
     </div>
   </section>;
 }
+function EditorialBridge({from,to,index}:{from:Room;to:Room;index:number}){
+  return <div className={styles.bridge} data-bridge={from.id} aria-label={`From ${from.label} to ${to.label}`}>
+    <span className={styles.bridgeIndex}>0{index+1} <span aria-hidden="true">/</span> 0{index+2}</span>
+    <span className={styles.bridgeLine} aria-hidden="true"/>
+    <a href={"#"+to.id} className={styles.bridgeNext}>Next room <strong>{to.edition}</strong><Arrow/></a>
+  </div>;
+}
+
 export function Rooms(){
   const root=useRef<HTMLElement>(null);
   const [active,setActive]=useState<Room["id"]>("arena");
@@ -110,6 +127,8 @@ export function Rooms(){
         const title=n.querySelector("[data-poster-type]");
         const framing=n.querySelector("[data-framing]");
         const back=n.querySelector("[data-film]");
+        const score=n.querySelector("[data-score-fill]");
+        tl.to(score,{scaleX:1,duration:1,ease:"none"},0);
         if(i===0){
           const payoff=n.querySelector("[data-payoff]");
           const booth=n.querySelector("[data-booth]");
@@ -131,15 +150,14 @@ export function Rooms(){
             .to(wordEnd,{x:0,duration:.20,ease:"power2.inOut"},.59)
             .to(title,{xPercent:0,scale:.93,duration:.25,ease:"power2.inOut"},.62);
         }else if(i===1){
-          tl.fromTo(framing,{clipPath:"circle(22% at 78% 52%)"},{clipPath:"circle(85% at 78% 52%)",duration:1,ease:"none"},0);
+          tl.fromTo(framing,{clipPath:"inset(0 38% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:.82,ease:"none"},.05);
           tl.to(back,{scale:1.09,duration:1,ease:"none"},0);
         }else if(i===2){
-          tl.fromTo(title,{xPercent:-3},{xPercent:7,duration:1,ease:"none"},0);
-          tl.fromTo(framing,{xPercent:-36},{xPercent:27,duration:1,ease:"none"},0);
-          tl.to(back,{scale:1.16,yPercent:-3,duration:1,ease:"none"},0);
+          tl.fromTo(framing,{scaleY:.18},{scaleY:1,duration:1,ease:"none"},0);
+          tl.to(back,{scale:1.10,yPercent:-2,duration:1,ease:"none"},0);
         }else{
-          tl.fromTo(framing,{clipPath:"inset(0 46% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:.9,ease:"none"},0);
-          tl.to(back,{xPercent:-4,scale:1.11,duration:1,ease:"none"},0);
+          tl.fromTo(framing,{clipPath:"inset(0 65% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:.86,ease:"none"},0);
+          tl.to(back,{scale:1.12,duration:1,ease:"none"},0);
         }
       }
     });
@@ -148,10 +166,10 @@ export function Rooms(){
   return <MotionConfig reducedMotion="user"><main ref={root} className={styles.root} data-static={reduced?"yes":"no"}>
     <a href="#arena" className={styles.skip}>Skip to rooms</a>
     <h1 className={styles.sr}>DJ YS: The Rooms</h1>
-    {rooms.map((room,i)=><RoomPanel key={room.id} room={room} index={i} playing={active===room.id&&!paused&&!reduced} shaderActive={active===room.id}/>)}
+    {rooms.map((room,i)=><Fragment key={room.id}><RoomPanel room={room} index={i} playing={active===room.id&&!paused&&!reduced} shaderActive={active===room.id}/>{rooms[i+1]&&<EditorialBridge from={room} to={rooms[i+1]} index={i}/>}</Fragment>)}
     <nav className={styles.rail} aria-label="Jump to a room">
       {rooms.map((room,i)=><motion.a key={room.id} href={"#"+room.id} aria-current={active===room.id?"location":undefined} whileTap={reduced?undefined:{scale:.97}}><span aria-hidden="true">{String(i+1).padStart(2,"0")}</span>{room.label}</motion.a>)}
-      <motion.button type="button" aria-pressed={paused||Boolean(reduced)} disabled={Boolean(reduced)} onClick={()=>setPaused(!paused)} whileTap={reduced?undefined:{scale:.97}}>{reduced?"Reduced motion":paused?"Play motion":"Pause motion"}</motion.button>
+      <motion.button type="button" aria-pressed={paused||Boolean(reduced)} disabled={Boolean(reduced)} aria-label={reduced?"Reduced motion":paused?"Play motion":"Pause motion"} onClick={()=>setPaused(!paused)} whileTap={reduced?undefined:{scale:.97}}><span className={styles.motionIcon} aria-hidden="true">{paused?"▶":"Ⅱ"}</span><span className={styles.motionLabel}>{reduced?"Reduced motion":paused?"Play motion":"Pause motion"}</span></motion.button>
     </nav>
   </main></MotionConfig>;
 }

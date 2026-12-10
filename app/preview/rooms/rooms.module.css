@@ -11,3 +11,136 @@
 .viewport .back,.viewport .shade,.viewport .subject{clip-path:inset(var(--shader-band-height) 0 0)}
 @media(max-width:650px){.viewport{--shader-band-height:10px}}
 @media(prefers-reduced-motion:reduce){.shader{display:none}}
+
+/* Campaign composition pass. All media remains sourced, and the shader band contract above remains intact. */
+@font-face{font-family:"Rooms Serif";src:url("/fonts/demo/instrument-serif-regular-latin.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Rooms Serif";src:url("/fonts/demo/instrument-serif-italic-latin.woff2") format("woff2");font-style:italic;font-weight:400;font-display:swap}
+@font-face{font-family:"Rooms Mono";src:url("/fonts/demo/dm-mono-latin.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+.root{--room-pad:clamp(1.2rem,5vw,5.2rem);--paper:#f4efe6;font-family:var(--font-djys-sans),Arial,sans-serif}
+.root .room{min-height:149svh;scroll-margin-top:0}
+.root .room[data-room=arena]{min-height:218svh}
+.chrome{inset:4.4svh var(--room-pad) auto;align-items:center;border:0;border-bottom:1px solid currentColor;padding:0 0 .82rem;font:400 clamp(.56rem,.75vw,.72rem)/1.25 "Rooms Mono",monospace;letter-spacing:.13em;text-transform:uppercase;opacity:.88}
+.chrome b{font-weight:400;opacity:.56;margin:0 .5em}
+.copy{inset:auto auto 17svh var(--room-pad);width:min(88vw,45rem)}
+.root .copy h2{line-height:.79}
+.copyRule{height:1px;width:clamp(2rem,6vw,6rem);background:currentColor;margin:0 0 1.05rem;opacity:.55}
+.root .line{font:800 clamp(1.05rem,1.8vw,1.8rem)/1.15 var(--font-djys-sans),Arial,sans-serif;letter-spacing:-.045em;margin:0 0 .5rem}
+.root .detail{font-size:clamp(.79rem,1.1vw,1.08rem);max-width:34ch;line-height:1.55;margin:0 0 1.2rem}
+.ctas{gap:1.15rem}
+.book,.explore{font-size:.77rem;min-height:44px}
+.book{border:1px solid currentColor;padding:.6rem 1rem;gap:1.5rem}
+.book:hover{color:#0b0d10;background:#e7e1d5;border-color:transparent}
+.score{position:absolute;z-index:3;pointer-events:none;bottom:9.6svh;left:var(--room-pad);right:var(--room-pad);height:1px;background:#ffffff45}
+.score>span{display:block;width:100%;height:100%;transform:scaleX(.04);transform-origin:left;background:currentColor;opacity:.75}
+.stageCard{font:400 .65rem/1.2 "Rooms Mono",monospace;letter-spacing:.12em;right:var(--room-pad);bottom:17svh}
+.stageCard span{padding-left:.8rem;border-left:1px solid #fce4ae}
+.frameNote{z-index:2;position:absolute;right:var(--room-pad);bottom:12.1svh;display:flex;align-items:center;gap:.7rem;font:400 .66rem "Rooms Mono",monospace;text-transform:uppercase;letter-spacing:.075em;white-space:nowrap}
+.frameNote i{width:.36rem;height:.36rem;background:currentColor;border-radius:50%;display:block;opacity:.65}
+.bridge{display:grid;grid-template-columns:max-content 1fr max-content;align-items:center;gap:clamp(.9rem,3vw,3rem);padding:clamp(.9rem,2.2vw,1.55rem) var(--room-pad);border-block:1px solid #ffffff32;background:#15191c;color:#f2f0ea;min-height:76px}
+.bridgeIndex{font:400 .67rem "Rooms Mono",monospace;letter-spacing:.1em;white-space:nowrap;color:#ded7cc}
+.bridgeIndex span{opacity:.55}
+.bridgeLine{min-width:12px;height:1px;background:linear-gradient(90deg,#e3d6ba80,#e3d6ba1f)}
+.bridgeNext{text-decoration:none;color:inherit;display:flex;gap:clamp(.6rem,2vw,1.6rem);align-items:center;min-height:44px;font:400 .62rem "Rooms Mono",monospace;text-transform:uppercase;letter-spacing:.08em}
+.bridgeNext strong{font:400 clamp(1.25rem,2.7vw,2.1rem)/1 "Rooms Serif",Georgia,serif;text-transform:none;letter-spacing:0;color:#fbf5e9}
+.bridgeNext:hover strong{text-decoration:underline;text-underline-offset:.15em}
+.bridge[data-bridge=arena]{background:#282720}.bridge[data-bridge=weddings]{background:#251f30}.bridge[data-bridge=live]{background:#222c2b}
+.rail{background:#101316;border-color:#ffffff54;bottom:max(.8rem,env(safe-area-inset-bottom));filter:drop-shadow(0 .5rem .75rem #0004)}
+.rail a,.rail button{font-family:var(--font-djys-sans),Arial,sans-serif;letter-spacing:.015em}
+.rail a[aria-current=location]{background:#efe8d8;color:#111316}
+.motionIcon{font-size:.88rem;min-width:.6rem;color:inherit;text-align:center}
+.root .room[data-room=arena] .copy h2{font-size:clamp(6.1rem,16.3vw,15rem);line-height:.71;letter-spacing:-.046em;margin:0 0 1.45rem}
+.root .room[data-room=arena] .shade{background:linear-gradient(90deg,#071016f2 1%,#07101699 24%,#07101615 60%),linear-gradient(0deg,#06090edb,transparent 40%)}
+.room[data-room=arena] .copyRule{background:#f1ddb4;position:relative;z-index:4}
+.root .room[data-room=weddings] .viewport{background:var(--paper);color:#251e1b}
+.root .room[data-room=weddings] .back{inset:21svh max(3.8vw,2rem) 19svh auto;width:54%;height:auto;outline:1px solid #51362c4d;outline-offset:.45rem}
+.root .room[data-room=weddings] .shade{background:none}
+.root .room[data-room=weddings] .copy{inset:auto auto 20svh var(--room-pad);width:min(41vw,38rem)}
+.root .room[data-room=weddings] h2{font-family:"Rooms Serif",Georgia,serif;letter-spacing:-.042em;font-weight:400;font-size:clamp(4.2rem,7.8vw,8rem);margin-bottom:1.6rem;line-height:.75}
+.root .room[data-room=weddings] h2 span+span{font-style:italic;padding-left:.12em}
+.root .room[data-room=weddings] .poster,.root .room[data-room=weddings] .film{object-position:51% 51%}
+.root .room[data-room=weddings] .book{background:#29201a;border-color:#29201a;color:#fff8ee}
+.root .room[data-room=weddings] .frameNote{bottom:14.7svh;color:#493c32}
+.root .room[data-room=weddings] .score{background:#4b362340}
+.root .room[data-room=weddings] .framing{left:45.6%;right:max(3.8vw,2rem);top:19svh;width:auto;height:1px;background:#91786095}
+.root .room[data-room=weddings] .framing::before{content:none}
+.root .room[data-room=live] .viewport{background:#100a1a}
+.root .room[data-room=live] .back{inset:18svh auto 18svh var(--room-pad);width:55%;height:auto;outline:1px solid #decdff44;outline-offset:.25rem}
+.root .room[data-room=live] .shade{background:linear-gradient(90deg,transparent 40%,#100a1a41 56%,#100a1a 65%);pointer-events:none}
+.root .room[data-room=live] .copy{inset:auto var(--room-pad) 21svh auto;width:36.5vw;padding-left:clamp(.7rem,2.8vw,2rem)}
+.root .room[data-room=live] h2{font-size:clamp(4rem,7.4vw,8.2rem);line-height:.78;letter-spacing:-.045em}
+.root .room[data-room=live] h2 span+span{color:#e7eccd}
+.root .room[data-room=live] .copyRule{background:#d4db9f}
+.root .room[data-room=live] .frameNote{right:auto;left:var(--room-pad);bottom:13.3svh}
+.root .room[data-room=live] .framing{inset:18svh auto 18svh 60.45%;width:1px;height:auto;transform:none;transform-origin:center bottom;background:#d7e3a0b3;mix-blend-mode:normal}
+.root .room[data-room=corporate] .viewport{background:#161e1d;color:#f6eee0}
+.root .room[data-room=corporate] .back{inset:11svh var(--room-pad) 21svh auto;width:45%;height:auto;outline:1px solid #f1d2a54f}
+.root .room[data-room=corporate] .shade{background:none}
+.root .room[data-room=corporate] .copy{inset:25svh auto auto var(--room-pad);width:43vw}
+.root .room[data-room=corporate] h2{font-size:clamp(3.9rem,7.15vw,8rem);letter-spacing:-.037em;line-height:.78;margin-bottom:1.55rem}
+.root .room[data-room=corporate] h2 span+span{color:#e7c698}
+.root .room[data-room=corporate] .frameNote{bottom:16.5svh}
+.root .room[data-room=corporate] .framing{inset:11svh var(--room-pad) auto auto;width:45%;height:1px;background:#f1d2a5c4;border:0}
+.corporateStill{position:absolute;z-index:2;right:calc(27vw + var(--room-pad));bottom:11svh;width:clamp(10rem,21vw,22rem);margin:0;background:#18211f;padding:.42rem;border:1px solid #f1d2a54d;display:grid;pointer-events:none}
+.corporateStill img{display:block;width:100%;height:15svh;min-height:75px;object-fit:cover;object-position:center 51%}
+.corporateStill figcaption{color:#e6c89f;font:400 .53rem "Rooms Mono",monospace;text-transform:uppercase;letter-spacing:.05em;padding:.48rem .2rem .08rem;white-space:nowrap}
+.root[data-static=yes] .room,.root[data-static=yes] .room[data-room=arena]{min-height:100svh}
+@media(max-width:900px) and (min-width:651px){
+ .root .room[data-room=live] .copy{width:42vw;padding-left:.6rem}
+ .root .room[data-room=live] .back{width:48%}
+ .root .room[data-room=live] .framing{left:53.5%}
+ .root .room[data-room=corporate] .back{width:46%}
+ .root .room[data-room=corporate] .copy{width:42%;top:22svh}
+ .corporateStill{right:calc(21vw + var(--room-pad));bottom:12svh;width:23vw}
+}
+@media(max-width:650px){
+ .root{--room-pad:clamp(.95rem,4.7vw,1.2rem)}
+ .chrome{top:3.4svh;padding-bottom:.58rem;font-size:.52rem;letter-spacing:.06em}
+ .bridge{min-height:56px;padding:.48rem var(--room-pad);gap:.62rem}
+ .bridgeIndex{font-size:.54rem}
+ .bridgeNext{font-size:.5rem;gap:.55rem;letter-spacing:.05em}
+ .bridgeNext strong{font-size:1.25rem}
+ .score{bottom:9.7svh}
+ .stageCard{bottom:43svh;right:var(--room-pad);font-size:.48rem;text-shadow:0 0 8px #111,0 1px 7px #111}
+ .root .copy,.root .room[data-room=arena] .copy{inset:auto var(--room-pad) 14.8svh;max-width:none;width:auto}
+ .root .room[data-room=arena] .copy h2{font-size:clamp(4rem,23vw,7.4rem);margin-bottom:1rem}
+ .root .room[data-room=arena] .poster,.root .room[data-room=arena] .payoff,.root .room[data-room=arena] .subject{object-position:53% 43%}
+ .root .room[data-room=arena] .shade{background:linear-gradient(0deg,#080c13 0%,#080c13d9 16%,#080c1320 47%,transparent 65%)}
+ .root .room[data-room=weddings] .back,
+ .root .room[data-room=live] .back,
+ .root .room[data-room=corporate] .back{inset:11svh var(--room-pad) auto;width:auto;height:40svh;outline-offset:.19rem;clip-path:none}
+ .root .room[data-room=weddings] .copy,
+ .root .room[data-room=live] .copy,
+ .root .room[data-room=corporate] .copy{inset:auto var(--room-pad) 13.4svh;width:auto;padding-left:0}
+ .root .room[data-room=weddings] h2,
+ .root .room[data-room=live] h2,
+ .root .room[data-room=corporate] h2{font-size:clamp(3rem,11vw,6rem);margin-bottom:.7rem;line-height:.79}
+ .root .room[data-room=live] .shade,.root .room[data-room=corporate] .shade{background:none}
+ .root .room .copyRule{margin-bottom:.55rem;width:2.4rem}
+ .root .detail{margin-bottom:.42rem;line-height:1.35;max-width:37ch}
+ .root .line{font-size:1rem;margin-bottom:.22rem}
+ .root .book,.root .explore{font-size:.68rem}
+ .ctas{gap:.72rem}
+ .root .room[data-room=weddings] .frameNote,
+ .root .room[data-room=live] .frameNote,
+ .root .room[data-room=corporate] .frameNote{inset:52svh var(--room-pad) auto auto;font-size:.49rem;gap:.4rem}
+ .root .room[data-room=weddings] .framing{left:var(--room-pad);right:var(--room-pad);top:9.8svh}
+ .root .room[data-room=live] .framing{inset:11svh .25rem auto auto;width:1px;height:40svh}
+ .root .room[data-room=corporate] .framing{inset:10svh var(--room-pad) auto;width:auto}
+ .corporateStill{right:auto;left:var(--room-pad);bottom:auto;top:42svh;width:27vw;padding:.2rem}
+ .corporateStill img{height:9svh;min-height:0}
+ .corporateStill figcaption{font-size:.38rem;padding:.25rem .08rem .05rem;white-space:normal}
+ .rail a,.rail button{padding:.4em .72em;min-height:44px}
+ .rail .motionLabel{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .rail .motionIcon{display:inline;font-size:1.1rem;line-height:1}
+}
+@media(max-width:360px){
+ .root .room[data-room=weddings] h2,.root .room[data-room=live] h2,.root .room[data-room=corporate] h2{font-size:clamp(2.65rem,10.4vw,3.1rem)}
+ .rail a,.rail button{padding:.35em .59em}
+}
+@media(max-height:665px) and (max-width:650px){
+ .root .room[data-room=weddings] .back,.root .room[data-room=live] .back,.root .room[data-room=corporate] .back{height:34svh}
+ .root .room[data-room=weddings] .frameNote,.root .room[data-room=live] .frameNote,.root .room[data-room=corporate] .frameNote{top:46svh}
+ .root .room[data-room=live] .framing{height:34svh}
+ .corporateStill{top:36svh}
+}
+@media(prefers-reduced-motion:reduce){.root .room,.root .room[data-room=arena]{min-height:100svh}}
