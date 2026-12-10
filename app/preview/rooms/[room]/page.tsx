@@ -47,7 +47,7 @@ function DetailList({ items }: { items: readonly (readonly [string, string])[] }
 function RoomNav({ room }: { room: Room }) {
   return <header className={s.navShell}>
     <Link className={s.home} href="/preview/rooms"><Arrow direction="back"/> <span>DJ YS <b> / </b> THE ROOMS</span></Link>
-    <nav aria-label="The rooms">{roomOrder.map(id => <Link key={id} prefetch={false} href={`/preview/rooms/${id}`} aria-current={id === room.id ? "page" : undefined}>{roomContent[id].label}</Link>)}</nav>
+    <nav aria-label="The rooms">{roomOrder.map(id => <Link key={id} prefetch={false} href={`/preview/rooms/${id}`} aria-current={id === room.id ? "page" : undefined}><span>{roomContent[id].number}</span> {roomContent[id].label}</Link>)}</nav>
     <Link className={s.topCta} prefetch={false} href={`/booking?event=${room.event}`}>Check your date <Arrow/></Link>
   </header>;
 }
