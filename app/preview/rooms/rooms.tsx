@@ -57,7 +57,7 @@ function RoomPanel({room,index,playing}:{room:Room;index:number;playing:boolean}
         <img src={mediaPath(room.poster)} className={styles.poster} alt="" loading={index===0?"eager":"lazy"} fetchPriority={index===0?"high":"auto"} />
         {arena&&<>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={mediaPath("/media/selected/arena-jersey-20.jpeg")} className={styles.payoff} alt="" loading="lazy" data-payoff="" />
+          <img src={mediaPath("/media/owner-selects/arena-jersey.jpeg")} className={styles.payoff} alt="" loading="lazy" data-payoff="" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={mediaPath("/media/field-notes/arena-booth.webp")} className={styles.booth} alt="" loading="lazy" data-booth="" />
         </>}
@@ -72,6 +72,8 @@ function RoomPanel({room,index,playing}:{room:Room;index:number;playing:boolean}
         <p className={styles.line}>{room.line}</p><p className={styles.detail}>{room.detail}</p>
         <div className={styles.ctas}><RoomAction room={room}/><a className={styles.explore} href={room.href}>Explore {room.label}<Arrow/></a></div>
       </div>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {arena&&<img src="/media/owner-selects/arena-subject-poster.webp" className={styles.subject} alt="" aria-hidden="true" loading="lazy" data-subject="" />}
       <div className={styles.framing} data-framing="" aria-hidden="true"/>
     </div>
   </section>;
@@ -108,15 +110,18 @@ export function Rooms(){
         if(i===0){
           const payoff=n.querySelector("[data-payoff]");
           const booth=n.querySelector("[data-booth]");
+          const subject=n.querySelector("[data-subject]");
           const quiet=n.querySelector("[data-cue='quiet']");
           const crowd=n.querySelector("[data-cue='crowd']");
           const last=n.querySelector("[data-cue='booth']");
           tl.to(quiet,{autoAlpha:0,duration:.13},.15)
             .to(payoff,{autoAlpha:1,scale:1.045,duration:.22},.17)
+            .to(subject,{autoAlpha:1,scale:1.045,duration:.22},.17)
             .to(crowd,{autoAlpha:1,duration:.14},.24)
             .to(title,{xPercent:5,scale:1.12,duration:.31,ease:"power1.inOut"},.18)
             .to(crowd,{autoAlpha:0,duration:.13},.53)
             .to(booth,{autoAlpha:1,scale:1.06,duration:.24},.57)
+            .to(subject,{autoAlpha:0,duration:.15},.58)
             .to(last,{autoAlpha:1,duration:.14},.65)
             .to(title,{xPercent:0,scale:.93,duration:.25,ease:"power2.inOut"},.62);
         }else if(i===1){
