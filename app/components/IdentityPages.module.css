@@ -1,0 +1,106 @@
+.identity {
+  --black: #0b0a08;
+  --paper: #f3ede3;
+  --gold: #e8be6a;
+  --dim: #b8ad9c;
+  --rule: #f3ede33d;
+  --gutter: clamp(1.25rem, 5.4vw, 7rem);
+  --body: 'MIH Instrument Sans', system-ui, sans-serif;
+  --display: 'MIH Anton', Impact, sans-serif;
+  --accent: 'MIH Instrument Serif', Georgia, serif;
+  --mono: 'MIH DM Mono', ui-monospace, monospace;
+  color: var(--paper); background: var(--black); font: 400 1rem/1.6 var(--body);
+}
+.identity *, .identity *::before, .identity *::after { box-sizing: border-box; }
+.identity :is(p, h1, h2, h3, figure, ol) { margin: 0; }
+.identity :is(section[id]) { scroll-margin-top: 5.5rem; }
+.identity a { color: inherit; text-decoration: none; }
+.identity :focus-visible { outline: 2px solid #d9a13c; outline-offset: .34rem; }
+.identity h1, .identity h2 { font: 400 clamp(3.4rem, 10vw, 10.3rem)/.92 var(--display); letter-spacing: -.025em; text-transform: uppercase; }
+.identity :is(h1,h2) em { display: block; font: italic 400 1.08em/.86 var(--accent); letter-spacing: -.045em; text-transform: none; }
+.identity h2 { font-size: clamp(3.25rem, 7vw, 7.2rem); }
+.kicker, .chapter, .artistCaption, .artistProof figcaption, .companyImage figcaption {
+  font: 400 .68rem/1.5 var(--mono); letter-spacing: .14em; text-transform: uppercase;
+}
+.kicker span, .artistCaption span, .artistProof figcaption span, .companyImage figcaption span { margin-inline: .34em; color: var(--gold); }
+.chapter { display: flex; gap: .85em; align-items: center; }
+.chapter span { color: var(--gold); }
+.chapter span::after { content: ''; display: inline-block; width: 1.24rem; height: 1px; vertical-align: middle; background: currentColor; margin-inline-start: .75em; opacity: .6; }
+.actions { display: flex; align-items: center; gap: .9rem 1.4rem; flex-wrap: wrap; }
+.actions > a, .lineLink { display: inline-flex; gap: .7em; align-items: center; width: fit-content; min-height: 44px; font-weight: 600; }
+.actions > a:hover, .lineLink:hover { text-decoration: underline; text-underline-offset: .28em; }
+.actions .gold { min-height: 54px; padding: .45rem .45rem .45rem 1.1rem; border-radius: 99rem; background: var(--gold); color: #16110a; }
+.gold span { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 100%; background: #201910; color: #fff4de; }
+.artistOpening { position: relative; isolation: isolate; overflow: clip; min-height: clamp(630px, 95svh, 910px); padding: 8rem var(--gutter) 5.5rem; display: grid; align-items: end; background: #12110e; }
+.artistPortrait { position: absolute; z-index: -1; inset: 0 -4.5% 0 31%; }
+.artistPortrait img { object-fit: cover; object-position: 52% 2%; }
+.artistPortrait::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg,#12110e 0%,#12110ea0 20%,transparent 59%), linear-gradient(0deg,#100d0ba0,transparent 26%); }
+.artistTitle { position: relative; width: fit-content; max-width: 100%; }
+.artistTitle p:first-child { color: var(--gold); }
+.artistTitle h1 { margin: .16em 0 .22em; }
+.artistTitle > p:not(.kicker) { color: #eee5d8; font-size: clamp(1.02rem, 1.3vw, 1.26rem); }
+.artistTitle .actions { margin-top: 1.25rem; }
+.artistCaption { position: absolute; inset: auto var(--gutter) 1.25rem; padding-top: .72rem; border-top: 1px solid var(--rule); text-align: end; color: #ebdecb; }
+.artistStory, .companyEnd { background: var(--paper); color: var(--black); }
+.artistStory { display: grid; grid-template-columns: 1.16fr .84fr; align-items: center; gap: clamp(2rem, 8vw, 9rem); padding: clamp(4.5rem, 9vw, 10rem) var(--gutter); }
+.artistStory .chapter span, .company .chapter span, .companyTitle .kicker span, .companyImage figcaption span { color: #895916; }
+.artistStory h2, .companyProcess h2, .companyEnd h2, .artistEnd h2 { margin: .16em 0 .23em; }
+.artistCopy > p:not(.chapter) { max-width: 50ch; margin-bottom: 1rem; color: #4d4337; }
+.artistCopy a { margin-top: .45rem; border-bottom: 1px solid #655238; }
+.artistProof { position: relative; aspect-ratio: 4/4.65; overflow: hidden; background: #201d26; }
+.artistProof img { object-fit: cover; object-position: 49% 48%; }
+.artistProof figcaption, .companyImage figcaption { position: absolute; inset: auto 0 0; padding: .75rem .95rem; color: #f6ecdb; background: #15110ecf; }
+.artistEnd, .companyEnd { padding: clamp(4rem, 8vw, 8rem) var(--gutter); }
+.artistEnd > div { display: flex; gap: 1rem; align-items: end; justify-content: space-between; margin-bottom: 1.6rem; }
+.artistEnd .lineLink { color: var(--gold); border-bottom: 1px solid var(--rule); white-space: nowrap; }
+.pathways { display: grid; border-top: 1px solid var(--rule); }
+.pathways a { display: grid; grid-template-columns: 2.1rem 1fr auto; align-items: center; gap: .55rem; min-height: 61px; padding: .55rem 0; border-bottom: 1px solid var(--rule); font-weight: 650; }
+.pathways a span { color: var(--gold); font: 400 .68rem/1 var(--mono); }
+.pathways a:hover { text-decoration: underline; text-underline-offset: .26em; }
+.companyOpening { background: var(--paper); color: var(--black); display: grid; grid-template-columns: 1.12fr .88fr; align-items: stretch; min-height: clamp(660px, 92svh, 910px); padding-top: 81px; }
+.companyTitle { align-self: center; padding: clamp(2.9rem, 6.2vw, 7rem) clamp(1.2rem, 2.5vw, 3.2rem) clamp(2.9rem, 6.2vw, 7rem) var(--gutter); }
+.companyTitle h1 { margin: .18em 0 .25em; font-size: clamp(3.25rem, 6.5vw, 7.3rem); }
+.companyTitle h1 em { font-size: .91em; }
+.companyTitle > p:not(.kicker) { max-width: 46ch; color: #4d4337; }
+.companyTitle .actions { margin-top: 1.35rem; }
+.companyTitle .gold { background: #1a150f; color: #fff1d8; }
+.companyTitle .gold span { background: var(--gold); color: #211a0e; }
+.companyImage { position: relative; min-height: 100%; overflow: hidden; background: #2f2318; }
+.companyImage img { object-fit: cover; object-position: 47% 48%; }
+.companyImage figcaption span { color: #f4cc84; }
+.companyProcess { background: var(--black); color: var(--paper); display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: clamp(2.1rem, 7.5vw, 8rem); padding: clamp(4rem, 9vw, 9rem) var(--gutter); }
+.companyProcess .chapter span { color: var(--gold); }
+.companyProcess > div > p:last-child { max-width: 43ch; color: var(--dim); }
+.companyProcess ol { padding: 0; list-style: none; }
+.companyProcess li { display: grid; grid-template-columns: 2.1rem 1fr; gap: .6rem; padding: 1.1rem 0; border-top: 1px solid var(--rule); }
+.companyProcess li:last-child { border-bottom: 1px solid var(--rule); }
+.companyProcess li > span { padding-top: .4rem; color: var(--gold); font: 400 .68rem/1 var(--mono); }
+.companyProcess h3 { font: 650 1.13rem/1.3 var(--body); }
+.companyProcess li p { max-width: 54ch; margin-top: .37em; color: var(--dim); }
+.companyEnd { --rule: #20190f48; }
+.companyEnd .pathways span { color: #895916; }
+@media (max-width: 900px) {
+  .companyTitle h1 { font-size: clamp(3rem, 6.1vw, 5rem); }
+}
+@media (max-width: 760px) {
+  .artistOpening { min-height: 620px; min-height: max(620px, 94svh); padding: 9rem var(--gutter) 4.5rem; }
+  .artistPortrait { inset-inline: 0; }
+  .artistPortrait img { object-position: 45% 37%; }
+  .artistPortrait::after { background: linear-gradient(0deg,#12110efa,#12110d8f 32%,transparent 73%); }
+  .artistTitle h1 { font-size: clamp(4.5rem, 17vw, 7.25rem); }
+  .artistStory, .companyOpening, .companyProcess { grid-template-columns: 1fr; }
+  .artistStory { gap: 2.2rem; }
+  .artistProof { aspect-ratio: 4/3.1; }
+  .artistEnd > div { align-items: start; flex-direction: column; }
+  .companyOpening { min-height: 0; padding-top: 82px; }
+  .companyTitle { padding-inline: var(--gutter); }
+  .companyTitle h1 { font-size: clamp(3.2rem, 10vw, 6rem); }
+  .companyImage { min-height: 0; aspect-ratio: 4/3; }
+}
+@media (max-width: 350px) {
+  .identity h2 { font-size: 3rem; }
+  .artistTitle h1 { font-size: 4.1rem; }
+  .companyTitle h1 { font-size: 3rem; }
+}
+@media (prefers-reduced-motion: reduce) { .identity, .identity * { scroll-behavior: auto !important; } }
+

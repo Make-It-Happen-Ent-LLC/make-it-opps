@@ -1,11 +1,12 @@
 import { DemoEntrance } from '@/app/components/DemoEntrance';
 import type { Metadata } from 'next';
-import { notFound, permanentRedirect } from 'next/navigation';
+import { notFound, permanentRedirect, redirect } from 'next/navigation';
 import { PublicExperiencePage } from '@/app/components/PublicExperiencePage';
 import { SiteFooter } from '@/app/components/SiteFooter';
 import { SiteHeader } from '@/app/components/SiteHeader';
 import { EveLauncher } from '@/app/components/eve/EveLauncher';
 import { djYsPages } from '@/lib/djys-pages';
+import { integratedReviewHref } from '@/lib/review-navigation';
 import { bookingEventType } from '@/lib/booking-context';
 
 import { metadataForPage, publicIdentityGraph, serviceGraph, serializeJsonLd } from '@/lib/public-seo';
@@ -16,6 +17,7 @@ const keyFrom = (slug: string[]) => slug.join('/');
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const key = keyFrom(slug);
+  if (integratedReviewHref(key, process.env.VERCEL_ENV, process.env.VERCEL_GIT_COMMIT_REF)) return { robots: { index: false, follow: false } };
   const page = djYsPages[key];
   if (!page) return { title: 'Page not found', robots: { index: false, follow: false } };
   return metadataForPage(key, page);
@@ -24,6 +26,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PublicRoute({ params, searchParams }: Props) {
   const { slug } = await params;
   const key = keyFrom(slug);
+  const destination = integratedReviewHref(key, process.env.VERCEL_ENV, process.env.VERCEL_GIT_COMMIT_REF);
+  if (destination) redirect(destination);
   const query = await searchParams;
   if (key==='contact') {
     const event = typeof query.event === 'string' && bookingEventType(query.event) ? query.event : null;
