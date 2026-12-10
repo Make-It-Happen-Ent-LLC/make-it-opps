@@ -7,6 +7,10 @@ import { buildRoomsAssistSpec, roomsAssistCatalog, roomsOpenBookingAction, valid
 import { noRoomSuggestion, roomBooking, roomBookingHref, roomSuggestion, type RoomId, type RoomSuggestion } from '@/lib/rooms-booking';
 import styles from './assist.module.css';
 
+function Arrow() {
+  return <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round"/></svg>;
+}
+
 function openBooking(input: unknown) {
   roomsOpenBookingAction(input, (href) => window.location.assign(href));
 }
@@ -21,7 +25,7 @@ const { registry } = defineRegistry(roomsAssistCatalog, {
         if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || !click.bound) return;
         event.preventDefault();
         click.emit();
-      }}>{props.label}<span aria-hidden="true">↗</span></a>;
+      }}>{props.label}<Arrow /></a>;
     },
   },
   actions: { open_booking: async (params) => { openBooking(params); } },
@@ -106,7 +110,7 @@ export function RoomsBookingAssist({ room }: { room: RoomId | null }) {
           <button className={styles.submit} type="submit" disabled={pending}>{pending ? 'Checking…' : 'Find my booking'}</button>
         </form>
         {checked?.success && <JSONUIProvider registry={registry} handlers={handlers}><Renderer spec={checked.data} registry={registry} /></JSONUIProvider>}
-        <a className={styles.direct} href={fallbackHref}>{activeRoom ? `Skip to ${bookingKindLabels[activeRoom.kind]} booking` : 'Skip to booking'} <span aria-hidden="true">↗</span></a>
+        <a className={styles.direct} href={fallbackHref}>{activeRoom ? `Skip to ${bookingKindLabels[activeRoom.kind]} booking` : 'Skip to booking'} <Arrow /></a>
       </div>
     </div>
   </main>;

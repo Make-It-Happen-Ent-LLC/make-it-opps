@@ -3,6 +3,7 @@
 .spread{margin:clamp(38px,8vw,115px) auto 0;max-width:1060px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.73fr);align-items:start;gap:clamp(28px,7vw,104px)}
 .kicker{font:400 11px/1.55 "MIH DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
 .spread h1{font:400 clamp(58px,9vw,128px)/.91 "MIH Instrument Serif",Georgia,serif;letter-spacing:-.06em;margin:.22em 0 .2em}
+.spread h1 em{color:#805021;font-style:italic}
 .spread header p:last-child{max-width:35ch;font-size:clamp(16px,2.1vw,23px);line-height:1.5}
 .form{display:grid;gap:10px;border-top:1px solid #17171155;padding-top:20px}
 .form label{font-size:15px;font-weight:600}.form select{color:#151512;background:#fff;border:1px solid #17171169;border-radius:0;padding:10px 13px;margin-bottom:7px;min-height:46px;width:100%}
