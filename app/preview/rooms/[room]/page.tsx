@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { roomAssistHref, roomsPreviewEnabled } from "@/lib/rooms-booking";
+
+export const dynamic = "force-dynamic";
 import { roomContent, roomOrder, type RoomId } from "./room-content";
 import s from "./destination.module.css";
 
@@ -9,6 +12,7 @@ const getRoom = (slug: string) => roomOrder.includes(slug as RoomId) ? roomConte
 
 const metadata: Metadata = { robots: { index: false, follow: false } };
 export async function generateMetadata({params}: Props): Promise<Metadata> {
+  if (!roomsPreviewEnabled(process.env.VERCEL_ENV, process.env.NODE_ENV)) notFound();
   const room = getRoom((await params).room);
   return { ...metadata, title: room ? `${room.edition} | DJ YS` : "Room not found | DJ YS", description: room?.intro };
 }
@@ -24,6 +28,7 @@ function Arrow({down = false}: {down?: boolean}) {
 }
 
 export default async function RoomDestination({params}: Props) {
+  if (!roomsPreviewEnabled(process.env.VERCEL_ENV, process.env.NODE_ENV)) notFound();
   const room = getRoom((await params).room);
   if (!room) notFound();
   const next = roomContent[roomOrder[Number(room.number) % roomOrder.length]];
@@ -73,7 +78,7 @@ export default async function RoomDestination({params}: Props) {
     </section>
 
     <section className={s.booking} aria-labelledby="booking-title">
-      <div><p className={s.eyebrow}>BOOKING / {room.edition}</p><h2 id="booking-title">{room.inquiry}</h2></div>
+      <div><p className={s.eyebrow}>BOOKING / {room.edition}</p><h2 id="booking-title">{room.inquiry}</h2><Link href={roomAssistHref(room.id)} className={s.assistLink}>Not sure which booking fits?</Link></div>
       <Link href={bookingLink} className={s.bookingButton}>Check your date <Arrow/></Link>
     </section>
     <footer className={s.footer}>

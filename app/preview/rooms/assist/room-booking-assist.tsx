@@ -46,7 +46,7 @@ export function RoomsBookingAssist({ room }: { room: RoomId | null }) {
   const [pending, setPending] = useState(false);
   const request = useRef(0);
   const activeRoom = room ? roomBooking[room] : null;
-  const back = room ? `/preview/rooms#${room}` : '/preview/rooms';
+  const back = room ? `/preview/rooms/${room}` : '/preview/rooms';
   const fallbackHref = roomBookingHref(activeRoom?.kind);
   const built = result && buildRoomsAssistSpec(result);
   const checked = built && validateRoomsAssistSpec(built);

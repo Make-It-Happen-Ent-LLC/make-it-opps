@@ -12,10 +12,10 @@ import styles from "./rooms.module.css";
 import { RoomShader } from "./room-shader";
 
 const rooms = [
-  {id:"arena", label:"Arena",title:["DJ","YS"],line:"Hold the room.",detail:"The lights go up. The room becomes an instrument.",edition:"The Arena",frameLabel:"Rinkside / before the lights",poster:"/media/dj-ys-wild-on-ice.jpeg",video:"/media/arena-hero-original-720.mp4",href:"/sports",event:"sports"},
-  {id:"weddings",label:"Weddings",title:["Your people.","Your night."],line:"Some moments need room.",detail:"Make the first dance feel like you. Build the rest of the night around it.",edition:"The Wedding",frameLabel:"From the dance floor",poster:"/media/redesign/wedding-first-dance-1280.webp",video:"/media/redesign/wedding-first-dance-silent.mp4",href:"/weddings",event:"wedding"},
-  {id:"live",label:"On Stage",title:["When the room","moves."],line:"Nothing on autopilot.",detail:"The next record is a decision made with the people in front of the booth.",edition:"The Live Set",frameLabel:"Live room / in motion",poster:"/media/redesign/live-crowd-wide-1280.webp",video:"/media/redesign/live-crowd-wide-silent.mp4",href:"/live",event:"nightlife"},
-  {id:"corporate",label:"Corporate",title:["Good energy.","Well executed."],line:"Read the run of show.",detail:"Walk-ons, live mixing and clean handoffs, with the pace tuned to the room.",edition:"The Brand Room",frameLabel:"From the booth",poster:"/media/selected/corporate-namm-booth-poster.jpg",video:"/media/selected/corporate-namm-booth.mp4",href:"/corporate-events",event:"corporate"}
+  {id:"arena", label:"Arena",title:["DJ","YS"],line:"Hold the room.",detail:"The lights go up. The room becomes an instrument.",edition:"The Arena",frameLabel:"Rinkside / before the lights",poster:"/media/dj-ys-wild-on-ice.jpeg",video:"/media/arena-hero-original-720.mp4",event:"sports"},
+  {id:"weddings",label:"Weddings",title:["Your people.","Your night."],line:"Some moments need room.",detail:"Make the first dance feel like you. Build the rest of the night around it.",edition:"The Wedding",frameLabel:"From the dance floor",poster:"/media/redesign/wedding-first-dance-1280.webp",video:"/media/redesign/wedding-first-dance-silent.mp4",event:"wedding"},
+  {id:"live",label:"On Stage",title:["When the room","moves."],line:"Nothing on autopilot.",detail:"The next record is a decision made with the people in front of the booth.",edition:"The Live Set",frameLabel:"Live room / in motion",poster:"/media/redesign/live-crowd-wide-1280.webp",video:"/media/redesign/live-crowd-wide-silent.mp4",event:"nightlife"},
+  {id:"corporate",label:"Corporate",title:["Good energy.","Well executed."],line:"Read the run of show.",detail:"Walk-ons, live mixing and clean handoffs, with the pace tuned to the room.",edition:"The Brand Room",frameLabel:"From the booth",poster:"/media/selected/corporate-namm-booth-poster.jpg",video:"/media/selected/corporate-namm-booth.mp4",event:"corporate"}
 ] as const;
 type Room=typeof rooms[number];
 const catalog = defineCatalog(schema, {
@@ -87,7 +87,7 @@ function RoomPanel({room,index,playing,shaderActive}:{room:Room;index:number;pla
         <h2 id={room.id+"-title"} data-poster-type="" aria-label={room.title.join(" ")}>{room.title.map((word)=><span aria-hidden="true" key={word}>{word}</span>)}</h2>
         <div className={styles.copyRule}/>
         <p className={styles.line}>{room.line}</p><p className={styles.detail}>{room.detail}</p>
-        <div className={styles.ctas}><RoomAction room={room}/><a className={styles.explore} href={room.href}>Explore {room.label}<Arrow/></a></div>
+        <div className={styles.ctas}><RoomAction room={room}/><a className={styles.explore} href={"/preview/rooms/"+room.id}>Explore {room.label}<Arrow/></a></div>
       </div>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       {arena&&<img src="/media/owner-selects/arena-subject-poster.webp" className={styles.subject} alt="" aria-hidden="true" loading="lazy" data-subject="" />}

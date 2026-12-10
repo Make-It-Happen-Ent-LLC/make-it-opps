@@ -66,3 +66,6 @@
   .services {grid-template-columns:1fr;gap:1rem}
   .bookingButton {justify-self:start}
 }
+
+.assistLink{display:inline-flex;align-items:center;min-height:44px;margin-top:.8rem;color:inherit;font-size:.8rem;text-decoration:underline;text-underline-offset:.22em}
+.assistLink:hover{color:var(--accent)}
