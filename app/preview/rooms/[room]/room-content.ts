@@ -40,7 +40,7 @@ export const roomContent: Record<RoomId, Room> = {
     storyTitle: "What happens between records.",
     story: "A live set is a conversation. Sometimes the best move is to leave a record in for a little longer. Sometimes it’s the switch nobody saw coming. Jordan listens to the room and makes that call in real time.",
     services: ["Clubs & late-night events", "Artist support & opening sets", "Live DJ sets & mic work"],
-    hero: { path: "/media/owner-selects/live-microphone.webp", alt: "Jordan Townsend performing with a microphone", caption: "DJ YS / on the mic", position: "50% 30%" },
+    hero: { path: "/media/redesign/live-crowd-wide-1280.webp", alt: "A wide view of the crowd during a DJ YS live set", caption: "DJ YS / live room", position: "50% 30%" },
     feature: { path: "/media/selected/live-palace-opening-set-poster.jpg", alt: "Footage from a live opening set at the Palace", caption: "The Palace / opening set", film: "/media/selected/live-palace-opening-set.mp4" },
     event: "nightlife", inquiry: "Give us the room, the lineup and the time."
   },
