@@ -19,7 +19,7 @@ test("destinations offer exactly one optional assist link and the preview-only g
  const assist=await get("app/preview/rooms/assist/page.tsx");
  for(const file of [root,detail,assist])assert.match(file,/roomsPreviewEnabled\(process\.env\.VERCEL_ENV, process\.env\.NODE_ENV\)\) notFound\(\)/);
  assert.equal((detail.match(/href={roomAssistHref\(room\.id\)}/g)||[]).length,1);
- assert.match(detail,/href={bookingLink} className={s\.bookingButton}/);
+ assert.match(detail,/href={`\/booking\?event=\$\{room\.event\}`}[^\n]+Check your date/);
  assert.equal(roomsPreviewEnabled("production","production"),false);
  assert.equal(roomsPreviewEnabled("preview","production"),true);
  assert.equal(roomsPreviewEnabled(undefined,"production"),false);
@@ -31,4 +31,20 @@ test("the reel and bridges jump to the requested room without legacy smooth scro
  assert.match(source,/onClick={event=>jumpToRoom\(event,room\.id\)}/);
  assert.match(source,/onJump={jumpToRoom}/);
  assert.match(source,/event\.metaKey\|\|event\.ctrlKey\|\|event\.shiftKey\|\|event\.altKey/);
+});
+
+test("four destination covers and navigation are independent of homepage motion", async()=>{
+ const detail=await get("app/preview/rooms/[room]/page.tsx");
+ const css=await get("app/preview/rooms/[room]/destination.module.css");
+ const rooms=await get("app/preview/rooms/[room]/room-content.ts");
+ for(const [component,cover,section] of [["Arena","arenaCover","behind-the-cues"],["Weddings","weddingCover","the-reception"],["Live","liveCover","the-set"],["Corporate","corpCover","the-brief"]]){
+  assert.ok(detail.includes("function "+component+"("));
+  assert.ok(detail.includes("className={s."+cover+"}"));
+  assert.ok(detail.includes('href="#'+section+'"') && detail.includes('id="'+section+'"'));
+ }
+ assert.ok(rooms.includes("/media/rooms-preview/corporate-delta-tarmac.webp"));
+ assert.ok(rooms.includes("/media/selected/redbull-vehicle-original.jpeg"));
+ assert.match(css,/prefers-reduced-motion:no-preference/);
+ assert.match(css,/\.still\[data-motion="scene"\] \.mediaBox img/);
+ assert.doesNotMatch(detail,/<canvas|autoPlay|use client/);
 });
