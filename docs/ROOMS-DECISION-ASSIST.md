@@ -1,0 +1,9 @@
+# Rooms booking decision assist
+
+This branch adds a protected review-only companion to Rooms without modifying the animated preview. In the Rooms scene markup, link a secondary action with `roomAssistHref(room.id)` from `@/lib/rooms-booking`. Keep the current direct booking and Explore links; the assistant never replaces them.
+
+- Supported scene IDs: `arena`, `weddings`, `live`, `corporate`. An invalid scene is ignored. Back and skip links are generated only from the allowlisted scene ID.
+- `@json-render/core` and `@json-render/react` 0.24.0 define and render the fixed recommendation spec. The separate strict parser only accepts the two known components and one local navigation action, with the same category for the rendered link and action. No model supplies UI JSON, links, text, tool names or form actions.
+- The same deterministic rules used by the current booking experience run first. Incomplete, ambiguous offline, rate-limited, timed-out and malformed provider results offer ordinary booking. No inquiry is transmitted. Visitors explicitly click to open the suggested booking and can still change category.
+- Optional direct SubQ is **off unless** Vercel Preview, `DJYS_BOOKING_DECISIONS=true`, a dedicated existing `DJYS_SUBQ_API_KEY`, working Neon and an existing 32+ character rate-limit salt. No Vercel/Gateway key is used as a SubQ key. Same-origin JSON only; two finite non-PII enum values leave the browser. Upstream calls go only to `https://api.subq.ai/v1/systemone`, pinned model `subq-snap-1.3`, no redirects, no retries, short timeout and strict response guard. The optional provider has not been activated. Do not set these credentials/flags before authorization to use billed requests.
+- Preview retains existing deployment protection. Production routes return not found. The source does not contain a bypass header, credential or unrestricted model-powered endpoint.

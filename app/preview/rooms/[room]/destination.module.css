@@ -1,0 +1,68 @@
+.page {
+  --ink: #f4f1e8; --ground: #131517; --photo: #29333d; --accent: #a9c7dd; --paper: #eeede7;
+  --display: Georgia, "Times New Roman", serif;
+  background:var(--ground); color:var(--ink); min-height:100vh; isolation:isolate;
+  font: 1rem/1.5 Arial,sans-serif;
+}
+.page[data-scene="weddings"] {--ink:#36251c;--ground:#f5eee5;--photo:#8b6f54;--accent:#805239;--paper:#eee3d7}
+.page[data-scene="live"] {--ink:#edf3e3;--ground:#151b15;--photo:#242f1c;--accent:#c3ed74;--paper:#e9eadd}
+.page[data-scene="corporate"] {--ink:#fcf0dc;--ground:#241814;--photo:#7d4d37;--accent:#ffb66d;--paper:#f2e6d7}
+.page a {color:inherit;text-decoration:none}
+.page :is(a,video):focus-visible {outline:2px solid currentColor;outline-offset:5px}
+.header,.hero,.story,.booking,.footer {padding-inline:clamp(1.25rem,5vw,6rem)}
+.header {
+  display:flex;align-items:center;justify-content:space-between;min-height:4.75rem;gap:1rem;
+  border-bottom:1px solid color-mix(in srgb,currentColor 22%,transparent);font-size:.78rem;letter-spacing:.075em;
+}
+.logo {font-weight:800;white-space:nowrap}
+.logo span:first-child,.pipe {color:var(--accent)}
+.pipe {margin-inline:.62rem}
+.nav {display:flex;gap:clamp(1rem,2vw,2.5rem);text-transform:uppercase;font-size:.66rem}
+.nav [aria-current="page"] {color:var(--accent);text-decoration:underline;text-underline-offset:.4em}
+.headerBooking,.down,.bookingButton,.footer a:last-child {display:inline-flex;align-items:center;gap:.7rem}
+.hero {display:grid;grid-template-columns:minmax(0, 1fr) minmax(0, 1.08fr);gap:clamp(1.4rem,4vw,5rem);align-items:center;padding-block:clamp(2.5rem,8vh,7rem)}
+.heroCopy {min-width:0}
+.eyebrow,.storyLabel,.heroFigure figcaption,.feature figcaption,.services li span {font: .68rem/1.4 monospace;letter-spacing:.16em;text-transform:uppercase}
+.eyebrow {color:var(--accent);display:flex;flex-wrap:wrap;gap:.7rem 1.25rem;margin:0 0 1.2rem}
+.eyebrow span,.heroFigure figcaption span,.feature figcaption span {font-weight:800}
+.hero h1 {font:400 clamp(2.8rem,5.55vw,7.2rem)/.87 var(--display);letter-spacing:-.07em;margin:0;text-wrap:balance}
+.hero h1 em {font-weight:400;color:var(--accent)}
+.intro {max-width:33ch;font-size:clamp(.98rem,1.2vw,1.2rem);margin:1.5rem 0 2rem;text-wrap:pretty}
+.down {font-size:.8rem;border-bottom:1px solid currentColor;padding-block:.35rem}
+.heroFigure,.feature {margin:0;min-width:0}
+.heroFigure img {display:block;width:100%;height:clamp(20rem,62vh,49rem);object-fit:cover;background:var(--photo)}
+.heroFigure figcaption,.feature figcaption {padding-block:.8rem;border-bottom:1px solid color-mix(in srgb,currentColor 26%,transparent)}
+.heroFigure figcaption span,.feature figcaption span {margin-inline-end:1rem}
+.page[data-scene="weddings"] .heroFigure img {height:clamp(24rem,66vh,44rem);border-radius:12rem 12rem 1rem 1rem}
+.page[data-scene="live"] .heroFigure img {height:clamp(23rem,68vh,47rem)}
+.page[data-scene="corporate"] .hero {grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.page[data-scene="corporate"] .heroFigure img {height:clamp(22rem,54vh,44rem)}
+.story {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.6rem,5vw,6rem);background:var(--paper);color:#231e18;padding-block:clamp(3rem,8vw,8rem);scroll-margin-top:1rem}
+.storyLabel {grid-column:1/-1;display:flex;justify-content:space-between;gap:1rem;border-top:1px solid #211b1655;padding-top:1rem}
+.editorial h2,.booking h2 {font:400 clamp(2.4rem,5vw,5.4rem)/.93 var(--display);letter-spacing:-.055em;margin:0;text-wrap:balance}
+.editorial p {max-width:43ch;margin-top:1.4rem;font-size:clamp(1rem,1.35vw,1.25rem);line-height:1.7}
+.feature :is(video,img) {width:100%;aspect-ratio:16/9;display:block;object-fit:contain;background:#171716}
+.services {grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:1.5rem}
+.services h3 {font:400 1.7rem/1.1 var(--display);margin:.9rem 0 0}
+.services ol {padding:0;margin:0;list-style:none}
+.services li {display:grid;grid-template-columns:2.8rem 1fr;gap:1rem;align-items:center;border-top:1px solid #211b1655;padding:.85rem 0}
+.services li:last-child {border-bottom:1px solid #211b1655}
+.booking {display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:end;padding-block:clamp(3rem,8vw,8rem);background: radial-gradient(ellipse at 99% 65%, color-mix(in srgb,var(--accent) 13%,transparent),transparent 64%), var(--ground)}
+.bookingButton {font-size:.86rem;border:1px solid currentColor;padding:.85rem 1rem;white-space:nowrap}
+.bookingButton:hover,.down:hover,.footer a:hover,.headerBooking:hover {color:var(--accent)}
+.footer {border-top:1px solid color-mix(in srgb,currentColor 24%,transparent);display:flex;justify-content:space-between;gap:1rem;align-items:center;font-size:.78rem;min-height:4.5rem}
+@media (prefers-reduced-motion:no-preference) {
+  .heroFigure img {animation:reveal 850ms cubic-bezier(.17,.67,.23,.99) both}
+  .heroCopy {animation:enter 720ms cubic-bezier(.17,.67,.23,.99) both}
+  @keyframes reveal {from{opacity:.68;clip-path:inset(0 0 12% 0)}to{opacity:1;clip-path:inset(0)}}
+  @keyframes enter {from{opacity:.7;transform:translateY(.8rem)}to{opacity:1;transform:translateY(0)}}
+}
+@media(max-width:760px) {
+  .header {flex-wrap:wrap;padding-block:1.1rem;row-gap:1.1rem}
+  .nav {order:3;width:100%;justify-content:space-between;gap:.5rem}
+  .hero,.page[data-scene="corporate"] .hero,.story,.booking {grid-template-columns:1fr}
+  .hero h1 {font-size:clamp(3rem,11vw,6rem)}
+  .heroFigure img,.page[data-scene] .heroFigure img {height: clamp(18rem,48vh,31rem)}
+  .services {grid-template-columns:1fr;gap:1rem}
+  .bookingButton {justify-self:start}
+}
