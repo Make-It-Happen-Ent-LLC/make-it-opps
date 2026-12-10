@@ -7,7 +7,7 @@ import s from "./destination.module.css";
 type Props = { params: Promise<{ room: string }> };
 const getRoom = (slug: string) => roomOrder.includes(slug as RoomId) ? roomContent[slug as RoomId] : null;
 
-export const metadata: Metadata = { robots: { index: false, follow: false } };
+const metadata: Metadata = { robots: { index: false, follow: false } };
 export async function generateMetadata({params}: Props): Promise<Metadata> {
   const room = getRoom((await params).room);
   return { ...metadata, title: room ? `${room.edition} | DJ YS` : "Room not found | DJ YS", description: room?.intro };
