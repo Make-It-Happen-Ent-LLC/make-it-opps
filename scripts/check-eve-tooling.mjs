@@ -8,9 +8,10 @@ const expected = {
 
 for (const [agent, expectedTools] of Object.entries(expected)) {
   const config = JSON.parse(readFileSync(
-    new URL(`../agents/${agent}/.eve/compile/compiled-agent-manifest.json`, import.meta.url),
+    new URL(`../agents/${agent}/.output/.eve/compile/compiled-agent-manifest.json`, import.meta.url),
     "utf8",
   ));
+  assert.equal(config.kind, "eve-agent-compiled-manifest", `${agent} missing compiled manifest`);
   const actual = config.tools.map((tool) => tool.name).sort();
   assert.deepEqual(actual, expectedTools, `${agent} has unauthorized Eve model tools`);
   const source = readFileSync(new URL(`../agents/${agent}/agent.ts`, import.meta.url), "utf8");
