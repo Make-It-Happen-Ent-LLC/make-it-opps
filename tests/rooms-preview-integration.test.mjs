@@ -24,3 +24,11 @@ test("destinations offer exactly one optional assist link and the preview-only g
  assert.equal(roomsPreviewEnabled("preview","production"),true);
  assert.equal(roomsPreviewEnabled(undefined,"production"),false);
 });
+
+test("the reel and bridges jump to the requested room without legacy smooth scroll",async()=>{
+ const source=await get("app/preview/rooms/rooms.tsx");
+ assert.match(source,/target\.scrollIntoView\(\{block:"start",behavior:"instant"\}\)/);
+ assert.match(source,/onClick={event=>jumpToRoom\(event,room\.id\)}/);
+ assert.match(source,/onJump={jumpToRoom}/);
+ assert.match(source,/event\.metaKey\|\|event\.ctrlKey\|\|event\.shiftKey\|\|event\.altKey/);
+});

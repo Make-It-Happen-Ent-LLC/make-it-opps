@@ -1,5 +1,5 @@
 "use client";
-import { Fragment, useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState, type MouseEvent } from "react";
 import {MotionConfig,motion,useReducedMotion} from "motion/react";
 import { Toggle, ToggleIcon } from "@ui-sdk/react/toggle";
 import {defineCatalog} from "@json-render/core";
@@ -96,11 +96,11 @@ function RoomPanel({room,index,playing,shaderActive}:{room:Room;index:number;pla
     </div>
   </section>;
 }
-function EditorialBridge({from,to,index}:{from:Room;to:Room;index:number}){
+function EditorialBridge({from,to,index,onJump}:{from:Room;to:Room;index:number;onJump:(event:MouseEvent<HTMLAnchorElement>,id:Room["id"])=>void}){
   return <div className={styles.bridge} data-bridge={from.id} aria-label={`From ${from.label} to ${to.label}`}>
     <span className={styles.bridgeIndex}>0{index+1} <span aria-hidden="true">/</span> 0{index+2}</span>
     <span className={styles.bridgeLine} aria-hidden="true"/>
-    <a href={"#"+to.id} className={styles.bridgeNext}>Next room <strong>{to.edition}</strong><Arrow/></a>
+    <a href={"#"+to.id} className={styles.bridgeNext} onClick={event=>onJump(event,to.id)}>Next room <strong>{to.edition}</strong><Arrow/></a>
   </div>;
 }
 
@@ -109,13 +109,23 @@ export function Rooms(){
   const [active,setActive]=useState<Room["id"]>("arena");
   const [paused,setPaused]=useState(false);
   const reduced=useReducedMotion();
+  function jumpToRoom(event:MouseEvent<HTMLAnchorElement>,id:Room["id"]){
+    if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+    const target=document.getElementById(id);
+    if(!target)return;
+    event.preventDefault();
+    if(window.location.hash!=="#"+id)window.history.pushState(null,"","#"+id);
+    target.scrollIntoView({block:"start",behavior:"instant"});
+    setActive(id);
+  }
   useEffect(()=>{
     const scene=root.current;
     if(!scene) return;
     const nodes=Array.from(scene.querySelectorAll<HTMLElement>("[data-room]"));
-    const observer=new IntersectionObserver(entries=>{
-      const candidate=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
-      const found=rooms.find(r=>r.id===(candidate?.target as HTMLElement|undefined)?.dataset.room);
+    const observer=new IntersectionObserver(()=>{
+      const focusLine=window.innerHeight*.5;
+      const candidate=nodes.find(node=>{const rect=node.getBoundingClientRect();return rect.top<=focusLine&&rect.bottom>focusLine;});
+      const found=rooms.find(r=>r.id===candidate?.dataset.room);
       if(found) setActive(found.id);
     },{rootMargin:"-30% 0px -35% 0px",threshold:0});
     nodes.forEach(n=>observer.observe(n));
@@ -176,9 +186,9 @@ export function Rooms(){
   return <MotionConfig reducedMotion="user"><main ref={root} className={styles.root} data-static={reduced?"yes":"no"}>
     <a href="#arena" className={styles.skip}>Skip to rooms</a>
     <h1 className={styles.sr}>DJ YS: The Rooms</h1>
-    {rooms.map((room,i)=><Fragment key={room.id}><RoomPanel room={room} index={i} playing={active===room.id&&!paused&&!reduced} shaderActive={active===room.id}/>{rooms[i+1]&&<EditorialBridge from={room} to={rooms[i+1]} index={i}/>}</Fragment>)}
+    {rooms.map((room,i)=><Fragment key={room.id}><RoomPanel room={room} index={i} playing={active===room.id&&!paused&&!reduced} shaderActive={active===room.id}/>{rooms[i+1]&&<EditorialBridge from={room} to={rooms[i+1]} index={i} onJump={jumpToRoom}/>}</Fragment>)}
     <nav className={styles.rail} aria-label="Jump to a room">
-      {rooms.map((room,i)=><motion.a key={room.id} href={"#"+room.id} aria-current={active===room.id?"location":undefined} whileTap={reduced?undefined:{scale:.97}}><span aria-hidden="true">{String(i+1).padStart(2,"0")}</span>{room.label}</motion.a>)}
+      {rooms.map((room,i)=><motion.a key={room.id} href={"#"+room.id} onClick={event=>jumpToRoom(event,room.id)} aria-current={active===room.id?"location":undefined} whileTap={reduced?undefined:{scale:.97}}><span aria-hidden="true">{String(i+1).padStart(2,"0")}</span>{room.label}</motion.a>)}
       <Toggle pressed={paused||Boolean(reduced)} disabled={Boolean(reduced)} aria-label={reduced?"Reduced motion":"Pause room motion"} onPressedChange={setPaused}><ToggleIcon className={styles.motionIcon}>{paused?"▶":"Ⅱ"}</ToggleIcon><span className={styles.motionLabel}>{reduced?"Reduced motion":paused?"Play motion":"Pause motion"}</span></Toggle>
     </nav>
   </main></MotionConfig>;
