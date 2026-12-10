@@ -11,7 +11,7 @@ import { MIHServicesReviews } from './MIHServicesReviews';
 import { ScrollVideo } from './ScrollVideo';
 import { StudioLabel } from './StudioHome';
 
-type Art={hero:string;heroAlt:string;heroVideo?:string;proofLabel:string;proofTitle:string;detailKicker:string;convictionTitle:string;convictionAccent:string;convictionBody:string;finalTitle:string;visuals:Array<{kind?:'image'|'video';src:string;poster?:string;srcSet?:string;alt:string;label:string}>};
+type Art={hero:string;heroAlt:string;heroVideo?:string;proofLabel:string;proofTitle:string;detailKicker:string;convictionTitle:string;convictionAccent:string;convictionBody:string;finalTitle:string;visuals:Array<{kind?:'image'|'video';src:string;mobileSrc?:string;framing?:'sports-cues';poster?:string;srcSet?:string;alt:string;label:string}>};
 const titles:Record<string,[string,string]>={
  'corporate-events':['Good energy.','Well executed.'],sports:['Big room.','Bigger feeling.'],live:['After dark.','Fully alive.'],'live-music':['On stage.','In the moment.'],music:['Press play.','Find your rhythm.'],about:['DJ YS.','Jordan Townsend.'],press:['The story.','Behind the sound.'],'weddings/planning-process':['Your night.','A clear plan.'],'weddings/planners-and-venues':['In sync.','From the start.']
 };
@@ -26,7 +26,7 @@ export function StudioExperience({routeKey,page,art}:{routeKey:string;page:DjYsP
   </section>
   <nav className="st-route-nav" aria-label="Explore event experiences">{[['Weddings','/weddings'],['Corporate','/corporate-events'],['Sports','/sports'],['Live','/live'],['Music','/music']].map(([name,href])=><Link key={href} href={href} aria-current={`/${routeKey}`===href?'page':undefined}>{name}<ArrowUpRight aria-hidden="true"/></Link>)}</nav>
   <section id="the-experience" className="st-route-intro st-paper"><StudioLabel number="01">{art.proofLabel}</StudioLabel><h2>{art.proofTitle}</h2><p>{page.proof}</p></section>
-  {art.visuals.length>0&&<section className="st-route-gallery st-paper" aria-label="Inside the experience">{art.visuals.map((visual,index)=><figure key={visual.src}><div>{visual.kind==='video'?<ScrollVideo src={visual.src} poster={visual.poster??art.hero} label={visual.alt}/>:<Image src={visual.src} alt={visual.alt} fill unoptimized sizes={index===0?'(max-width:760px) 100vw, 60vw':'(max-width:760px) 100vw, 40vw'}/>}</div><figcaption><span>0{index+1}</span>{visual.label}</figcaption></figure>)}</section>}
+  {art.visuals.length>0&&<section className="st-route-gallery st-paper" aria-label="Inside the experience">{art.visuals.map((visual,index)=><figure key={visual.src} data-framing={visual.framing}><div>{visual.kind==='video'?<ScrollVideo src={visual.src} mobileSrc={visual.mobileSrc} poster={visual.poster??art.hero} label={visual.alt}/>:<Image src={visual.src} alt={visual.alt} fill unoptimized sizes={index===0?'(max-width:760px) 100vw, 60vw':'(max-width:760px) 100vw, 40vw'}/>}</div><figcaption><span>0{index+1}</span>{visual.label}</figcaption></figure>)}</section>}
   {routeKey==='music'&&<><OfficialVideoSelections kind="mix"/><MediaArchive/></>}
   {routeKey==='corporate-events'&&<OfficialVideoSelections kind="corporate"/>}
   <section className="st-route-details st-paper"><StudioLabel number="02">{art.detailKicker}</StudioLabel><div>{page.sections.map((section,index)=><article key={section.title}><span>0{index+1}</span><h2>{section.title}</h2><div><p>{section.body}</p>{section.points&&<ul>{section.points.map(point=><li key={point}>{point}</li>)}</ul>}</div></article>)}</div></section>
