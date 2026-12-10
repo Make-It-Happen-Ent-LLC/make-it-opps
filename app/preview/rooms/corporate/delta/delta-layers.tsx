@@ -40,8 +40,10 @@ export function DeltaLayers() {
         ctx.add(() => {
           const { plate: a, jordan: b, title, eyebrow, actions } = deltaSpec;
           const scroll = { trigger: wrap, start: "top top", end: "bottom bottom", invalidateOnRefresh: true };
-          const layer = (el: HTMLElement, spec: typeof a | typeof b) => gsap.fromTo(el, spec.from, {
-            ...spec.to, ease: "none", force3D: true,
+          const visual = art.querySelector<HTMLElement>("[data-delta-raster]");
+          const travel = () => Math.min(1, (visual?.clientHeight ?? 640) / 640);
+          const layer = (el: HTMLElement, spec: typeof a | typeof b) => gsap.fromTo(el, { ...spec.from, y: () => spec.from.y * travel() }, {
+            ...spec.to, y: () => spec.to.y * travel(), ease: "none", force3D: true,
             scrollTrigger: { ...scroll, scrub: spec.scrub },
           });
           layer(background, a);
