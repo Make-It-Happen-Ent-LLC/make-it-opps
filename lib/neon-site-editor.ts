@@ -1,4 +1,5 @@
-import { and, desc, eq, isNotNull, like } from 'drizzle-orm';
+import { and, desc, eq, isNotNull, like, lt, or } from 'drizzle-orm';
+import { collectEditorialPosts, isPublishedArticleSlug, type EditorialCategory, type EditorialPost } from './djys-editorial.ts';
 import { getNeonDb } from '@/db/neon';
 import { siteEditorDocuments as docs, siteEditorHistory as history } from '@/db/neon-schema';
 import { blogDraft, homeDraft, siteEditorEnabled, validSitePayload, type SiteEditorMutation } from './site-editor-contract';
@@ -45,16 +46,32 @@ export async function publishedHome(){
  try{const [r]=await getNeonDb().select({live:docs.publishedJson}).from(docs).where(eq(docs.key,'home'));
  const valid=homeDraft.safeParse(json(r?.live));return valid.success?valid.data:undefined;}catch{return undefined;}
 }
-export async function publishedBlogs(){
+type PublishRecord = { key: string; live: string | null; publishedAt: string | null };
+function toEditorialPost(row: PublishRecord): EditorialPost | undefined {
+ const slug = row.key.slice(5);
+ const valid = blogDraft.safeParse(json(row.live));
+ if (!valid.success || !isPublishedArticleSlug(slug)) return undefined;
+ return { slug, title: valid.data.title, excerpt: valid.data.excerpt, publishedAt: row.publishedAt, category: valid.data.category };
+}
+export async function publishedBlogs(category?: EditorialCategory, limit = 100): Promise<EditorialPost[]> {
  if (!siteEditorEnabled()) return [];
  try {
-  const results=await getNeonDb().select({key:docs.key,live:docs.publishedJson,publishedAt:docs.publishedAt}).from(docs)
-   .where(and(like(docs.key,'blog/%'),isNotNull(docs.publishedJson))).orderBy(desc(docs.publishedAt)).limit(100);
-  return results.flatMap(r=>{ const p=blogDraft.safeParse(json(r.live));return p.success?[{slug:r.key.slice(5),title:p.data.title,excerpt:p.data.excerpt,publishedAt:r.publishedAt}]:[]; });
+  const db = getNeonDb();
+  return await collectEditorialPosts(async (cursor,batch) => db
+   .select({key: docs.key, live: docs.publishedJson, publishedAt: docs.publishedAt}).from(docs)
+   .where(and(
+    // Query only public versions. Filter malformed JSON in the adapter, not the database.
+    like(docs.key, 'blog/%'),
+    isNotNull(docs.publishedJson),
+    category ? isNotNull(docs.publishedAt) : undefined,
+    cursor ? or(lt(docs.publishedAt, cursor.publishedAt), and(eq(docs.publishedAt, cursor.publishedAt), lt(docs.key, cursor.key))) : undefined,
+   )).orderBy(desc(docs.publishedAt), desc(docs.key)).limit(batch),
+   toEditorialPost, category, limit);
  } catch { return []; }
 }
 export async function publishedBlog(slug:string){
- if (!siteEditorEnabled()||!(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))||slug.length>64) return undefined;
+ if (!siteEditorEnabled()||!isPublishedArticleSlug(slug)) return undefined;
  try {const [r]=await getNeonDb().select({live:docs.publishedJson,publishedAt:docs.publishedAt}).from(docs).where(eq(docs.key,'blog/'+slug));
  const valid=blogDraft.safeParse(json(r?.live));return valid.success?{...valid.data,publishedAt:r?.publishedAt??null}:undefined;}catch{return undefined;}
 }
+

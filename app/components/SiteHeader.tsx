@@ -7,7 +7,7 @@ import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
 const roomForPath=(path:string)=>path.startsWith('/weddings')?'wedding':path.startsWith('/corporate-events')?'corporate':path.startsWith('/sports')?'arena':path.startsWith('/live-music')?'artist':path==='/live'||path.startsWith('/live/')?'nightlife':'';
-export function SiteHeader({ surface, activePath, currentHref }: { surface?: 'paper'; activePath?: string; currentHref?: string } = {}) {
+export function SiteHeader({ surface, activePath, currentHref, bookingAnchor }: { surface?: 'paper'; activePath?: string; currentHref?: string; bookingAnchor?: string } = {}) {
   const [open, setOpen] = useState(false);
   const observedPathname = usePathname() ?? '';
   const pathname = activePath ?? observedPathname; 
@@ -38,6 +38,6 @@ export function SiteHeader({ surface, activePath, currentHref }: { surface?: 'pa
     <a className="nm-wordmark nm-mih-wordmark" href="/" aria-label="Make It Happen Entertainment and DJ YS home"><Image src="/media/mih-demo-logo.png" alt="" width={1658} height={1425} unoptimized priority/><span>DJ YS</span></a>
     <button ref={toggleRef} className="nm-menu-button" type="button" aria-expanded={open} aria-controls="nm-nav" onClick={() => setOpen(v => !v)}>{open ? 'Close' : 'Menu'}{open ? <X aria-hidden="true"/> : <Menu aria-hidden="true"/>}</button>
     <nav id="nm-nav" className={`nm-nav ${open ? 'is-open' : ''}`} aria-label="Primary"><a href="/weddings" aria-current={current('/weddings')} onClick={()=>setOpen(false)}>Weddings</a><a href={pathname === "/corporate-events" && currentHref ? currentHref : "/corporate-events"} aria-current={current('/corporate-events')} onClick={()=>setOpen(false)}>Corporate</a><a href="/sports" aria-current={current('/sports')} onClick={()=>setOpen(false)}>Sports</a><a href="/live" aria-current={current('/live')} onClick={()=>setOpen(false)}>Live</a><a href="/music" aria-current={current('/music')} onClick={()=>setOpen(false)}>Music</a><a href="/about" aria-current={current('/about')} onClick={()=>setOpen(false)}>About</a><a href="/make-it-happen" aria-current={current('/make-it-happen')} onClick={()=>setOpen(false)}>Company</a></nav>
-    <a className="nm-header-cta" href={bookingHref} aria-current={current('/booking')} onClick={()=>setOpen(false)}><span className="nm-cta-label-desktop">{['/corporate-events','/live','/press'].includes(pathname)?'Send an event brief':'Check your date'}</span><span className="nm-cta-label-mobile">{['/corporate-events','/live','/press'].includes(pathname)?'Event brief':'Check date'}</span> <ArrowUpRight aria-hidden="true"/></a>
+    <a className="nm-header-cta" href={bookingAnchor ?? bookingHref} aria-current={current('/booking')} onClick={()=>setOpen(false)}><span className="nm-cta-label-desktop">{['/corporate-events','/live','/press'].includes(pathname)?'Send an event brief':'Check your date'}</span><span className="nm-cta-label-mobile">{['/corporate-events','/live','/press'].includes(pathname)?'Event brief':'Check date'}</span> <ArrowUpRight aria-hidden="true"/></a>
   </header>;
 }
