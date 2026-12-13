@@ -153,8 +153,7 @@ export function MIHReferenceHome({showCredentialAssets,editorialCopy,hasFieldNot
          <p className="mh-film-label mh-mono">Arena film</p>
          <button className="mh-motion" type="button" aria-label={effectivePaused?'Play hero motion':'Pause hero motion'} aria-pressed={!effectivePaused} onClick={()=>{setRequested(true);setPaused(!effectivePaused)}}>{effectivePaused?<Play aria-hidden="true"/>:<Pause aria-hidden="true"/>}</button>
          <button className="mh-sound" type="button" aria-label={muted?'Turn arena film sound on':'Turn arena film sound off'} aria-pressed={!muted} onClick={()=>{
-          setMuted(!muted);setRequested(true);
-          if(heroVideo.current){
+          setMuted(!muted);setRequested(true);if(heroVideo.current){
            heroVideo.current.dataset.userPlayIntent='true';
            heroVideo.current.muted=!muted;
            if(muted){setPaused(false);void heroVideo.current.play().catch(()=>setPaused(true));}
