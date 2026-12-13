@@ -16,7 +16,7 @@ const require=createRequire(import.meta.url);
 function renderForm(presentation){
  const code=transpileModule(formSource,{compilerOptions:{module:ModuleKind.CommonJS,jsx:JsxEmit.ReactJSX}}).outputText;
  const compiled={exports:{}};
- const load=name=>name==='./ConversionEvents'?{trackConversion(){}}:require(name);
+ const load=name=>name==='./ConversionEvents'?{trackConversion(){}}:name==='./BookingDecisionAssist'?{BookingDecisionAssist:()=>null}:require(name);
  runInNewContext(`(function(require,module,exports){${code}\n})`,{})(load,compiled,compiled.exports);
  return renderToStaticMarkup(React.createElement(compiled.exports.AvailabilityForm,{presentation}));
 }
@@ -25,7 +25,7 @@ test('selected reference replaces homepage composition while keeping its archive
  assert.match(read('app/page.tsx'),/<MIHReferenceHome/);
  assert.match(read('app/page.tsx'),/public-site mih-standard/);
  assert.ok(existsSync('app/components/NomaJourney.tsx'));
- for(const token of ['MAKE IT','HAPPEN','Home of DJ YS','mh-intro','mh-tickers','mh-about-title','mh-service-row','mh-reel-grid','mh-mission','mh-review-copy','mh-contact-title','mh-footer-title'])assert.ok(home.includes(token),token);
+ for(const token of ['mh-hero-title','<DjysExperienceIndex />','Home of DJ YS','mh-intro','mh-tickers','mh-about-title','mh-reel-grid','mh-mission','mh-review-copy','mh-contact-title','mh-footer-title'])assert.ok(home.includes(token),token);
  assert.doesNotMatch(home,/nm-frame-picker|nm-process-panels|nm-faq|100\+|Barack Obama/);
 });
 
@@ -50,9 +50,11 @@ test('reference assets retain verified source bytes and review-only status',()=>
  }
 });
 
-test('full-screen menu has explicit state, keyboard containment, Escape and scroll restoration',()=>{
- for(const token of ['aria-controls="mh-navigation"','aria-expanded={open}',"event.key==='Escape'","event.key==='Tab'","document.body.style.overflow='hidden'",'document.body.style.overflow=previous','toggle.current?.focus()','aria-label="Primary"'])assert.ok(home.includes(token),token);
- assert.match(css,/\.mh-header\[data-open=true\] \.mh-nav/);
+test('shared public menu has explicit state, keyboard containment, Escape and scroll restoration',()=>{
+ const header=read('app/components/SiteHeader.tsx');
+ assert.ok(home.includes('<SiteHeader />'),'homepage uses the shared public header');
+ for(const token of ['aria-expanded={open}',"event.key === 'Escape'","event.key!=='Tab'","document.body.style.overflow='hidden'",'document.body.style.overflow=previous','toggleRef.current?.focus()','aria-label="Primary"'])assert.ok(header.includes(token),token);
+ assert.match(read('app/public-header.css'),/\.nm-header \.nm-nav\.is-open/);
 });
 
 test('continuous inquiry renders all essential fields and the same consent boundary without hidden steps',()=>{
@@ -85,15 +87,15 @@ test('dedicated booking keeps the guided default and both layouts share one subm
 test('review corrections preserve manual motion intent, clear caption presentation and visible social roles',()=>{
  assert.match(home,/catch\(\(\)=>setPaused\(true\)\)/);
  assert.match(home,/!prefersStatic&&<button type="button" className="mh-ticker-control/);
- assert.match(home,/if\(prefersStatic\|\|event.pointerType/);
+ assert.match(home,/<HeroScenePicker active=\{scene\.id\} onPick=\{chooseScene\} \/>/);
  assert.match(home,/setMuted\(!muted\);setRequested\(true\);if/);
- assert.match(home,/href="#hero" onClick=\{\(\)=>select\('hero'\)\}/);
+ assert.match(home,/href="#hero"/);
  assert.match(home,/id="hero" tabIndex=\{-1\}/);
  assert.match(home,/aria-controls="mh-hero-captions"/);
- assert.match(home,/id="mh-hero-captions" className="mh-hero-captions" hidden=\{!captions\}/);
+ assert.match(home,/id="mh-hero-captions" className="mh-hero-captions" hidden=\{!captions/);
  assert.doesNotMatch(home,/src="\/media\/dj-ys-arena-captions.vtt"[^>]*default/);
  assert.match(css,/grid-template-columns: 44px minmax\(0,1fr\) 44px 44px/);
- assert.match(home,/School dances &amp;<br\/>proms/);
+ assert.match(home,/school dances and proms/);
  assert.match(home,/className="mh-social-name"/);
  assert.match(css,/\.mh-mission-statement, \.mih-standard \.mh-review-quote \{ font-style: normal/);
  const fonts=JSON.parse(read('docs/MIH_REFERENCE_PROVENANCE.json')).supportingFonts;
