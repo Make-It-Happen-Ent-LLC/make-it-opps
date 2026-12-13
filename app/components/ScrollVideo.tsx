@@ -12,9 +12,19 @@ export function ScrollVideo({ src, mobileSrc, poster, label, captions }: { src: 
   useEffect(() => {
     const video=videoRef.current;
     if (!video) return;
-    const pause=()=>{if(document.hidden)video.pause()};
-    document.addEventListener('visibilitychange',pause);
-    return ()=>{document.removeEventListener('visibilitychange',pause);video.pause()};
+    const preference=window.matchMedia('(prefers-reduced-motion: reduce)');
+    const connection=(navigator as Navigator & {connection?:EventTarget & {saveData?:boolean}}).connection;
+    let visible=false;
+    const sync=()=>{
+      const staticMode=preference.matches||Boolean(connection?.saveData);
+      if(visible&&!document.hidden&&!pausedByVisitor.current&&!staticMode)void video.play().catch(()=>{/* Keep the poster and manual control available. */});
+      else video.pause();
+    };
+    const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()},{threshold:.25});
+    observer.observe(video);
+    preference.addEventListener('change',sync);connection?.addEventListener('change',sync);
+    document.addEventListener('visibilitychange',sync);
+    return ()=>{observer.disconnect();preference.removeEventListener('change',sync);connection?.removeEventListener('change',sync);document.removeEventListener('visibilitychange',sync);video.pause()};
   },[src]);
 
   const toggle = () => {

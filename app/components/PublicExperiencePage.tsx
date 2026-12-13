@@ -133,7 +133,7 @@ const routeArt: Record<string, RouteArt> = {
     visuals: [
       { src: '/media/redesign/live-microphone-1600.webp', srcSet: '/media/redesign/live-microphone-480.webp 480w, /media/redesign/live-microphone-768.webp 768w, /media/redesign/live-microphone-1280.webp 1280w, /media/redesign/live-microphone-1600.webp 1600w', alt: 'Close detail of a live microphone at the booth', label: 'Mic / live detail' },
       { src: '/media/field-notes/club-booth.webp', alt: 'DJ YS working from a nightclub booth', label: 'Inside the booth' },
-      { src: '/media/archive/poster-07.webp', alt: 'Wide nightclub booth and crowd', label: 'Selection / in the room' },
+      { kind: 'video', src: '/media/archive/reel-01.mp4', poster: '/media/archive/poster-01.webp', alt: 'DJ YS at the decks facing an engaged nightclub crowd', label: 'Inside the club / live footage' },
     ],
   },
   music: {
