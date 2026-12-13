@@ -4,21 +4,19 @@ This repository is a unified public website and private operating system. Do not
 
 ## Authority order
 
-1. `CHATGPT_SITE_PROMPT.md`
-2. `PACKAGE_MANIFEST.json`
-3. `DESIGN.md`
-4. `.agents/product-marketing.md`
-5. `docs/FEATURE_MATRIX.md`
-6. `docs/ARCHITECTURE.md`
-7. Existing source and migrations
+1. `DESIGN.md`
+2. `.agents/product-marketing.md`
+3. `docs/FEATURE_MATRIX.md`
+4. `docs/ARCHITECTURE.md`
+5. Existing source and migrations
 
 ## Required workflow
 
-1. Inspect the package and `.openai/hosting.json`.
+1. Inspect the package and `wrangler.jsonc`.
 2. Preserve D1 binding `DB` and R2 binding `FILES`.
 3. Apply all numbered migrations under `drizzle/` in order. For migration 0003, run `scripts/command-retry-preflight.sql` first; any duplicate group blocks deployment without deleting or merging audit history.
 4. Preserve the public, admin, portal, live-event, guest-list, proposal, files, calendar, email, rights, audit, and integration boundaries.
-5. Run `npm run verify`, `npm run preflight`, and `npm run build` before saving a version.
+5. Run `npm run verify` and `npm run build` before saving a version.
 6. Review desktop, mobile, keyboard, reduced-motion, and WebGL-disabled states.
 7. Save a private review version before any public deployment.
 

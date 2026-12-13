@@ -7,7 +7,7 @@ This is not a static mockup. The package includes the public WebGL experience, a
 ## Core architecture
 
 - **Runtime:** ChatGPT Sites-compatible Vinext / Next.js App Router
-- **Frontend:** React 19, TypeScript strict, Tailwind CSS 4, GSAP, React Three Fiber, Three.js
+- **Frontend:** React 19, TypeScript strict, Tailwind CSS 4
 - **Database:** Cloudflare D1 binding `DB`, Drizzle ORM, versioned SQL migrations
 - **Private files:** Cloudflare R2 binding `FILES`
 - **Authentication:** Sign in with ChatGPT headers plus server-enforced staff and client membership checks
@@ -61,7 +61,7 @@ This is not a static mockup. The package includes the public WebGL experience, a
 ## Import into ChatGPT Sites
 
 1. Upload this ZIP to a ChatGPT conversation that has **@Sites** available.
-2. Paste the contents of `CHATGPT_SITE_PROMPT.md`. The package also includes `AGENTS.md`, `PACKAGE_MANIFEST.json`, `DESIGN.md`, and the marketing/conversion contract so Sites can preserve the full product.
+2. The package includes `AGENTS.md`, `DESIGN.md`, and the marketing/conversion contract so Sites can preserve the full product.
 3. Let Sites import the source, provision the `DB` and `FILES` bindings, replace the all-zero local D1 placeholder in `wrangler.jsonc`, and apply both SQL migrations in `drizzle/`.
 4. Keep the first version private while reviewing public claims, media rights, authentication, and all workflows.
 5. Configure secrets through Sites settings, never in source or chat.
@@ -72,11 +72,8 @@ This is not a static mockup. The package includes the public WebGL experience, a
 ```bash
 npm install
 npm run verify
-npm run preflight
 npm run build
 ```
-
-Local Vinext builds require compatible native dependencies for the operating system running the command. ChatGPT Sites installs dependencies in its own supported runtime.
 
 ## Required launch configuration
 
@@ -112,5 +109,4 @@ The package contains supplied DJ YS credentials for presentation. Before public 
 - `docs/GPT_SITES_IMPORT_PRECHECK.md`
 - `DESIGN.md`
 - `.agents/product-marketing.md`
-- `PACKAGE_MANIFEST.json`
 Flagship release: PR #26 + PR #27 merged 2026-12-03.

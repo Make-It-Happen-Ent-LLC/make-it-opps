@@ -19,40 +19,6 @@ function effectFrom(path, marker) {
   return ts.transpileModule(`const callback = ${callback}; callback();`, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None } }).outputText;
 }
 
-for (const saveData of [false, true]) for (const reduced of [false, true]) test(`actual hero effect honors visibility and motion preferences: Save-Data ${saveData}, reduced ${reduced}`, () => {
-  const code = effectFrom('app/components/NomaJourney.tsx', 'heroVideo.current');
-  let plays = 0, pauses = 0, visibility, scroll;
-  let rootTop = 0;
-  const observers = [];
-  const video = { play() { plays++; return Promise.resolve(); }, pause() { pauses++; } };
-  const context = {
-    heroVideo: { current: video }, heroVisible: { current: false }, root: { current: { getBoundingClientRect() { return { top: rootTop }; }, querySelector() { return { offsetHeight: 900 }; } } },
-    frame: 0, paused: false, motionRequested: false,
-    navigator: { connection: { saveData } },
-    window: { addEventListener(name, fn) { if (name === 'scroll') scroll = fn; }, removeEventListener() {}, matchMedia() { return { matches: reduced, addEventListener() {}, removeEventListener() {} }; } },
-    document: { hidden: false, addEventListener(name, fn) { if (name === 'visibilitychange') visibility = fn; }, removeEventListener() {} },
-    IntersectionObserver: class { constructor(fn) { this.fn = fn; observers.push(this); } observe() {} disconnect() {} },
-  };
-  vm.runInNewContext(code, context);
-  assert.equal(plays, 0, 'offscreen autoplay is never started');
-  assert.equal(observers.length, 1);
-  observers[0].fn([{ isIntersecting: true }]);
-  assert.equal(plays, saveData || reduced ? 0 : 1);
-  observers[0].fn([{ isIntersecting: false }]);
-  assert.ok(pauses >= 1);
-  context.motionRequested = true;
-  observers[0].fn([{ isIntersecting: true }]);
-  assert.ok(plays >= 1, 'explicit user play remains available');
-  const beforeCover = plays;
-  rootTop = -2200;
-  scroll();
-  assert.equal(plays, beforeCover, 'a sticky hero covered by later chapters does not restart');
-  assert.equal(context.heroVisible.current, false);
-  context.document.hidden = true;
-  visibility();
-  assert.ok(pauses >= 2, 'background tabs pause');
-});
-
 test('actual conversion effect ignores private routes and ambient replay, counting deliberate media once', () => {
   const code = effectFrom('app/components/ConversionEvents.tsx', 'const pages:');
   class Media { constructor(controls = false) { this.controls = controls; this.dataset = {}; } }

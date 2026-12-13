@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
 
 const packageJson = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
@@ -11,14 +11,21 @@ test("production build is a native Next.js build for Vercel", () => {
   assert.equal(packageJson.scripts.dev, "next dev");
 });
 
-test("the migration retains a separate explicit legacy Sites build path", () => {
-  assert.match(packageJson.scripts["build:sites"], /build-verified\.sh/);
+test("the obsolete Sites build path and its scripts are removed", () => {
+  for (const script of ["build:sites", "dev:sites", "start:sites", "validate:artifact", "preflight", "install:ci"]) {
+    assert.equal(packageJson.scripts[script], undefined, `${script} should not be a package script`);
+  }
+  for (const script of ["lint", "db:generate", "verify"]) {
+    assert.doesNotMatch(packageJson.scripts[script], /sites-env\.sh|npm run preflight/, `${script} should not depend on removed Sites tooling`);
+  }
 });
 
-test("Next.js typechecking ignores obsolete Cloudflare-only tooling", () => {
+test("Next.js typechecking has no obsolete Cloudflare-only tooling to ignore", () => {
   for (const filename of ["vite.config.ts", "build/sites-vite-plugin.ts"]) {
-    assert.ok(tsconfig.exclude.includes(filename), `${filename} should not be part of the Next.js typecheck`);
+    assert.ok(!existsSync(new URL(`../${filename}`, import.meta.url)), `${filename} should not exist in the Next.js project`);
+    assert.ok(!tsconfig.exclude.includes(filename), `${filename} should not need a typecheck exclusion`);
   }
+  assert.ok(tsconfig.exclude.includes("node_modules"));
 });
 
 test("no Next.js entrypoint statically imports the Cloudflare Workers runtime", () => {

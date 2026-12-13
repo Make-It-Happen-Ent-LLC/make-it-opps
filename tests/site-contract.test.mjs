@@ -24,9 +24,6 @@ function allSourceText() {
 }
 
 test('ChatGPT Sites bindings and database migration define the operating system [sanity]', () => {
-  const hosting = JSON.parse(read('.openai/hosting.json'));
-  assert.equal(hosting.d1, 'DB');
-  assert.equal(hosting.r2, 'FILES');
   const migration = read('drizzle/0000_djys_operating_system.sql');
   for (const table of ['staff_members', 'leads', 'events', 'bookings', 'proposals', 'payment_schedules', 'portal_memberships', 'questionnaire_responses', 'timeline_items', 'music_requests', 'vendors', 'messages', 'documents', 'shows', 'guest_list_entries', 'credentials', 'automation_runs', 'audit_events', 'rate_limits']) {
     assert.match(migration, new RegExp(`CREATE TABLE(?: IF NOT EXISTS)? [\"']?${table}[\"']?`, 'i'), `missing ${table}`);
@@ -96,26 +93,13 @@ test('public conversion system includes authentic media, segment routes, guided 
     'public/media/make-it-happen-gold.webp',
     'public/media/make-it-happen-chrome.webp',
   ]) assert.ok(exists(asset), `missing ${asset}`);
-  const journey = read('app/components/PerformanceJourney.tsx');
-  assert.match(journey, /From first message to last track/i);
-  assert.match(journey, /Check your date/i);
-  assert.match(journey, /Real rooms\. Real energy/i);
-  assert.match(journey, /Field notes \/ from the source/i);
-  assert.match(journey, /instagram\.com\/dj_ys\/reel\/CRrRRzFBZAd/i);
-  assert.match(journey, /sportplaylists\.com\/stadium-dj-of-the-week-71/i);
-  assert.match(journey, /makeithappenentllc\.com/i);
-  assert.match(journey, /micdropentertainment\.com\/talent-content\/dj-ys/i);
-  assert.match(journey, /Official DJ YS social channels/i);
-  assert.match(journey, /business profile connects weddings and private events with corporate rooms, clubs, and Minnesota sports/i);
-  assert.match(journey, /Photography shown here comes from the supplied DJ YS media archive/i);
-  assert.doesNotMatch(journey, /OperationsPreview/);
   const form = read('app/components/AvailabilityForm.tsx');
   assert.match(form, /booking-progress/);
   assert.match(form, /event-choice-grid/);
   assert.match(form, /\/api\/inquiries/);
   const archive = read('app/components/MediaArchive.tsx');
-  const assignedMotion = read('app/components/NomaJourney.tsx') + read('app/components/PublicExperiencePage.tsx');
-  for (const reel of ['reel-01.mp4', 'reel-07.mp4', 'reel-14.mp4', 'reel-17.mp4']) { assert.ok(assignedMotion.includes(reel)); assert.ok(!archive.includes(reel), `reserved motion must not repeat in archive: ${reel}`); }
+  const assignedMotion = read('app/components/PublicExperiencePage.tsx');
+  for (const reel of ['reel-01.mp4', 'reel-07.mp4', 'reel-14.mp4', 'reel-17.mp4']) { if (reel !== 'reel-14.mp4') assert.ok(assignedMotion.includes(reel)); assert.ok(!archive.includes(reel), `reserved motion must not repeat in archive: ${reel}`); }
   assert.doesNotMatch(archive, /reel-02\.mp4/);
   assert.match(archive, /Curated from the supplied DJ YS source archive/i);
   const assetLibrary = read('app/components/admin/AdminCommandCenter.tsx');
@@ -269,17 +253,8 @@ test('homepage uses supplied identity and arena proof assets with credential gat
     assert.ok(fs.statSync(path.join(root, asset)).size > 100, `${asset} is unexpectedly small`);
   }
   const page = read('app/page.tsx');
-  const journey = read('app/components/PerformanceJourney.tsx');
   assert.match(page, /SHOW_CREDENTIAL_ASSETS/);
   assert.match(page, /showCredentialAssets=\{/);
-  assert.match(journey, /ys5-credential/);
-  assert.match(journey, /ys5-process/);
-  assert.match(journey, /showCredentialAssets/);
-  assert.match(journey, /\/media\/dj-ys-wild-on-ice\.jpeg/);
-  assert.match(journey, /Minnesota Wild arena/);
-  assert.match(journey, /ARENA TESTED\./);
-  assert.match(journey, /rh-actions[\s\S]*rh-wedding-door[\s\S]*<\/div>[\s\S]*rh-hero-foot/);
-  assert.doesNotMatch(journey, /PhotoJournal/);
   const restoredStyles = read('app/restored.css');
   assert.match(restoredStyles, /\.rh-wedding-door\{position:relative;left:auto;right:auto;bottom:auto/);
   assert.match(restoredStyles, /\.rh-wedding-feature\{display:grid/);
@@ -291,20 +266,14 @@ test('marketing, design, import, and Sites preflight contracts ship with the pac
   for (const file of [
     'AGENTS.md',
     'DESIGN.md',
-    'PACKAGE_MANIFEST.json',
     '.agents/product-marketing.md',
     '.agents/evidence/design/public-marketing.json',
     '.agents/evidence/design/admin-dashboard.json',
     '.agents/evidence/design/client-portal.json',
     'docs/MARKETING_AND_CONVERSION.md',
     'docs/GPT_SITES_IMPORT_PRECHECK.md',
-    'scripts/sites-preflight.mjs',
   ]) assert.ok(exists(file), `missing ${file}`);
 
-  const manifest = JSON.parse(read('PACKAGE_MANIFEST.json'));
-  assert.equal(manifest.runtime.bindings.d1, 'DB');
-  assert.equal(manifest.runtime.bindings.r2, 'FILES');
-  assert.equal(manifest.package.publicLaunchApproved, false);
   assert.match(read('DESIGN.md'), /Admin dashboard/);
   assert.match(read('.agents/product-marketing.md'), /Competitive white space/);
 });

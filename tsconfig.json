@@ -41,8 +41,6 @@
     "**/*.mts"
   ],
   "exclude": [
-    "node_modules",
-    "vite.config.ts",
-    "build/sites-vite-plugin.ts"
+    "node_modules"
   ]
 }

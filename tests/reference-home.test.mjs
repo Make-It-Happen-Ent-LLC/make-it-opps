@@ -24,7 +24,6 @@ function renderForm(presentation){
 test('selected reference replaces homepage composition while keeping its archived predecessor',()=>{
  assert.match(read('app/page.tsx'),/<MIHReferenceHome/);
  assert.match(read('app/page.tsx'),/public-site mih-standard/);
- assert.ok(existsSync('app/components/NomaJourney.tsx'));
  for(const token of ['MAKE IT','HAPPEN','Home of DJ YS','mh-intro','mh-tickers','mh-about-title','mh-service-row','mh-reel-grid','mh-mission','mh-review-copy','mh-contact-title','mh-footer-title'])assert.ok(home.includes(token),token);
  assert.doesNotMatch(home,/nm-frame-picker|nm-process-panels|nm-faq|100\+|Barack Obama/);
 });
