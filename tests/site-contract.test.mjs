@@ -223,13 +223,15 @@ test('admin operations UI reports only implemented integration and provider-job 
   assert.match(admin, /Create 90-day token/);
 });
 
-test('MCP is routed by the deployed worker and owner identity is bootstrapped into D1', () => {
+test('MCP is routed by the deployed worker and owner identity resolves by provider subject', () => {
   const worker = read('worker/index.ts');
   const auth = read('lib/admin-auth.ts');
   assert.match(worker, /url\.pathname === ['"]\/api\/mcp['"]/);
   assert.match(worker, /handleMcpRequest/);
-  assert.match(auth, /db\.insert\(staffMembers\)/);
-  assert.match(auth, /\.onConflictDoUpdate\(/);
+  assert.match(auth, /isBootstrapOwner\(identity, process\.env\.DJYS_BOOTSTRAP_OWNER_SUBJECT\)/);
+  assert.match(auth, /eq\(staffMembers\.clerkUserId, identity\.providerSubject\)/);
+  assert.match(auth, /eq\(staffMembers\.active, 1\)/);
+  assert.doesNotMatch(auth, /db\.insert\(staffMembers\)/);
 });
 
 test('rights-review media is not anonymously deployed and private previews are admin-gated R2 objects', () => {

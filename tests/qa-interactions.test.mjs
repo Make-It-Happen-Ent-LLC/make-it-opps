@@ -84,14 +84,14 @@ test('each actual archive filter handler reveals the results, including a repeat
   } : name === './ScrollVideo' ? { ScrollVideo: () => null } : require(name);
   vm.runInNewContext(`(function(require,module,exports){${code}\n})`, { requestAnimationFrame: (fn) => frames.push(fn) })(load, compiled, compiled.exports);
   const tree = compiled.exports.MediaArchive();
-  const buttons = tree.props.children[0].props.children[0].props.children;
+  const buttons = tree.props.children[1].props.children;
   for (const button of [...buttons, buttons[2]]) {
     button.props.onClick();
     assert.equal(frames.length, 1, 'scroll is scheduled after the filtered DOM update');
     frames.shift()();
   }
-  assert.deepEqual(updates, ['all', 'photo', 'video', 'video']);
-  assert.equal(scrolls.length, 4);
+  assert.deepEqual(updates, ['All', 'Arena', 'Wedding', 'Corporate', 'Live', 'Private', 'Wedding']);
+  assert.equal(scrolls.length, 7);
   for (const options of scrolls) { assert.equal(options.block, 'start'); assert.equal(options.behavior, 'auto'); }
 });
 
