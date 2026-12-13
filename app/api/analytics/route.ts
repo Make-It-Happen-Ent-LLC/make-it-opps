@@ -4,7 +4,7 @@ import { enforcePublicRateLimit } from '@/lib/rate-limit';
 import { enforceNeonPublicRateLimit } from '@/lib/neon-public-limit';
 import { getNeonDb } from '@/db/neon';
 import { auditEvents } from '@/db/neon-schema';
-const schema=z.object({name:z.enum(['page_view','booking_started','booking_completed']),path:z.string().regex(/^\/[a-zA-Z0-9/_-]*$/).max(200),room:z.enum(['arena','wedding','corporate','live','private','']).optional()});
+const schema=z.object({name:z.enum(['page_view','booking_started','booking_completed','cta_clicked','media_played']),path:z.string().regex(/^\/[a-zA-Z0-9/_-]*$/).max(200),room:z.enum(['arena','wedding','corporate','live','private','']).optional()});
 export async function POST(request:Request){
   const data=schema.safeParse(await request.json().catch(()=>null));if(!data.success)return Response.json({error:'Invalid event'},{status:400});
   try{
