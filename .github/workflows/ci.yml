@@ -3,7 +3,7 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, ci/djys-native-verification]
   merge_group:
 
 permissions:
@@ -38,3 +38,18 @@ jobs:
       # vars, so CI supplies no secrets. Preview deployments on Vercel must
       # never run against the production database, Clerk instance, or R2 bucket.
       - run: npm run build
+
+  next-runtime:
+    name: Native Next runtime tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version-file: .node-version
+      - run: npm ci
+      - name: Run Next runtime, auth, and data contract tests
+        run: npm run test:next
