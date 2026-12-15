@@ -1,0 +1,18 @@
+import { sql } from "drizzle-orm";
+import { getNeonDb } from "@/db/neon";
+
+export const dynamic = "force-dynamic";
+const headers = { "Cache-Control": "no-store" };
+
+// A temporary smoke route for this one Vercel branch; no data or credentials are returned.
+export async function GET() {
+  if (process.env.VERCEL_ENV !== "preview" || process.env.VERCEL_GIT_COMMIT_REF !== "review/djys-preview-neon-isolation") {
+    return new Response(null, { status: 404, headers });
+  }
+  try {
+    const rows = await getNeonDb().execute(sql`select to_regclass('public.leads') is not null and exists (select 1 from drizzle.__drizzle_migrations where hash = 'd65e67e7044a438e328ae58ca7f9825d3d25c6412c7ada3b7b0255edbb8ae0e1' and created_at = 1793770421193) as ready`);
+    return new Response(null, { status: rows[0]?.ready === true ? 204 : 503, headers });
+  } catch {
+    return new Response(null, { status: 503, headers });
+  }
+}

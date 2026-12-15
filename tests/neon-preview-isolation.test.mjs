@@ -1,0 +1,13 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import { resolveNeonConnectionString } from '../db/neon-connection.ts';
+const prod='postgresql://u:p@ep-divine-cherry-bcgrpxut-pooler.c-2.us-east-1.aws.neon.tech/db';
+const preview='postgresql://u:p@ep-preview-green-pooler.c-2.us-east-1.aws.neon.tech/db';
+const config={VERCEL_ENV:'preview',DATABASE_URL:prod,DJYS_PREVIEW_DATABASE_URL:preview,DJYS_PREVIEW_NEON_PROJECT_ID:'square-grass-68527369',DJYS_PREVIEW_PGHOST:new URL(preview).hostname};
+test('Vercel Preview chooses only the separate integration URL',()=>assert.equal(resolveNeonConnectionString(config),preview));
+test('Vercel Preview rejects missing Preview credentials rather than falling back',()=>assert.throws(()=>resolveNeonConnectionString({...config,DJYS_PREVIEW_DATABASE_URL:undefined}),/Preview database configuration/));
+test('Vercel Preview refuses an unexpected Neon project',()=>assert.throws(()=>resolveNeonConnectionString({...config,DJYS_PREVIEW_NEON_PROJECT_ID:'divine-brook-95029599'}),/Preview database configuration/));
+test('Vercel Preview refuses the production host even if its companion host is copied too',()=>assert.throws(()=>resolveNeonConnectionString({...config,DJYS_PREVIEW_DATABASE_URL:prod,DJYS_PREVIEW_PGHOST:new URL(prod).hostname}),/Preview database host/));
+test('Vercel Preview rejects mismatched hosts and non-Neon domains',()=>{assert.throws(()=>resolveNeonConnectionString({...config,DJYS_PREVIEW_PGHOST:'ep-other.c-2.us-east-1.aws.neon.tech'}),/Preview database host/);assert.throws(()=>resolveNeonConnectionString({...config,DJYS_PREVIEW_DATABASE_URL:'postgres://u:p@neon.tech.example.org/db',DJYS_PREVIEW_PGHOST:'neon.tech.example.org'}),/Preview database host/);});
+test('Production keeps the production URL even if Preview variables exist',()=>assert.equal(resolveNeonConnectionString({...config,VERCEL_ENV:'production'}),prod));
+test('Local and CI continue to permit no database configuration',()=>assert.equal(resolveNeonConnectionString({}),undefined));
