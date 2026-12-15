@@ -1,82 +1,54 @@
 # Architecture
 
-## System map
+## System Map
 
 ```text
-PUBLIC VISITOR
-  ├─ weddings-first website
-  ├─ inquiry form
-  ├─ live event + guest list
-  └─ proposal response
+CLIENT SURFACES (Next.js 16 App Router · React 19)
+  ├─ Public Cinema Home (/) & 7 Editorial Destinations:
+  │   /weddings · /corporate-events · /sports · /live · /music · /about · /make-it-happen
+  ├─ Compact & Guided Booking (/booking), Categorized Field Notes (/blog, /blog/[slug])
+  ├─ Rooms Booking Decision Assist (/rooms/assist -> @json-render/react)
+  ├─ Tokenized Public Proposals (/proposal/[token]) & Live Show Guest Lists (/live/[id])
+  ├─ Branded Clerk Auth (/sign-in, /sign-up, /sign-out, /account, /unauthorized)
+  ├─ Client Planning Portal (/portal — 8 role-scoped tabs)
+  ├─ Operator Command Center (/admin, /admin/[view] — 14 views)
+  │   ├─ Live Inquiries (/admin/realtime — @neon/realtime-react)
+  │   ├─ Owner Site Editor (/admin/site-editor)
+  │   └─ Sales Lead Finder (/admin/lead-finder — Firecrawl)
+  └─ Eve Launchers & Panels (/eve, /admin/eve — eve/react + @ui-sdk/react)
           │
           ▼
-TRUSTED NEXT/VINEXT SERVER
-  ├─ Zod validation
-  ├─ idempotency + rate limiting
-  ├─ ChatGPT identity / role checks
-  ├─ client membership checks
-  ├─ rights and commercial guards
-  └─ audit logging
+VERCEL ROUTING & SERVER BOUNDARY (proxy.ts + Route Handlers)
+  ├─ Clerk session middleware & verified subject resolution (user_...)
+  ├─ Zod v4 validation, salted Postgres rate limiting & submissionKey idempotency
+  ├─ Capability RBAC (6 staff roles · 21 capabilities · 4 portal roles · finance redaction)
+  ├─ Deterministic Central Time normalization (America/Chicago)
+  └─ Conditional Vercel Eve services (/eve/customer/v1/*, /eve/operations/v1/*)
           │
-          ├──────────────► D1 `DB`
-          │                 CRM, calendar, bookings, proposals,
-          │                 portal, shows, automations, audit
+          ├──────────────► NEON POSTGRESQL 18 (`DATABASE_URL`)
+          │                 35 tables · Drizzle ORM + postgres.js (`prepare: false`)
+          │                 Transactional CRM, bookings, portal, CMS, Eve ACLs & audit_events
           │
-          ├──────────────► R2 `FILES`
-          │                 role-authorized private documents
+          ├──────────────► NEON REALTIME (`NEON_REALTIME_URL` / `NEON_REALTIME_SECRET`)
+          │                 Server-sealed deterministic live SQL (`LIMIT 50`) over WSS
           │
-          └──────────────► CONTROLLED ADAPTERS
-                            Resend, calendar webhook, e-sign,
-                            external payment reconciliation
+          ├──────────────► PRIVATE OBJECT VAULT (`@aws-sdk/client-s3`, `forcePathStyle: true`)
+          │                 Cloudflare R2 (`DJYS_STORAGE_PROVIDER=r2`) or Neon Object Storage
+          │                 Role-authorized booking documents & 87-asset brand archive
+          │
+          └──────────────► EXTERNAL ADAPTERS & MODEL GATEWAYS
+                            Clerk, Resend, Stripe HMAC webhook, Contract Bearer webhook,
+                            optional Google Calendar webhook, Firecrawl, AI Gateway / SubQ,
+                            OmniRoute HTTPS `/v1`
 ```
 
-## Runtime
+## Single Persistence & Transaction Model
+Neon PostgreSQL 18 (`db/neon.ts`, `db/neon-schema.ts`) is the sole database. Every write executes inside `db.transaction(async (tx) => ...)` alongside an `audit_events` row. Client retries carrying a `submissionKey` are deduplicated by the partial unique index `audit_command_retry_unique`.
 
-The project uses Vinext so the Next.js App Router application can run in the Cloudflare-compatible ChatGPT Sites runtime. `worker/index.ts` delegates application requests to Vinext and preserves the image-optimization route.
+## Private Storage Boundary (Cloudflare R2 S3 HTTPS)
+Private client documents and the 87-file `brand-archive/` vault live in Cloudflare R2 (`dj-ys-media` or `dj-ys-files` via `https://<account_id>.r2.cloudflarestorage.com/`) when `DJYS_STORAGE_PROVIDER=r2`, or Neon Object Storage when unset. Public bucket access is disabled. Uploads validate size (`<= 15 MB`) and MIME type before writing to S3/R2 and clean up orphaned keys on database rollback; downloads stream through Next.js Route Handlers only after capability and membership checks succeed.
 
-## Source of truth
-
-D1 is the only application database. Every business object is represented in `db/schema.ts` and created by the migrations in `drizzle/`.
-
-R2 stores file objects only. Document metadata and visibility remain in D1. A file object is never enough to authorize a download.
-
-## Authentication and authorization
-
-Protected pages use Sign in with ChatGPT identity headers. Authorization is enforced again on the server:
-
-- `/admin`: email in `ADMIN_EMAILS` or an active `staff_members` record;
-- `/portal`: active membership in the relevant client group;
-- R2 files: staff access or an active portal membership matching the document visibility and booking;
-- staff changes: owner role only.
-
-Development mode provides a local owner identity to simplify local previews. Production never trusts client-side role state.
-
-## Public experience
-
-The hero uses one React Three Fiber canvas as progressive enhancement. The DOM owns all copy, links, forms, headings, and layout. Reduced-motion and unsupported devices receive complete content without canvas.
-
-## Business workflow
-
-```text
-visitor
-→ inquiry
-→ review / qualification
-→ consultation
-→ proposal
-→ acceptance
-→ contract metadata
-→ payment schedule
-→ confirmed booking
-→ client portal
-→ questionnaire / timeline / music / vendors / documents
-→ final review
-→ event execution
-→ review / referral
-```
-
-## Observability
-
-- `audit_events` records public, admin, portal, and webhook actions.
-- `automation_runs` records scheduled, running, completed, and failed side effects.
-- `/api/admin/health` checks D1, R2, email, calendar, contract, and payment-reconciliation configuration.
-- Integration status is visible in the dashboard.
+## Identity, RBAC & Session Isolation
+- **Staff:** `DJYS_BOOTSTRAP_OWNER_SUBJECT` identifies the primary `owner`. Additional staff require an active `staff_members` row matching both `clerk_user_id` and verified `email`. Non-finance roles (`sales`, `operations`, `content`, `staff`) never receive revenue, payment schedule, or financial document data.
+- **Client Portal:** First authenticated sign-in matching an `invited` `portal_memberships` email atomically binds `clerk_user_id` and transitions to `accepted`. All subsequent requests require that `clerk_user_id`. The `planner` role is stripped of all payment totals, schedules, and financial documents (`contract`, `invoice`).
+- **Eve Agents:** Short-lived HS256 JWTs (`jose`) authenticate `/eve/customer/v1/*` (`30m`) and `/eve/operations/v1/*` (`10m`). `eve_session_owners` binds `(session_id, channel, principal_id)` on `session.started` and verifies ownership on every turn, approval, and stream.

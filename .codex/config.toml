@@ -1,0 +1,8 @@
+# DJ YS project configuration. Codex loads this for trusted projects.
+# Setup: pin Node 26 and run npm ci in the Codex environment setup script.
+# Verification and scope guidance live in AGENTS.md and .agent/PLANS.md.
+sandbox_mode = "workspace-write"
+approval_policy = "on-request"
+
+[sandbox_workspace_write]
+network_access = false
