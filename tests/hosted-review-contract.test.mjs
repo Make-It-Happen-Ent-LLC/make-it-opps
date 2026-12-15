@@ -3,8 +3,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 const read=(path)=>readFileSync(path,'utf8');
 test('the legacy Explore URL resolves to the event choices on a real page',()=>{
- assert.match(read('next.config.ts'), /source: '\/explore', destination: '\/#rooms', permanent: true/);
- assert.match(read('app/components/MIHReferenceHome.tsx'), /id="rooms"/);
+ assert.match(read('next.config.ts'), /source: '\/explore', destination: '\/#experiences', permanent: true/);
+ assert.match(read('app/components/CinemaHome.tsx'), /id="experiences"/);
 });
 test('mobile clipping is scoped to the wedding planning page',()=>{
  assert.match(read('app/[...slug]/page.tsx'), /data-public-route=\{key\}/);

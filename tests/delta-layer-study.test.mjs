@@ -1,8 +1,8 @@
 import { readFile } from "node:fs/promises";
 import assert from "node:assert/strict";
 import test from "node:test";
-import { deltaSpec, deltaCopy } from "../app/preview/rooms/corporate/delta/delta-spec.ts";
-const get = (name) => readFile(new URL("../app/preview/rooms/corporate/delta/" + name, import.meta.url), "utf8");
+import { deltaSpec, deltaCopy } from "../app/components/destinations/corporate/delta/delta-spec.ts";
+const get = (name) => readFile(new URL("../app/components/destinations/corporate/delta/" + name, import.meta.url), "utf8");
 test("approved Delta layer geometry and independent scrub endpoints", () => {
  const { plate, jordan, shader, eyebrow, title, actions } = deltaSpec;
  assert.deepEqual([plate.x,plate.y,plate.width,plate.height,plate.z], [0,0,100,100,10]);
@@ -12,9 +12,10 @@ test("approved Delta layer geometry and independent scrub endpoints", () => {
  assert.deepEqual([shader.z,shader.visibleBandPx[0],shader.visibleBandPx[1]], [5,12,10]);
  assert.deepEqual([eyebrow.stagger,title.lineStagger,title.wordStagger,actions.stagger],[.02,.05,.05,.04]);
 });
-test("protected isolated route, stable fallback, live DOM controls and cleanup", async () => {
- const page = await get("page.tsx"), app = await get("delta-layers.tsx"), css = await get("delta.module.css"), gl = await get("delta-matte.tsx");
- assert.ok(page.includes("roomsPreviewEnabled(process.env.VERCEL_ENV, process.env.NODE_ENV)) notFound"));
+test("canonical corporate section, stable fallback, live DOM controls and cleanup", async () => {
+ const page = await get("../corporate-campaign.tsx"), app = await get("delta-layers.tsx"), css = await get("delta.module.css"), gl = await get("delta-matte.tsx");
+ assert.ok(page.includes('id="delta"'));
+ assert.equal(deltaCopy.corporate, "/corporate-events");
  for (const contract of ["data-delta-plate","data-delta-subject","<Badge ","<Button asChild>","mm.revert()","ctx.revert()"]) assert.ok(app.includes(contract));
  assert.ok(css.includes(".matte{position:absolute;z-index:5;inset:auto 0 -12px;height:12px;overflow:hidden;isolation:isolate;contain:paint"));
  assert.ok(css.includes("prefers-reduced-motion:reduce"));

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { suggestBooking } from '../lib/booking-decision.ts';
 import { buildRoomsAssistSpec, roomsAssistCatalog, roomsOpenBookingAction, validateRoomsAssistSpec } from '../lib/rooms-booking-catalog.ts';
-import { roomAssistHref, roomBookingHref, roomsPreviewEnabled } from '../lib/rooms-booking.ts';
+import { roomAssistHref, roomBookingHref } from '../lib/rooms-booking.ts';
 import { readRoomsBookingCue, requestRoomBookingDecision } from '../lib/rooms-subq-decisions.ts';
 
 const cue = { audience: 'team', format: 'celebration' };
@@ -15,15 +15,13 @@ const sample = {
 };
 const mock = (body) => new Response(JSON.stringify(body), { headers: { 'content-type': 'application/json' } });
 
-test('safe room routes and the deploy guard reject arbitrary values and production', () => {
-  for (const id of ['arena', 'weddings', 'live', 'corporate']) assert.equal(roomAssistHref(id), `/preview/rooms/assist?room=${id}`);
+test('canonical room routes reject arbitrary destinations', () => {
+  for (const id of ['arena', 'weddings', 'live', 'corporate']) assert.equal(roomAssistHref(id), `/rooms/assist?room=${id}`);
   for (const bad of ['constructor', 'https://evil.invalid', '../admin', { room: 'arena' }, ['arena']]) {
-    assert.equal(roomAssistHref(bad), '/preview/rooms/assist');
+    assert.equal(roomAssistHref(bad), '/rooms/assist');
     assert.equal(roomBookingHref(bad), '/booking');
   }
-  for (const [env, mode, allow] of [['preview', 'production', true], ['production', 'development', false], [undefined, 'production', false], [undefined, 'development', true]]) {
-    assert.equal(roomsPreviewEnabled(env, mode), allow);
-  }
+
 });
 
 test('JSON render catalog only generates a canonical suggestion and one checked route', () => {
@@ -94,4 +92,4 @@ test('passes rules first and fails closed on unavailable, invalid, or conflictin
   assert.deepEqual(await suggestBooking(cue, () => provider(async () => { throw DOMException('Timed out', 'TimeoutError'); })), offline);
   assert.deepEqual(await requestRoomBookingDecision({ ...cue, email: 'hidden' }, credentials, unexpected), { choice: null, probability: null });
   assert.equal(calls, 0);
-}); 
+});

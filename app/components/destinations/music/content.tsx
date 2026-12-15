@@ -1,0 +1,34 @@
+import { SiteHeader } from "@/app/components/SiteHeader";
+import { SiteFooter } from "@/app/components/SiteFooter";
+import s from "./music-edit.module.css";
+
+const media="/media/review/djys/live";
+
+export default function MusicDestination(){
+  return <div className="public-site mih-standard">
+    <a className="skip-link" href="#main">Skip to content</a>
+    <SiteHeader activePath="/music" bookingAnchor="/live#booking-dates"/>
+    <main id="main" className={s.music}>
+      <section className={s.cover} aria-labelledby="music-title">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`${media}/02-booth-plate.jpeg`} alt="Vinyl and DJ equipment against the night lights outside the booth" width={2048} height={1152} fetchPriority="high"/>
+        <div className={s.title}>
+          <p className={s.kicker}>DJ YS / Music</p>
+          <h1 id="music-title">The next<br/><em>record.</em></h1>
+          <p>What makes a set is the shift from one track to the next, and knowing when to make it.</p>
+          <a href="#selection">How the set takes shape <span aria-hidden="true">↓</span></a>
+        </div>
+      </section>
+      <section className={s.essay} id="selection" aria-labelledby="selection-title">
+        <div className={s.words}><p className={s.kicker}>01 / Selection and timing</p><h2 id="selection-title">Start with<br/><em>the crowd.</em></h2><p>An opener and a late-night set have different jobs. The first gets people listening; the second has to surprise a dance floor that’s already moving. Start with the slot, the people, and what the night needs next.</p><a href="/live">See DJ YS on stage <span aria-hidden="true">↗</span></a></div>
+        <figure>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`${media}/02-booth-master.jpeg`} alt="Jordan Townsend at the turntables in pink and green venue lights" width={2048} height={1152} loading="lazy"/>
+          <figcaption>Selection notes / At the decks</figcaption>
+        </figure>
+      </section>
+      <section className={s.close} aria-labelledby="music-book"><p className={s.kicker}>02 / Booking</p><h2 id="music-book">Tell us about<br/><em>the set.</em></h2><a href="/live#booking-dates">Discuss a live set <span aria-hidden="true">↗</span></a></section>
+    </main>
+    <SiteFooter/>
+  </div>;
+}

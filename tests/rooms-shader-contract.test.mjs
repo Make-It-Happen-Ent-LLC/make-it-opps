@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const [room,css,shader]=await Promise.all(
-  ["rooms.tsx","rooms.module.css","room-shader.tsx"].map(path=>readFile(new URL("../app/preview/rooms/"+path,import.meta.url),"utf8"))
+  ["rooms.tsx","rooms.module.css","room-shader.tsx"].map(path=>readFile(new URL("../app/rooms/"+path,import.meta.url),"utf8"))
 );
 
 test("shader lives only inside the separate active-room gradient matte",()=>{

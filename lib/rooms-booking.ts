@@ -20,14 +20,10 @@ export const noRoomSuggestion: RoomSuggestion = { kind: null, source: 'none' };
 
 export function roomAssistHref(value: unknown) {
   const room = roomIdSchema.safeParse(value);
-  return room.success ? `/preview/rooms/assist?room=${room.data}` : '/preview/rooms/assist';
+  return room.success ? `/rooms/assist?room=${room.data}` : '/rooms/assist';
 }
 
 export function roomBookingHref(value: unknown) {
   const kind = roomBookingKind.safeParse(value);
   return kind.success ? `/booking?event=${kind.data}` : '/booking';
-}
-
-export function roomsPreviewEnabled(env: string | undefined, mode: string | undefined) {
-  return env === 'preview' || (!env && mode === 'development');
 }
