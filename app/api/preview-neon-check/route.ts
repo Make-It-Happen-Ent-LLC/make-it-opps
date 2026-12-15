@@ -11,8 +11,9 @@ export async function GET() {
   }
   try {
     const rows = await getNeonDb().execute(sql`select to_regclass('public.leads') is not null and exists (select 1 from drizzle.__drizzle_migrations where hash = 'd65e67e7044a438e328ae58ca7f9825d3d25c6412c7ada3b7b0255edbb8ae0e1' and created_at = 1793770421193) as ready`);
-    return new Response(null, { status: rows[0]?.ready === true ? 204 : 503, headers });
-  } catch {
-    return new Response(null, { status: 503, headers });
+    return new Response(rows[0]?.ready === true ? "Preview Neon baseline verified" : "Preview Neon baseline missing", { status: rows[0]?.ready === true ? 200 : 503, headers });
+  } catch (error) {
+    const configurationRejected = error instanceof Error && /^Preview database (configuration|host)/.test(error.message);
+    return new Response(configurationRejected ? "Preview Neon configuration refused" : "Preview Neon query failed", { status: 503, headers });
   }
 }
