@@ -1,3 +1,5 @@
+> Historical evidence for an earlier implementation. This is not the current runtime, deployment status, or release checklist; see [architecture](ARCHITECTURE.md) and [verification](VERIFICATION.md).
+
 # DJ YS — production QA and upgrade plan
 
 **Audit date:** September 24, 2026

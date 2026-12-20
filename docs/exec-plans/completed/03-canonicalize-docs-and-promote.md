@@ -6,14 +6,18 @@ This ExecPlan is a living document. Update `Progress`, `Surprises & Discoveries`
 Align every Markdown document in the repository with the un-gated `ee395061a` Next.js 16 + Clerk + Neon PostgreSQL 18 + Cloudflare R2 (S3 HTTPS) + Vercel Eve architecture so zero stale references to ChatGPT Sites, D1 `DB`, Worker `FILES`, or temporary PR #4 migration logs remain.
 
 ## Progress
-- [ ] Milestone 1: Rewrite root `README.md`, `SPEC.md`, and `DESIGN.md` (folding in Tailwind v4 `@theme inline`, shadcn `components/ui/*`, `@ui-sdk/react`, `@json-render/react`, and `InquiryRecordsTable` attribution).
-- [ ] Milestone 2: Promote `docs/REALTIME.md` and `docs/EVE_AGENTS.md` from `docs/migration/`, and delete obsolete `docs/migration/*` and `docs/AUTH_MIGRATION_MAP.md`.
-- [ ] Milestone 3: Update `docs/DATA_MODEL.md` (35 tables), `docs/SECURITY_AND_PRIVACY.md`, `docs/INTEGRATIONS.md`, `docs/FEATURE_MATRIX.md`, `docs/OPERATIONS_RUNBOOK.md`, `docs/VERIFICATION.md`, `docs/LAUNCH_CHECKLIST.md`, and `private-assets/README.md`.
+- [x] (2026-12-20 11:17 UTC) Milestone 1: Rewrite root `README.md`, `SPEC.md`, and `DESIGN.md` (folding in Tailwind v4 `@theme inline`, shadcn `components/ui/*`, `@ui-sdk/react`, `@json-render/react`, and `InquiryRecordsTable` attribution).
+- [x] (2026-12-20 11:18 UTC) Milestone 2: Promote `docs/REALTIME.md` and `docs/EVE_AGENTS.md` from `docs/migration/`, and delete obsolete `docs/migration/*` and `docs/AUTH_MIGRATION_MAP.md`.
+- [x] (2026-12-20 11:19 UTC) Milestone 3: Update `docs/DATA_MODEL.md` (35 tables), `docs/SECURITY_AND_PRIVACY.md`, `docs/INTEGRATIONS.md`, `docs/FEATURE_MATRIX.md`, `docs/OPERATIONS_RUNBOOK.md`, `docs/VERIFICATION.md`, `docs/LAUNCH_CHECKLIST.md`, and `private-assets/README.md`.
 
 ## Surprises & Discoveries
-- *(Record any provenance JSON files required by remaining tests—do not delete media provenance JSONs referenced by active tests.)*
+- Historical migration material included a tracked reconstruction archive; the requested migration directory removal includes it. Media provenance JSON ledgers outside that directory remain intact.
 
 ## Decision Log
+- **Decision:** Update the root agent contract wording while preserving the existing runtime and identity prohibitions.
+  **Rationale:** The documentation acceptance grep includes that file.
+- **Decision:** Document implementation and verification boundaries without claiming live provider access or deployment.
+  **Rationale:** Local compilation and tests do not establish hosted access.
 - **Decision:** Keep media provenance JSON ledgers (`docs/drive-assets-rc.json`, `docs/launch-media-2026-11-04.json`, `docs/media-manifest.json`, etc.) if referenced by active asset tests, while deleting obsolete prose migration logs in `docs/migration/`.
   **Rationale:** Preserves media rights traceability without confusing engineers or coding agents about the runtime stack.
 
@@ -36,3 +40,12 @@ Align every Markdown document in the repository with the un-gated `ee395061a` Ne
 ## Validation & Acceptance
 - `! git grep -nE "ChatGPT Sites|vinext|drizzle-orm/d1|oai-authenticated|chatgpt\.site" -- README.md AGENTS.md SPEC.md DESIGN.md docs/ARCHITECTURE.md docs/DATA_MODEL.md docs/SECURITY_AND_PRIVACY.md docs/INTEGRATIONS.md docs/OPERATIONS_RUNBOOK.md docs/VERIFICATION.md docs/R2-STORAGE.md private-assets/README.md` succeeds.
 - `node scripts/verify-pristine.mjs`, `npm run verify`, `npm run verify:eve`, and `npm run build` all exit `0`.
+
+## Validation results
+- 2026-12-20 11:23 UTC: required documentation stale-reference grep exits 0 with no matches.
+- `node scripts/verify-pristine.mjs`: exit 0, PASSED.
+- `npm audit`: exit 0, found 0 vulnerabilities.
+- `npm run verify`: exit 0, 191 tests passed, 0 failed.
+- `npm run verify:eve`: exit 0, customer 3 and operations 4 approved tools.
+- `npm run build` with only Windows system environment variables: exit 0.
+- These local checks do not establish deployed permissions, live provider connectivity or browser end-to-end behavior.

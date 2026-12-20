@@ -12,14 +12,14 @@ Unified public website (`CinemaHome` + 7 editorial destinations), Field Notes jo
 ## Context & Plan Routing
 1. Execution protocol for multi-step work: `.agent/PLANS.md`
 2. Active phase specs (execute sequentially in two tracks):
-   - **Track A — Pristine Foundation:** `01-ungate-integrated-experience.md` -> `02-prune-cloudflare-d1-vinext.md` -> `03-canonicalize-docs-and-promote.md`
+   - **Track A — Pristine Foundation:** plans 01–03 in `docs/exec-plans/completed/`
    - **Track B — Flagship Upgrade & Polish:** `04-performance-css-debloat-cache-components.md` -> `05-presigned-r2-music-deck-dynamic-og.md` -> `06-realtime-ssr-booth-cuesheet-playlist-import.md` -> `07-commercial-links-cmdk-automations-e2e.md`
 3. Package API rules & environment contract: `docs/TECH_STACK_AND_ENV.md`
 4. System topology & RBAC boundaries: `docs/ARCHITECTURE.md` and `docs/R2-STORAGE.md`
 5. Brand, Tailwind v4 `@theme inline`, and UI rules: `DESIGN.md` and `.agents/product-marketing.md`
 
 ## Hard Invariants (Never Violate)
-- **Zero Legacy Cloudflare Runtime:** Do not use or reintroduce Cloudflare Workers (`cloudflare:workers`), D1 (`drizzle-orm/d1`, `drizzle-orm/sqlite-core`), R2 Worker bindings (`FILES`), Wrangler, Vite, Vinext, or `oai-authenticated-*` headers. Cloudflare R2 is accessed **only** via AWS S3 SDK HTTPS.
+- **Zero Legacy Cloudflare Runtime:** Do not use or reintroduce Cloudflare Workers (`cloudflare:workers`), D1 or Drizzle SQLite adapters and schemas, R2 Worker bindings (`FILES`), Wrangler, Vite, Vinext, or legacy user identity headers. Cloudflare R2 is accessed **only** via AWS S3 SDK HTTPS.
 - **Build Without Secrets:** `npm run build` runs in CI with `DATABASE_URL` and Clerk keys unset. Never call `getNeonDb()`, `readPrivateStorageConfig()`, or `resolveOmniRouteConfig()` eagerly at module top-level when unconfigured.
 - **Subject-Bound RBAC & Finance Redaction:** Ownership requires `DJYS_BOOTSTRAP_OWNER_SUBJECT`. Staff roles require matching `clerk_user_id` + verified email in `staff_members`. Portal invites claim `clerk_user_id` atomically on first sign-in. Strip all financial fields, external payment/signing links, and financial documents (`contract`, `invoice`) from non-finance staff and the `planner` portal role.
 - **Transactional Audits & Idempotency:** Every Postgres mutation must write its `audit_events` row inside the same `db.transaction(...)` and honor `submissionKey` replay protection (`audit_command_retry_unique`).

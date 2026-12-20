@@ -1,67 +1,25 @@
-# Data Model
+# PostgreSQL data model
 
-## Identity and people
+`db/neon-schema.ts` is the schema source; SQL migrations live in `drizzle/neon/`. The driver in `db/neon.ts` uses a pooled PostgreSQL connection with `prepare: false`. The schema has 35 tables:
 
-- `staff_members`: internal access roles and active state
-- `contacts`: normalized people and organizations
-- `client_groups`: couple, family, planner, venue, company, or agency unit
-- `portal_memberships`: client, partner, parent, planner, and staff collaboration roles
+## Identity and clients
 
-## Sales and attribution
+`staff_members`, `contacts`, `client_groups`, `portal_memberships`.
 
-- `leads`
-- `lead_notes`
-- `attribution_touches`
-- `tasks`
+## Sales and events
 
-## Scheduling and delivery
+`leads`, `lead_notes`, `attribution_touches`, `events`, `availability_blocks`, `tasks`, `packages`, `bookings`, `proposals`, `proposal_items`, `contracts`, `payment_schedules`.
 
-- `events`
-- `availability_blocks`
-- `bookings`
-- `packages`
+## Planning
 
-## Commercial records
+`questionnaire_responses`, `timeline_items`, `music_requests`, `vendors`, `messages`, `documents`.
 
-- `proposals`
-- `proposal_items`
-- `contracts`
-- `payment_schedules`
+## Live and content
 
-## Client planning
+`shows`, `guest_list_entries`, `credentials`, `content_pages`, `site_editor_documents`, `site_editor_history`.
 
-- `questionnaire_responses`
-- `timeline_items`
-- `music_requests`
-- `vendors`
-- `messages`
-- `documents`
+## Operations and security
 
-## Live and audience operations
+`automation_runs`, `integrations`, `settings`, `audit_events`, `rate_limits`, `schema_version`, `eve_session_owners`.
 
-- `shows`
-- `guest_list_entries`
-
-## Content governance
-
-- `credentials`
-- `content_pages`
-
-## Platform operations
-
-- `automation_runs`
-- `integrations`
-- `settings`
-- `audit_events`
-- `rate_limits`
-- `schema_version`
-
-## Key invariants
-
-- Inquiry `submission_key` is unique.
-- Contact email is unique and normalized.
-- Proposal public tokens are unique and totals remain server-owned.
-- Guest-list email is unique per show.
-- Portal membership is unique per client group and email.
-- Credentials cannot publish unless evidence and rights states pass the server guard.
-- Private document access is derived from staff identity or active portal membership, never from URL possession alone.
+`staff_members.clerk_user_id` and `portal_memberships.clerk_user_id` bind access to the provider subject. The first invite claim and its audit are transactional. `eve_session_owners` binds durable sessions to channel and principal. `site_editor_documents` holds current structured drafts and published copy; `site_editor_history` records versions. The `audit_command_retry_unique` partial unique index protects command retries. Domain mutation and audit must share a PostgreSQL transaction. Review migrations against an isolated branch before applying them.

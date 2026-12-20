@@ -1,48 +1,9 @@
-# Security and Privacy
+# Security and privacy
 
-## Implemented controls
+Clerk `proxy.ts` establishes session context; server `auth()` and `currentUser()` resolve a verified identity. `DJYS_BOOTSTRAP_OWNER_SUBJECT` must match the immutable owner subject. Staff membership requires an active `staff_members.clerk_user_id` and matching verified email. Invited portal memberships bind their subject atomically. Do not grant access from user-supplied email headers.
 
-- TypeScript strict mode
-- Zod validation at public and protected API boundaries
-- Sign in with ChatGPT identity headers
-- server-side staff and portal authorization
-- owner-only staff management
-- D1 idempotency keys for inquiries
-- hashed, windowed D1 rate limits for public submissions
-- honeypot fields on inquiry and guest-list forms
-- webhook signature verification
-- trusted server-owned proposal and payment amounts
-- R2 document authorization through D1 metadata
-- audit events for public, admin, portal, and webhook actions
-- private routes excluded from robots and sitemap
-- no secrets in source
+Capabilities are checked near data and commands. Non-finance staff and the planner portal role must not receive totals, payment/signing links or financial documents. Mutation audit rows and submission-key replay protection belong in the same transaction as the change. Salted Neon rate limits guard public endpoints. Scheduling uses `America/Chicago`.
 
-## Data classification
+Private documents and brand assets use server-side S3 HTTPS and remain private; authorize membership, role and visibility before streaming with `private, no-store`. Do not expose a public bucket URL. Firecrawl queries reject email addresses and URLs so private CRM details are not sent to the search provider. Realtime SQL is server-sealed and read-only. The booking `@json-render` catalog accepts only defined components and actions, not arbitrary model URLs. Eve sessions are bound to channel and principal, and sensitive tools require approval.
 
-### Public
-
-Approved website copy, public event information, approved credential wording, and rights-cleared media.
-
-### Business confidential
-
-Lead details, proposal values, event notes, attribution, tasks, integration state, and reports.
-
-### Client private
-
-Questionnaires, timelines, music preferences, messages, vendor details, contract metadata, payment status, and private documents.
-
-### Never store in this Site
-
-- payment-card numbers, CVV, or raw card-entry data;
-- protected health information;
-- provider secret keys in database rows or client code;
-- identity documents unless a separate approved need and retention policy exists.
-
-## Launch decisions still required
-
-- privacy notice and retention schedule;
-- data deletion and access-request process;
-- approved client/member roles;
-- vendor processor terms;
-- public claim and logo/media permissions;
-- production incident and account-recovery owner.
+Keep secrets in environment-specific secret storage. Unit and PGlite tests do not replace authenticated multi-user browser, provider, and authorization checks.

@@ -1,3 +1,5 @@
+> Historical harness setup prompts. Track A plans are now archived in `docs/exec-plans/completed/`; use `AGENTS.md` and the active Track B plans for current work. Do not run historical promotion or branch setup instructions without current authorization.
+
 # Turnkey Prompts: OpenAI Dot (Setup) + Codex Track A (Cleanup) + Codex Track B (Flagship Upgrade & Polish)
 
 ## 1. Prompt for Your OpenAI Dot (Plant Master Harness v2 & Prep `v2-trunk`)

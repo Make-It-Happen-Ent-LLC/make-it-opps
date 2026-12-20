@@ -1,3 +1,5 @@
+> Historical evidence for an earlier implementation. This is not the current runtime, deployment status, or release checklist; see [architecture](ARCHITECTURE.md) and [verification](VERIFICATION.md).
+
 # DJYS-SITE-FINAL-001 implementation receipt
 
 Scope: project_dj_ys / project_dj_ys_website only. Existing Sites project appgprj_6a98a19621c48191bae33aeabd55667c. Baseline version 4, commit dd150e190225675bc77bae026cad6c8a2804b90a. This source is the Sites-backed canonical lineage; no historical GitHub candidate was substituted.
