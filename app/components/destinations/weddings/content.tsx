@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { CinemaMotion } from "@/app/components/CinemaMotion";
+import { ShaderField } from "@/app/components/ShaderField";
+import { PublicMotion } from "@/app/components/PublicMotion";
 import { SiteHeader } from "@/app/components/SiteHeader";
 import { DestinationBooking } from "@/app/components/DestinationBooking";
 import { VerticalEditorial } from "@/app/components/VerticalEditorial";
@@ -18,7 +20,9 @@ export default async function WeddingsPreview() {
    <section className={s.hero} aria-labelledby="weddings-title">
     {/* eslint-disable-next-line @next/next/no-img-element */}
     <img src="/media/review/djys/weddings/ceremony.jpg" alt="A couple at the end of a flower-lined aisle surrounded by their guests" width={2048} height={877} fetchPriority="high"/>
-    <div className={s.heroTitle}><p className={s.label}>Make It Happen Entertainment / Weddings</p><h1 id="weddings-title">Your people.<br/><em>Your night.</em></h1><a href="#booking-dates" className={s.book}>Start with your date <span aria-hidden="true">↗</span></a></div>
+    <ShaderField tone="gold"/>
+    <PublicMotion root="[data-public-route], .public-site"/>
+    <div className={s.heroTitle} data-reveal=""><p className={s.label}>Make It Happen Entertainment / Weddings</p><h1 id="weddings-title">Your people.<br/><em>Your night.</em></h1><a href="#booking-dates" className={s.book}>Start with your date <span aria-hidden="true">↗</span></a></div>
    </section>
    <section className={s.paper} aria-labelledby="wedding-sequence">
     <div><p className={s.label}>01 / Before the first song</p><h2 id="wedding-sequence">The day flows.<br/><em>You don&apos;t have to.</em></h2></div>

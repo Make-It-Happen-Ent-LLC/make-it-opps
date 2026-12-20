@@ -5,6 +5,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import s from "./live-scroll.module.css";
+import { ShaderField } from "@/app/components/ShaderField";
 
 const media = "/media/review/djys/live";
 const scenes = [
@@ -85,6 +86,7 @@ export function LiveStory() {
             <p className={s.description}>{scene.details}</p>
           </div>
         </article>)}
+        <ShaderField tone="violet"/>
         <div className={s.rail}>
           <p className={s.progress} aria-hidden="true"><b className={s.count}>{scenes[active].index}/04</b><span>{scenes[active].label}</span></p>
           <a className={s.book} href="#booking-dates">Discuss a live set <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" stroke="currentColor"/></svg></a>

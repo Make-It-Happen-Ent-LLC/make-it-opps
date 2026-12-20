@@ -33,9 +33,12 @@
 .gold span { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 100%; background: #201910; color: #fff4de; }
 .artistOpening { position: relative; isolation: isolate; overflow: clip; min-height: clamp(630px, 95svh, 910px); padding: 8rem var(--gutter) 5.5rem; display: grid; align-items: end; background: #12110e; }
 .artistPortrait { position: absolute; z-index: -1; inset: clamp(2rem, 4.7vw, 4.35rem) -4.5% 0 31%; }
-.artistPortrait img { object-fit: cover; object-position: 52% 2%; }
+.artistPortrait img { object-fit: cover; object-position: 72% 28%; }
 .artistPortrait::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg,#12110e 0%,#12110ea0 20%,transparent 59%), linear-gradient(0deg,#100d0ba0,transparent 26%); }
-.artistTitle { position: relative; width: fit-content; max-width: 100%; }
+.artistTitle { position: relative; z-index: 2; width: fit-content; max-width: 100%; }
+.artistCaption { position: relative; z-index: 2; }
+.companyTitle { position: relative; z-index: 2; }
+.companyMark { position: relative; z-index: 2; }
 .artistTitle p:first-child { color: var(--gold); }
 .artistTitle h1 { margin: .16em 0 .22em; }
 .artistTitle > p:not(.kicker) { color: #eee5d8; font-size: clamp(1.02rem, 1.3vw, 1.26rem); }
@@ -57,7 +60,7 @@
 .pathways a { display: grid; grid-template-columns: 2.1rem 1fr auto; align-items: center; gap: .55rem; min-height: 61px; padding: .55rem 0; border-bottom: 1px solid var(--rule); font-weight: 650; }
 .pathways a span { color: var(--gold); font: 400 .68rem/1 var(--mono); }
 .pathways a:hover { text-decoration: underline; text-underline-offset: .26em; }
-.companyOpening { background: var(--paper); color: var(--black); display: grid; grid-template-columns: 1.12fr .88fr; align-items: stretch; min-height: clamp(660px, 92svh, 910px); padding-top: 81px; }
+.companyOpening { position: relative; isolation: isolate; overflow: clip; background: var(--paper); color: var(--black); display: grid; grid-template-columns: 1.12fr .88fr; align-items: stretch; min-height: clamp(660px, 92svh, 910px); padding-top: 81px; }
 .companyTitle { align-self: center; padding: clamp(2.9rem, 6.2vw, 7rem) clamp(1.2rem, 2.5vw, 3.2rem) clamp(2.9rem, 6.2vw, 7rem) var(--gutter); }
 .companyTitle h1 { margin: .18em 0 .25em; font-size: clamp(3.25rem, 6.5vw, 7.3rem); }
 .companyTitle h1 em { font-size: .91em; }
@@ -85,7 +88,7 @@
 @media (max-width: 760px) {
   .artistOpening { min-height: 620px; min-height: max(620px, 94svh); padding: 9rem var(--gutter) 4.5rem; }
   .artistPortrait { inset-inline: 0; inset-block-start: 76px; }
-  .artistPortrait img { object-position: 45% 37%; }
+  .artistPortrait img { object-position: 78% 22%; }
   .artistPortrait::after { background: linear-gradient(0deg,#12110efa,#12110d8f 32%,transparent 73%); }
   .artistTitle h1 { font-size: clamp(4.5rem, 17vw, 7.25rem); }
   .artistStory, .companyOpening, .companyProcess { grid-template-columns: 1fr; }

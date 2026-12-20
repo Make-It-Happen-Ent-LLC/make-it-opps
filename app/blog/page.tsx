@@ -6,6 +6,7 @@ import { isPrivatePreview } from '@/lib/public-seo';
 import { fieldNotesForDisplay } from '@/lib/field-notes-display';
 import { articleHref, editorialArchiveHref, editorialCategories, editorialDate, editorialEditions, isEditorialCategory } from '@/lib/djys-editorial';
 import styles from './field-notes.module.css';
+import { PublicMotion } from '@/app/components/PublicMotion';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Field Notes', description: 'Event planning notes from DJ YS.', alternates: { canonical: '/blog' }, robots: isPrivatePreview() ? { index: false, follow: false } : undefined };
@@ -19,7 +20,8 @@ export default async function FieldNotes({ searchParams }: Props) {
   return <div className="public-site" data-public-route="blog">
     <SiteHeader surface="paper" />
     <main id="main" className={styles.archive}>
-      <header className={styles.masthead}>
+      <PublicMotion />
+      <header className={styles.masthead} data-reveal="">
         <p className={styles.kicker}>DJ YS <span aria-hidden="true">/</span> {edition?.label ?? 'Journal'}</p>
         <h1>{edition?.title ?? 'Field Notes'}</h1>
         <p>{edition?.intro ?? 'Practical notes for the people planning weddings, shows, game nights, and company events.'}</p>

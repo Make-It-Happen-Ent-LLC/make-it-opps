@@ -7,6 +7,8 @@ import { careerSources, documentedCareer } from '@/lib/djys-about-sources';
 import { djYsPages } from '@/lib/djys-pages';
 import { metadataForPage, publicIdentityGraph, serializeJsonLd } from '@/lib/public-seo';
 import styles from './IdentityPages.module.css';
+import { ShaderField } from './ShaderField';
+import { PublicMotion } from './PublicMotion';
 
 type IdentityKey = 'about' | 'make-it-happen';
 const artist = djYsPages.about;
@@ -32,15 +34,17 @@ export function AboutJordan() {
   return <main id="main" className={`${styles.identity} ${styles.artist}`}>
     <section className={styles.artistOpening} aria-labelledby="about-title">
       <div className={styles.artistPortrait}>
-        <Image src="/media/studio-mic-hero.webp" alt="Jordan Townsend, DJ YS, at a studio microphone" fill sizes="(max-width: 760px) 100vw, 68vw" priority unoptimized />
+        <Image src="/media/upgrade/mic-composite.webp" alt="Jordan Townsend, DJ YS, on the microphone in front of a live crowd" fill sizes="(max-width: 760px) 100vw, 68vw" priority unoptimized />
       </div>
-      <div className={styles.artistTitle}>
+      <ShaderField tone="gold" />
+      <PublicMotion />
+      <div className={styles.artistTitle} data-reveal="">
         <p className={styles.kicker}>DJ YS <span> / </span> Twin Cities</p>
         <h1 id="about-title">Jordan <em>Townsend.</em></h1>
         <p>DJ and emcee. Formerly DJ YoungStar.</p>
         <div className={styles.actions}><GoldAction href={artist.ctaHref} text={artist.cta} /><Link href="#early-archive">Career archive <Arrow down /></Link></div>
       </div>
-      <p className={styles.artistCaption}>DJ YS <span> / </span> In the studio</p>
+      <p className={styles.artistCaption}>DJ YS <span> / </span> On the microphone</p>
     </section>
 
     <section id="early-archive" className={styles.earlyArchive} aria-labelledby="early-archive-title">
@@ -84,7 +88,9 @@ export function AboutJordan() {
 export function MakeItHappenCompany() {
   return <main id="main" className={`${styles.identity} ${styles.company}`}>
     <section className={styles.companyOpening} aria-labelledby="company-title">
-      <div className={styles.companyTitle}>
+      <ShaderField tone="paper" />
+      <PublicMotion />
+      <div className={styles.companyTitle} data-reveal="">
         <p className={styles.kicker}>The company <span> / </span> Twin Cities</p>
         <h1 id="company-title">Make It Happen <em>Entertainment</em></h1>
         <p>The Twin Cities company behind DJ YS’s wedding and corporate work. We plan the music and microphone cues with the people running your event, then Jordan takes it from there.</p>

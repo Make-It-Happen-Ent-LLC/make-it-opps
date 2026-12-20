@@ -15,6 +15,7 @@ import { EveLauncher } from '@/app/components/eve/EveLauncher';
 import { djYsPages } from '@/lib/djys-pages';
 import { CompactPublicInquiry } from '@/app/components/DestinationBooking';
 import { bookingEventType } from '@/lib/booking-context';
+import { ShaderField } from '@/app/components/ShaderField';
 
 import { metadataForPage, publicIdentityGraph, serviceGraph, serializeJsonLd } from '@/lib/public-seo';
 
@@ -46,7 +47,8 @@ export default async function PublicRoute({ params, searchParams }: Props) {
   const page = djYsPages[key];
   if (!page) notFound();
   const initialEventType = bookingEventType(query.event);
-  if (key === 'booking') return <div className="public-site mih-standard"><a className="skip-link" href="#main">Skip to content</a><SiteHeader bookingAnchor="#availability"/><main id="main" style={{paddingTop:'90px'}}><CompactPublicInquiry initialEventType={initialEventType}/></main><SiteFooter/><EveLauncher channel="customer" enabled={process.env.DJYS_EVE_ENABLED === 'true'} /></div>;
+  if (key === 'booking') return <div className="public-site mih-standard"><a className="skip-link" href="#main">Skip to content</a><SiteHeader bookingAnchor="#availability"/><main id="main" style={{paddingTop:'90px'}}><section style={{position:'relative',isolation:'isolate',minHeight:'42svh',display:'grid',alignItems:'end',padding:'7rem clamp(1.2rem,5vw,5rem) 2.4rem',overflow:'hidden',background:'#12100e',color:'#f3eadc'}}>{/* eslint-disable-next-line @next/next/no-img-element */}
+<img src="/media/upgrade/booth-scene.webp" alt="" width={2200} height={1237} style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',objectPosition:'62% 40%',zIndex:0}}/><ShaderField tone="violet"/><div style={{position:'relative',zIndex:2}}><p style={{margin:0,color:'#e8be6a',letterSpacing:'.14em',textTransform:'uppercase',fontSize:'.72rem'}}>DJ YS / Booking</p><h1 style={{margin:'.2em 0 0',fontFamily:'"MIH Anton", Impact, sans-serif',fontSize:'clamp(3.2rem,7vw,6.4rem)',lineHeight:.86,fontWeight:400,textTransform:'uppercase'}}>Tell me<br/>the night.</h1></div></section><CompactPublicInquiry initialEventType={initialEventType}/></main><SiteFooter/><EveLauncher channel="customer" enabled={process.env.DJYS_EVE_ENABLED === 'true'} /></div>;
   const consistentEvent = key.startsWith('weddings') || key === 'corporate-events' || key === 'sports';
   return <div data-public-route={key} className={consistentEvent ? `public-site noma-site event-world ${key.startsWith('weddings') || key === 'corporate-events' ? 'mih-led-world' : ''}` : 'public-site'}>
     {consistentEvent&&<DemoEntrance brand={key==='sports'?'djys':'mih'}/>}<a className="skip-link" href="#main">Skip to content</a>
