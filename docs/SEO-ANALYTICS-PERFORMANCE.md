@@ -71,9 +71,75 @@ Two cookieless layers, same event names:
 Privacy page copy (`lib/djys-pages.ts` → `/privacy` "Site interactions and external media") now
 discloses both layers.
 
+**Endpoint contract — `POST /api/analytics`** (`lib/analytics-endpoint.ts`, wired in
+`app/api/analytics/route.ts`, validation in `lib/analytics-events.ts`):
+
+| Status | Body | Meaning |
+| --- | --- | --- |
+| 201 | `{"ok":true}` | Event validated, rate-limit passed, row inserted into `audit_events`. |
+| 202 | `{"ok":false,"recorded":false}` | Accepted but **not** recorded: Neon/D1 storage or the rate limiter was unavailable/unconfigured. Telemetry is best-effort, so the route never returns a 5xx and never produces a browser console error; the server logs `[analytics] storage unavailable for <event>` (or `rate limiter unavailable`) and `recorded:false` keeps the response honest. This replaces the earlier `503 {"error":"Event not recorded"}` (which caused the local Lighthouse Best Practices 96). |
+| 400 | `{"error":"Invalid event"}` | Zod schema failure, restricted path, or malformed/empty JSON. |
+| 403 | `{"error":"Cross-origin requests are not allowed"}` | Browser `Origin` header does not match the request origin (or `PUBLIC_SITE_URL`). |
+| 413 | `{"error":"Event payload too large"}` | Body exceeds `ANALYTICS_MAX_BODY_BYTES` (512). |
+| 415 | `{"error":"Expected application/json"}` | Missing or non-JSON `content-type`. |
+| 429 | `{"error":"Too many requests…"}` + `retry-after` | Over 100 events / 10 min per salted IP+UA fingerprint; event not persisted. |
+
+All responses send `cache-control: no-store` and no `Access-Control-Allow-Origin` header. Event names
+are `page_view | booking_started | booking_completed | cta_clicked | media_played`; `room` is optional
+and limited to `arena | wedding | corporate | live | private | ""`. `path` must match
+`^/(?!/)[a-zA-Z0-9/_-]*$` (max 200 chars) and pass the shared public-path guard
+`lib/analytics-paths.ts` used by both `ConversionEvents.tsx` and the server: `admin`, `portal`,
+`proposal`, `api`, `account`, `eve`, auth and callback prefixes return 400 before rate limiting or
+storage.
+
+**CORS / CSRF / size / PII posture.** Same-origin only. A cross-origin browser `fetch` with
+`content-type: application/json` triggers a preflight that fails because no CORS headers are sent;
+`text/plain`/form "simple" cross-origin POSTs are rejected 415; an `Origin` header that is not the
+request origin (or `PUBLIC_SITE_URL`) is rejected 403. Non-browser callers without an `Origin` header
+(curl, smoke checks) are allowed and still rate-limited. The body is streamed through a 512-byte cap
+before JSON parsing. PII: `data_json` is built only by `analyticsDataJson()` →
+`{"room": <enum|null>}`; `name` goes to `action`, the pathname (query strings fail the regex) to
+`entity_id`, `actor_email` is the literal `'anonymous'`, and unknown request fields are stripped by
+Zod. No IP, user agent, cookie, email, phone or header value is persisted; the rate limiter stores
+only a salted SHA-256 fingerprint.
+
+**Retention (proposed, not executed by this change).** Anonymous conversion rows are operational
+telemetry, not business records; propose deleting rows older than 180 days, in batches to avoid long
+locks on Neon:
+
+```sql
+-- Neon Postgres: delete up to 10,000 expired conversion rows per batch; repeat until 0 rows.
+WITH expired AS (
+  SELECT ctid
+  FROM audit_events
+  WHERE entity_type = 'conversion'
+    AND actor_email = 'anonymous'
+    AND created_at < now() - interval '180 days'
+  LIMIT 10000
+)
+DELETE FROM audit_events AS a
+USING expired AS e
+WHERE a.ctid = e.ctid;
+
+-- D1 (SQLite) equivalent, where the D1 fallback is still in use:
+DELETE FROM audit_events
+WHERE entity_type = 'conversion'
+  AND actor_email = 'anonymous'
+  AND created_at < datetime('now', '-180 days');
+```
+
+Existing indexes `audit_created_idx (created_at)` and `audit_entity_idx (entity_type, entity_id)`
+cover the predicate. Schedule via a Neon scheduled query or a devops job. Keep the predicate
+`entity_type = 'conversion' AND actor_email = 'anonymous'` so real audit history for staff, portal
+and webhook actions is never touched. The 180-day period is a proposal for the owner/`docs` to
+confirm (`docs/SECURITY_AND_PRIVACY.md` still lists the retention schedule as an open launch
+decision).
+
 **How to verify**
 
-- Endpoint: `curl -s -X POST -H 'content-type: application/json' -d '{"name":"page_view","path":"/","room":""}' $SITE/api/analytics` → `201 {"ok":true}`.
+- Endpoint (stored): `curl -s -X POST -H 'content-type: application/json' -d '{"name":"page_view","path":"/","room":""}' $SITE/api/analytics` → `201 {"ok":true}`.
+- Endpoint (local / no DB): the same request → `202 {"ok":false,"recorded":false}` (no browser console error).
+- Contract tests: `node --experimental-strip-types --test tests/analytics-events.test.mjs` (wired into `npm run verify`).
 - Rows: query `audit_events` where `entity_type = 'conversion'` and `created_at >= now() - interval '1 hour'` on the target environment's Neon branch; expect one `page_view` per visited public path plus `booking_started` / `booking_completed` for a real form submission.
 - Vercel dashboard: Project → Analytics → Visitors/Page Views, or custom events (`booking_completed`) after a production visit.
 
@@ -119,9 +185,11 @@ CHROME_PATH="C:/Program Files/Google/Chrome/Application/chrome.exe" \
 
 Results for this pass are recorded in the kanban task `t_40e4d9b4` handoff (scores table for `/`, `/weddings`,
 `/corporate-events`, `/sports`, `/booking`, `/music`, `/about`, `/press`, `/private-events`, `/live`; desktop run
-on `/`). Accessibility (100) and SEO (100) meet the 90+ bar on every public route; Best Practices is 100 on
-Vercel deployments and 96 locally because the local build has no database (the best-effort `/api/analytics`
-POST answers 503). Performance improved from 43–64 to the range recorded in the handoff; the remaining
+on `/`). Accessibility (100) and SEO (100) meet the 90+ bar on every public route; Best Practices was 100 on
+Vercel deployments and 96 locally in that run because the local build had no database (the
+best-effort `/api/analytics` POST answered 503). The endpoint now answers
+`202 {"ok":false,"recorded":false}` when storage is unavailable (see §3), so local builds no longer
+log an analytics console error; re-measure before quoting a new local score. Performance improved from 43–64 to the range recorded in the handoff; the remaining
 mobile gap (LCP simulated render delay from initial JS/CSS/font payload) is tracked as a follow-up card
 because closing it requires splitting the single client `MIHReferenceHome` into server sections, per-route
 CSS splitting, and trimming the shared UI SDK chunks — a larger refactor than this pass.

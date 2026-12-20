@@ -14,6 +14,7 @@
 - trusted server-owned proposal and payment amounts
 - R2 document authorization through D1 metadata
 - audit events for public, admin, portal, and webhook actions
+- anonymous conversion telemetry: same-origin JSON `POST /api/analytics` with a 512-byte body cap; stores only event name, pathname and optional room enum in `audit_events` (`actor_email='anonymous'`, `entity_type='conversion'`), never IP, user agent, cookie, email or phone
 - private routes excluded from robots and sitemap
 - no secrets in source
 
