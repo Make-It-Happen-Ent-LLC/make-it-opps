@@ -71,6 +71,11 @@ Two cookieless layers, same event names:
 Privacy page copy (`lib/djys-pages.ts` → `/privacy` "Site interactions and external media") now
 discloses both layers.
 
+Canonical data contract — full event catalogue, payload rules, `POST /api/analytics` status contract
+(`201`/`202`/`400`/`403`/`413`/`415`/`429`, `no-store`), `audit_events` schema (incl. `created_at` as UTC
+text), privacy boundary, validated sample SQL and the proposed 180-day retention:
+[`docs/ANALYTICS-EVENTS.md`](ANALYTICS-EVENTS.md).
+
 **How to verify**
 
 - Endpoint: `curl -s -X POST -H 'content-type: application/json' -d '{"name":"page_view","path":"/","room":""}' $SITE/api/analytics` → `201 {"ok":true}`.

@@ -82,7 +82,10 @@ Two layers, same five event names: `page_view`, `booking_started`, `booking_comp
 `app/components/AvailabilityForm.tsx` (booking start/complete). Private and auth surfaces are
 skipped client-side: `/admin`, `/portal`, `/proposal`, `/api`, `/account`, `/eve`, `/login`,
 `/sign-out`, `/signin-with-chatgpt`, `/signout-with-chatgpt` and `/callback`.
-Full privacy boundary: `docs/SECURITY_AND_PRIVACY.md`.
+Full privacy boundary: `docs/SECURITY_AND_PRIVACY.md`. Canonical data contract — event catalogue, payload
+rules, `POST /api/analytics` status codes (`201`/`202`/`400`/`403`/`413`/`415`/`429`, `no-store`),
+`audit_events` column types (incl. `created_at` being UTC text), privacy boundary, validated sample SQL and
+the proposed 180-day retention — is [`docs/ANALYTICS-EVENTS.md`](ANALYTICS-EVENTS.md).
 
 ### First-party conversion log → Neon `audit_events`
 
@@ -91,7 +94,9 @@ rate-limits at 100 events per 10 minutes per hashed visitor fingerprint, and ins
 `audit_events` row: `actor_email = 'anonymous'`, `action` = event name, `entity_type = 'conversion'`,
 `entity_id` = page path, `data_json = {"room": ...}`, `created_at` (UTC text,
 `YYYY-MM-DD HH24:MI:SS`). Uses Neon when `DATABASE_URL` is set, otherwise the D1 binding.
-Answers `201 {"ok":true}`; `503 {"error":"Event not recorded"}` when it cannot write.
+Accepted status contract (PR #69): `201 {"ok":true}` when recorded; `202 {"ok":false,"recorded":false}` when
+storage or the rate limiter is unavailable (never a 5xx — replaces the earlier `503`); `400`/`403`/`413`/`415`/`429`
+for invalid payload, origin, size, content type and rate limit. See `docs/ANALYTICS-EVENTS.md` for the full table.
 
 ```bash
 curl -s -X POST -H 'content-type: application/json' \

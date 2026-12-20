@@ -42,6 +42,8 @@ Questionnaires, timelines, music preferences, messages, vendor details, contract
 
 The site uses two cookieless analytics layers, both off private surfaces, with the same five
 events: `page_view`, `booking_started`, `booking_completed`, `cta_clicked`, `media_played`.
+What each layer stores in full, what is never persisted, the recommended retention window and the
+validated SQL are in the canonical data contract [`docs/ANALYTICS-EVENTS.md`](ANALYTICS-EVENTS.md).
 
 | | First-party conversion log | Vercel Web Analytics |
 | --- | --- | --- |
