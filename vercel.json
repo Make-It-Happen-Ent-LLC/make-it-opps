@@ -2,6 +2,7 @@
   "git": {
     "deploymentEnabled": {
       "main": true,
+      "feat/**": true,
       "agent/**": true,
       "feature/**": true,
       "fix/**": true,

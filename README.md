@@ -18,7 +18,7 @@ Production website for Jordan Townsend (DJ YS) and Make It Happen Entertainment:
 
 ### Automatic deploys from `main`
 
-Pushing (or merging) to `main` triggers a Vercel production build through the GitHub–Vercel integration and promotes it to the production aliases. No manual step is required. `vercel.json` → `git.deploymentEnabled` restricts builds to `main` plus the prefixes `agent/**`, `feature/**`, `fix/**`, `chore/**`, `dependabot/**`, `board-factory/**`, `swarm/**`, `factory/**`, `review/**`, `release/**`, `hotfix/**`, `develop`, `dev`, `staging`, `preview/**`; all other branches are `false`. Pull requests from an allowed prefix get Preview deployments only.
+Pushing (or merging) to `main` triggers a Vercel production build through the GitHub–Vercel integration and promotes it to the production aliases. No manual step is required. `vercel.json` → `git.deploymentEnabled` restricts builds to `main` plus the prefixes `feat/**`, `agent/**`, `feature/**`, `fix/**`, `chore/**`, `dependabot/**`, `board-factory/**`, `swarm/**`, `factory/**`, `review/**`, `release/**`, `hotfix/**`, `develop`, `dev`, `staging`, `preview/**`; all other branches are `false`. Pull requests from an allowed prefix get Preview deployments only. Preview builds for an allowlisted branch still fail pre-build (`BUILD_FAILED` / `Resource provisioning failed`) while the preview Neon project `dj-ys-preview-neon` is at its branch limit — that is a Neon/Vercel-infra condition, not a `vercel.json` one.
 
 ### One-command manual deploy
 
