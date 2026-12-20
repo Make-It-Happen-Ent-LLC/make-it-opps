@@ -329,7 +329,7 @@ export const djYsPages: Record<string, DjYsPage> = {
       },
       {
         "title": "Site interactions and external media",
-        "body": "The site records page views, booking starts and completed bookings with a selected room, without analytics cookies. Aggregate page views are also counted by Vercel Web Analytics without cookies or cross-site identifiers. If email delivery is configured, the inquiry details are sent through the email provider to the team and a receipt to you. Playing externally hosted media may connect to its provider."
+        "body": "The site records page views, booking starts, completed bookings, booking-link clicks and media plays with the event name, page path and selected room only — no names, emails, or other personal details — without analytics cookies. Vercel Web Analytics counts aggregate page views and the same custom event names without cookies or cross-site identifiers, and is filtered to public routes only: events from private routes (proposals, admin, client portal, account, sign-in and sign-up, and thank-you pages) are dropped before they are sent, and query strings are never included. If email delivery is configured, the inquiry details are sent through the email provider to the team and a receipt to you. Playing externally hosted media may connect to its provider."
       }
     ],
     "cta": "Contact the team",

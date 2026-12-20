@@ -1,8 +1,8 @@
-import { Analytics } from '@vercel/analytics/next';
 import type { Metadata, Viewport } from 'next';
 import { publicSiteUrl } from '@/lib/public-seo';
 import './fonts.css';
 import { ConversionEvents } from './components/ConversionEvents';
+import { SiteAnalytics } from './components/SiteAnalytics';
 import { RoomContext } from './components/RoomContext';
 import './globals.css';
 import './public-v2.css';
@@ -50,5 +50,5 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#07050b' };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>{children}<RoomContext /><ConversionEvents />{process.env.VERCEL ? <Analytics /> : null}</body></html>;
+  return <html lang="en"><body>{children}<RoomContext /><ConversionEvents />{process.env.VERCEL ? <SiteAnalytics /> : null}</body></html>;
 }

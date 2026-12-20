@@ -70,10 +70,21 @@
 
 .heroActions .nextAction {
   padding-inline: 1px;
-  color: #000;
   text-decoration: underline;
   text-decoration-color: currentColor;
   text-underline-offset: 5px;
+}
+
+/* Dark journey heroes (sports, corporate-events, live, live-music, private-events) sit on
+   image + dark wash: the underlined action must be light. /private-events inherits dark
+   wedding-theme ink, so the colour is set explicitly rather than inherited. */
+.journey .heroActions .nextAction {
+  color: var(--journey-paper);
+}
+
+/* Only the light split heroes (paper background, ink text) use the black link. */
+.splitJourney .heroActions .nextAction {
+  color: #000;
 }
 
 .journey :global(.px-hero-copy) h1 {

@@ -34,7 +34,7 @@ export function AvailabilityForm({ initialEventType = '', headingAs: Heading = '
   },[initialEventType]);
 
   useEffect(() => {
-    const heading = formRef.current?.querySelector<HTMLElement>(`[data-form-step="${step}"] h3`);
+    const heading = formRef.current?.querySelector<HTMLElement>(`[data-form-step="${step}"] :is(h2, h3)`);
     if (heading && previousStepRef.current !== step) heading.focus();
     previousStepRef.current = step;
   }, [step]);
