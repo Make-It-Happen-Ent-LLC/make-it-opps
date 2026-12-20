@@ -1,19 +1,23 @@
-import { z } from 'zod';
 import { enforceNeonPublicRateLimit } from '@/lib/neon-public-limit';
 import { getNeonDb } from '@/db/neon';
 import { auditEvents } from '@/db/neon-schema';
-const schema=z.object({name:z.enum(['page_view','booking_started','booking_completed']),path:z.string().regex(/^\/[a-zA-Z0-9/_-]*$/).max(200),room:z.enum(['arena','wedding','corporate','live','private','']).optional()});
-export async function POST(request:Request){
-  const data=schema.safeParse(await request.json().catch(()=>null));if(!data.success)return Response.json({error:'Invalid event'},{status:400});
-  try{
+import { analyticsDataJson } from '@/lib/analytics-events';
+import { handleAnalyticsRequest } from '@/lib/analytics-endpoint';
 
-      const db = getNeonDb();
-      const limited = await enforceNeonPublicRateLimit(db,request,'analytics',{limit:100,windowMs:600000});
-      if (limited) return limited;
-      await db.insert(auditEvents).values({
-        actorEmail: 'anonymous', action: data.data.name, entityType: 'conversion',
-        entityId: data.data.path, dataJson: JSON.stringify({room:data.data.room||null}),
+export const dynamic = 'force-dynamic';
+
+export async function POST(request: Request) {
+  return handleAnalyticsRequest(request, {
+    rateLimit: (req) => enforceNeonPublicRateLimit(getNeonDb(), req, 'analytics', { limit: 100, windowMs: 600000 }),
+    persist: async (event) => {
+      // Only the validated `room` enum may enter data_json — never path, email, IP or header values.
+      await getNeonDb().insert(auditEvents).values({
+        actorEmail: 'anonymous',
+        action: event.name,
+        entityType: 'conversion',
+        entityId: event.path,
+        dataJson: analyticsDataJson(event),
       });
-      return Response.json({ok:true},{status:201});
-  }catch{return Response.json({error:'Event not recorded'},{status:503});}
+    },
+  });
 }

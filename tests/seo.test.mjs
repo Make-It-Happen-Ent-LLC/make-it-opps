@@ -29,12 +29,18 @@ test('Make It Happen’s company experience has its own canonical URL', () => {
 });
 test('identity and service graphs use stable IDs with no fabricated local claims', () => {
   const graph = publicIdentityGraph()['@graph'];
-  assert.deepEqual(graph.map(item => item['@type']), ['Person', 'EntertainmentBusiness']);
+  assert.deepEqual(graph.map(item => item['@type']), ['Person', ['EntertainmentBusiness', 'LocalBusiness'], 'WebSite']);
+  const [person, business, site] = graph;
+  assert.equal(person.name, 'Jordan Townsend');
+  assert.equal(site.url, `${publicSiteUrl()}/`);
+  assert.equal(business.employee['@id'], person['@id']);
   const service = serviceGraph('weddings');
   assert.equal(service.provider['@id'], `${publicSiteUrl()}/#make-it-happen`);
   assert.equal(service['@type'], 'Service');
+  assert.equal(service.areaServed[0].name, 'Minneapolis');
   assert.equal(serviceGraph('contact'), null);
-  assert(!JSON.stringify(graph).match(/aggregateRating|PostalAddress|LocalBusiness|priceRange/));
+  assert(canonicalPublicPaths.includes('/private-events'));
+  assert(!JSON.stringify(graph).match(/aggregateRating|PostalAddress|priceRange/));
   assert(!JSON.stringify(service).match(/aggregateRating|offers|price/));
 });
 test('private-page metadata cannot gain indexable schema and JSON-LD escapes scripts', () => {

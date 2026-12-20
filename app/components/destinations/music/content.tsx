@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { Metadata } from "next";
 import { SiteHeader } from "@/app/components/SiteHeader";
 import { SiteFooter } from "@/app/components/SiteFooter";
+import { PhotoGallery } from "@/app/components/PhotoGallery";
 import s from "./music-edit.module.css";
 
 export const dynamic = "force-dynamic";
@@ -36,6 +37,7 @@ export default function MusicPreview(){
           <figcaption>Selection notes / At the decks</figcaption>
         </figure>
       </section>
+      <PhotoGallery/>
       <section className={s.close} aria-labelledby="music-book"><p className={s.kicker}>02 / Booking</p><h2 id="music-book">Tell us about<br/><em>the set.</em></h2><Link href="/live#booking-dates">Discuss a live set <span aria-hidden="true">↗</span></Link></section>
     </main>
     <SiteFooter/>
