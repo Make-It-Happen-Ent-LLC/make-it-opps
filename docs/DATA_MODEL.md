@@ -1,67 +1,21 @@
-# Data Model
+# Neon data model
 
-## Identity and people
+`db/neon-schema.ts` defines 35 PostgreSQL tables. Drizzle uses the lazy Postgres.js client in `db/neon.ts` with `prepare: false` for transaction pooling. Review generated SQL in `drizzle/neon/` and test migrations on a separate Neon branch. Keep migration history and the Drizzle journal together.
 
-- `staff_members`: internal access roles and active state
-- `contacts`: normalized people and organizations
-- `client_groups`: couple, family, planner, venue, company, or agency unit
-- `portal_memberships`: client, partner, parent, planner, and staff collaboration roles
+| Domain | Tables | Relationship or constraint |
+| --- | --- | --- |
+| Access | `staff_members`, `portal_memberships` | Staff subjects are unique. Portal subjects are scoped to a client group. Both use `clerk_user_id`. |
+| Customer records | `contacts`, `client_groups`, `leads`, `lead_notes`, `attribution_touches` | An inquiry connects a contact and group with a lead, source and follow-up work. |
+| Scheduling | `events`, `bookings`, `availability_blocks`, `tasks` | Keep business dates in America/Chicago. An inquiry alone does not secure a booking. |
+| Commercial | `packages`, `proposals`, `proposal_items`, `contracts`, `payment_schedules` | Derive proposal line values on the server. Use integer cents for proposal totals. |
+| Planning | `questionnaire_responses`, `timeline_items`, `music_requests`, `vendors`, `messages`, `documents` | Scope reads and writes to authorized bookings. Document records hold keys and visibility for private objects. |
+| Shows | `shows`, `guest_list_entries` | Guest registrations are associated with an individual show. |
+| Publishing | `content_pages`, `credentials`, `site_editor_documents`, `site_editor_history` | Keep current editorial state, provenance and change history distinct. |
+| Operations | `settings`, `integrations`, `automation_runs`, `schema_version` | Track configuration, integration state, execution history and schema readiness. |
+| Enforcement | `rate_limits`, `audit_events`, `eve_session_owners` | Keep rate windows, command traces and channel ownership on the server. |
 
-## Sales and attribution
+## Retries and identity
 
-- `leads`
-- `lead_notes`
-- `attribution_touches`
-- `tasks`
+`audit_command_retry_unique` indexes actor email, action and the textual `submissionKey` in audit JSON when the key is a string. Record a command and its audit in one transaction. Retain the submission key when retrying a request. This deduplication key never grants access.
 
-## Scheduling and delivery
-
-- `events`
-- `availability_blocks`
-- `bookings`
-- `packages`
-
-## Commercial records
-
-- `proposals`
-- `proposal_items`
-- `contracts`
-- `payment_schedules`
-
-## Client planning
-
-- `questionnaire_responses`
-- `timeline_items`
-- `music_requests`
-- `vendors`
-- `messages`
-- `documents`
-
-## Live and audience operations
-
-- `shows`
-- `guest_list_entries`
-
-## Content governance
-
-- `credentials`
-- `content_pages`
-
-## Platform operations
-
-- `automation_runs`
-- `integrations`
-- `settings`
-- `audit_events`
-- `rate_limits`
-- `schema_version`
-
-## Key invariants
-
-- Inquiry `submission_key` is unique.
-- Contact email is unique and normalized.
-- Proposal public tokens are unique and totals remain server-owned.
-- Guest-list email is unique per show.
-- Portal membership is unique per client group and email.
-- Credentials cannot publish unless evidence and rights states pass the server guard.
-- Private document access is derived from staff identity or active portal membership, never from URL possession alone.
+`eve_session_owners` uses `session_id` as its primary key and stores the channel and principal. A session cannot be resumed under a different principal. See [security](SECURITY_AND_PRIVACY.md) and [Eve](EVE_AGENTS.md).

@@ -1,10 +1,10 @@
 # Tech Stack & Official Package Rules
 
-Baseline commit: `ee395061a093ba321bfc586906fb4ef631e1085f` (`review/djys-integrated`), promoted onto `v2-trunk` with Cloudflare Worker, D1, Wrangler, and Vinext legacy code removed and Cloudflare R2 retained strictly via S3-compatible HTTPS.
+Track A builds on the integrated design from `ee395061a093ba321bfc586906fb4ef631e1085f`. See [integrations](INTEGRATIONS.md) for service boundaries and [verification](VERIFICATION.md) for acceptance checks.
 
 ## 1. Official Package Invariants (Inline Reference for Agents)
 
-- **Node.js `26.x` (`engines.node: ">=24.0.0"`):** Vercel Eve (`eve` `1.0.0-rc.3`) requires Node `>=24`. Node's native TypeScript runner (`node --experimental-strip-types --test`) runs the PGlite and unit suites without a compile step.
+- **Node.js `26.x` (`engines.node: ">=24.0.0"`):** Vercel Eve (`eve` `1.14.0`) requires Node `>=24`. Node's native TypeScript runner (`node --experimental-strip-types --test`) runs the PGlite and unit suites without a compile step.
 - **Next.js `16.4.5` (`next`, `eslint-config-next`):**
   - Middleware is named **`proxy.ts`** at the project root (not `middleware.ts`).
   - `npm run build` executes in CI with zero secrets. Never invoke database/storage/model initializers at module top-level when unconfigured.
@@ -25,12 +25,12 @@ Baseline commit: `ee395061a093ba321bfc586906fb4ef631e1085f` (`review/djys-integr
 - **Cloudflare R2 via AWS S3 SDK (`@aws-sdk/client-s3` `^3.1161.0`):**
   - `S3Client` in `lib/neon-storage.ts` MUST keep **`forcePathStyle: true`** and `maxAttempts: 2` for custom S3 endpoints.
   - `lib/private-storage-config.ts` validates `DJYS_STORAGE_PROVIDER="r2"`, 32-hex `DJYS_R2_ACCOUNT_ID`, optional `DJYS_R2_JURISDICTION` (`us` | `eu` | `fedramp`), allowlisted `DJYS_R2_BUCKET` (`dj-ys-media` | `dj-ys-files`), and `region: "auto"` against `https://<id>[.<zone>].r2.cloudflarestorage.com/`. Never fall back to another bucket on misconfiguration.
-- **Vercel Eve (`eve` `1.0.0-rc.3`) & `jose` (`6.2.15`):**
+- **Vercel Eve (`eve` `1.14.0`) & `jose` (`6.2.15`):**
   - `next.config.ts` wraps `withEve(nextConfig)` (`eve/next`) only when `DJYS_EVE_ENABLED === "true"`.
   - Eve route auth (`eveChannel({ auth: [...] })`) does **not** automatically enforce per-session ownership; `agents/*/channels/eve.ts` must enforce `claimEveSessionOwner` on `session.started` and `isEveSessionOwner` (`eve_session_owners` table) on every message, approval, and GET stream.
   - Customer agent (`agents/customer`) compiles exactly **3** tools: `browse_packages`, `check_event_window`, `submit_inquiry` (`approval: always()`).
   - Operations agent (`agents/operations`) compiles exactly **4** tools: `list_leads`, `create_followup_task`, `draft_proposal` (`approval: always()`), `find_businesses`.
-- **AI SDK 7 (`ai` `7.0.179`, `@ai-sdk/openai-compatible` `3.0.84`, `@ai-sdk/openai` `4.0.122`):**
+- **AI SDK 7 (`ai` `7.1.5`, `@ai-sdk/openai-compatible` `3.0.105`, `@ai-sdk/openai` `4.0.134`):**
   - `experimental_decide` classifies explicit `audience` + `format` enums via `typesafe-ai/jev` (2.5s timeout, 0 retries) with deterministic local fallback (`suggestBooking`).
   - `createOpenAICompatible({ name: "omniroute", baseURL, apiKey, includeUsage: true })` powers Eve with zero silent fallback to other billing accounts.
 - **Generative UI (`@json-render/core` & `@json-render/react` `0.24.0`):**

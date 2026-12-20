@@ -6,14 +6,25 @@ This ExecPlan is a living document. Update `Progress`, `Surprises & Discoveries`
 Align every Markdown document in the repository with the un-gated `ee395061a` Next.js 16 + Clerk + Neon PostgreSQL 18 + Cloudflare R2 (S3 HTTPS) + Vercel Eve architecture so zero stale references to ChatGPT Sites, D1 `DB`, Worker `FILES`, or temporary PR #4 migration logs remain.
 
 ## Progress
-- [ ] Milestone 1: Rewrite root `README.md`, `SPEC.md`, and `DESIGN.md` (folding in Tailwind v4 `@theme inline`, shadcn `components/ui/*`, `@ui-sdk/react`, `@json-render/react`, and `InquiryRecordsTable` attribution).
-- [ ] Milestone 2: Promote `docs/REALTIME.md` and `docs/EVE_AGENTS.md` from `docs/migration/`, and delete obsolete `docs/migration/*` and `docs/AUTH_MIGRATION_MAP.md`.
-- [ ] Milestone 3: Update `docs/DATA_MODEL.md` (35 tables), `docs/SECURITY_AND_PRIVACY.md`, `docs/INTEGRATIONS.md`, `docs/FEATURE_MATRIX.md`, `docs/OPERATIONS_RUNBOOK.md`, `docs/VERIFICATION.md`, `docs/LAUNCH_CHECKLIST.md`, and `private-assets/README.md`.
+- [x] (2026-12-20 11:20 UTC) Milestone 1: Rewrite root `README.md`, `SPEC.md`, and `DESIGN.md` (folding in Tailwind v4 `@theme inline`, shadcn `components/ui/*`, `@ui-sdk/react`, `@json-render/react`, and `InquiryRecordsTable` attribution).
+- [x] (2026-12-20 11:21 UTC) Milestone 2: Promote `docs/REALTIME.md` and `docs/EVE_AGENTS.md` from `docs/migration/`, and delete obsolete `docs/migration/*` and `docs/AUTH_MIGRATION_MAP.md`.
+- [x] (2026-12-20 11:22 UTC) Milestone 3: Update `docs/DATA_MODEL.md` (35 tables), `docs/SECURITY_AND_PRIVACY.md`, `docs/INTEGRATIONS.md`, `docs/FEATURE_MATRIX.md`, `docs/OPERATIONS_RUNBOOK.md`, `docs/VERIFICATION.md`, `docs/LAUNCH_CHECKLIST.md`, and `private-assets/README.md`.
+
+- 2026-12-20 11:20 UTC — Rewrote the quickstart, product contract, feature matrix and design reference.
+
+- 2026-12-20 11:21 UTC — Promoted Realtime and Eve references with current authorization, renewal, provider and tool contracts. Removed superseded migration artifacts.
+
+- 2026-12-20 11:22 UTC — Documented 35 tables and the retry index, scoped roles, private assets, integrations, recovery and release checks. Updated package references and the Rooms decision guide.
+
+## Acceptance
+
+The documentation scan returned no matches and all 35 schema tables are listed. The structural gate, npm audit, 250 tests with typecheck and lint, Eve manifests (3 customer tools and 4 operations tools), and a build with empty database and Clerk variables passed. Live inference and provider configuration remain outside these checks.
 
 ## Surprises & Discoveries
-- *(Record any provenance JSON files required by remaining tests—do not delete media provenance JSONs referenced by active tests.)*
+- The design history recorded the final Records Table adaptation after the initial catalog review. Asset tests still read docs/drive-assets-rc.json.
 
 ## Decision Log
+- Credit the integrated 21st.dev adaptation and retain the provenance ledgers. Separate offline compile checks from requests to live providers.
 - **Decision:** Keep media provenance JSON ledgers (`docs/drive-assets-rc.json`, `docs/launch-media-2026-11-04.json`, `docs/media-manifest.json`, etc.) if referenced by active asset tests, while deleting obsolete prose migration logs in `docs/migration/`.
   **Rationale:** Preserves media rights traceability without confusing engineers or coding agents about the runtime stack.
 

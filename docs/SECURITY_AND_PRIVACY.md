@@ -1,48 +1,21 @@
-# Security and Privacy
+# Security and privacy
 
-## Implemented controls
+## Access boundaries
 
-- TypeScript strict mode
-- Zod validation at public and protected API boundaries
-- Sign in with ChatGPT identity headers
-- server-side staff and portal authorization
-- owner-only staff management
-- D1 idempotency keys for inquiries
-- hashed, windowed D1 rate limits for public submissions
-- honeypot fields on inquiry and guest-list forms
-- webhook signature verification
-- trusted server-owned proposal and payment amounts
-- R2 document authorization through D1 metadata
-- audit events for public, admin, portal, and webhook actions
-- private routes excluded from robots and sitemap
-- no secrets in source
+Clerk middleware in `proxy.ts` supplies session context. Server handlers resolve `auth()` and verified identity before authorizing a request. The compatibility helper in `app/chatgpt-auth.ts` uses Clerk. Never accept identity from a request header, form field or email alone.
 
-## Data classification
+- The bootstrap owner must match `DJYS_BOOTSTRAP_OWNER_SUBJECT`. Additional staff require an active record with the same Clerk subject and verified email. Check the capability for each operation.
+- An invited portal member can claim a matching invitation atomically. Subsequent access is subject-bound and limited to the correct client group and booking. Reject revoked or mismatched memberships.
+- Exclude prices, totals, payment schedules, payment and signing links, contracts and invoices from planner and non-finance responses. Apply filtering before serialization, including exports and file downloads.
 
-### Public
+## Public inputs and external services
 
-Approved website copy, public event information, approved credential wording, and rights-cleared media.
+Validate payloads and use Neon rate windows. `lib/neon-public-limit.ts` derives a salted fingerprint from the client address and user agent, scoped by namespace and window. A missing or short `RATE_LIMIT_SALT` fails closed. Use at least 32 characters. Respect HTTP 429 and `Retry-After`. Keep submission keys stable across retries.
 
-### Business confidential
+Limit Firecrawl to business discovery and strip personal contact details. The Rooms endpoint accepts same-origin, bounded JSON. Validate both the recommendation and the fixed `@json-render` component and action catalog. Do not send contact information to the classifier. See [Rooms](ROOMS-DECISION-ASSIST.md).
 
-Lead details, proposal values, event notes, attribution, tasks, integration state, and reports.
+## Private data
 
-### Client private
+Authorize server-sealed queries and renewals for [Realtime](REALTIME.md). Scope [Eve](EVE_AGENTS.md) tokens and session ownership per channel and user. Validate webhooks before changing any record. Never store raw card data.
 
-Questionnaires, timelines, music preferences, messages, vendor details, contract metadata, payment status, and private documents.
-
-### Never store in this Site
-
-- payment-card numbers, CVV, or raw card-entry data;
-- protected health information;
-- provider secret keys in database rows or client code;
-- identity documents unless a separate approved need and retention policy exists.
-
-## Launch decisions still required
-
-- privacy notice and retention schedule;
-- data deletion and access-request process;
-- approved client/member roles;
-- vendor processor terms;
-- public claim and logo/media permissions;
-- production incident and account-recovery owner.
+Use [private storage](R2-STORAGE.md) with bucket-scoped credentials and HTTPS. Check visibility before fetching a file and stream it with `private, no-store`. Keep object URLs, tokens, query seals, personal data and provider secrets out of logs and browser bundles. Record sanitized status codes and request identifiers during incident response.

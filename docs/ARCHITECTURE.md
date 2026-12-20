@@ -1,5 +1,7 @@
 # Architecture
 
+See [Realtime](REALTIME.md), [Eve](EVE_AGENTS.md) and [the data model](DATA_MODEL.md) for service contracts.
+
 ## System Map
 
 ```text
@@ -43,10 +45,10 @@ VERCEL ROUTING & SERVER BOUNDARY (proxy.ts + Route Handlers)
 ```
 
 ## Single Persistence & Transaction Model
-Neon PostgreSQL 18 (`db/neon.ts`, `db/neon-schema.ts`) is the sole database. Every write executes inside `db.transaction(async (tx) => ...)` alongside an `audit_events` row. Client retries carrying a `submissionKey` are deduplicated by the partial unique index `audit_command_retry_unique`.
+Neon PostgreSQL 18 (`db/neon.ts`, `db/neon-schema.ts`) is the sole database. Business commands run inside a database transaction with their audit record. Storage writes use compensating cleanup if persistence fails. Client retries carrying a `submissionKey` are deduplicated by the partial unique index `audit_command_retry_unique`.
 
 ## Private Storage Boundary (Cloudflare R2 S3 HTTPS)
-Private client documents and the 87-file `brand-archive/` vault live in Cloudflare R2 (`dj-ys-media` or `dj-ys-files` via `https://<account_id>.r2.cloudflarestorage.com/`) when `DJYS_STORAGE_PROVIDER=r2`, or Neon Object Storage when unset. Public bucket access is disabled. Uploads validate size (`<= 15 MB`) and MIME type before writing to S3/R2 and clean up orphaned keys on database rollback; downloads stream through Next.js Route Handlers only after capability and membership checks succeed.
+Private client documents and the 87-file `brand-archive/` vault live in Cloudflare R2 (`dj-ys-media` or `dj-ys-files` via `https://<account_id>.r2.cloudflarestorage.com/`) when `DJYS_STORAGE_PROVIDER=r2`, or Neon Object Storage when unset. Public bucket access is disabled. Uploads validate size (`<= 15 MB`) and MIME type before writing to S3/R2 and clean up orphaned keys on database rollback. Downloads stream through Next.js Route Handlers only after capability and membership checks succeed.
 
 ## Identity, RBAC & Session Isolation
 - **Staff:** `DJYS_BOOTSTRAP_OWNER_SUBJECT` identifies the primary `owner`. Additional staff require an active `staff_members` row matching both `clerk_user_id` and verified `email`. Non-finance roles (`sales`, `operations`, `content`, `staff`) never receive revenue, payment schedule, or financial document data.
