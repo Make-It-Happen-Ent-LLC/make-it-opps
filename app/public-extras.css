@@ -118,3 +118,18 @@
 @media (prefers-reduced-motion: reduce) {
   .pg-frame img, .pg-open:hover .pg-frame img { transition: none; transform: none; }
 }
+
+/* Offscreen proof sections skip initial style/layout work (sections with sticky children excluded). */
+.public-site .px-page > section:not(.px-hero):not(.px-detail),
+.public-site .nl-wedding > section:not(.nl-wedding-hero) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
+}
+
+/* Decorative watermark is drawn as generated content so it is not exposed as low-contrast text. */
+.px-conviction > span::before { content: attr(data-watermark); }
+
+/* Private-events pages reuse the px-theme-wedding palette on light proof sections. */
+.px-theme-wedding .px-detail .px-kicker,
+.px-theme-wedding .px-detail article > span { color: #6b5220; }
+.px-theme-wedding .px-final > a { background: #15120f; border-color: #15120f; color: #fff; }

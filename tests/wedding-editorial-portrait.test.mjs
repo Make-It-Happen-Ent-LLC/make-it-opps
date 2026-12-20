@@ -16,7 +16,7 @@ test('wedding hero uses cropped owner stills and keeps Adobe smile off the page'
   assert.ok(page.includes(mobile));
   assert.ok(page.includes(reception));
   assert.ok(page.includes('max-width: 760px'));
-  assert.match(page, /fill[\s\S]*priority[\s\S]*unoptimized[\s\S]*sizes=/);
+  assert.match(page, /fill[\s\S]*(priority|preload)[\s\S]*unoptimized[\s\S]*sizes=/);
   assert.match(page, /nl-wedding-hero-stage|nl-wedding-hero-plate|WeddingHeroAtmosphere/);
   assert.match(page, /Make It Happen/);
   assert.doesNotMatch(page, /nl-wedding-jordan-chip/);

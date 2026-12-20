@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import {heroScenes,heroBookingHref} from '../lib/djys-hero-scenes.ts';
 test('the original Arena opening is neutral until a visitor explicitly picks one of four scenes',()=>{
  assert.deepEqual(heroScenes.map(x=>x.id),['arena','wedding','corporate','nightlife']);
- assert.equal(heroScenes[0].poster,'/media/arena-hero-poster.jpg');
+ assert.equal(heroScenes[0].poster,'/media/arena-hero-poster.webp');
  assert.equal(heroBookingHref(null),'/booking');
  assert.equal(heroBookingHref('nightlife'),'/booking?event=nightlife');
  for(const s of heroScenes) assert(fs.existsSync('public'+s.poster));

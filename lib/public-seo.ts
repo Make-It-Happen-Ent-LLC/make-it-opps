@@ -41,11 +41,29 @@ export function metadataForPage(key: string, page: { title: string; description:
 }
 
 export const serializeJsonLd = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
+
+// Published profiles linked from SiteHeader/SiteFooter. Used for schema sameAs only.
+export const publicSocialProfiles = [
+  'https://www.instagram.com/dj_ys/',
+  'https://www.tiktok.com/@dj_ys',
+  'https://www.youtube.com/djyoungstar651',
+  'https://www.facebook.com/YoungStar651',
+] as const;
+
+// Service area only: the site publishes no street address or phone number.
+export const publicServiceArea = [
+  { '@type': 'City', name: 'Minneapolis' },
+  { '@type': 'City', name: 'Saint Paul' },
+  { '@type': 'AdministrativeArea', name: 'Twin Cities metropolitan area, Minnesota' },
+  { '@type': 'State', name: 'Minnesota' },
+] as const;
+
 export function publicIdentityGraph() {
   const base = publicSiteUrl();
   return { '@context': 'https://schema.org', '@graph': [
-    { '@type': 'Person', '@id': `${base}/#dj-ys`, name: 'Jordan Townsend', alternateName: 'DJ YS', url: `${base}/about`, jobTitle: 'Professional DJ', homeLocation: { '@type': 'Place', name: 'Twin Cities, Minnesota' } },
-    { '@type': 'EntertainmentBusiness', '@id': `${base}/#make-it-happen`, name: 'Make It Happen Entertainment', alternateName: 'MIH', url: `${base}/make-it-happen`, description: 'Wedding and corporate event DJ and emcee services in the Twin Cities, Minnesota.' },
+    { '@type': 'Person', '@id': `${base}/#dj-ys`, name: 'Jordan Townsend', alternateName: 'DJ YS', url: `${base}/about`, jobTitle: 'Professional DJ and emcee', description: 'Twin Cities DJ and emcee performing as DJ YS across arenas, live stages, nightlife, weddings and corporate events.', image: `${base}/og-about.jpg`, worksFor: { '@id': `${base}/#make-it-happen` }, homeLocation: { '@type': 'Place', name: 'Twin Cities, Minnesota' }, areaServed: publicServiceArea, sameAs: publicSocialProfiles, knowsAbout: ['DJ performance', 'Emcee and microphone hosting', 'Event music programming', 'Arena and stadium game-night entertainment'] },
+    { '@type': ['EntertainmentBusiness', 'LocalBusiness'], '@id': `${base}/#make-it-happen`, name: 'Make It Happen Entertainment', alternateName: 'MIH', url: `${base}/make-it-happen`, description: 'Wedding and corporate event DJ and emcee services in the Twin Cities, Minnesota.', image: `${base}/og-home.jpg`, logo: `${base}/icon-512.png`, employee: { '@id': `${base}/#dj-ys` }, areaServed: publicServiceArea, sameAs: publicSocialProfiles, contactPoint: [{ '@type': 'ContactPoint', '@id': `${base}/#booking-contact`, contactType: 'Booking and event inquiries', url: `${base}/booking`, areaServed: 'US-MN', availableLanguage: 'English' }] },
+    { '@type': 'WebSite', '@id': `${base}/#website`, url: `${base}/`, name: 'DJ YS + Make It Happen Entertainment', inLanguage: 'en-US', publisher: { '@id': `${base}/#make-it-happen` } },
   ] };
 }
 
@@ -60,5 +78,5 @@ export function serviceGraph(key: string) {
   const service = services[key];
   if (!service) return null;
   const base = publicSiteUrl();
-  return { '@context': 'https://schema.org', '@type': 'Service', '@id': `${base}/${key}#service`, name: service.name, serviceType: service.serviceType, url: `${base}/${key}`, provider: { '@id': `${base}/#${service.provider}` }, areaServed: [{ '@type': 'Place', name: 'Twin Cities, Minnesota' }] };
+  return { '@context': 'https://schema.org', '@type': 'Service', '@id': `${base}/${key}#service`, name: service.name, serviceType: service.serviceType, url: `${base}/${key}`, provider: { '@id': `${base}/#${service.provider}` }, areaServed: publicServiceArea };
 }

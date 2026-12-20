@@ -19,5 +19,5 @@ export function MonogramReveal(){
   observer.observe(el);const stop=()=>{if(motion.matches)setActive(false)};motion.addEventListener('change',stop);
   return()=>{observer.disconnect();motion.removeEventListener('change',stop)};
  },[]);
- return <div className="nm-monogram-reveal" data-ready={active&&ready} ref={host}><Image src="/media/djys-monogram-studio.png" alt="DJ YS monogram" fill unoptimized sizes="(max-width:700px) 90vw, 380px"/>{active&&<CanvasErrorBoundary onError={onError}><div className="nm-monogram-canvas"><Canvas onReady={onReady}/></div></CanvasErrorBoundary>}<span>Original mark. Unmistakable presence.</span></div>;
+ return <div className="nm-monogram-reveal" data-ready={active&&ready} ref={host}><Image src="/media/djys-monogram-studio.webp" alt="DJ YS monogram" fill unoptimized sizes="(max-width:700px) 90vw, 380px"/>{active&&<CanvasErrorBoundary onError={onError}><div className="nm-monogram-canvas"><Canvas onReady={onReady}/></div></CanvasErrorBoundary>}<span>Original mark. Unmistakable presence.</span></div>;
 }

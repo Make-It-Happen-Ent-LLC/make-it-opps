@@ -18,5 +18,5 @@ export function ScrollController(){
   document.addEventListener('visibilitychange',scroll);window.addEventListener('scroll',scroll,{passive:true});window.addEventListener('resize',change);motion.addEventListener('change',change);
   return()=>{document.removeEventListener('visibilitychange',scroll);observer.disconnect();cancelAnimationFrame(raf);window.removeEventListener('scroll',scroll);window.removeEventListener('resize',change);motion.removeEventListener('change',change)};
  },[]);
- return <div className="nm-controller" ref={host}><Image src="/media/djys-flx10-poster.png" alt="DJ controller with DJ YS monograms on both jog wheels" fill unoptimized sizes="(max-width:700px) 95vw,70vw"/>{active&&<CanvasErrorBoundary><div className="nm-controller-canvas"><Controller progress={progress}/></div></CanvasErrorBoundary>}</div>;
+ return <div className="nm-controller" ref={host}><Image src="/media/djys-flx10-poster.webp" alt="DJ controller with DJ YS monograms on both jog wheels" fill unoptimized sizes="(max-width:700px) 95vw,70vw"/>{active&&<CanvasErrorBoundary><div className="nm-controller-canvas"><Controller progress={progress}/></div></CanvasErrorBoundary>}</div>;
 }

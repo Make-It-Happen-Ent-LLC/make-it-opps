@@ -35,6 +35,7 @@
 .event-world .px-conviction>span{opacity:.035}
 .event-world .px-conviction>p{color:#d0cec4}
 .event-world .px-final{padding:70px var(--nm-pad)}
+.event-world .px-final p{color:#a89a80}
 .event-world .ys-press-sources{background:#e9e7df;color:var(--nm-ink);padding:55px var(--nm-pad)}
 .event-world .ys-press-sources a{color:#795519}
 .event-world .site-footer{background:#121612;color:var(--nm-paper);border-top:1px solid #ffffff25;padding:55px var(--nm-pad)}

@@ -10,7 +10,7 @@ export const rediscoveredPhotos = [
   { src: '/media/field-notes/soundset-close-clean.webp', alt: 'DJ YS performing with a microphone in the supplied Soundset archive', label: 'A closer look at the stage' },
   { src: '/media/archive/ys-booth-closeup.webp', alt: 'DJ YS leaning into a live mix beside the decks', label: 'Locked into the mix' },
   { src: '/media/archive/ys-wild-night.webp', alt: 'DJ YS in a Minnesota Wild jersey beneath stage lights', label: 'Game-night energy' },
-  { src: '/media/make-it-happen-hero.jpg', alt: 'DJ YS at a laptop and mixing console inside an arena', label: 'Before the next cue' },
+  { src: '/media/make-it-happen-hero.webp', alt: 'DJ YS at a laptop and mixing console inside an arena', label: 'Before the next cue' },
 ];
 
 export function PhotoJournal() {

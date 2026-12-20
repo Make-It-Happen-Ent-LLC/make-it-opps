@@ -43,7 +43,7 @@ export function WeddingExperience() {
         <div className="nl-wedding-hero-atmosphere" aria-hidden="true">
           <WeddingHeroAtmosphere
             src="/media/selected/wedding-loft-first-dance.mp4"
-            poster="/media/selected/wedding-loft-first-dance-poster.jpg"
+            poster="/media/selected/wedding-loft-first-dance-poster.webp"
           />
           <div className="nl-wedding-hero-grain" />
           <div className="nl-wedding-hero-atmosphere-wash" />
@@ -82,7 +82,7 @@ export function WeddingExperience() {
                   src="/media/weddings/owner/first-dance-brick-1280.webp"
                   alt="Bride and groom share a joyful first dance in a brick reception hall"
                   fill
-                  priority
+                  preload
                   unoptimized
                   sizes="(min-width: 1024px) 58vw, 100vw"
                 />
@@ -174,7 +174,7 @@ export function WeddingExperience() {
         <figure data-media-slot="wedding-ceremony">
           <ScrollVideo
             src="/media/selected/wedding-ceremony.mp4"
-            poster="/media/selected/wedding-ceremony-poster.jpg"
+            poster="/media/selected/wedding-ceremony-poster.webp"
             label="Outdoor wedding ceremony beneath a white floral arch"
           />
           <figcaption>Outdoor ceremony / supplied event footage</figcaption>

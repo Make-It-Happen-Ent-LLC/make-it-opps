@@ -136,7 +136,7 @@ evidence.push({ check: 'database-contract', primaryMigrationSha256: crypto.creat
 const home = exists('app/components/PerformanceJourney.tsx') ? read('app/components/PerformanceJourney.tsx') : '';
 for (const marker of [
   'AvailabilityForm', 'Check your date', 'ys5-credential', 'ys5-process', 'showCredentialAssets',
-  '/media/dj-ys-wild-on-ice.jpeg', 'Minnesota Wild arena', 'JORDAN TOWNSEND / DJ YS',
+  '/media/dj-ys-wild-on-ice.webp', 'Minnesota Wild arena', 'JORDAN TOWNSEND / DJ YS',
 ]) {
   if (!home.includes(marker)) errors.push(`Homepage implementation missing marker: ${marker}`);
 }

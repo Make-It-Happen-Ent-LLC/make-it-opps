@@ -70,6 +70,7 @@
 
 .heroActions .nextAction {
   padding-inline: 1px;
+  color: #000;
   text-decoration: underline;
   text-decoration-color: currentColor;
   text-underline-offset: 5px;

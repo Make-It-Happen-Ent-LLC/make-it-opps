@@ -1,4 +1,4 @@
-import { SignIn } from "@clerk/nextjs";
+import { ClerkProvider, SignIn } from "@clerk/nextjs";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { AuthShell } from "@/app/components/auth/AuthShell";
@@ -11,10 +11,12 @@ export const metadata: Metadata = {
 
 export default function SignInPage() {
   return (
-    <AuthShell mode="sign-in">
-      <Suspense fallback={<div className="djys-auth-loading" role="status">Loading secure sign-in…</div>}>
-        <SignIn appearance={djysClerkAppearance} fallbackRedirectUrl="/account" />
-      </Suspense>
-    </AuthShell>
+    <ClerkProvider>
+      <AuthShell mode="sign-in">
+        <Suspense fallback={<div className="djys-auth-loading" role="status">Loading secure sign-in…</div>}>
+          <SignIn appearance={djysClerkAppearance} fallbackRedirectUrl="/account" />
+        </Suspense>
+      </AuthShell>
+    </ClerkProvider>
   );
 }

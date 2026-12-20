@@ -5,7 +5,9 @@ import { useEffect, useRef } from 'react';
 function shouldHoldStill() {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const saveData = Boolean((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData);
-  return reduced || saveData || document.hidden;
+  // Phones keep the poster still: the ambient film is 1.3 MB and costs more than it adds on mobile.
+  const smallScreen = window.matchMedia('(max-width: 767px)').matches;
+  return reduced || saveData || smallScreen || document.hidden;
 }
 
 /** Soft ambient film plate for the wedding hero. Reduced motion / Save-Data stay on the poster still. */

@@ -1,13 +1,26 @@
 'use client';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
+import { usePathname } from 'next/navigation';
+import { track } from '@vercel/analytics';
 const publicPath = (path: string) => !/^\/(admin|portal|proposal|api|account|eve|sign-in|sign-up|sign-out|login|signin-with-chatgpt|signout-with-chatgpt|callback)(\/|$)/.test(path);
-export function trackConversion(name: 'page_view'|'booking_started'|'booking_completed'|'cta_clicked'|'media_played') {
+export type ConversionEventName = 'page_view'|'booking_started'|'booking_completed'|'cta_clicked'|'media_played';
+export function trackConversion(name: ConversionEventName) {
   if (!publicPath(location.pathname)) return;
   let room='';try{room=sessionStorage.getItem('djys-room')||''}catch{/* Optional storage. */}
+  // First-party, cookieless event log (Neon audit_events) — always on.
   void fetch('/api/analytics', {method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name,path:location.pathname,room}),keepalive:true}).catch(()=>{});
+  // Vercel Web Analytics custom event (cookieless, no personal data) — same event names and path only.
+  try { track(name, { path: location.pathname, ...(room ? { room } : {}) }); } catch { /* Analytics script not loaded. */ }
 }
 export function ConversionEvents() {
-  useEffect(()=>{if(publicPath(location.pathname))trackConversion('page_view')},[]);
+  const pathname = usePathname();
+  const lastPath = useRef<string | null>(null);
+  // App Router keeps the root layout mounted across client navigations, so fire page_view per pathname change too.
+  useEffect(()=>{
+    if (!pathname || lastPath.current === pathname) return;
+    lastPath.current = pathname;
+    if (publicPath(pathname)) trackConversion('page_view');
+  },[pathname]);
   useEffect(()=>{
     const pages: RegExp = /^(booking|contact)$/;
     if(!publicPath(location.pathname))return;

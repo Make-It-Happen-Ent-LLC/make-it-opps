@@ -18,8 +18,8 @@ test("back-office Eve launcher is inside the authenticated Admin route",()=>{
  assert.match(admin,/channel="operations"/);
  assert.match(admin,/DJYS_EVE_ENABLED/);
 });
-test("embedded Eve never fakes chat when runtime is disabled",()=>{
- const launch=read("../app/components/eve/EveLauncher.tsx");
+test("embedded Eve never fakes chat when runtime is disabled", () => {
+ const launch=read("../app/components/eve/EveLauncherImpl.tsx");
  assert.match(launch,/enabled\s*\?/);
  assert.match(launch,/EveChatPanel/);
  assert.match(launch,/Booking inquiry/);

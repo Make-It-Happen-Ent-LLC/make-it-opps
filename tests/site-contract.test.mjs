@@ -277,7 +277,7 @@ test('homepage uses supplied identity and arena proof assets with credential gat
   assert.match(journey, /ys5-credential/);
   assert.match(journey, /ys5-process/);
   assert.match(journey, /showCredentialAssets/);
-  assert.match(journey, /\/media\/dj-ys-wild-on-ice\.jpeg/);
+  assert.match(journey, /\/media\/dj-ys-wild-on-ice\.webp/);
   assert.match(journey, /Minnesota Wild arena/);
   assert.match(journey, /ARENA TESTED\./);
   assert.match(journey, /rh-actions[\s\S]*rh-wedding-door[\s\S]*<\/div>[\s\S]*rh-hero-foot/);

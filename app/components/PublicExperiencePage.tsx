@@ -59,12 +59,12 @@ const routeArt: Record<string, RouteArt> = {
     finalTitle: 'Tell us what you are planning.',
     visuals: [
       { src: '/media/wedding-first-dance-2026.webp', alt: 'AI wedding creative: an intimate first dance', label: 'The first dance / AI wedding creative' },
-      { src: '/media/dj-ys-live-smile.jpeg', alt: 'DJ YS smiling while performing', label: 'The energy / human' },
-      { src: '/media/dj-ys-event-01.jpg', alt: 'DJ YS preparing music in a professional event booth', label: 'The preparation / exact' },
+      { src: '/media/dj-ys-live-smile.webp', alt: 'DJ YS smiling while performing', label: 'The energy / human' },
+      { src: '/media/dj-ys-event-01.webp', alt: 'DJ YS preparing music in a professional event booth', label: 'The preparation / exact' },
     ],
   },
   'weddings/planning-process': {
-    hero: '/media/dj-ys-event-02.jpg',
+    hero: '/media/dj-ys-event-02.webp',
     heroAlt: 'DJ equipment prepared for an event',
     mark: '/media/ys-monogram-gold.webp',
     layout: 'planning',
@@ -156,7 +156,7 @@ const routeArt: Record<string, RouteArt> = {
     ],
   },
   about: {
-    hero: '/media/dj-ys-portrait.jpeg',
+    hero: '/media/dj-ys-portrait.webp',
     heroAlt: 'Jordan Townsend, DJ YS',
     mark: '/media/ys-monogram-gold.webp',
     layout: 'about',
@@ -174,7 +174,7 @@ const routeArt: Record<string, RouteArt> = {
     ],
   },
   'make-it-happen': {
-    hero: '/media/reference/turntables.jpg',
+    hero: '/media/reference/turntables.webp',
     heroAlt: 'DJ YS’s turntables and laptop set up for an event',
     layout: 'company',
     proofLabel: 'THE WORK BEFORE SHOWTIME',
@@ -267,7 +267,7 @@ export function PublicExperiencePage({ routeKey, page, initialEventType = '' }: 
   if (routeKey === 'contact' || routeKey === 'booking') return <ContactExperience key={initialEventType} initialEventType={initialEventType} />;
 
   const art: RouteArt = routeKey === 'sports' ? { ...routeArt.live,
-    hero:'/media/arena-hero-poster.jpg',heroVideo:'/media/arena-hero-original-1080.mp4',heroAlt:'DJ YS performing from an arena booth',
+    hero:'/media/arena-hero-poster.webp',heroVideo:'/media/arena-hero-original-1080.mp4',heroAlt:'DJ YS performing from an arena booth',
     proofLabel:'INSIDE THE BUILDING',proofTitle:'Behind the decks. Part of the night.',detailKicker:'Sports and arena production',convictionEyebrow:'THE WHOLE BUILDING',convictionTitle:'Every cue.',convictionAccent:'Every reaction.',convictionBody:'Arena work brings music, live timing and crowd response into the same moment.',finalEyebrow:'SPORTS + ARENAS',finalTitle:'Check your date.',
     visuals:[{src:'/media/arena-jersey-proof.webp',alt:'Cropped view of a DJ YS number 20 jersey overlooking a packed arena',label:'A view of the whole building'},{src:'/media/arena-jersey-phones-proof.webp',alt:'Cropped arena proof with phone lights in the stands',label:'Phone lights / the stands'},{src:'/media/field-notes/arena-booth.webp',alt:'DJ YS beside the decks inside an arena',label:'Behind the cues'}]
   } : routeKey === 'live-music' ? {...routeArt.live,
@@ -281,7 +281,7 @@ export function PublicExperiencePage({ routeKey, page, initialEventType = '' }: 
   return <main id="main" className={`px-page px-theme-${page.theme} px-route-${art.layout} px-key-${routeKey.replaceAll("/", "-")}${nextDestination ? ` ${styles.journey}` : ''}${splitHero ? ` ${styles.splitJourney}` : ''}`}>
     <section data-media-slot={`${routeKey}-hero`} className={`px-hero ${!art.hero?'px-hero-type':''}`} aria-labelledby="px-title">
       <div className="px-hero-media">
-        {!art.hero ? null : art.heroVideo ? <HeroVideo src={art.heroVideo} poster={art.hero} /> : <Image src={art.hero} alt={art.heroAlt} fill priority unoptimized sizes={splitHero ? '(max-width: 820px) 100vw, 50vw' : '100vw'} />}
+        {!art.hero ? null : art.heroVideo ? <HeroVideo src={art.heroVideo} poster={art.hero} /> : <Image src={art.hero} alt={art.heroAlt} fill preload unoptimized sizes="100vw" />}
         <div className="px-hero-wash" aria-hidden="true" />
       </div>
       {art.mark && !splitHero ? <Image className="px-hero-mark" src={art.mark} alt="" width={1024} height={1536} unoptimized aria-hidden="true" /> : null}
@@ -333,7 +333,7 @@ export function PublicExperiencePage({ routeKey, page, initialEventType = '' }: 
 
     {routeKey==='press'&&<><div className="press-identity"><strong>DJ YS</strong><span>Jordan Townsend · Minneapolis, Minnesota</span><Link href="/booking?event=other">Request press materials</Link></div><PressFacts showCredentialAssets={process.env.SHOW_CREDENTIAL_ASSETS === 'true'} /><PublishedCredentials/></>}
     <section className="px-conviction">
-      <span aria-hidden="true">YS</span>
+      <span aria-hidden="true" data-watermark="YS" />
       <p className="px-conviction-kicker">{art.convictionEyebrow}</p>
       <h2>{art.convictionTitle}<br /><em>{art.convictionAccent}</em></h2>
       <p>{art.convictionBody}</p>

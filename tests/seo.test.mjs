@@ -29,12 +29,26 @@ test('Make It Happen’s company experience has its own canonical URL', () => {
 });
 test('identity and service graphs use stable IDs with no fabricated local claims', () => {
   const graph = publicIdentityGraph()['@graph'];
-  assert.deepEqual(graph.map(item => item['@type']), ['Person', 'EntertainmentBusiness']);
+  assert.deepEqual(graph.map(item => item['@type']), ['Person', ['EntertainmentBusiness', 'LocalBusiness'], 'WebSite']);
+  const [person, business, site] = graph;
+  assert.equal(person.name, 'Jordan Townsend');
+  assert.equal(person.alternateName, 'DJ YS');
+  assert.equal(site.url, `${publicSiteUrl()}/`);
+  assert.equal(business.employee['@id'], person['@id']);
+  for (const node of [person, business]) {
+    const area = node.areaServed.map(place => place.name);
+    assert(area.includes('Minneapolis') && area.includes('Saint Paul') && area.includes('Minnesota'));
+    assert(node.sameAs.includes('https://www.instagram.com/dj_ys/'));
+  }
+  assert.equal(business.contactPoint[0].url, `${publicSiteUrl()}/booking`);
   const service = serviceGraph('weddings');
   assert.equal(service.provider['@id'], `${publicSiteUrl()}/#make-it-happen`);
   assert.equal(service['@type'], 'Service');
+  assert.equal(service.areaServed[0].name, 'Minneapolis');
   assert.equal(serviceGraph('contact'), null);
-  assert(!JSON.stringify(graph).match(/aggregateRating|PostalAddress|LocalBusiness|priceRange/));
+  // Only verifiable facts: no street address, phone, rating or pricing is published.
+  const serialized = JSON.stringify([...graph, service]);
+  assert(!serialized.match(/aggregateRating|PostalAddress|priceRange|telephone|"email"/));
   assert(!JSON.stringify(service).match(/aggregateRating|offers|price/));
 });
 test('private-page metadata cannot gain indexable schema and JSON-LD escapes scripts', () => {

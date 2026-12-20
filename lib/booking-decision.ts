@@ -1,18 +1,14 @@
 import { z } from 'zod';
+import { bookingKinds, bookingKindLabels, type BookingKind } from './booking-kinds.ts';
+
+export { bookingKinds, bookingKindLabels, type BookingKind };
 
 export const bookingDecisionInput = z.object({
   audience: z.enum(['couple', 'team', 'nonprofit', 'fans', 'friends', 'sports-team', 'promoter', 'unsure']),
   format: z.enum(['ceremony', 'celebration', 'program', 'live-show', 'game-show', 'in-arena', 'reception', 'unsure']),
 }).strict();
 export type BookingCue = z.infer<typeof bookingDecisionInput>;
-export const bookingKinds = ['wedding', 'corporate', 'gala', 'live', 'private', 'sports', 'nightlife'] as const;
 const kindSchema = z.enum(bookingKinds);
-export type BookingKind = z.infer<typeof kindSchema>;
-export const bookingKindLabels: Record<BookingKind, string> = {
-  wedding: 'Wedding', corporate: 'Corporate event', gala: 'Gala / nonprofit',
-  live: 'Artist / Live Performance', private: 'Private event',
-  sports: 'Sports / Arena', nightlife: 'Nightlife / Club',
-};
 type Provider = (cue: BookingCue) => Promise<{ choice: unknown; probability: unknown }>;
 type Suggestion = { kind: BookingKind | null; source: 'rules' | 'decisions' | 'none' };
 export async function suggestBooking(cue: BookingCue, provider?: Provider): Promise<Suggestion> {

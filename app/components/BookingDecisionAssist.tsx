@@ -1,7 +1,7 @@
 'use client';
 import { useId, useState } from 'react';
 import { Button } from '@ui-sdk/react/button';
-import { bookingKindLabels, type BookingKind } from '@/lib/booking-decision';
+import { bookingKindLabels, type BookingKind } from '@/lib/booking-kinds';
 
 export function BookingDecisionAssist({onSelect}: {onSelect: (label:string)=>void}) {
   const prefix=useId();

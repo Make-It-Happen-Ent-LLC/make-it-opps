@@ -328,8 +328,11 @@
 @keyframes mh-ticker { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion:no-preference) {
   .mih-standard [data-mh-reveal] { animation: mh-enter .7s both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
-  @keyframes mh-enter { from { opacity: .25; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes mh-enter { from { transform: translateY(22px); } to { transform: none; } }
 }
+/* Offscreen homepage sections skip style and layout until they approach the viewport. */
+.mih-standard .mh-home > main > section:not(#hero),
+.mih-standard .mh-home > .mh-footer { content-visibility: auto; contain-intrinsic-size: auto 900px; }
 @media (max-width:1100px) and (min-width:761px) {
   .mih-standard .mh-header { grid-template-columns: 85px 1fr 130px; }
   .mih-standard .mh-nav { gap: 22px; }

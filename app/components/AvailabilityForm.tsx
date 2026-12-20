@@ -158,6 +158,7 @@ export function AvailabilityForm({ initialEventType = '', headingAs: Heading = '
     </form>}
   </section>;
 
+  const StepHeading = Heading === 'h1' ? 'h2' : 'h3';
   return <section className="availability-v2 refined-booking" id="availability" aria-labelledby="availability-title">
     <div className="booking-world booking-world-typographic" aria-hidden="true" />
     <div className="booking-intro">
@@ -168,12 +169,12 @@ export function AvailabilityForm({ initialEventType = '', headingAs: Heading = '
       <div className="booking-human"><span>Step {step + 1} of 3</span><p>A personal availability review.<br />A clear next step.</p></div>
     </div>
     <div className="booking-form-shell">
-      {status.kind === 'success' ? <div className="form-success-v2" role="status"><CheckCircle2 aria-hidden="true" /><h3>Request received.</h3><p>{status.message}</p><small>DJ YS will review your date and details. Your requested date is not yet reserved. Client-portal access is only issued later, after a booking is accepted.</small>{status.leadId ? <p className="form-reference">Reference: inquiry #{status.leadId}</p> : null}<Link href={status.leadId ? `/thank-you?ref=${status.leadId}${status.emailed ? '&emailed=1' : ''}` : '/thank-you'}>View confirmation</Link><button className="rh-button" type="button" onClick={() => setStatus({ kind: 'idle' })}>Send another request <ArrowRight aria-hidden="true" /></button></div> : <>
+      {status.kind === 'success' ? <div className="form-success-v2" role="status"><CheckCircle2 aria-hidden="true" /><StepHeading>Request received.</StepHeading><p>{status.message}</p><small>DJ YS will review your date and details. Your requested date is not yet reserved. Client-portal access is only issued later, after a booking is accepted.</small>{status.leadId ? <p className="form-reference">Reference: inquiry #{status.leadId}</p> : null}<Link href={status.leadId ? `/thank-you?ref=${status.leadId}${status.emailed ? '&emailed=1' : ''}` : '/thank-you'}>View confirmation</Link><button className="rh-button" type="button" onClick={() => setStatus({ kind: 'idle' })}>Send another request <ArrowRight aria-hidden="true" /></button></div> : <>
         <div className="booking-progress" aria-label={`Step ${step + 1} of 3`} aria-live="polite">{['Your event', 'Date & place', 'Contact & details'].map((label,index)=><div aria-current={step === index ? 'step' : undefined} className={step === index ? 'is-active is-current' : step > index ? 'is-active is-complete' : ''} key={label}><span>0{index+1}</span>{label}</div>)}</div>
         <form ref={formRef} method="post" action="/api/inquiries" onFocus={()=>{startedAtRef.current ??= Date.now()}} className="availability-form-v2" aria-busy={status.kind === 'sending'} onSubmit={submit} noValidate>
           {status.kind === 'error' ? <div id="availability-form-error" className="form-error" role="alert"><CircleAlert aria-hidden="true" />{status.message}</div> : null}
           <div className="form-step" data-form-step="0" hidden={step !== 0}>
-            <p>First, the occasion</p><h3 tabIndex={-1}>What are you planning?</h3>
+            <p>First, the occasion</p><StepHeading tabIndex={-1}>What are you planning?</StepHeading>
             <fieldset className="event-choice-grid"><legend className="sr-only">Choose your event type</legend>{eventChoices.map((choice,index) => {
               const Icon = choiceIcons[index];
               return <label className="event-choice" key={choice}><input required type="radio" name="eventType" value={choice} checked={eventType === choice} onChange={() => {setEventType(choice);trackConversion('booking_started');}} /><Icon aria-hidden="true" /><span>{choice}</span><span className="choice-indicator" aria-hidden="true">{eventType === choice ? <CheckCircle2 /> : <ArrowUpRight />}</span></label>;
@@ -182,14 +183,14 @@ export function AvailabilityForm({ initialEventType = '', headingAs: Heading = '
             <p className="form-step-note">Every inquiry is reviewed. Sending this form does not reserve a date or set a price.</p>
           </div>
           <div className="form-step" data-form-step="1" hidden={step !== 1}>
-            <p>{eventType || 'Your event'}</p><h3 tabIndex={-1}>Where and when?</h3>
+            <p>{eventType || 'Your event'}</p><StepHeading tabIndex={-1}>Where and when?</StepHeading>
             <div className="form-row"><label>Event date <span className="field-optional">Optional</span><input type="date" name="eventDate" /></label><label>City <span className="field-optional">Optional</span><input name="city" maxLength={160} autoComplete="address-level2" placeholder="Minneapolis, MN" /></label></div>
             <label>Venue <span className="field-optional">Optional</span><input name="venue" maxLength={240} placeholder="Where are we celebrating?" /></label>
             <div className="form-row"><label>Estimated guests <span className="field-optional">Optional</span><input type="number" name="guestCount" min="1" max="100000" inputMode="numeric" placeholder="150" /></label><label>Budget range <span className="field-optional">Optional</span><select name="budgetRange" defaultValue="Prefer to discuss">{budgetChoices.map(choice => <option key={choice} value={choice}>{choice}</option>)}</select></label></div>
             <p className="form-step-note">Still figuring it out? Leave the details open. A requested date is not held or confirmed by this form.</p>
           </div>
           <div className="form-step" data-form-step="2" hidden={step !== 2}>
-            <p>The start of a conversation</p><h3 tabIndex={-1}>How can Jordan reach you?</h3>
+            <p>The start of a conversation</p><StepHeading tabIndex={-1}>How can Jordan reach you?</StepHeading>
             <div className="form-row"><label>First name<input required name="firstName" autoComplete="given-name" maxLength={80} /></label><label>Last name<input name="lastName" autoComplete="family-name" maxLength={80} /></label></div>
             <div className="form-row"><label>Email<input required type="email" name="email" autoComplete="email" maxLength={200} /></label><label>Phone <span className="field-optional">Optional</span><input name="phone" type="tel" autoComplete="tel" maxLength={50} /></label></div>
             <label>What do you have in mind?<textarea name="details" rows={3} maxLength={4500} placeholder={isOrganizationEvent ? "Event objective, DJ / emcee scope, program cues, travel or multi-day plans, and your proposal deadline. Share what you know." : "The people, the music, the feeling. Tell us what matters."} /></label>

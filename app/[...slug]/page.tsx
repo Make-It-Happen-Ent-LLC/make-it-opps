@@ -40,6 +40,6 @@ export default async function PublicRoute({ params, searchParams }: Props) {
     <SiteHeader />
     <PublicExperiencePage routeKey={key} page={page} initialEventType={initialEventType} />
     <SiteFooter />
-    {!['privacy', 'terms', 'accessibility'].includes(key) && <EveLauncher channel="customer" enabled={process.env.DJYS_EVE_ENABLED === 'true'} />}
+    {!['privacy', 'terms', 'accessibility'].includes(key) && process.env.DJYS_EVE_ENABLED === 'true' && <EveLauncher channel="customer" enabled />}
   </div>;
 }
