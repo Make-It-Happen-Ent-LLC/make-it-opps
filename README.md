@@ -20,6 +20,8 @@ Production website for Jordan Townsend (DJ YS) and Make It Happen Entertainment:
 
 Pushing (or merging) to `main` triggers a Vercel production build through the GitHub–Vercel integration and promotes it to the production aliases. No manual step is required. `vercel.json` → `git.deploymentEnabled` restricts builds to `main` plus the prefixes `agent/**`, `feature/**`, `fix/**`, `chore/**`, `dependabot/**`, `board-factory/**`, `swarm/**`, `factory/**`, `review/**`, `release/**`, `hotfix/**`, `develop`, `dev`, `staging`, `preview/**`; all other branches are `false`. Pull requests from an allowed prefix get Preview deployments only.
 
+**Preview budget:** each live Vercel preview deployment holds one Neon branch (Neon Free = 10 branches incl. root). Keep at most 5 preview deployments alive, delete ad-hoc `vercel deploy` previews right after the check, and do not add patterns to `git.deploymentEnabled` — see [`docs/PREVIEW_DEPLOYMENT_BUDGET.md`](docs/PREVIEW_DEPLOYMENT_BUDGET.md). When previews fail with the Neon "Branch limit reached" / "Resource provisioning failed" message, run `node scripts/prune-vercel-previews.mjs` (dry run) and then `node scripts/prune-vercel-previews.mjs --apply`.
+
 ### One-command manual deploy
 
 ```bash
@@ -203,4 +205,5 @@ The package contains supplied DJ YS credentials for presentation. Before public 
 - `docs/SECURITY_AND_PRIVACY.md`
 - `docs/LAUNCH_CHECKLIST.md`
 - `docs/VERIFICATION.md`
+- `docs/PREVIEW_DEPLOYMENT_BUDGET.md` — preview deployment / Neon branch budget runbook
 - `DESIGN.md`
