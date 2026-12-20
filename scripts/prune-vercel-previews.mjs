@@ -306,7 +306,7 @@ export function resolveOpenPrHeads(repo, { log = () => {} } = {}) {
       .filter((l) => l.trim())
       .map((l) => l.split("\t"))
       .filter((cols) => cols.length >= 3 && /^[0-9a-f]{7,40}$/i.test(cols[2]))
-      .map(([number, _ref, sha]) => ({ sha: sha.toLowerCase(), label: `#${number}`, explicit: false }));
+      .map((cols) => ({ sha: cols[2].toLowerCase(), label: `#${cols[0]}`, explicit: false }));
   } catch (err) {
     log(`gh api failed (${firstLine(err)}); continuing with explicit --keep SHAs only`);
     return [];
@@ -366,7 +366,7 @@ function parseJsonBody(text) {
   }
 }
 
-export function createVercelClient({ projectId, teamId }) {
+export function createVercelClient() {
   const token = process.env.VERCEL_TOKEN;
   if (!token) {
     const cli = findVercelCli();
@@ -503,7 +503,7 @@ export async function main(argv = process.argv.slice(2)) {
     return;
   }
 
-  const client = createVercelClient(opts);
+  const client = createVercelClient();
   const deployments = await listDeployments(client, { projectId: opts.projectId, teamId: opts.teamId });
   const now = Date.now();
   const plan = planPrune(deployments, { keepShas, maxAgeHours: opts.maxAgeHours, now });
