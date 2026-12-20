@@ -21,6 +21,18 @@
 - [ ] Dynamic sitemap and robots output use the final host.
 - [ ] No placeholder domain, demo email, fake scarcity, or unapproved price is public.
 
+## Findability, analytics and performance
+
+- [ ] Vercel project `dj-ys-official` → **Analytics** tab: Web Analytics is enabled. This is a dashboard toggle, not an environment variable — nothing to add to `.env` or Vercel env vars. (Enabled on `dj-ys-official` during this pass.)
+- [ ] Confirm `@vercel/analytics` needs no configuration: `app/layout.tsx` renders it only when Vercel's built-in `VERCEL` variable is set, so it is skipped in local builds (see `docs/INTEGRATIONS.md`).
+- [ ] `PUBLIC_SITE_URL` is set to the final public host in Vercel Production (interim: `https://dj-ys-sites-migration.vercel.app`; change to `https://djysofficial.com` when the domain is approved, then redeploy Production).
+- [ ] `https://<host>/robots.txt` and `/sitemap.xml` use the final host; the sitemap lists the 17 public routes plus any published blog posts; preview deployments send `X-Robots-Tag: noindex, nofollow` and return an empty sitemap.
+- [ ] Structured data on `/` and the service routes validates, and publishes no unconfirmed phone, email, street address, price range or rating.
+- [ ] `POST /api/analytics` returns `201` on the live host and `page_view` / `booking_started` / `booking_completed` rows appear in Neon `audit_events` (`entity_type = 'conversion'`).
+- [ ] `/privacy` discloses both analytics layers (cookieless first-party log + Vercel Web Analytics).
+- [ ] Owner decisions closed: public contact details for LocalBusiness data, Google Business Profile verification, custom-domain approval, Google Search Console access — see `docs/DJYS-OWNER-HANDOFF.md`.
+- [ ] Lighthouse run per `docs/SEO-ANALYTICS-PERFORMANCE.md` (budget: 90+ in Performance, Accessibility, Best Practices and SEO on mobile; Best Practices and SEO also on desktop). **Current status: Accessibility 100, SEO 100, Best Practices 100 on Vercel (96 locally without a database), mobile Performance 59–83 — the mobile Performance budget is NOT met yet**; the gate is QA sign-off on the performance refactor, not this checklist item alone.
+
 ## Claims and media
 
 - [ ] Minnesota Wild wording and mark permission reviewed.

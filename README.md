@@ -87,6 +87,16 @@ SHOW_CREDENTIAL_ASSETS=false
 PUBLIC_SITE_URL=https://your-domain.example
 ```
 
+`PUBLIC_SITE_URL` must be the final public host (no trailing slash); it drives canonical/Open Graph
+URLs, `robots.txt` and `sitemap.xml`. Release 1 uses the interim Vercel host
+(`https://dj-ys-sites-migration.vercel.app`); changing it requires a Production redeploy and a
+sitemap re-submit — see `docs/DJYS-OWNER-HANDOFF.md`.
+
+**Vercel Web Analytics is not an environment variable.** It is a dashboard toggle on the Vercel
+project (`dj-ys-official` → Analytics), and `@vercel/analytics` renders only when Vercel's built-in
+`VERCEL` variable is present — do not add one. The first-party `/api/analytics` log uses the
+existing `DATABASE_URL` (Neon). Details: `docs/INTEGRATIONS.md`.
+
 Then configure the optional provider values documented in `.env.example` and `docs/INTEGRATIONS.md`.
 
 ## Payment boundary

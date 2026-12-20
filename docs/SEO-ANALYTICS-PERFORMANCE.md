@@ -74,8 +74,21 @@ discloses both layers.
 **How to verify**
 
 - Endpoint: `curl -s -X POST -H 'content-type: application/json' -d '{"name":"page_view","path":"/","room":""}' $SITE/api/analytics` → `201 {"ok":true}`.
-- Rows: query `audit_events` where `entity_type = 'conversion'` and `created_at >= now() - interval '1 hour'` on the target environment's Neon branch; expect one `page_view` per visited public path plus `booking_started` / `booking_completed` for a real form submission.
-- Vercel dashboard: Project → Analytics → Visitors/Page Views, or custom events (`booking_completed`) after a production visit.
+- Rows: query `audit_events` on the target environment's Neon branch; expect one `page_view` per
+  visited public path plus `booking_started` / `booking_completed` for a real form submission.
+  `created_at` is UTC text (`YYYY-MM-DD HH24:MI:SS`), so compare with `to_char`, not
+  `now() - interval` (which fails with `operator does not exist: text >= timestamp with time zone`):
+
+  ```sql
+  SELECT action, count(*) AS events
+  FROM audit_events
+  WHERE entity_type = 'conversion'
+    AND created_at >= to_char((now() AT TIME ZONE 'UTC') - interval '1 hour', 'YYYY-MM-DD HH24:MI:SS')
+  GROUP BY action
+  ORDER BY events DESC;
+  ```
+- Vercel dashboard: Project → Analytics → Visitors/Page Views, or custom events (`booking_completed`) after a production visit. Web Analytics is a dashboard toggle on the Vercel project, not an env var; the client component renders only when `process.env.VERCEL` is set.
+- Owner-facing guide: `docs/DJYS-OWNER-HANDOFF.md` (traffic, funnel SQL, privacy boundary, custom-domain cutover).
 
 ## 4. Performance and accessibility changes
 
@@ -107,22 +120,34 @@ discloses both layers.
 
 ## 5. Lighthouse
 
-Run against a production build (`npx next start`) with the standard Lighthouse 12 mobile preset
-(4× CPU slowdown, simulated slow 4G):
+Run against a production build (`npm run build`, then `npx next start`) with the standard Lighthouse 12 mobile preset
+(4× CPU slowdown, simulated slow 4G). Lighthouse is not a package dependency — install it on demand (once):
 
 ```bash
+npm install --no-save lighthouse@12
 CHROME_PATH="C:/Program Files/Google/Chrome/Application/chrome.exe" \
   node node_modules/lighthouse/cli/index.js http://127.0.0.1:PORT/ \
   --chrome-flags="--headless=new --no-sandbox --disable-gpu" \
   --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=home-mobile.json
 ```
 
-Results for this pass are recorded in the kanban task `t_40e4d9b4` handoff (scores table for `/`, `/weddings`,
-`/corporate-events`, `/sports`, `/booking`, `/music`, `/about`, `/press`, `/private-events`, `/live`; desktop run
-on `/`). Accessibility (100) and SEO (100) meet the 90+ bar on every public route; Best Practices is 100 on
-Vercel deployments and 96 locally because the local build has no database (the best-effort `/api/analytics`
-POST answers 503). Performance improved from 43–64 to the range recorded in the handoff; the remaining
-mobile gap (LCP simulated render delay from initial JS/CSS/font payload) is tracked as a follow-up card
+Repeat for each public route (`/`, `/weddings`, `/weddings/planning-process`, `/weddings/planners-and-venues`,
+`/corporate-events`, `/sports`, `/live`, `/live-music`, `/music`, `/about`, `/make-it-happen`, `/press`,
+`/private-events`, `/booking`, `/privacy`, `/terms`, `/accessibility`) and add `--preset=desktop` for the desktop budget.
+
+### Budget and current status
+
+| Category | Budget | This pass, Lighthouse 12 mobile |
+| --- | --- | --- |
+| Performance | ≥ 90 | **59–83 — not met** (up from 43–64) |
+| Accessibility | ≥ 90 | 100 on every tested public route |
+| Best Practices | ≥ 90 | 100 on Vercel; 96 locally (no database, so the best-effort `/api/analytics` POST answers 503) |
+| SEO | ≥ 90 | 100 on every tested public route |
+
+A desktop run of `/` was recorded alongside the mobile sweep.
+The performance budget is closed only by QA sign-off on the follow-up performance refactor — not by this pass.
+Accessibility (100) and SEO (100) meet the 90+ bar on every public route; the remaining mobile gap
+(LCP simulated render delay from initial JS/CSS/font payload) is tracked as a follow-up card
 because closing it requires splitting the single client `MIHReferenceHome` into server sections, per-route
 CSS splitting, and trimming the shared UI SDK chunks — a larger refactor than this pass.
 

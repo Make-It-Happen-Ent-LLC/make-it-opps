@@ -74,10 +74,74 @@ Actual payment collection must happen through an approved third-party hosted pro
 
 The `FILES` binding is declared in `.openai/hosting.json`. Upload metadata is stored in D1. Downloads validate staff or client membership before reading the R2 object.
 
+## Analytics (cookieless: first-party log + Vercel Web Analytics)
+
+Two layers, same five event names: `page_view`, `booking_started`, `booking_completed`,
+`cta_clicked`, `media_played`. They are emitted from `app/components/ConversionEvents.tsx`
+(page views on every App Router pathname change, booking-CTA clicks, media plays) and
+`app/components/AvailabilityForm.tsx` (booking start/complete). Private and auth surfaces are
+skipped client-side: `/admin`, `/portal`, `/proposal`, `/api`, `/account`, `/eve`, `/login`,
+`/sign-out`, `/signin-with-chatgpt`, `/signout-with-chatgpt` and `/callback`.
+Full privacy boundary: `docs/SECURITY_AND_PRIVACY.md`.
+
+### First-party conversion log → Neon `audit_events`
+
+`POST /api/analytics` accepts `{"name": "<event>", "path": "/...", "room": "wedding|corporate|arena|live|private|"}`,
+rate-limits at 100 events per 10 minutes per hashed visitor fingerprint, and inserts an
+`audit_events` row: `actor_email = 'anonymous'`, `action` = event name, `entity_type = 'conversion'`,
+`entity_id` = page path, `data_json = {"room": ...}`, `created_at` (UTC text,
+`YYYY-MM-DD HH24:MI:SS`). Uses Neon when `DATABASE_URL` is set, otherwise the D1 binding.
+Answers `201 {"ok":true}`; `503 {"error":"Event not recorded"}` when it cannot write.
+
+```bash
+curl -s -X POST -H 'content-type: application/json' \
+  -d '{"name":"page_view","path":"/","room":""}' \
+  https://<host>/api/analytics
+# → 201 {"ok":true}
+```
+
+Read the funnel on the target environment's Neon branch (note `created_at` is text, so compare
+with `to_char`, not `now() - interval`):
+
+```sql
+SELECT action, count(*) AS events
+FROM audit_events
+WHERE entity_type = 'conversion'
+  AND created_at >= to_char((now() AT TIME ZONE 'UTC') - interval '1 day', 'YYYY-MM-DD HH24:MI:SS')
+GROUP BY action
+ORDER BY events DESC;
+```
+
+### Vercel Web Analytics
+
+- **Enablement is a dashboard toggle, not an env var.** Vercel dashboard → project
+  `dj-ys-official` → **Analytics** → enable Web Analytics. (Enabled during the SEO/analytics pass;
+  `webAnalytics.enabledAt` is set on the project.) There is nothing to add to `.env` or to the
+  Vercel environment variables.
+- **Code gating: Vercel's built-in `VERCEL` variable only.** `app/layout.tsx` renders
+  `<Analytics />` from `@vercel/analytics/next` only when `process.env.VERCEL` is truthy — Vercel
+  sets that automatically on every deployment and it is absent locally. Do not add a `VERCEL`
+  variable yourself.
+- **Custom events:** `trackConversion()` mirrors every event to
+  `track(name, { path, room? })` with the same names and path-only payload. Locally `track()` is a
+  no-op because the script is not loaded.
+- **Where to look:** Project → Analytics → Visitors / Page Views; custom events appear after
+  production traffic.
+- **Privacy:** provided by Vercel, cookieless, no cross-site identifiers; only event name, path and
+  optional room are sent. Do not add ad pixels, remarketing tags or other third-party trackers on
+  top of this without a privacy review.
+
 ## Public URL
 
 ```text
 PUBLIC_SITE_URL
 ```
 
-Set this before launch so sitemap URLs, portal invitations, and generated links use the real host.
+Set this before launch so sitemap URLs, canonical/Open Graph URLs, `robots.txt`, portal
+invitations, and generated links use the real host. Current Production value (Release 1) is the
+interim host `https://dj-ys-sites-migration.vercel.app`. When a custom domain replaces it
+(`https://djysofficial.com` is pending owner approval): change `PUBLIC_SITE_URL` in Vercel
+Production, **redeploy Production** (env changes only apply to new deployments), update the GitHub
+`PRODUCTION_URL` repo variable for the uptime check, and re-submit
+`https://<domain>/sitemap.xml` in Google Search Console. Step-by-step owner guide:
+`docs/DJYS-OWNER-HANDOFF.md`.
