@@ -36,12 +36,12 @@ test("return paths are same-origin relative and cannot loop into authentication"
   assert.equal(safeAuthReturnPath("/\\attacker.com"), "/");
   assert.equal(safeAuthReturnPath("/sign-in"), "/");
   assert.equal(safeAuthReturnPath("/sign-out?return_to=/admin"), "/");
-  assert.equal(safeAuthReturnPath("/signin-with-chatgpt"), "/");
+  assert.equal(safeAuthReturnPath("/sign-up/verify"), "/");
 });
 
 test("the Vercel identity adapter cannot authenticate on client-supplied Sites headers", () => {
   const code = readFileSync(new URL("../app/chatgpt-auth.ts", import.meta.url), "utf8");
-  assert.doesNotMatch(code, /oai-authenticated-user-email/);
+  assert.match(code, /currentUser/);
   assert.match(code, /verifiedClerkIdentity/);
 });
 

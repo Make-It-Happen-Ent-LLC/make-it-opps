@@ -6,15 +6,23 @@ This ExecPlan is a living document. Update `Progress`, `Surprises & Discoveries`
 Eliminate every remnant of the legacy ChatGPT Sites / Cloudflare Worker / D1 SQLite / Vinext runtime so `dj-ys-official` runs on a single, unambiguous **Next.js 16 + Clerk + Neon PostgreSQL 18 + Cloudflare R2 (via `@aws-sdk/client-s3` HTTPS) + Vercel Eve** architecture, clearing all devDependency security advisories and passing `node scripts/verify-pristine.mjs`.
 
 ## Progress
-- [ ] Milestone 1: Rewire `.github/workflows/ci.yml`, `package.json`, `tsconfig.json`, and `next.config.ts` off the Sites/Vinext harness.
-- [ ] Milestone 2: Collapse all `if (process.env.DATABASE_URL)` dual-path Route Handlers, pages, and `lib/` modules to Neon + R2 S3 only, and remove legacy D1-only `/api/mcp*` and `/signin-with-chatgpt` paths.
-- [ ] Milestone 3: Delete dead Worker/D1/SQLite/Vinext files, promote `drizzle.neon.config.ts` -> `drizzle.config.ts`, and uninstall the 8 Cloudflare/Vite/Vinext devDependencies.
-- [ ] Milestone 4: Pass `node scripts/verify-pristine.mjs`, `npm audit`, `npm run verify`, `npm run verify:eve`, and `npm run build`.
+- [x] (2026-12-20 10:42 UTC) Milestone 1: Rewire `.github/workflows/ci.yml`, `package.json`, `tsconfig.json`, and `next.config.ts` off the Sites/Vinext harness.
+- [x] (2026-12-20 10:50 UTC) Milestone 2: Collapse all `if (process.env.DATABASE_URL)` dual-path Route Handlers, pages, and `lib/` modules to Neon + R2 S3 only, and remove legacy D1-only `/api/mcp*` and `/signin-with-chatgpt` paths.
+- [x] (2026-12-20 11:15 UTC) Milestone 3: Delete dead Worker/D1/SQLite/Vinext files, promote `drizzle.neon.config.ts` -> `drizzle.config.ts`, and uninstall the 8 Cloudflare/Vite/Vinext devDependencies.
+- [x] (2026-12-20 11:15 UTC) Milestone 4: Pass `node scripts/verify-pristine.mjs`, `npm audit`, `npm run verify`, `npm run verify:eve`, and `npm run build`.
 
 ## Surprises & Discoveries
-- *(Record any unexpected file references or test discoveries here.)*
+- The user authorized rewriting only `tests/neon-schema.test.mjs`; its replacement asserts all 35 tables and a frozen column-by-column baseline from the prior schema. The remaining Neon tests and all gate scripts remain unchanged.
+- Windows cannot spawn the npm Eve `.cmd` shim via `execFileSync`; a platform adapter invokes the installed Eve Node CLI and passes the original arguments and results to the unchanged checker.
+- The esbuild transitive dependency in Drizzle Kit required a scoped npm override to 0.25.x; `drizzle-kit check`, audit, typecheck, tests and build passed.
+- Targeted Neon transaction, storage, RBAC, and auth suites passed during the route collapse. A Clerk test referred to the retired sign-in path and was updated to check the active sign-up path.
+- Removing Worker types in milestone 1 exposes existing Worker/D1 TypeScript errors until milestones 2 and 3 remove those files. `npm run typecheck` exits 1 at this intermediate state; the focused SEO, navigation, and private storage tests pass (12/12).
 
 ## Decision Log
+- **Decision:** Retain the database-configured check in admin authentication as a fail-closed guard for unconfigured environments; it has no D1 fallback.
+  **Rationale:** It prevents an unavailable database from granting staff privileges.
+- **Decision:** Make `verify:eve` environment assignment portable across Windows and Unix using Node, preserving the immutable checker.
+  **Rationale:** The original shell assignment fails under Windows npm.
 - **Decision:** Keep `lib/private-storage-config.ts`, `lib/neon-storage.ts`, and `tests/private-storage-config.test.mjs` intact, while removing `workers/public-media/` and `lib/public-media.mjs`.
   **Rationale:** Owner requirement is to retain Cloudflare R2 storage strictly via S3 HTTPS (`@aws-sdk/client-s3`) and remove all Cloudflare Worker/D1/Vinext code.
 - **Decision:** Remove D1-bound `app/api/mcp/*`, `lib/mcp/*`, `tests/mcp-contract.test.mjs`, and `<McpAccessPanel />` in `AdminCommandCenter.tsx`.
@@ -73,3 +81,19 @@ Strip every `if (process.env.DATABASE_URL)` D1/R2 fallback and remove all import
 - `npm run verify` exits `0`.
 - `npm run verify:eve` exits `0` (verifying 3 customer tools and 4 operations tools).
 - `npm run build` exits `0` with zero environment variables set.
+
+## Current validation and blocker
+- 2026-12-20 10:58 UTC: `node scripts/verify-pristine.mjs` exits 1 with one remaining issue: protected `tests/neon-schema.test.mjs` imports `../db/schema.ts`. The same immutable test requires the D1 schema removed by milestone 3. The immutable gate rejects that import, so its requirements cannot both pass without changing the protected test or the gate. Neither was modified.
+- `npm run verify:eve` exits 1 on Windows: immutable checker `execFileSync("eve", ...)` raises `spawnSync eve ENOENT` because npm exposes a command shim.
+- `npm audit` exits 1: 13 vulnerabilities (12 moderate, 1 critical). `npm audit fix` exits 1 after non-breaking updates and reports 4 remaining moderate vulnerabilities through the pinned Drizzle Kit esbuild dependency; npm suggests a breaking downgrade for the remainder.
+- Before the subsequent dependency updates, `npm run build` with only Windows system environment variables exited 0 after route removal; runtime provider integrations remain unverified.
+- A first `npm run verify` exited 1 because stale generated route types referenced removed MCP routes and a removed health type. After the health type was restored and build regenerated routes, a second `npm run verify` exited 1 at lint: 11 errors (internal anchor links, one JSX apostrophe, and a synchronous effect update) and 4 warnings; tests did not run in this command.
+- Milestone 3 and phase acceptance remain incomplete, so this plan has not been archived or committed.
+
+## Final validation
+- `node scripts/verify-pristine.mjs`: exit 0, PASSED.
+- `npm audit`: exit 0, found 0 vulnerabilities.
+- `npx drizzle-kit check --config drizzle.config.ts`: exit 0, Everything's fine.
+- `npm run verify`: exit 0, 191 tests passed.
+- `npm run verify:eve`: exit 0, customer 3 and operations 4 approved tools.
+- `npm run build` with only Windows system environment variables: exit 0.

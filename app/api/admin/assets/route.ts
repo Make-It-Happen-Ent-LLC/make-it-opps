@@ -1,6 +1,4 @@
-import { getFileBucket } from '@/db';
 import { hasStaffCapability } from '@/lib/authorization';
-import { recordAudit } from '@/lib/audit';
 import { isPrivateAssetName, privateAssetContentType, privateAssetObjectKey } from '@/lib/private-assets';
 import { requireAdminApi } from '@/lib/admin-auth';
 import { getNeonDb } from '@/db/neon';
@@ -19,26 +17,11 @@ export async function GET() {
   }
 
   try {
-    if (process.env.DATABASE_URL) {
+
       const objects = await listNeonObjects('brand-archive/');
       const assets = objects.filter((o) => isPrivateAssetName(o.key.slice('brand-archive/'.length)))
         .map((o) => ({ name: o.key.slice('brand-archive/'.length), size: o.size, uploadedAt: o.uploadedAt }));
       return Response.json({ assets, count: assets.length }, { headers: { 'cache-control': 'private, no-store' } });
-    }
-    const bucket = getFileBucket();
-    const assets: Array<{ name: string; size: number; uploadedAt: string }> = [];
-    let cursor: string | undefined;
-    do {
-      const page = await bucket.list({ prefix: 'brand-archive/', cursor, limit: 1000 });
-      for (const object of page.objects) {
-        const name = object.key.slice('brand-archive/'.length);
-        if (isPrivateAssetName(name)) {
-          assets.push({ name, size: object.size, uploadedAt: object.uploaded.toISOString() });
-        }
-      }
-      cursor = page.truncated ? page.cursor : undefined;
-    } while (cursor);
-    return Response.json({ assets, count: assets.length }, { headers: { 'cache-control': 'private, no-store' } });
   } catch (error) {
     console.error('Private asset inventory failed', error);
     return Response.json({ error: 'The private asset inventory is unavailable.' }, { status: 503 });
@@ -87,39 +70,20 @@ export async function POST(request: Request) {
     const bytes = new Uint8Array(size);
     let offset = 0;
     for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
-    if (process.env.DATABASE_URL) {
+
       const objectKey = privateAssetObjectKey(name);
       await neonStorageWriter.put(objectKey, bytes, expectedType);
       try {
-        await getNeonDb().insert(auditEvents).values({
+        await getNeonDb().transaction(async (tx) => { await tx.insert(auditEvents).values({
           actorEmail: auth.email, action: 'asset.private_uploaded',
           entityType: 'asset', entityId: name,
           dataJson: JSON.stringify({ size, type: expectedType, rightsStatus: 'internal_review' }),
-        });
+        }); });
       } catch (error) {
         await neonStorageWriter.delete(objectKey).catch((cleanup) => console.error('Private asset cleanup failed', cleanup));
         throw error;
       }
       return Response.json({ ok: true, asset: { name, size, status: 'internal_review' } }, { status: 201, headers: { 'cache-control': 'no-store' } });
-    }
-    await getFileBucket().put(privateAssetObjectKey(name), bytes.buffer, {
-      httpMetadata: {
-        contentType: expectedType,
-        contentDisposition: `inline; filename="${name}"`,
-        cacheControl: 'private, no-store',
-      },
-      customMetadata: {
-        uploadedBy: auth.email,
-        source: 'DJ YS supplied brand archive',
-        rightsStatus: 'internal_review',
-      },
-    });
-    try {
-      await recordAudit({ actorEmail: auth.email, action: 'asset.private_uploaded', entityType: 'asset', entityId: name, data: { size, type: expectedType } });
-    } catch (auditError) {
-      console.error('Private asset audit failed', auditError);
-    }
-    return Response.json({ ok: true, asset: { name, size, status: 'internal_review' } }, { status: 201, headers: { 'cache-control': 'no-store' } });
   } catch (error) {
     console.error('Private asset upload failed', error);
     return Response.json({ error: 'The private asset could not be stored right now.' }, { status: 500 });

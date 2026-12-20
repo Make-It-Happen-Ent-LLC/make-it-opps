@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 export const isPrivatePreview = () => process.env.DJYS_PRIVATE_PREVIEW === 'true' || process.env.VERCEL_ENV === 'preview';
 
-export const publicSiteUrl = () => (process.env.PUBLIC_SITE_URL || 'https://dj-ys-official.mplsjohnnycage.chatgpt.site').replace(/\/$/, '');
+export const publicSiteUrl = () => (process.env.PUBLIC_SITE_URL || 'https://makeithappenentllc.com').replace(/\/$/, '');
 // /booking uses exactly the same ContactExperience as /contact; preserve both URLs.
 export const canonicalPath = (key: string) => key === 'contact' ? '/booking' : key === 'media' ? '/music' : key ? `/${key}` : '/';
 export const canonicalPublicPaths = ['/', '/weddings', '/weddings/planning-process', '/weddings/planners-and-venues', '/corporate-events', '/live', '/music', '/about', '/make-it-happen', '/press', '/booking', '/sports', '/live-music', '/privacy', '/terms', '/accessibility'];

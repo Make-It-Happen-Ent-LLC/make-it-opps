@@ -1,7 +1,4 @@
 const AUTH_PATHS = new Set([
-  "/signin-with-chatgpt",
-  "/signout-with-chatgpt",
-  "/callback",
   "/sign-in",
   "/sign-up",
   "/sign-out",

@@ -1,5 +1,3 @@
-import { getDb, getFileBucket } from '@/db';
-import { schemaVersion } from '@/db/schema';
 import { getNeonDb } from '@/db/neon';
 import { schemaVersion as neonSchemaVersion } from '@/db/neon-schema';
 import { requireAdminApi } from '@/lib/admin-auth';
@@ -13,19 +11,16 @@ export async function GET() {
 
   const checks: Record<string, { status: 'healthy' | 'warning' | 'error'; detail: string }> = {};
   try {
-    if (process.env.DATABASE_URL) {
+
       const versions = await getNeonDb().select().from(neonSchemaVersion).limit(20);
       checks.database = { status: 'healthy', detail: versions.length
         ? `Neon PostgreSQL connected · schema ${versions.map((item) => item.value).join(', ')}`
         : 'Neon PostgreSQL connected · migration marker unavailable' };
-    } else {
-      const versions = await getDb().select().from(schemaVersion).limit(20);
-      checks.database = { status: 'healthy', detail: versions.length ? `D1 connected · schema ${versions.map((item) => item.value).join(', ')}` : 'D1 connected · migrations may still need defaults' };
-    }
+
   } catch (error) {
-    checks.database = { status: 'error', detail: error instanceof Error ? error.message : 'D1 check failed' };
+    checks.database = { status: 'error', detail: error instanceof Error ? error.message : 'Neon PostgreSQL check failed' };
   }
-  if (process.env.DATABASE_URL) {
+
     const r2 = process.env.DJYS_STORAGE_PROVIDER === 'r2';
     const configured = r2
       ? process.env.DJYS_R2_ACCOUNT_ID && process.env.DJYS_R2_ACCESS_KEY_ID && process.env.DJYS_R2_SECRET_ACCESS_KEY
@@ -40,14 +35,6 @@ export async function GET() {
     } else {
       checks.storage = { status: 'warning', detail: r2 ? 'DJ YS R2 is selected but bucket-scoped credentials are missing.' : 'Private object storage is not configured.' };
     }
-  } else {
-    try {
-      getFileBucket();
-      checks.storage = { status: 'healthy', detail: 'R2 FILES binding is available' };
-    } catch (error) {
-      checks.storage = { status: 'error', detail: error instanceof Error ? error.message : 'R2 check failed' };
-    }
-  }
   checks.email = process.env.RESEND_API_KEY && process.env.RESEND_FROM_EMAIL
     ? { status: 'healthy', detail: 'Resend credentials configured' }
     : { status: 'warning', detail: 'Resend credentials not configured' };

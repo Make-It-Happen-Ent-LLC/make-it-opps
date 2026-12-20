@@ -1,6 +1,6 @@
 'use client';
 import { useEffect } from 'react';
-const publicPath = (path: string) => !/^\/(admin|portal|proposal|api|signin-with-chatgpt|signout-with-chatgpt|callback)(\/|$)/.test(path);
+const publicPath = (path: string) => !/^\/(admin|portal|proposal|api|sign-in|sign-out|sign-up)(\/|$)/.test(path);
 export function trackConversion(name: 'page_view'|'booking_started'|'booking_completed') {
   if (!publicPath(location.pathname)) return;
   let room='';try{room=sessionStorage.getItem('djys-room')||''}catch{/* Optional storage. */}

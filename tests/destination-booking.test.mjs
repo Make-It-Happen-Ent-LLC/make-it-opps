@@ -44,7 +44,7 @@ test('every destination uses the strict official JSON renderer graph and never a
   assert.equal(spec?.elements.date.props.label,profile.dateLabel);
   assert.deepEqual(spec?.elements.fields.children,['event','date','format','contact','details','consent']);
  }
- const {eventType,...generic}=destinationBooking.weddings;
+ const generic=Object.fromEntries(Object.entries(destinationBooking.weddings).filter(([key])=>key !== "eventType"));
  assert.equal(buildCompactInquirySpec(generic)?.elements.event.type,'EventSelect');
 });
 test('the authored registry rejects malformed nodes, remote actions, props, and extra graph entries',()=>{
@@ -97,7 +97,7 @@ test('same-payload retries reuse a key and changed requests never inherit it',()
 });
 
 test('public entry accepts only canonical preselected event types; invalid deep-link values stay blank',()=>{
- const {eventType,...generic}=destinationBooking.weddings;
+ const generic=Object.fromEntries(Object.entries(destinationBooking.weddings).filter(([key])=>key !== "eventType"));
  for(const name of ['Corporate event','Nightlife / Club','Private event','Gala / nonprofit','Artist / Live Performance']){
   assert.equal(allowedInquiryEvent(name),name);
   assert.equal(buildCompactInquirySpec({...generic,initialEventType:name}).elements.event.props.initialEvent,name);

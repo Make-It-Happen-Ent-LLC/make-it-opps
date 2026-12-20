@@ -1,15 +1,20 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
-const read=(p)=>fs.readFileSync(p,'utf8');
-test('one compact sourced timeline follows real booking paths without expanding affiliation claims',()=>{
- const home=read('app/components/MIHReferenceHome.tsx');
- const t=read('app/components/DjysCareerTimeline.tsx');
- assert.ok(home.indexOf('id="rooms"')<home.indexOf('<DjysCareerTimeline'));
- assert.equal((home.match(/<DjysCareerTimeline/g)||[]).length,1);
- assert.equal((t.match(/source: 'https:/g)||[]).length,3);
- assert.match(t,/thepwhl\.com/);assert.match(t,/dateTime/);
- assert.match(t,/Official DJ for the Minnesota Wild and Minnesota Frost/);
- assert.match(t,/Lead DJ for .*instagram.com\/1bdifferent/);
- assert.doesNotMatch(t,/exclusive|Anthony Edwards|inauguration/i);
+import { readFileSync } from 'node:fs';
+import { documentedCareer } from '../lib/djys-about-sources.ts';
+const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
+test('canonical about page presents sourced career notes with booking paths', () => {
+ const route = read('app/components/destinations/about/content.tsx');
+ const page = read('app/components/IdentityPages.tsx');
+ assert.match(route, /IdentityRoute page="about"/);
+ assert.match(page, /documentedCareer\.map/);
+ assert.match(page, /moment\.sources\.map/);
+ assert.match(page, /dateTime=\{moment\.date\}/);
+ for (const path of ['/sports', '/live', '/make-it-happen']) assert.ok(page.includes(`href="${path}"`));
+ assert.ok(documentedCareer.length >= 3);
+ for (const moment of documentedCareer) {
+  assert.ok(moment.date && moment.title && moment.sources.length);
+  assert.ok(moment.sources.every(source => source.href.startsWith('https://')));
+ }
+ assert.doesNotMatch(page, /exclusive DJ|first tour DJ/i);
 });

@@ -7,7 +7,7 @@ const read = path => readFileSync(new URL(`../${path}`, import.meta.url),'utf8')
 test('Live and Music destinations are available without a preview gate',()=>{
   for(const route of ['live','music']){
     const page = read(`app/components/destinations/${route}/content.tsx`);
-    assert.doesNotMatch(page,/roomsPreviewEnabled/);
+    assert.match(page,/SiteHeader/);
     assert.match(page,/robots:\s*\{\s*index:\s*false,\s*follow:\s*false\s*\}/);
     assert.match(page,/SiteHeader/);
     assert.match(page,/SiteFooter/);

@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 
 import { useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
@@ -87,7 +88,7 @@ export function LiveStory() {
         <div className={s.rail}>
           <p className={s.progress} aria-hidden="true"><b className={s.count}>{scenes[active].index}/04</b><span>{scenes[active].label}</span></p>
           <a className={s.book} href="#booking-dates">Discuss a live set <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" stroke="currentColor"/></svg></a>
-          <a className={s.explore} href="/music">Explore Music <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" stroke="currentColor"/></svg></a>
+          <Link className={s.explore} href="/music">Explore Music <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" stroke="currentColor"/></svg></Link>
         </div>
       </div>
     </div>

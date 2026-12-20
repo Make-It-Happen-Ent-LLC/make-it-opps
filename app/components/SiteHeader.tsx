@@ -1,5 +1,5 @@
 'use client';
-/* eslint-disable @next/next/no-html-link-for-pages -- vinext public routes use full-document navigation for reliability. */
+/* eslint-disable @next/next/no-html-link-for-pages -- public routes use full-document navigation for reliability. */
 
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';

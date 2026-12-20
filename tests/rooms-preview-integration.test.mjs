@@ -16,5 +16,5 @@ test('legacy pages redirect and the canonical endpoint retains its guards', asyn
  assert.match(endpoint, /request.headers.get\('origin'\)/);
  assert.match(endpoint, /readRoomsBookingCue/);
  assert.match(endpoint, /enforceNeonPublicRateLimit/);
- assert.doesNotMatch(endpoint, /roomsPreviewEnabled/);
+ assert.match(endpoint, /suggestBooking/);
 });

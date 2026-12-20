@@ -8,7 +8,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: [{
       userAgent: '*',
       allow: '/',
-      disallow: ['/admin', '/portal', '/api', '/mcp', '/proposal', '/signin-with-chatgpt', '/signout-with-chatgpt', '/callback', '/unauthorized'],
+      disallow: ['/admin', '/portal', '/api', '/mcp', '/proposal', '/unauthorized'],
     }],
     sitemap: `${baseUrl}/sitemap.xml`,
   };
