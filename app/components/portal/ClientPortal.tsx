@@ -132,7 +132,7 @@ export function ClientPortal() {
   };
 
   if (loading) return <main className="portal-loading"><div><span /><strong>Opening your planning portal…</strong></div></main>;
-  if (error && !snapshot) return <main className="portal-access"><div><CircleAlert aria-hidden="true" /><h1>Portal unavailable</h1><p>{error}</p><Link className="button primary" href="/sign-in?redirect_url=%2Fportal">Sign in with Clerk</Link></div></main>;
+  if (error && !snapshot) return <main className="portal-access"><div><CircleAlert aria-hidden="true" /><h1>Portal unavailable</h1><p>{error}</p><Link className="button primary" href="/sign-in?redirect_url=%2Fportal">Sign in</Link></div></main>;
   if (!snapshot || !booking) return <main className="portal-access"><div><CalendarDays aria-hidden="true"/><h1>No event is linked to this account.</h1><p>Use the account that received your invitation, or contact the DJ YS team to check your access.</p>{snapshot && snapshot.clientGroups.length > 1 ? <label>Client group<select disabled={working} value={snapshot.clientGroup.id} onChange={(event) => void chooseClientGroup(Number(event.target.value))}>{snapshot.clientGroups.map((group) => <option key={group.id} value={group.id}>{group.name} · {group.role}</option>)}</select></label> : null}<Link className="button primary" href="/contact">Contact DJ YS</Link></div></main>;
 
   return <div className="client-portal">

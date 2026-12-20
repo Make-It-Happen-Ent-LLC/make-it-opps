@@ -12,7 +12,7 @@ function staffToken(): AuthFn<Request> {
     if (process.env.DJYS_EVE_ENABLED !== "true") return null;
     const identity = await verifyDJYSEveToken(request.headers.get("authorization"), "operations");
     if (!identity?.email) return null;
-    // Verify active Clerk-bound permissions on every request, including streams.
+    // Verify active Neon Auth subject permissions on every request, including streams.
     const staff = await resolveEveStaffIdentity(identity.subject, identity.email);
     if (!staff) return null;
     const sessionId = eveSessionIdFromRequest(request);
@@ -20,7 +20,7 @@ function staffToken(): AuthFn<Request> {
       return null;
     }
     return {
-      authenticator: "djys-clerk-session-jwt",
+      authenticator: "djys-neon-auth-session-jwt",
       issuer: "dj-ys-native-migration",
       principalId: identity.subject,
       principalType: "user" as const,

@@ -366,7 +366,7 @@ export async function runNeonAdminCommand(
             const [member] = await tx.select({ subject: staffMembers.clerkUserId }).from(staffMembers)
               .where(eq(staffMembers.email, email)).limit(1);
             if (!member) throw new AdminCommandFailure("Staff member not found.", 404);
-            if (!member.subject) throw new AdminCommandFailure("Bind the staff member’s verified Clerk identity before activating access.", 409);
+            if (!member.subject) throw new AdminCommandFailure("Bind the staff member’s verified Neon Auth identity before activating access.", 409);
           }
           const [row] = await tx.update(staffMembers).set({
             active: command.active ? 1 : 0, updatedAt: at,

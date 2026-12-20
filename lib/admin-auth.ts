@@ -11,7 +11,7 @@ export async function getAdminUser(): Promise<AdminUser | null> {
   const identity = await getChatGPTUser();
   if (!identity) return null;
 
-  // New migration identities are bound to stable provider subjects, never to
+  // Identities are bound to stable Neon Auth subjects, never to
   // user-controlled email headers. The owner must explicitly enroll a subject;
   // staff access additionally requires an active subject-and-email match.
   if (isBootstrapOwner(identity, process.env.DJYS_BOOTSTRAP_OWNER_SUBJECT)) {

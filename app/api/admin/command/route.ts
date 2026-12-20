@@ -36,7 +36,7 @@ const commandSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('package.create'), name: z.string().trim().min(1).max(160), audience: z.enum(['wedding', 'corporate', 'live']), description: z.string().trim().min(1).max(1200), baseAmountCents: z.number().int().nonnegative() }),
   z.object({ type: z.literal('automation.retry'), automationId: z.number().int().positive() }),
   z.object({ type: z.literal('integration.status'), key: z.string().trim().min(1).max(80), provider: z.string().trim().min(1).max(120), status: z.enum(['not_configured', 'configured', 'disabled', 'ready_for_secret', 'binding_required', 'not_selected']), lastError: z.string().trim().max(1000).nullable().optional() }),
-  z.object({ type: z.literal('staff.upsert'), email: z.string().trim().email().max(200), displayName: z.string().trim().min(1).max(160), role: z.enum(['owner', 'manager', 'sales', 'operations', 'content', 'staff']), clerkUserId: z.string().regex(/^user_[A-Za-z0-9]+$/).optional() }),
+  z.object({ type: z.literal('staff.upsert'), email: z.string().trim().email().max(200), displayName: z.string().trim().min(1).max(160), role: z.enum(['owner', 'manager', 'sales', 'operations', 'content', 'staff']), clerkUserId: z.string().regex(/^[A-Za-z0-9_-]{6,128}$/).optional() }),
   z.object({ type: z.literal('staff.status'), email: z.string().trim().email().max(200), active: z.boolean() }),
 ]).and(z.object({ submissionKey: z.string().trim().min(12).max(160).optional() }));
 

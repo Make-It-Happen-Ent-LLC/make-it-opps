@@ -1,4 +1,5 @@
 import { SignJWT, jwtVerify } from "jose";
+import { isAuthProviderSubject } from "./auth-identity.ts";
 
 export type DJYSEveChannel = "customer" | "operations";
 export type DJYSEveIdentity = {
@@ -19,8 +20,8 @@ export async function issueDJYSEveToken(
   identity: DJYSEveIdentity & { expiresIn?: string },
 ): Promise<string> {
   if (identity.channel === "operations" &&
-    (!/^user_[a-zA-Z0-9]+$/.test(identity.subject) || !identity.email)) {
-    throw new Error("A verified Clerk staff identity is required.");
+    (!isAuthProviderSubject(identity.subject) || !identity.email)) {
+    throw new Error("A verified Neon Auth staff identity is required.");
   }
   if (identity.channel === "customer" && !/^visitor_[a-zA-Z0-9-]+$/.test(identity.subject)) {
     throw new Error("Invalid customer visitor identity.");
@@ -53,7 +54,7 @@ export async function verifyDJYSEveToken(
     });
     if (payload.channel !== channel || typeof payload.sub !== "string") return null;
     if (channel === "operations" &&
-      (!/^user_[A-Za-z0-9]+$/.test(payload.sub) || typeof payload.email !== "string")) return null;
+      (!isAuthProviderSubject(payload.sub) || typeof payload.email !== "string")) return null;
     if (channel === "customer" && !/^visitor_[a-zA-Z0-9-]+$/.test(payload.sub)) return null;
     return {
       channel,

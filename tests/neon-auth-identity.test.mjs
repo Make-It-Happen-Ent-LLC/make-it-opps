@@ -1,32 +1,26 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { verifiedClerkIdentity, isBootstrapOwner } from "../lib/auth-identity.ts";
+import { verifiedNeonIdentity, isBootstrapOwner } from "../lib/auth-identity.ts";
 import { safeAuthReturnPath } from "../lib/auth-redirect.ts";
 
 const user = {
-  id: "user_verified",
-  primaryEmailAddressId: "email_primary",
-  emailAddresses: [
-    { id: "email_other", emailAddress: "secondary@example.com", verification: { status: "verified" } },
-    { id: "email_primary", emailAddress: " OWNER@Example.com ", verification: { status: "verified" } },
-  ],
-  firstName: "DJ",
-  lastName: "YS",
+  id: "neon_user_verified",
+  email: " OWNER@Example.com ",
+  emailVerified: true,
+  name: "DJ YS",
 };
 
-test("only a verified primary email on a matching Clerk subject can sign in", () => {
-  assert.deepEqual(verifiedClerkIdentity("user_verified", user), {
-    providerSubject: "user_verified",
+test("only a verified email on a matching Neon Auth subject can sign in", () => {
+  assert.deepEqual(verifiedNeonIdentity("neon_user_verified", user), {
+    providerSubject: "neon_user_verified",
     displayName: "DJ YS",
     email: "owner@example.com",
     fullName: "DJ YS",
   });
-  assert.equal(verifiedClerkIdentity("user_other", user), null);
-  assert.equal(verifiedClerkIdentity(null, user), null);
-  assert.equal(verifiedClerkIdentity("user_verified", { ...user, emailAddresses: [
-    { id: "email_primary", emailAddress: "owner@example.com", verification: { status: "unverified" } }
-  ] }), null);
+  assert.equal(verifiedNeonIdentity("neon_user_other", user), null);
+  assert.equal(verifiedNeonIdentity(null, user), null);
+  assert.equal(verifiedNeonIdentity("neon_user_verified", { ...user, emailVerified: false }), null);
 });
 
 test("return paths are same-origin relative and cannot loop into authentication", () => {
@@ -41,15 +35,15 @@ test("return paths are same-origin relative and cannot loop into authentication"
 
 test("the Vercel identity adapter cannot authenticate on client-supplied Sites headers", () => {
   const code = readFileSync(new URL("../app/chatgpt-auth.ts", import.meta.url), "utf8");
-  assert.match(code, /currentUser/);
-  assert.match(code, /verifiedClerkIdentity/);
+  assert.match(code, /getSession/);
+  assert.match(code, /verifiedNeonIdentity/);
+  assert.doesNotMatch(code, /@clerk\/nextjs/);
 });
 
-
 test("bootstrap owner requires exact provider subject rather than a matching email", () => {
-  const identity = verifiedClerkIdentity("user_verified", user);
-  assert.equal(isBootstrapOwner(identity, "user_verified"), true);
+  const identity = verifiedNeonIdentity("neon_user_verified", user);
+  assert.equal(isBootstrapOwner(identity, "neon_user_verified"), true);
   assert.equal(isBootstrapOwner(identity, "owner@example.com"), false);
-  assert.equal(isBootstrapOwner(identity, "user_else"), false);
+  assert.equal(isBootstrapOwner(identity, "neon_user_else"), false);
   assert.equal(isBootstrapOwner(identity, undefined), false);
 });

@@ -9,7 +9,7 @@ CLIENT SURFACES (Next.js 16 App Router · React 19)
   ├─ Compact & Guided Booking (/booking), Categorized Field Notes (/blog, /blog/[slug])
   ├─ Rooms Booking Decision Assist (/rooms/assist -> @json-render/react)
   ├─ Tokenized Public Proposals (/proposal/[token]) & Live Show Guest Lists (/live/[id])
-  ├─ Branded Clerk Auth (/sign-in, /sign-up, /sign-out, /account, /unauthorized)
+  ├─ Branded Neon Auth (/sign-in, /sign-up, /sign-out, /account, /unauthorized)
   ├─ Client Planning Portal (/portal — 8 role-scoped tabs)
   ├─ Operator Command Center (/admin, /admin/[view] — 14 views)
   │   ├─ Live Inquiries (/admin/realtime — @neon/realtime-react)
@@ -19,7 +19,7 @@ CLIENT SURFACES (Next.js 16 App Router · React 19)
           │
           ▼
 VERCEL ROUTING & SERVER BOUNDARY (proxy.ts + Route Handlers)
-  ├─ Clerk session middleware & verified subject resolution (user_...)
+  ├─ Neon Auth session middleware & verified subject resolution
   ├─ Zod v4 validation, salted Postgres rate limiting & submissionKey idempotency
   ├─ Capability RBAC (6 staff roles · 21 capabilities · 4 portal roles · finance redaction)
   ├─ Deterministic Central Time normalization (America/Chicago)
@@ -37,7 +37,7 @@ VERCEL ROUTING & SERVER BOUNDARY (proxy.ts + Route Handlers)
           │                 Role-authorized booking documents & 87-asset brand archive
           │
           └──────────────► EXTERNAL ADAPTERS & MODEL GATEWAYS
-                            Clerk, Resend, Stripe HMAC webhook, Contract Bearer webhook,
+                            Neon Auth, Resend, Stripe HMAC webhook, Contract Bearer webhook,
                             optional Google Calendar webhook, Firecrawl, AI Gateway / SubQ,
                             OmniRoute HTTPS `/v1`
 ```

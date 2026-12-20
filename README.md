@@ -1,6 +1,6 @@
 # DJ YS + Make It Happen Entertainment
 
-Next.js application for the public DJ YS experience, client planning, and operator Command Center. The server uses Clerk, Neon PostgreSQL, private S3-compatible storage, and optional Eve agents. See [architecture](docs/ARCHITECTURE.md) and the [environment contract](docs/TECH_STACK_AND_ENV.md).
+Next.js application for the public DJ YS experience, client planning, and operator Command Center. The server uses Neon Auth, Neon PostgreSQL, private S3-compatible storage, and optional Eve agents. See [architecture](docs/ARCHITECTURE.md) and the [environment contract](docs/TECH_STACK_AND_ENV.md).
 
 ## Local development
 
@@ -12,7 +12,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Fill `.env.local` with isolated development credentials. Never commit secrets or reuse production credentials in previews. Clerk keys are required for normal HTTP requests; the production build needs no application secrets. `DATABASE_URL` must target the intended Neon branch. Migrations are in `drizzle/neon/`; review the target before applying them. `npm run db:generate` generates migrations; it does not deploy them.
+Fill `.env.local` with isolated development credentials. Never commit secrets or reuse production credentials in previews. Neon Auth settings are required for signed-in HTTP requests; the production build needs no application secrets. `DATABASE_URL` must target the intended Neon branch. Migrations are in `drizzle/neon/`; review the target before applying them. `npm run db:generate` generates migrations; it does not deploy them.
 
 ## Verification
 

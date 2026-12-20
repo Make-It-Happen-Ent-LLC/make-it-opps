@@ -1,6 +1,7 @@
 // Native PostgreSQL mirror of the source SQLite/D1 schema.
 // Monetary values and existing textual date representations are deliberately preserved.
-// Authorization must rely on a verified Clerk subject, never membership email alone.
+// Authorization must rely on a verified Neon Auth subject, never membership email alone.
+// The existing clerk_user_id column stores that immutable provider subject.
 import { sql } from "drizzle-orm";
 import {
   index,
