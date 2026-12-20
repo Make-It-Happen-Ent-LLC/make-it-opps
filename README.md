@@ -30,6 +30,10 @@ vercel --prod                        # = vercel deploy --prod --scope make-it-ha
 
 Non-interactive / CI: `VERCEL_TOKEN=<token> vercel deploy --prod --scope make-it-happen-ent-llc --yes`.
 
+### Build skipping (affected-only builds) — disabled
+
+The project-level "Ignored Build Step" (`commandForIgnoringBuildStep`) was cleared because it ran `git diff` inside the build container, where `.vercelignore` has already removed `.git`; doc-only pushes to `main` therefore ended in an ERROR deployment instead of being skipped. Every push to `main` builds now (≈20–40 s). If affected-only builds are reintroduced, do not depend on git history inside the build container.
+
 ### Verify a deploy
 
 ```bash
