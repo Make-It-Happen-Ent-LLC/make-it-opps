@@ -1,0 +1,108 @@
+name: Production uptime
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: production-uptime
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    name: Probe production
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      BASE_URL: ${{ vars.PRODUCTION_URL }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - name: Probe production routes
+        id: probe
+        shell: bash
+        run: |
+          set -uo pipefail
+          base="${BASE_URL:-https://dj-ys-sites-migration.vercel.app}"
+          base="${base%/}"
+          echo "Probing ${base}"
+          failures=""
+          probe() {
+            local path="$1" want="$2" marker="${3:-}"
+            local body code
+            body="$(mktemp)"
+            code="$(curl -sS -o "$body" -w '%{http_code}' --max-time 25 --retry 2 --retry-delay 3 "${base}${path}" || true)"
+            if [ "$code" != "$want" ]; then
+              failures+="${path}: expected HTTP ${want}, got ${code}"$'\n'
+            elif [ -n "$marker" ] && ! grep -qF -- "$marker" "$body"; then
+              failures+="${path}: HTTP ${code} but missing marker '${marker}'"$'\n'
+            else
+              echo "OK ${path} -> ${code}"
+            fi
+            rm -f "$body"
+          }
+          probe "/" 200 "DJ YS"
+          probe "/weddings" 200 ""
+          probe "/booking" 200 ""
+          probe "/music" 200 ""
+          probe "/robots.txt" 200 "Sitemap:"
+          probe "/sitemap.xml" 200 "<loc>"
+          probe "/sites-does-not-exist-uptime-canary" 404 ""
+          probe "/api/admin/health" 401 ""
+          release="$(curl -sSI --max-time 25 "${base}/" | tr -d '\r' | awk -F': ' 'tolower($1)=="x-djys-release" {print $2}')"
+          if [ -z "$release" ]; then
+            failures+="/: missing X-DJYS-Release header"$'\n'
+          else
+            echo "Release SHA: ${release}"
+          fi
+          if [ -n "$failures" ]; then
+            {
+              echo "failures<<EOF"
+              printf '%s' "$failures"
+              echo "EOF"
+            } >> "$GITHUB_OUTPUT"
+            printf 'Uptime probe failed:\n%s\n' "$failures"
+            exit 1
+          fi
+          echo "All probes passed."
+
+      - name: Open or update uptime alert issue
+        if: failure()
+        shell: bash
+        env:
+          FAILURES: ${{ steps.probe.outputs.failures }}
+        run: |
+          set -euo pipefail
+          base="${BASE_URL:-https://dj-ys-sites-migration.vercel.app}"
+          body="Automated uptime probe failed at $(date -u +%Y-%m-%dT%H:%M:%SZ) against ${base}.
+
+          Run: ${RUN_URL}
+
+          \`\`\`
+          ${FAILURES:-probe did not report details; open the run log}
+          \`\`\`
+
+          Triage: open https://vercel.com/make-it-happen-ent-llc/dj-ys-official/deployments, then follow the Rollback section of README.md if production is not serving."
+          existing="$(gh issue list --state open --search 'Production uptime check failing in:title' --json number --jq '.[0].number // empty')"
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "$body"
+          else
+            gh issue create --title "Production uptime check failing" --body "$body"
+          fi
+
+      - name: Close uptime alert issue after recovery
+        if: success()
+        shell: bash
+        run: |
+          set -euo pipefail
+          existing="$(gh issue list --state open --search 'Production uptime check failing in:title' --json number --jq '.[0].number // empty')"
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "Production uptime probe recovered at $(date -u +%Y-%m-%dT%H:%M:%SZ). Run: ${RUN_URL}"
+            gh issue close "$existing"
+          fi
