@@ -1,5 +1,5 @@
 import { pickEditorialPosts, type EditorialCategory, type EditorialPost } from './djys-editorial.ts';
-import { isIntegratedReview } from './review-navigation.ts';
+import { isPrivatePreview } from './public-seo.ts';
 
 type Source = { label: string; href: string };
 type Passage = { title: string; text: string; source?: Source };
@@ -67,19 +67,19 @@ const notes = [
 export type PublicEditorialPost = EditorialPost & { draft?: boolean };
 export function withReviewFieldNotes(
   published: readonly PublicEditorialPost[], category?: EditorialCategory, limit = 100,
-  env = process.env.VERCEL_ENV, branch = process.env.VERCEL_GIT_COMMIT_REF,
+  privatePreview = isPrivatePreview(),
   publishedSlugs: readonly string[] = [],
 ): PublicEditorialPost[] {
   const seen = new Set([...published.map(post => post.slug), ...publishedSlugs]);
-  const catalog = isIntegratedReview(env, branch) ? notes.filter(note => !seen.has(note.slug)) : [];
+  const catalog = privatePreview ? notes.filter(note => !seen.has(note.slug)) : [];
   return pickEditorialPosts([...published, ...catalog], category, limit);
 }
 
-export function reviewFieldNote(slug: string, env = process.env.VERCEL_ENV, branch = process.env.VERCEL_GIT_COMMIT_REF): ReviewNote | undefined {
-  return isIntegratedReview(env, branch) ? notes.find(note => note.slug === slug) : undefined;
+export function reviewFieldNote(slug: string, privatePreview = isPrivatePreview()): ReviewNote | undefined {
+  return privatePreview ? notes.find(note => note.slug === slug) : undefined;
 }
 
-export function reviewFieldNoteSlugs(category?: EditorialCategory, env = process.env.VERCEL_ENV, branch = process.env.VERCEL_GIT_COMMIT_REF) {
-  return isIntegratedReview(env, branch) ? notes.filter(note => !category || note.category === category).map(note => note.slug) : [];
+export function reviewFieldNoteSlugs(category?: EditorialCategory, privatePreview = isPrivatePreview()) {
+  return privatePreview ? notes.filter(note => !category || note.category === category).map(note => note.slug) : [];
 }
 

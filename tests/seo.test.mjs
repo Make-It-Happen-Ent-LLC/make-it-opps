@@ -49,3 +49,17 @@ test('restricted surfaces retain noindex and identity markup stays off the root 
   }
   assert.doesNotMatch(readFileSync('app/layout.tsx','utf8'), /application\/ld\+json/);
 });
+
+test('preview metadata is noindex regardless of branch and production can index', () => {
+  const previous = { env: process.env.VERCEL_ENV, preview: process.env.DJYS_PRIVATE_PREVIEW, branch: process.env.VERCEL_GIT_COMMIT_REF };
+  try {
+    process.env.VERCEL_ENV = 'preview'; process.env.VERCEL_GIT_COMMIT_REF = 'any-branch'; delete process.env.DJYS_PRIVATE_PREVIEW;
+    assert.deepEqual(metadataForPage('sports', { title: 'Sports', description: 'Sports' }).robots, { index: false, follow: false });
+    process.env.VERCEL_ENV = 'production';
+    assert.equal(metadataForPage('sports', { title: 'Sports', description: 'Sports' }).robots, undefined);
+    process.env.DJYS_PRIVATE_PREVIEW = 'true';
+    assert.deepEqual(metadataForPage('sports', { title: 'Sports', description: 'Sports' }).robots, { index: false, follow: false });
+  } finally {
+    for (const [key, value] of Object.entries({ VERCEL_ENV: previous.env, DJYS_PRIVATE_PREVIEW: previous.preview, VERCEL_GIT_COMMIT_REF: previous.branch })) { if (value === undefined) delete process.env[key]; else process.env[key] = value; }
+  }
+});

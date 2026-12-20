@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { SiteHeader } from "@/app/components/SiteHeader";
-import { roomsPreviewEnabled } from "@/lib/rooms-booking";
 import { DestinationBooking } from "@/app/components/DestinationBooking";
 import { VerticalEditorial } from "@/app/components/VerticalEditorial";
 import { publishedBlogs } from "@/lib/neon-site-editor";
@@ -13,7 +11,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 export default async function CorporatePreview() {
-  if (!roomsPreviewEnabled(process.env.VERCEL_ENV, process.env.NODE_ENV)) notFound();
+
   const posts = await publishedBlogs("corporate", 3);
   return <div className="public-site mih-standard">
     <a className="skip-link" href="#main">Skip to content</a>

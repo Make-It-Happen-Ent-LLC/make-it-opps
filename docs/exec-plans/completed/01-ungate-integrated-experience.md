@@ -6,15 +6,20 @@ This ExecPlan is a living document. Update `Progress`, `Surprises & Discoveries`
 Commit `ee395061a` (`review/djys-integrated`) contains the winning DJ YS + Make It Happen Entertainment public experience: `CinemaHome` on `/`, seven bespoke editorial destination compositions (`/weddings`, `/corporate-events`, `/sports`, `/live`, `/music`, `/about`, `/make-it-happen`), `CompactPublicInquiry` on `/booking`, categorized `Field Notes` (`/blog`), and `RoomsBookingAssist` (`@json-render/react`). Currently, `lib/review-navigation.ts` locks this entire experience behind `VERCEL_ENV === "preview" && VERCEL_GIT_COMMIT_REF === "review/djys-integrated"`, and `lib/rooms-booking.ts` throws `notFound()` whenever `VERCEL_ENV === "production"`. Promoting or renaming the branch right now would silently revert the site to legacy layouts or 404. This plan makes the integrated experience unconditional across local dev, Preview, and Production while preserving preview-only `noindex` protection and draft-article isolation.
 
 ## Progress
-- [ ] Milestone 1: Un-gate `app/page.tsx`, `app/[...slug]/page.tsx`, and destination components from `review/djys-integrated` and `roomsPreviewEnabled`.
-- [ ] Milestone 2: Promote `/preview/rooms/*` and `/api/preview/rooms/decide` to permanent routes with clean legacy redirects and SEO-safe `metadataForPage` robots handling.
-- [ ] Milestone 3: Gate unpublished sample `reviewFieldNotes` on `isPrivatePreview()` rather than branch name `review/djys-integrated`.
-- [ ] Milestone 4: Retire superseded homepage components (`MIHReferenceHome.tsx`, `NomaJourney.tsx`, `PerformanceJourney.tsx`) and update public UI contract tests.
+- [x] (2026-12-20 10:28 UTC) Milestone 1: Un-gate `app/page.tsx`, `app/[...slug]/page.tsx`, and destination components from `review/djys-integrated` and `roomsPreviewEnabled`.
+- [x] (2026-12-20 10:30 UTC) Milestone 2: Promote `/preview/rooms/*` and `/api/preview/rooms/decide` to permanent routes with clean legacy redirects and SEO-safe `metadataForPage` robots handling.
+- [x] (2026-12-20 10:30 UTC) Milestone 3: Gate unpublished sample `reviewFieldNotes` on `isPrivatePreview()` rather than branch name `review/djys-integrated`.
+- [x] (2026-12-20 10:38 UTC) Milestone 4: Retire superseded homepage components (`MIHReferenceHome.tsx`, `NomaJourney.tsx`, `PerformanceJourney.tsx`) and update public UI contract tests.
 
 ## Surprises & Discoveries
-- *(Record any unexpected imports, CSS dependencies, or test couplings discovered during execution.)*
+- `metadataForPage` did not actually apply preview robots as the plan assumed; it now does and is tested. Runtime requests need Clerk keys even though the build does not; local placeholder keys enabled public route smoke tests.
+- Sports shares `event-chapters.module.css`; it moved with the destinations. Existing destination tests refer directly to moved paths.
 
 ## Decision Log
+- **Decision:** Preserve old decision POST requests with a permanent redirect and retain the room selection on assist redirects.
+  **Rationale:** Existing links and callers continue to reach the canonical endpoint.
+- **Decision:** Retain legacy route modules temporarily while moving their content imports; milestone 2 replaces them with redirects.
+  **Rationale:** Keeps the repository typecheckable between milestones.
 - **Decision:** Keep unpublished sample articles in `lib/review-field-notes.ts` visible when `isPrivatePreview()` is true (`VERCEL_ENV === "preview"` or `DJYS_PRIVATE_PREVIEW === "true"`), and hidden in Production, rather than tying them to the git branch string `"review/djys-integrated"`.
   **Rationale:** Allows review drafts to work on any Vercel Preview PR while guaranteeing zero sample drafts index or render on live Production.
 
@@ -47,3 +52,10 @@ Commit `ee395061a` (`review/djys-integrated`) contains the winning DJ YS + Make 
 - `npm run typecheck` exits `0`.
 - `npm run verify:next` plus updated destination/editorial tests (`node --experimental-strip-types --test tests/integrated-review-navigation.test.mjs tests/rooms-decision-assist.test.mjs tests/review-field-notes.test.mjs tests/destination-booking.test.mjs tests/vertical-editorial.test.mjs tests/delta-layer-study.test.mjs tests/live-music-preview.test.mjs`) exit `0`.
 - `npm run build` exits `0` with `VERCEL_ENV` and `VERCEL_GIT_COMMIT_REF` unset, and `/` renders `CinemaHome`.
+
+## Validation Results
+- `npm run typecheck`: exit 0.
+- `npm run verify:next`: exit 0, 85 tests passed and typecheck passed.
+- Destination/editorial and SEO tests: exit 0, 41 tests passed (additional route tests: 39 passed).
+- `npm run build` with Vercel branch/environment, database, Clerk and provider keys removed: exit 0.
+- Local production server with test-only placeholder Clerk keys: `/`, `/sports`, `/rooms/assist` HTTP 200; `/preview/rooms/arena` redirected to `/sports`; home included the experiences anchor. Without Clerk keys these routes returned 500 from Clerk middleware.

@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { SiteHeader } from "@/app/components/SiteHeader";
 import { SiteFooter } from "@/app/components/SiteFooter";
-import { roomsPreviewEnabled } from "@/lib/rooms-booking";
 import s from "./music-edit.module.css";
 
 export const dynamic = "force-dynamic";
@@ -14,7 +12,7 @@ export const metadata: Metadata = {
 const media="/media/review/djys/live";
 
 export default function MusicPreview(){
-  if (!roomsPreviewEnabled(process.env.VERCEL_ENV,process.env.NODE_ENV)) notFound();
+
   return <div className="public-site mih-standard">
     <a className="skip-link" href="#main">Skip to content</a>
     <SiteHeader activePath="/music" bookingAnchor="/live#booking-dates"/>

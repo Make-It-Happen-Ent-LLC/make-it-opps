@@ -19,7 +19,7 @@ const nextConfig: NextConfig = {
     return { beforeFiles: publicMediaRewrites(process.env.DJYS_PUBLIC_MEDIA_ORIGIN), afterFiles: [], fallback: [] };
   },
   async redirects() {
-    return [{ source: '/explore', destination: '/#rooms', permanent: true }];
+    return [{ source: '/explore', destination: '/#experiences', permanent: true }];
   },
 };
 

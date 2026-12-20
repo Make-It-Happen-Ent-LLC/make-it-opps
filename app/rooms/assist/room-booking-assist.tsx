@@ -46,7 +46,7 @@ export function RoomsBookingAssist({ room }: { room: RoomId | null }) {
   const [pending, setPending] = useState(false);
   const request = useRef(0);
   const activeRoom = room ? roomBooking[room] : null;
-  const back = room ? `/preview/rooms/${room}` : '/preview/rooms';
+  const back = room ? ({ arena: '/sports', weddings: '/weddings', live: '/live', corporate: '/corporate-events' }[room]) : '/#experiences';
   const fallbackHref = roomBookingHref(activeRoom?.kind);
   const built = result && buildRoomsAssistSpec(result);
   const checked = built && validateRoomsAssistSpec(built);
@@ -70,7 +70,7 @@ export function RoomsBookingAssist({ room }: { room: RoomId | null }) {
       const deterministic = roomSuggestion.safeParse(await suggestBooking(cue.data));
       if (deterministic.success) decision = deterministic.data;
       if (decision.kind === null && cue.data.audience !== 'unsure' && cue.data.format !== 'unsure') {
-        const response = await fetch('/api/preview/rooms/decide', {
+        const response = await fetch('/api/rooms/decide', {
           method: 'POST', cache: 'no-store', signal: AbortSignal.timeout(4000),
           headers: { 'content-type': 'application/json' },
           body: JSON.stringify(cue.data),

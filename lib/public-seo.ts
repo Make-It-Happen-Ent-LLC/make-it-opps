@@ -33,7 +33,7 @@ export function metadataForPage(key: string, page: { title: string; description:
   const image=`/og-${imageKey}.jpg`;
   return {
     title: { absolute: title }, description, alternates: { canonical },
-    robots: page.noindex ? { index: false, follow: false } : undefined,
+    robots: page.noindex || isPrivatePreview() ? { index: false, follow: false } : undefined,
     openGraph: { type: 'website', siteName: 'DJ YS + Make It Happen Entertainment', title, description, url: canonical, images: [{ url: image, width: 1200, height: 630, alt: 'DJ YS performing for a live outdoor crowd' }] },
     twitter: { card: 'summary_large_image', title, description, images: [image] },
   };

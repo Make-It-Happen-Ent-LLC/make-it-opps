@@ -1,18 +1,16 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { CinemaMotion } from "@/app/components/CinemaMotion";
 import { SiteHeader } from "@/app/components/SiteHeader";
 import { DestinationBooking } from "@/app/components/DestinationBooking";
 import { VerticalEditorial } from "@/app/components/VerticalEditorial";
 import { publishedBlogs } from "@/lib/neon-site-editor";
-import { roomsPreviewEnabled } from "@/lib/rooms-booking";
 import s from "./wedding-story.module.css";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {title:"Weddings",robots:{index:false,follow:false}};
 
 export default async function WeddingsPreview() {
- if (!roomsPreviewEnabled(process.env.VERCEL_ENV,process.env.NODE_ENV)) notFound();
+
  const posts=await publishedBlogs("weddings",3);
  return <div className="public-site mih-standard">
   <a href="#main" className="skip-link">Skip to content</a><SiteHeader activePath="/weddings" bookingAnchor="#booking-dates"/>
