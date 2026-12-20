@@ -5,7 +5,7 @@ export const isPrivatePreview = () => process.env.DJYS_PRIVATE_PREVIEW === 'true
 export const publicSiteUrl = () => (process.env.PUBLIC_SITE_URL || 'https://dj-ys-official.mplsjohnnycage.chatgpt.site').replace(/\/$/, '');
 // /booking uses exactly the same ContactExperience as /contact; preserve both URLs.
 export const canonicalPath = (key: string) => key === 'contact' ? '/booking' : key === 'media' ? '/music' : key ? `/${key}` : '/';
-export const canonicalPublicPaths = ['/', '/weddings', '/weddings/planning-process', '/weddings/planners-and-venues', '/corporate-events', '/live', '/music', '/about', '/make-it-happen', '/press', '/booking', '/sports', '/live-music', '/privacy', '/terms', '/accessibility'];
+export const canonicalPublicPaths = ['/', '/weddings', '/weddings/planning-process', '/weddings/planners-and-venues', '/corporate-events', '/live', '/music', '/about', '/make-it-happen', '/press', '/private-events', '/booking', '/sports', '/live-music', '/privacy', '/terms', '/accessibility'];
 
 const pageSeo: Record<string, { title: string; description: string }> = {
   '': { title: 'DJ YS + Make It Happen Entertainment | Twin Cities DJs', description: 'DJ YS for sports, artists and nightlife. Make It Happen Entertainment for weddings and corporate events in Minneapolis, St. Paul and the Twin Cities.' },
@@ -21,6 +21,7 @@ const pageSeo: Record<string, { title: string; description: string }> = {
   about: { title: 'About Jordan Townsend | DJ YS', description: 'Meet Jordan Townsend, the Twin Cities DJ known as DJ YS. Music, emcee presence and personal planning across arenas, live stages and celebrations.' },
   'make-it-happen': { title: 'Make It Happen Entertainment | Twin Cities DJ & Emcee', description: 'Meet the Twin Cities company behind DJ YS’s wedding and corporate event services. Plan music, sound, emcee cues and venue handoffs with one point of contact.' },
   press: { title: 'DJ YS Press + Booking | Biography and Media Requests', description: 'Find the DJ YS biography, published sources and a contact path for press images, interviews, technical information and bookings.' },
+  'private-events': { title: 'Private Event DJ — Birthdays, Proms & School Dances | DJ YS', description: 'Private event DJ and emcee in the Twin Cities for birthdays, family parties, school dances, proms and game shows.' },
   contact: { title: 'Event Inquiries | DJ YS + Make It Happen Entertainment', description: 'Inquire about Twin Cities weddings, corporate events, sports and live DJ bookings. Share your date and event details for a personal fit and availability review.' },
 };
 
@@ -54,6 +55,7 @@ export function serviceGraph(key: string) {
     'corporate-events': { name: 'Make It Happen Entertainment Corporate Event DJ', serviceType: 'Corporate event DJ and emcee services', provider: 'make-it-happen' },
     sports: { name: 'DJ YS Sports + Arena', serviceType: 'Sports and arena DJ services', provider: 'dj-ys' },
     live: { name: 'DJ YS Live + Nightlife', serviceType: 'Live performance and nightlife DJ services', provider: 'dj-ys' },
+    'private-events': { name: 'Make It Happen Entertainment Private Event DJ', serviceType: 'Private event DJ and emcee services', provider: 'make-it-happen' },
   };
   const service = services[key];
   if (!service) return null;

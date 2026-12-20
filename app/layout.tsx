@@ -34,6 +34,7 @@ import './eve-launcher.css';
 import './launch-fixes.css';
 import './flagship-upgrade.css';
 import './wedding-northlight.css';
+import './public-extras.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL(publicSiteUrl()),

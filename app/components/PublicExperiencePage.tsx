@@ -1,4 +1,6 @@
 import { MediaArchive } from './MediaArchive';
+import { PhotoGallery } from './PhotoGallery';
+import { PressFacts } from './PressFacts';
 import { PublishedCredentials } from './PublishedCredentials';
 import { OfficialVideoSelections } from './OfficialVideoSelections';
 import { MIHServicesReviews } from './MIHServicesReviews';
@@ -202,6 +204,26 @@ const routeArt: Record<string, RouteArt> = {
     visuals: [
     ],
   },
+  'private-events': {
+    hero: '/media/archive/ys-private-event.webp',
+    heroAlt: 'DJ YS sharing the controls with a young guest at a private event',
+    mark: '/media/ys-monogram-gold.webp',
+    layout: 'wedding',
+    proofLabel: 'THE ROOM MAKES THE SET',
+    proofTitle: 'The guest list changes the set. A sweet sixteen, a 50th and a school dance each need their own pace.',
+    detailKicker: 'What your party needs',
+    convictionEyebrow: 'PRIVATE CELEBRATIONS',
+    convictionTitle: 'Your room. Your people.',
+    convictionAccent: 'Your night.',
+    convictionBody: 'Tell us what you want the room to feel like, and we’ll build the music and timing around it.',
+    finalEyebrow: 'PRIVATE EVENTS',
+    finalTitle: 'Plan the party.',
+    visuals: [
+      { src: '/media/archive/ys-packed-room.webp', alt: 'A full dance floor at a private celebration', label: 'A packed private party' },
+      { src: '/media/weddings/owner/dancefloor-disco-1600.webp', alt: 'Guests dancing under disco lights at a celebration', label: 'The floor / all ages' },
+      { kind: 'video', src: '/media/selected/private-party-packed-room.mp4', poster: '/media/selected/private-party-packed-room-poster.jpg', alt: 'DJ YS playing to a packed private party', label: 'Private party / live footage' },
+    ],
+  },
 };
 
 function LegalExperience({ page }: { page: DjYsPage }) {
@@ -224,6 +246,7 @@ const destinationLinks: Record<string, { href: string; label: string }> = {
   sports: { href: '/corporate-events', label: 'Explore brand events' },
   about: { href: '/#career', label: 'See career highlights' },
   'make-it-happen': { href: '#experience-intro', label: 'See how we work' },
+  'private-events': { href: '/weddings/planning-process', label: 'See how we plan' },
 };
 
 function ProofBoard({ art, routeKey }: { art: RouteArt; routeKey:string }) {
@@ -277,7 +300,7 @@ export function PublicExperiencePage({ routeKey, page, initialEventType = '' }: 
 
     {art.layout === 'planning' ? <nav className="px-subroute-nav" aria-label="Wedding experience"><Link aria-current={routeKey === 'weddings' ? 'page' : undefined} href="/weddings">Wedding experience</Link><Link aria-current={routeKey === 'weddings/planning-process' ? 'page' : undefined} href="/weddings/planning-process">Planning process</Link><Link aria-current={routeKey === 'weddings/planners-and-venues' ? 'page' : undefined} href="/weddings/planners-and-venues">Planners + venues</Link></nav> : null}
 
-    {routeKey==='music'&&<><OfficialVideoSelections kind="mix"/><MediaArchive/></>}
+    {routeKey==='music'&&<><OfficialVideoSelections kind="mix"/><MediaArchive/><PhotoGallery/></>}
     <section id="experience-intro" className="px-manifesto">
       <p>{art.proofLabel}</p>
       <h2>{page.proof}</h2>
@@ -308,7 +331,7 @@ export function PublicExperiencePage({ routeKey, page, initialEventType = '' }: 
       </div>
     </section>
 
-    {routeKey==='press'&&<><div className="press-identity"><strong>DJ YS</strong><span>Jordan Townsend · Minneapolis, Minnesota</span><Link href="/booking">Request press materials</Link></div><PublishedCredentials/></>}
+    {routeKey==='press'&&<><div className="press-identity"><strong>DJ YS</strong><span>Jordan Townsend · Minneapolis, Minnesota</span><Link href="/booking?event=other">Request press materials</Link></div><PressFacts showCredentialAssets={process.env.SHOW_CREDENTIAL_ASSETS === 'true'} /><PublishedCredentials/></>}
     <section className="px-conviction">
       <span aria-hidden="true">YS</span>
       <p className="px-conviction-kicker">{art.convictionEyebrow}</p>

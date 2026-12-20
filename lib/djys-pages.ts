@@ -216,6 +216,10 @@ export const djYsPages: Record<string, DjYsPage> = {
         "body": "In his Stadium DJ of the Week interview, Jordan describes his Minnesota Wild game-night work beginning in 2020. His published talent profile documents his wider performance background."
       },
       {
+        "title": "The sound",
+        "body": "Open-format, ears first. House and disco when the set is mine; hip-hop, R&B, throwbacks, dance, afrobeats, Latin and top 40 when the room asks for it. I read the floor and let the next record follow the people in front of me."
+      },
+      {
         "title": "Your event, with Jordan",
         "body": "Start with the date, the room and the people. Wedding and corporate services are presented through Make It Happen Entertainment. Together, the conversation shapes a clear event scope and music direction."
       }
@@ -262,6 +266,10 @@ export const djYsPages: Record<string, DjYsPage> = {
         "body": "Jordan Townsend, known as DJ YS, is a Twin Cities DJ working across arena events, live stages, nightlife, weddings and corporate celebrations. Wedding and corporate services are presented through Make It Happen Entertainment."
       },
       {
+        "title": "Press images & logos",
+        "body": "Approved portraits, the DJ YS logo and the Make It Happen Entertainment mark are available for editorial use. Include your outlet, the intended use and your deadline. Press photos and the logo pack are available on request."
+      },
+      {
         "title": "Request materials",
         "body": "For portraits, logos, a biography, interview requests or technical information, choose Other in the contact form. Include your outlet or project, the materials you need and your deadline."
       },
@@ -271,7 +279,7 @@ export const djYsPages: Record<string, DjYsPage> = {
       }
     ],
     "cta": "Request press materials",
-    "ctaHref": "/booking",
+    "ctaHref": "/booking?event=other",
     "theme": "editorial"
   },
   "contact": {
@@ -317,7 +325,7 @@ export const djYsPages: Record<string, DjYsPage> = {
       },
       {
         "title": "Retention and access",
-        "body": "Inquiry and planning records are stored in the site’s Cloudflare D1 database. Authorized team members and invited event participants have role-based access. No automatic deletion schedule is currently configured; contact the team to request access or deletion, subject to legal and business record needs."
+        "body": "Inquiry and planning records are stored in the site’s database (Cloudflare D1 / Neon Postgres, depending on deployment). Authorized team members and invited event participants have role-based access. No automatic deletion schedule is currently configured; contact the team to request access or deletion, subject to legal and business record needs."
       },
       {
         "title": "Site interactions and external media",
@@ -452,5 +460,45 @@ export const djYsPages: Record<string, DjYsPage> = {
     "cta": "Discuss a sports event",
     "ctaHref": "/booking?event=sports",
     "theme": "live"
+  },
+  "private-events": {
+    "title": "Private Event DJ — Birthdays, Proms & School Dances",
+    "description": "Private event DJ and emcee in the Twin Cities for birthdays, family parties, school dances, proms and game shows.",
+    "label": "PRIVATE EVENTS",
+    "headline": "Your room. Your people. Your night.",
+    "intro": "Birthdays, family parties, school dances, proms and game shows across the Twin Cities. Tell us what you want the room to feel like, and we’ll build the music and timing around it.",
+    "proof": "The guest list changes the set. A sweet sixteen, a 50th and a school dance each need their own pace.",
+    "sections": [
+      {
+        "title": "Birthdays & family parties",
+        "body": "Milestone birthdays, anniversaries, graduations and family gatherings. We cover the cues that matter — toasts, entrance, cake, the song that gets everyone up — and let the rest follow the room.",
+        "points": [
+          "All-ages and multi-generational floors",
+          "Must-plays and do-not-plays",
+          "Emcee announcements when you want them"
+        ]
+      },
+      {
+        "title": "School dances, proms & game shows",
+        "body": "School dances, proms, homecomings and game-show nights. Clean versions only, with content and volume approved by the advisor in advance.",
+        "points": [
+          "Clean versions only",
+          "Advisor-approved content and volume",
+          "Load-in and curfew coordination"
+        ]
+      },
+      {
+        "title": "The details that make it run",
+        "body": "Share the date, venue, guest count and what the event is for. We’ll confirm what equipment is needed, coordinate with the venue, and build a simple run of show.",
+        "points": [
+          "Sound and microphone coverage",
+          "Venue load-in and sound limits",
+          "Backup and event-week confirmation"
+        ]
+      }
+    ],
+    "cta": "Plan a private event",
+    "ctaHref": "/booking?event=private",
+    "theme": "wedding"
   }
 };

@@ -6,10 +6,16 @@ import { ArrowLeft, ArrowRight, CheckCircle2, CircleAlert, Send, ArrowUpRight, H
 import Link from 'next/link';
 import { type FormEvent, useEffect, useRef, useState } from 'react';
 
-type FormStatus = { kind: 'idle' } | { kind: 'sending' } | { kind: 'success'; message: string } | { kind: 'error'; message: string };
+type FormStatus = { kind: 'idle' } | { kind: 'sending' } | { kind: 'success'; message: string; leadId?: number; emailed?: boolean } | { kind: 'error'; message: string };
 
 const eventChoices = ['Wedding', 'Corporate event', 'Sports / Arena', 'Artist / Live Performance', 'Nightlife / Club', 'Gala / nonprofit', 'Private event', 'Other'] as const;
 const choiceIcons = [Heart, Building2, Trophy, Mic2, Disc3, Sparkles, Users, Plus];
+const budgetChoices = ['Prefer to discuss', 'Under $1,000', '$1,000 – $2,500', '$2,500 – $5,000', '$5,000 – $10,000', '$10,000+', 'Not sure yet'] as const;
+const bookingContext = [
+  ['Weddings', 'Share your date, venue, guest count, planning team, and priorities.'],
+  ['Corporate', 'Include organization, event objective, audience, production environment, procurement deadline, and proposal due date.'],
+  ['Live', 'Include venue, audience fit, current media, production, travel, rider, and hold process.'],
+] as const;
 
 export function AvailabilityForm({ initialEventType = '', headingAs: Heading = 'h2', presentation = 'guided' }: { initialEventType?: string; showCredentialAssets?: boolean; headingAs?: 'h1' | 'h2'; presentation?: 'guided' | 'continuous' }) {
   const [status, setStatus] = useState<FormStatus>({ kind: 'idle' });
@@ -59,7 +65,7 @@ export function AvailabilityForm({ initialEventType = '', headingAs: Heading = '
       if (!field.checkValidity()) {
         field.setAttribute('aria-invalid', 'true');
         field.setAttribute('aria-describedby', 'availability-form-error');
-        setStatus({ kind: 'error', message: field.name === 'eventType' ? 'Choose an event type to continue.' : field.name === 'email' ? 'Enter a valid email address so Jordan can reply.' : field.name === 'consent' ? 'Check the contact permission box to send your inquiry.' : field.name === 'firstName' ? 'Enter your first name to continue.' : 'Check the highlighted field and try again.' });
+        setStatus({ kind: 'error', message: field.name === 'eventType' ? 'Choose an event type to continue.' : field.name === 'email' ? 'Enter a valid email address so Jordan can reply.' : field.name === 'consent' ? 'Check the contact permission box to send your inquiry.' : field.name === 'firstName' ? 'Enter your first name to continue.' : field.name === 'eventDate' ? 'Choose a valid event date.' : field.name === 'guestCount' ? 'Enter a valid guest count.' : 'Check the highlighted field and try again.' });
         field.focus();
         return false;
       }
@@ -115,16 +121,16 @@ export function AvailabilityForm({ initialEventType = '', headingAs: Heading = '
         startedAt: startedAtRef.current,
       };
       const response = await fetch('/api/inquiries', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload), signal: controller.signal });
-      const result = await response.json().catch(() => { throw new Error('We could not confirm receipt of your request.'); }) as { message?: string; error?: string };
+      const result = await response.json().catch(() => { throw new Error('We could not confirm receipt of your request.'); }) as { message?: string; error?: string; leadId?: number; emailStatus?: string };
       if (!response.ok) throw new Error(result.error ?? 'The request could not be saved.');
       trackConversion('booking_completed');
       submissionKeyRef.current = null;
       form.reset();
       setStep(0);
       setEventType(initialEventType);
-      setStatus({ kind: 'success', message: result.message ?? 'Your request was received.' });
+      setStatus({ kind: 'success', message: result.message ?? 'Your request was received.', leadId: typeof result.leadId === 'number' ? result.leadId : undefined, emailed: result.emailStatus === 'sent' });
     } catch (error) {
-      const message = controller.signal.aborted ? 'The connection took too long. We could not confirm receipt. Please retry with the same details.' : (error instanceof Error ? error.message : 'The request could not be saved.') + ' Please try again.';
+      const message = controller.signal.aborted ? 'The connection took too long. We could not confirm receipt. Please retry with the same details.' : error instanceof Error ? error.message : 'The request could not be saved.';
       setStatus({ kind: 'error', message: 'Your details are still here. ' + message });
     } finally {
       window.clearTimeout(timeout);
@@ -134,7 +140,7 @@ export function AvailabilityForm({ initialEventType = '', headingAs: Heading = '
 
   if (presentation === 'continuous') return <section className="mh-inquiry" id="availability" aria-labelledby="availability-title">
     <Heading id="availability-title" className="sr-only">Tell us about your event</Heading>
-    {status.kind === 'success' ? <div className="mh-inquiry-success" role="status"><CheckCircle2 aria-hidden="true"/><h3>Request received.</h3><p>{status.message}</p><p>DJ YS will review your date and details. Your requested date is not yet reserved. Client-portal access is only issued later, after a booking is accepted.</p><Link href="/thank-you">View confirmation</Link><button type="button" onClick={()=>setStatus({kind:'idle'})}>Send another request <ArrowRight aria-hidden="true"/></button></div> :
+    {status.kind === 'success' ? <div className="mh-inquiry-success" role="status"><CheckCircle2 aria-hidden="true"/><h3>Request received.</h3><p>{status.message}</p><p>DJ YS will review your date and details. Your requested date is not yet reserved. Client-portal access is only issued later, after a booking is accepted.</p>{status.leadId ? <p className="form-reference">Reference: inquiry #{status.leadId}</p> : null}<Link href={status.leadId ? `/thank-you?ref=${status.leadId}${status.emailed ? '&emailed=1' : ''}` : '/thank-you'}>View confirmation</Link><button type="button" onClick={()=>setStatus({kind:'idle'})}>Send another request <ArrowRight aria-hidden="true"/></button></div> :
     <form ref={formRef} method="post" action="/api/inquiries" onFocus={()=>{startedAtRef.current ??= Date.now()}} className="mh-inquiry-form" aria-busy={status.kind === 'sending'} onSubmit={submit} noValidate>
       {status.kind === 'error' && <div id="availability-form-error" className="mh-inquiry-error" role="alert" tabIndex={-1}><CircleAlert aria-hidden="true"/>{status.message}</div>}
       <div className="mh-input-row"><label>First name <span aria-hidden="true">*</span><input required name="firstName" autoComplete="given-name" maxLength={80} placeholder="Your first name"/></label><label>Email <span aria-hidden="true">*</span><input required type="email" name="email" autoComplete="email" maxLength={200} placeholder="you@example.com"/></label></div>
@@ -142,7 +148,7 @@ export function AvailabilityForm({ initialEventType = '', headingAs: Heading = '
       <fieldset className="mh-inquiry-choices"><legend>What are you planning? <span aria-hidden="true">*</span></legend>{eventChoices.map(choice=><label key={choice}><input required type="radio" name="eventType" value={choice} checked={eventType===choice} onChange={()=>{setEventType(choice);trackConversion('booking_started')}}/><span>{choice}</span></label>)}</fieldset>
       {!eventType && <BookingDecisionAssist onSelect={label=>setEventType(current=>current||label)} />}
       <div className="mh-input-row"><label>City <span>(optional)</span><input name="city" maxLength={160} autoComplete="address-level2" placeholder="Where are we celebrating?"/></label><label>Venue <span>(optional)</span><input name="venue" maxLength={240} placeholder="Your venue, if chosen"/></label></div>
-      <div className="mh-input-row"><label>Estimated guests <span>(optional)</span><input type="number" name="guestCount" min="1" max="100000" inputMode="numeric" placeholder="About how many?"/></label><label>Budget range <span>(optional)</span><input name="budgetRange" maxLength={120} placeholder="Your budget, or let’s discuss"/></label></div>
+      <div className="mh-input-row"><label>Estimated guests <span>(optional)</span><input type="number" name="guestCount" min="1" max="100000" inputMode="numeric" placeholder="About how many?"/></label><label>Budget range <span>(optional)</span><select name="budgetRange" defaultValue="Prefer to discuss">{budgetChoices.map(choice => <option key={choice} value={choice}>{choice}</option>)}</select></label></div>
       <label>Tell us about it <span>(optional)</span><textarea name="details" rows={3} maxLength={4500} placeholder={isOrganizationEvent?'Your audience, program, DJ / emcee scope and proposal deadline. Share what you know.':'The people, the music, the feeling. Tell us what matters.'}/></label>
       <details className="mh-inquiry-more" open={isOrganizationEvent}><summary>Additional details <span>Optional</span></summary><div className="mh-input-row"><label>Last name<input name="lastName" autoComplete="family-name" maxLength={80}/></label><label>Company / organization<input name="company" maxLength={160} autoComplete="organization"/></label></div><div className="mh-input-row"><label>Your role<input name="role" maxLength={160}/></label><label>How did you find DJ YS?<input name="referralSource" maxLength={160}/></label></div></details>
       <label className="mh-inquiry-consent"><input type="checkbox" name="consent" required/><span>I agree to be contacted about this event request. <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy notice</a>.</span></label>
@@ -156,12 +162,13 @@ export function AvailabilityForm({ initialEventType = '', headingAs: Heading = '
     <div className="booking-world booking-world-typographic" aria-hidden="true" />
     <div className="booking-intro">
       <p className="rh-kicker">BOOK DJ YS</p>
-      <Heading id="availability-title">{Heading === 'h1' ? <>Let’s make<br />{' '}<em>it happen.</em></> : <>Your date.<br /><em>Your details.</em></>}</Heading>
-      <p>Share your date, event and a way to reach you. The details can still be taking shape.</p>
+      <Heading id="availability-title">{Heading === 'h1' ? <>Tell us about<br />{' '}<em>the night.</em></> : <>Your date.<br /><em>Your details.</em></>}</Heading>
+      <p>Start with what you know: the date, event, place, people, and the feeling you want the room to have.</p>
+      <ul className="booking-context">{bookingContext.map(([title, body]) => <li key={title}><strong>{title}</strong><span>{body}</span></li>)}</ul>
       <div className="booking-human"><span>Step {step + 1} of 3</span><p>A personal availability review.<br />A clear next step.</p></div>
     </div>
     <div className="booking-form-shell">
-      {status.kind === 'success' ? <div className="form-success-v2" role="status"><CheckCircle2 aria-hidden="true" /><h3>Request received.</h3><p>{status.message}</p><small>DJ YS will review your date and details. Your requested date is not yet reserved. Client-portal access is only issued later, after a booking is accepted.</small><Link href="/thank-you">View confirmation</Link><button className="rh-button" type="button" onClick={() => setStatus({ kind: 'idle' })}>Send another request <ArrowRight aria-hidden="true" /></button></div> : <>
+      {status.kind === 'success' ? <div className="form-success-v2" role="status"><CheckCircle2 aria-hidden="true" /><h3>Request received.</h3><p>{status.message}</p><small>DJ YS will review your date and details. Your requested date is not yet reserved. Client-portal access is only issued later, after a booking is accepted.</small>{status.leadId ? <p className="form-reference">Reference: inquiry #{status.leadId}</p> : null}<Link href={status.leadId ? `/thank-you?ref=${status.leadId}${status.emailed ? '&emailed=1' : ''}` : '/thank-you'}>View confirmation</Link><button className="rh-button" type="button" onClick={() => setStatus({ kind: 'idle' })}>Send another request <ArrowRight aria-hidden="true" /></button></div> : <>
         <div className="booking-progress" aria-label={`Step ${step + 1} of 3`} aria-live="polite">{['Your event', 'Date & place', 'Contact & details'].map((label,index)=><div aria-current={step === index ? 'step' : undefined} className={step === index ? 'is-active is-current' : step > index ? 'is-active is-complete' : ''} key={label}><span>0{index+1}</span>{label}</div>)}</div>
         <form ref={formRef} method="post" action="/api/inquiries" onFocus={()=>{startedAtRef.current ??= Date.now()}} className="availability-form-v2" aria-busy={status.kind === 'sending'} onSubmit={submit} noValidate>
           {status.kind === 'error' ? <div id="availability-form-error" className="form-error" role="alert"><CircleAlert aria-hidden="true" />{status.message}</div> : null}
@@ -178,7 +185,7 @@ export function AvailabilityForm({ initialEventType = '', headingAs: Heading = '
             <p>{eventType || 'Your event'}</p><h3 tabIndex={-1}>Where and when?</h3>
             <div className="form-row"><label>Event date <span className="field-optional">Optional</span><input type="date" name="eventDate" /></label><label>City <span className="field-optional">Optional</span><input name="city" maxLength={160} autoComplete="address-level2" placeholder="Minneapolis, MN" /></label></div>
             <label>Venue <span className="field-optional">Optional</span><input name="venue" maxLength={240} placeholder="Where are we celebrating?" /></label>
-            <div className="form-row"><label>Estimated guests <span className="field-optional">Optional</span><input type="number" name="guestCount" min="1" max="100000" inputMode="numeric" placeholder="150" /></label><label>Budget range <span className="field-optional">Optional</span><input name="budgetRange" maxLength={120} placeholder="Your budget, or let’s discuss" /></label></div>
+            <div className="form-row"><label>Estimated guests <span className="field-optional">Optional</span><input type="number" name="guestCount" min="1" max="100000" inputMode="numeric" placeholder="150" /></label><label>Budget range <span className="field-optional">Optional</span><select name="budgetRange" defaultValue="Prefer to discuss">{budgetChoices.map(choice => <option key={choice} value={choice}>{choice}</option>)}</select></label></div>
             <p className="form-step-note">Still figuring it out? Leave the details open. A requested date is not held or confirmed by this form.</p>
           </div>
           <div className="form-step" data-form-step="2" hidden={step !== 2}>

@@ -116,7 +116,8 @@ All runtime configuration is stored in Vercel project settings (separate Product
 | `DJYS_BOOTSTRAP_OWNER_SUBJECT` | Production | Clerk user id granted the owner role |
 | `DJYS_STORAGE_PROVIDER=r2`, `DJYS_R2_BUCKET=dj-ys-media`, `DJYS_R2_ACCOUNT_ID`, `DJYS_R2_ACCESS_KEY_ID`, `DJYS_R2_SECRET_ACCESS_KEY` | Production | Private document storage |
 | `INQUIRY_NOTIFICATION_EMAIL` | Production | Inquiry notification recipient (`opps@makeithappenentllc.com`) |
-| `RESEND_API_KEY`, `RESEND_FROM_EMAIL` | Production — **missing today** | Inquiry email delivery; while unset, `/api/inquiries` records `emailStatus: "disabled"` |
+| `RESEND_API_KEY`, `RESEND_FROM_EMAIL` | Production — **missing today** | Primary inquiry email delivery (Resend). While unset, `/api/inquiries` records `emailStatus: "disabled"` unless the SMTP fallback below is configured |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` | Production — optional fallback | Approved Resend-free relay (Google Workspace / Gmail app password: `smtp.gmail.com`, `465`, `SMTP_SECURE=true`). Used automatically when Resend keys are absent; delivers the owner notification to `INQUIRY_NOTIFICATION_EMAIL` and the visitor receipt |
 | `STRIPE_WEBHOOK_SECRET`, `CONTRACT_WEBHOOK_URL`/`_SECRET`, `CALENDAR_FEED_TOKEN`, `GOOGLE_CALENDAR_WEBHOOK_URL`/`_SECRET`, `MCP_TOKEN_PEPPER`, `ADMIN_EMAILS`, `RATE_LIMIT_SALT` | optional | Features stay disabled when unset |
 | `DJYS_EVE_ENABLED`, `DJYS_SITE_EDITOR_ENABLED`, `OMNIROUTE_*` | optional | Leave unset until the related feature passes its launch gates |
 
