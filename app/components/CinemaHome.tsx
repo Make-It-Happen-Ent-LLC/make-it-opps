@@ -38,7 +38,7 @@ export function CinemaHome() {
            scrollTrigger:{trigger:section,start:"top bottom",end:"bottom top",scrub:1.15}});
        }
        if(subject){
-         gsap.fromTo(subject,{yPercent:8,xPercent:3},{yPercent:-5,xPercent:-1,ease:"none",
+         gsap.fromTo(subject,{yPercent:2,xPercent:1},{yPercent:-1,xPercent:0,ease:"none",
            scrollTrigger:{trigger:section,start:"top bottom",end:"bottom top",scrub:1.35}});
        }
        const copy=section.querySelector<HTMLElement>("[data-cut-copy]");
