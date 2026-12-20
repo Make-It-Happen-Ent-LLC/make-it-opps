@@ -1,5 +1,5 @@
 'use client';
-/* eslint-disable @next/next/no-html-link-for-pages -- vinext public routes use full-document navigation for reliability. */
+/* eslint-disable @next/next/no-html-link-for-pages -- Public routes use full-document navigation for reliability. */
 
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
@@ -10,7 +10,7 @@ const roomForPath=(path:string)=>path.startsWith('/weddings')?'wedding':path.sta
 export function SiteHeader({ surface, activePath, currentHref, bookingAnchor }: { surface?: 'paper'; activePath?: string; currentHref?: string; bookingAnchor?: string } = {}) {
   const [open, setOpen] = useState(false);
   const observedPathname = usePathname() ?? '';
-  const pathname = activePath ?? observedPathname; 
+  const pathname = activePath ?? observedPathname;
   const room=roomForPath(pathname);
   const bookingHref=room?`/booking?event=${room==='arena'?'sports':room}`:'/booking';
   const toggleRef = useRef<HTMLButtonElement>(null);

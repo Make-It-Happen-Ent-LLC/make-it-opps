@@ -6,15 +6,24 @@ This ExecPlan is a living document. Update `Progress`, `Surprises & Discoveries`
 Eliminate every remnant of the legacy ChatGPT Sites / Cloudflare Worker / D1 SQLite / Vinext runtime so `dj-ys-official` runs on a single, unambiguous **Next.js 16 + Clerk + Neon PostgreSQL 18 + Cloudflare R2 (via `@aws-sdk/client-s3` HTTPS) + Vercel Eve** architecture, clearing all devDependency security advisories and passing `node scripts/verify-pristine.mjs`.
 
 ## Progress
-- [ ] Milestone 1: Rewire `.github/workflows/ci.yml`, `package.json`, `tsconfig.json`, and `next.config.ts` off the Sites/Vinext harness.
-- [ ] Milestone 2: Collapse all `if (process.env.DATABASE_URL)` dual-path Route Handlers, pages, and `lib/` modules to Neon + R2 S3 only, and remove legacy D1-only `/api/mcp*` and `/signin-with-chatgpt` paths.
-- [ ] Milestone 3: Delete dead Worker/D1/SQLite/Vinext files, promote `drizzle.neon.config.ts` -> `drizzle.config.ts`, and uninstall the 8 Cloudflare/Vite/Vinext devDependencies.
-- [ ] Milestone 4: Pass `node scripts/verify-pristine.mjs`, `npm audit`, `npm run verify`, `npm run verify:eve`, and `npm run build`.
+- [x] (2026-12-15 14:05 UTC) Milestone 1: Rewire `.github/workflows/ci.yml`, `package.json`, `tsconfig.json`, and `next.config.ts` off the Sites/Vinext harness.
+- [x] (2026-12-15 14:05 UTC) Milestone 2: Collapse all `if (process.env.DATABASE_URL)` dual-path Route Handlers, pages, and `lib/` modules to Neon + R2 S3 only, and remove legacy D1-only `/api/mcp*` and `/signin-with-chatgpt` paths.
+- [x] (2026-12-20 11:18 UTC) Milestone 3: Delete dead Worker/D1/SQLite/Vinext files, promote `drizzle.neon.config.ts` -> `drizzle.config.ts`, and uninstall the 8 Cloudflare/Vite/Vinext devDependencies.
+- [x] (2026-12-20 11:19 UTC) Milestone 4: Pass `node scripts/verify-pristine.mjs`, `npm audit`, `npm run verify`, `npm run verify:eve`, and `npm run build`.
+
+- 2026-12-15 14:05 UTC — CI now runs native tests, both required verification commands, npm audit and a build. The test command discovers every retained suite.
+
+- 2026-12-15 14:05 UTC — Removed database and storage fallbacks from HTTP, page and dashboard paths. Removed the retired token panel and endpoints.
+
+- 2026-12-20 11:18 UTC — Removed the eight obsolete packages and retired runtime. A frozen install and full dependency audit passed.
+
+- 2026-12-20 11:19 UTC — Pristine fell from 164 findings to 0. npm audit found 0 vulnerabilities. Verification passed all 250 tests, Eve compiled exactly 3 customer and 4 operations tools, and Next built with database and Clerk variables empty. Model metadata was unavailable during compile.
 
 ## Surprises & Discoveries
-- *(Record any unexpected file references or test discoveries here.)*
+- The schema compatibility test imported the retired schema. Its frozen fixture preserves all 32 original tables and 308 column names. The media route forwards to Music and the booking CTA carries event context.
 
 ## Decision Log
+- Keep the schema assertions unchanged and change only the baseline import. Pin the nested loader to esbuild 0.25.12 to avoid a forced Drizzle downgrade. Refresh cross-spawn, typescript-eslint and semver in the lockfile.
 - **Decision:** Keep `lib/private-storage-config.ts`, `lib/neon-storage.ts`, and `tests/private-storage-config.test.mjs` intact, while removing `workers/public-media/` and `lib/public-media.mjs`.
   **Rationale:** Owner requirement is to retain Cloudflare R2 storage strictly via S3 HTTPS (`@aws-sdk/client-s3`) and remove all Cloudflare Worker/D1/Vinext code.
 - **Decision:** Remove D1-bound `app/api/mcp/*`, `lib/mcp/*`, `tests/mcp-contract.test.mjs`, and `<McpAccessPanel />` in `AdminCommandCenter.tsx`.

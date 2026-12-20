@@ -51,7 +51,6 @@ function RoomPanel({room,index,playing,shaderActive}:{room:Room;index:number;pla
   },[playing]);
   const arena=room.id==="arena";
   const filmPath=arena?"/media/archive/ys-booth-loop.mp4":room.video;
-  useEffect(()=>{ if(!playing){setPhase(false);setSettled(false);} },[playing]);
   return <section id={room.id} className={styles.room} aria-labelledby={room.id+"-title"} data-room={room.id}>
     <div className={styles.viewport}>
       <div className={styles.shaderBand} data-shader-band="" aria-hidden="true">
@@ -67,7 +66,7 @@ function RoomPanel({room,index,playing,shaderActive}:{room:Room;index:number;pla
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={mediaPath("/media/field-notes/arena-booth.webp")} className={styles.booth} alt="" loading="lazy" data-booth="" />
         </>}
-        <video ref={film} onPlaying={()=>setHasStarted(true)} className={styles.film} data-film="" data-ready={settled&&hasStarted&&playing&&(!arena||phase)?"yes":"no"} src={playing?mediaPath(filmPath):undefined} loop muted playsInline preload="none" onLoadedData={()=>setSettled(true)} onError={()=>setSettled(false)} />
+        <video ref={film} onEmptied={()=>{setSettled(false);setHasStarted(false);}} onPlaying={()=>setHasStarted(true)} className={styles.film} data-film="" data-ready={settled&&hasStarted&&playing&&(!arena||phase)?"yes":"no"} src={playing?mediaPath(filmPath):undefined} loop muted playsInline preload="none" onLoadedData={()=>setSettled(true)} onError={()=>setSettled(false)} />
       </div>
       {arena && <span className={styles.sr} ref={(node)=>{if(!node)return; const h=(event:Event)=>setPhase((event as CustomEvent<boolean>).detail); node.addEventListener("arena-booth",h); return ()=>node.removeEventListener("arena-booth",h);}} data-arena-phase="">Three arena beats: before the lights, the room ignites, and behind the sound.</span>}
       <div className={styles.shade} data-shade="" aria-hidden="true" />

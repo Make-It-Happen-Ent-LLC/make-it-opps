@@ -1,3 +1,4 @@
+import Link from "next/link";
 import DestinationCorporate from '@/app/components/destinations/corporate/content';
 import DestinationWeddings from '@/app/components/destinations/weddings/content';
 import DestinationArena from '@/app/components/destinations/arena/content';
@@ -46,7 +47,7 @@ export default async function PublicRoute({ params, searchParams }: Props) {
   const page = Object.hasOwn(djYsPages, key) ? djYsPages[key] : undefined;
   if (!page) notFound();
   const initialEventType = bookingEventType(query.event);
-  if (key === 'booking') return <div className="public-site mih-standard"><a className="skip-link" href="#main">Skip to content</a><SiteHeader bookingAnchor="#availability"/><main id="main" style={{paddingTop:'90px'}}><a href="/rooms/assist">Need help choosing what to book?</a><CompactPublicInquiry initialEventType={initialEventType}/></main><SiteFooter/></div>;
+  if (key === 'booking') return <div className="public-site mih-standard"><a className="skip-link" href="#main">Skip to content</a><SiteHeader bookingAnchor="#availability"/><main id="main" style={{paddingTop:'90px'}}><Link href="/rooms/assist">Need help choosing what to book?</Link><CompactPublicInquiry initialEventType={initialEventType}/></main><SiteFooter/></div>;
   const consistentEvent = key.startsWith('weddings') || key === 'corporate-events' || key === 'sports';
   return <div data-public-route={key} className={consistentEvent ? `public-site noma-site event-world ${key.startsWith('weddings') || key === 'corporate-events' ? 'mih-led-world' : ''}` : 'public-site'}>
     {consistentEvent&&<DemoEntrance brand={key==='sports'?'djys':'mih'}/>}<a className="skip-link" href="#main">Skip to content</a>

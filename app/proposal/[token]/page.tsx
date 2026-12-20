@@ -1,36 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { eq } from 'drizzle-orm';
 import { notFound } from 'next/navigation';
 import { ProposalResponse } from '@/app/components/ProposalResponse';
-import { getDb } from '@/db';
-import { contacts, leads, packages, proposalItems, proposals } from '@/db/schema';
-import { transitionProposal } from '@/lib/proposal-transition';
 import { getNeonDb } from '@/db/neon';
 import { loadNeonPublicProposal } from '@/lib/neon-proposals';
 
 type Props = { params: Promise<{ token: string }> };
 
 async function loadProposal(token: string) {
-  if (process.env.DATABASE_URL) return loadNeonPublicProposal(getNeonDb(), token);
-  try {
-    const db = getDb();
-    const [proposal] = await db.select().from(proposals).where(eq(proposals.publicToken, token)).limit(1);
-    if (!proposal || proposal.status === 'draft') return null;
-    const [lead] = proposal.leadId ? await db.select().from(leads).where(eq(leads.id, proposal.leadId)).limit(1) : [];
-    const [contact] = lead?.contactId ? await db.select().from(contacts).where(eq(contacts.id, lead.contactId)).limit(1) : [];
-    const [pkg] = proposal.packageId ? await db.select().from(packages).where(eq(packages.id, proposal.packageId)).limit(1) : [];
-    const items = await db.select().from(proposalItems).where(eq(proposalItems.proposalId, proposal.id));
-    const shouldExpire = Boolean(proposal.expiresAt && new Date(proposal.expiresAt) < new Date() && !['accepted', 'declined', 'expired'].includes(proposal.status));
-    if (shouldExpire) {
-      await transitionProposal({ ...proposal, from: ['sent', 'viewed'], to: 'expired' });
-    } else if (proposal.status === 'sent') {
-      await transitionProposal({ ...proposal, from: ['sent'], to: 'viewed' });
-    }
-    const [current] = await db.select().from(proposals).where(eq(proposals.id, proposal.id)).limit(1);
-    const effectiveStatus = current?.status ?? proposal.status;
-    return { proposal: { ...proposal, status: effectiveStatus }, lead, contact, pkg, items };
-  } catch { return null; }
+  return loadNeonPublicProposal(getNeonDb(), token);
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

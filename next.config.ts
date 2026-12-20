@@ -1,6 +1,5 @@
 import type { NextConfig } from "next";
 import { withEve } from "eve/next";
-import { publicMediaRewrites } from "./lib/public-media.mjs";
 import { isPrivatePreview } from "./lib/public-seo";
 
 const nextConfig: NextConfig = {
@@ -13,10 +12,6 @@ const nextConfig: NextConfig = {
       rules.push({ source: "/", headers: [{ key: "X-DJYS-Release", value: release }] });
     }
     return rules;
-  },
-  async rewrites() {
-    // Intercept only the pinned entries before local files, leaving other paths untouched.
-    return { beforeFiles: publicMediaRewrites(process.env.DJYS_PUBLIC_MEDIA_ORIGIN), afterFiles: [], fallback: [] };
   },
   async redirects() {
     return [{ source: '/explore', destination: '/#experiences', permanent: true }];

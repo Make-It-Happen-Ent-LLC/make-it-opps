@@ -236,7 +236,7 @@ export type AuditRecord = {
 
 export type AdminSnapshot = {
   generatedAt: string;
-  storageMode: "d1" | "neon" | "demo-fallback";
+  storageMode: "neon";
   storageError?: string;
   metrics: {
     newLeads: number;

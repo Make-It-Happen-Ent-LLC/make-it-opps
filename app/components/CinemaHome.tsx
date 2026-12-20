@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useLayoutEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -65,7 +66,7 @@ export function CinemaHome() {
    </div>
    <section className={styles.after} aria-labelledby="start-title" id="start">
     <div><p className={styles.eyebrow}>DJ YS / Minneapolis–Saint Paul</p><h2 id="start-title">What are we <em>making happen?</em></h2></div>
-    <div className={styles.closeLinks}><Action href="#quick-inquiry">Start an inquiry</Action><a href="/about">Meet Jordan <span aria-hidden="true">↗</span></a><a href="/blog">Read the journal <span aria-hidden="true">↗</span></a><a href="/music">Explore the music <span aria-hidden="true">↗</span></a></div>
+    <div className={styles.closeLinks}><Action href="#quick-inquiry">Start an inquiry</Action><Link href="/about">Meet Jordan <span aria-hidden="true">↗</span></Link><Link href="/blog">Read the journal <span aria-hidden="true">↗</span></Link><Link href="/music">Explore the music <span aria-hidden="true">↗</span></Link></div>
    </section>
    <CompactPublicInquiry variant="public" anchor="quick-inquiry" />
   </main>

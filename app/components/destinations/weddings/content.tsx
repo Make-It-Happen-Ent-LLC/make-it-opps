@@ -17,7 +17,7 @@ export default async function WeddingsDestination() {
     <div className={s.heroTitle}><p className={s.label}>Make It Happen Entertainment / Weddings</p><h1 id="weddings-title">Your people.<br/><em>Your night.</em></h1><a href="#booking-dates" className={s.book}>Start with your date <span aria-hidden="true">↗</span></a></div>
    </section>
    <section className={s.paper} aria-labelledby="wedding-sequence">
-    <div><p className={s.label}>01 / Before the first song</p><h2 id="wedding-sequence">The day flows.<br/><em>You don't have to.</em></h2></div>
+    <div><p className={s.label}>01 / Before the first song</p><h2 id="wedding-sequence">The day flows.<br/><em>You don’t have to.</em></h2></div>
     <div className={s.paperCopy}><p>Decide what matters, then leave the handoffs to us. We work with your planner on the order, sound, and introductions so you can stay with your guests.</p><a href="#first-dance">Into the first dance <span aria-hidden="true">↓</span></a></div>
    </section>
    <section id="first-dance" className={s.firstDance} aria-labelledby="dance-title">

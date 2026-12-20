@@ -12,7 +12,6 @@ import {
   ChevronLeft,
   ChevronRight,
   CircleAlert,
-  Copy,
   CreditCard,
   Download,
   ExternalLink,
@@ -20,7 +19,6 @@ import {
   FileText,
   HeartHandshake,
   Images,
-  KeyRound,
   LayoutDashboard,
   ListTodo,
   Menu,
@@ -35,7 +33,6 @@ import {
   Sparkles,
   ShieldCheck,
   TrendingUp,
-  Trash2,
   Upload,
   UserCog,
   UserRoundCheck,
@@ -83,7 +80,7 @@ const viewGuides: Record<AdminView, { description: string; help: string }> = {
   calendar: { description: 'One schedule for consultations, holds, bookings, and shows.', help: 'Use Add event to record a date or block time. Tentative events and holds are different from confirmed bookings. Use the month controls to browse dates, or download the private ICS feed for your calendar app.' },
   leads: { description: 'Turn availability requests into clear next steps.', help: 'Search or filter inquiries, then select a name to review contact details and add internal notes. Update the stage as the conversation progresses. Drafting a proposal requires a lead and an active priced package in Settings.' },
   reports: { description: 'See where inquiries come from and what needs attention.', help: 'Reports summarize the records in this workspace. Use source categories and the stage and record summary to review your pipeline, then check operating risks for overdue next actions, payments, or provider errors. Financial detail depends on your role.' },
-  team: { description: 'Give each teammate the access their job needs.', help: 'The owner can add staff, choose their role, and deactivate access. The email must match their Sign in with ChatGPT account. Review the role guide before granting access.' },
+  team: { description: 'Give each teammate the access their job needs.', help: 'The owner can add staff, choose their role, and deactivate access. The email must match their Clerk account. Review the role guide before granting access.' },
   bookings: { description: 'Track each event from agreement through the final detail.', help: 'Review contract, payment, and planning status together. Change the booking stage as work progresses. Payment amounts and confirmed payment states come from trusted records and external payment reconciliation.' },
   proposals: { description: 'Prepare event scopes and follow the client’s response.', help: 'Choose a lead and an active priced package to create a draft. Review its scope and price, then enable the response link when ready to share it. Enabling the link does not send an email.' },
   clients: { description: 'Find the people, event dates, and planning progress behind every booking.', help: 'Each client group keeps the event’s contacts together. Open Portal operations to review their planning checklist and manage invited members. Each member sees only what their role allows.' },
@@ -271,7 +268,7 @@ export function AdminCommandCenter({ view, user }: { view: AdminView; user: { di
         {working ? <div className="workspace-saving" role="status"><RefreshCw aria-hidden="true" className="is-spinning" /> Saving your change…</div> : null}
         {notice ? <div className="admin-notice" role="status"><CheckCircle2 aria-hidden="true" />{notice}<button type="button" aria-label="Dismiss" onClick={() => setNotice('')}><X aria-hidden="true" /></button></div> : null}
         {error ? <div className="admin-error" role="alert"><CircleAlert aria-hidden="true" />{error}<button type="button" aria-label="Dismiss" onClick={() => setError('')}><X aria-hidden="true" /></button></div> : null}
-        {loading ? <LoadingView /> : snapshot ? <AdminViewRouter view={view} snapshot={snapshot} runCommand={runCommand} setModal={setModal} selectedLeadId={selectedLeadId} setSelectedLeadId={setSelectedLeadId} working={working} userRole={user.role} userEmail={user.email} /> : <div className="admin-unavailable"><CircleAlert aria-hidden="true" /><h2>Dashboard unavailable</h2><p>The data store could not be reached. No changes were made. Try refreshing when the connection is restored.</p><button className="admin-button" type="button" onClick={() => void load()}><RefreshCw aria-hidden="true" /> Retry connection</button></div>}
+        {loading ? <LoadingView /> : snapshot ? <AdminViewRouter view={view} snapshot={snapshot} runCommand={runCommand} setModal={setModal} selectedLeadId={selectedLeadId} setSelectedLeadId={setSelectedLeadId} working={working} userRole={user.role} /> : <div className="admin-unavailable"><CircleAlert aria-hidden="true" /><h2>Dashboard unavailable</h2><p>The data store could not be reached. No changes were made. Try refreshing when the connection is restored.</p><button className="admin-button" type="button" onClick={() => void load()}><RefreshCw aria-hidden="true" /> Retry connection</button></div>}
       </div>
     </main>
 
@@ -283,7 +280,7 @@ function LoadingView() {
   return <div className="admin-loading" role="status"><span /><strong>Loading your workspace…</strong></div>;
 }
 
-function AdminViewRouter({ view, snapshot, runCommand, setModal, selectedLeadId, setSelectedLeadId, working, userRole, userEmail }: {
+function AdminViewRouter({ view, snapshot, runCommand, setModal, selectedLeadId, setSelectedLeadId, working, userRole }: {
   view: AdminView;
   snapshot: AdminSnapshot;
   runCommand: (command: Command, successMessage: string) => Promise<boolean>;
@@ -292,7 +289,6 @@ function AdminViewRouter({ view, snapshot, runCommand, setModal, selectedLeadId,
   setSelectedLeadId: (id: number | null) => void;
   working: boolean;
   userRole: string;
-  userEmail: string;
 }) {
   const canViewFinance = hasStaffCapability(userRole, 'snapshot.finance');
   if (view === 'calendar') return <CalendarView snapshot={snapshot} setModal={setModal} />;
@@ -307,7 +303,7 @@ function AdminViewRouter({ view, snapshot, runCommand, setModal, selectedLeadId,
   if (view === 'assets') return <AssetLibraryView />;
   if (view === 'content') return <ContentView snapshot={snapshot} runCommand={runCommand} working={working} />;
   if (view === 'automations') return <AutomationsView snapshot={snapshot} />;
-  if (view === 'settings') return <SettingsView snapshot={snapshot} runCommand={runCommand} setModal={setModal} working={working} userRole={userRole} userEmail={userEmail} />;
+  if (view === 'settings') return <SettingsView snapshot={snapshot} runCommand={runCommand} setModal={setModal} working={working} />;
   return <OverviewView snapshot={snapshot} runCommand={runCommand} setModal={setModal} working={working} />;
 }
 
@@ -469,7 +465,7 @@ function TeamView({ snapshot, runCommand, setModal, working, userRole }: { snaps
   return <div>
     <SectionHeader title="Team members" description="Manage who can enter this workspace and what they can do. Only the owner can change access." action={<button className="admin-button" type="button" disabled={!canManage} title={canManage ? undefined : 'Owner role required'} onClick={() => setModal('staff')}><Plus aria-hidden="true" /> Add team member</button>} />
     {!canManage ? <div className="system-banner"><ShieldCheck aria-hidden="true" /><div><strong>Read-only team view.</strong><span>Only the owner role can add, deactivate, or change staff roles.</span></div></div> : null}
-    <div className="team-grid">{snapshot.team.length ? snapshot.team.map((member) => <Panel key={member.email} className="team-card"><header><div className="team-avatar">{member.displayName.slice(0, 1).toUpperCase()}</div><span className={member.active ? 'status-pill status-healthy' : 'status-pill status-disabled'}>{member.active ? 'active' : 'disabled'}</span></header><h3>{member.displayName}</h3><p>{member.email}</p><label>Role<select value={member.role} disabled={!canManage || working} onChange={(event) => void runCommand({ type: 'staff.upsert', email: member.email, displayName: member.displayName, role: event.target.value }, `${member.displayName} role updated.`)}><option value="owner">Owner</option><option value="manager">Manager</option><option value="sales">Sales</option><option value="operations">Operations</option><option value="content">Content</option><option value="staff">Staff</option></select></label><button className="admin-button subtle" type="button" disabled={!canManage || working} onClick={() => void runCommand({ type: 'staff.status', email: member.email, active: !member.active }, member.active ? `${member.displayName} deactivated.` : `${member.displayName} reactivated.`)}>{member.active ? 'Deactivate access' : 'Reactivate access'}</button><small>Updated {formatDate(member.updatedAt)}</small></Panel>) : <EmptyState icon={UserCog} title="No staff records" body="Use Add team member to grant staff access with their ChatGPT account email." />}</div>
+    <div className="team-grid">{snapshot.team.length ? snapshot.team.map((member) => <Panel key={member.email} className="team-card"><header><div className="team-avatar">{member.displayName.slice(0, 1).toUpperCase()}</div><span className={member.active ? 'status-pill status-healthy' : 'status-pill status-disabled'}>{member.active ? 'active' : 'disabled'}</span></header><h3>{member.displayName}</h3><p>{member.email}</p><label>Role<select value={member.role} disabled={!canManage || working} onChange={(event) => void runCommand({ type: 'staff.upsert', email: member.email, displayName: member.displayName, role: event.target.value }, `${member.displayName} role updated.`)}><option value="owner">Owner</option><option value="manager">Manager</option><option value="sales">Sales</option><option value="operations">Operations</option><option value="content">Content</option><option value="staff">Staff</option></select></label><button className="admin-button subtle" type="button" disabled={!canManage || working} onClick={() => void runCommand({ type: 'staff.status', email: member.email, active: !member.active }, member.active ? `${member.displayName} deactivated.` : `${member.displayName} reactivated.`)}>{member.active ? 'Deactivate access' : 'Reactivate access'}</button><small>Updated {formatDate(member.updatedAt)}</small></Panel>) : <EmptyState icon={UserCog} title="No staff records" body="Use Add team member to grant staff access with their Clerk account email." />}</div>
     <Panel>
       <SectionHeader title="Role boundaries" description="Use the lowest role that matches the person’s actual job. Sensitive commercial and access changes remain owner-controlled." />
       <div className="permission-grid"><div><strong>Owner</strong><span>Full system, staff access, commercial settings, claims, launch control</span></div><div><strong>Manager</strong><span>CRM, calendar, bookings, proposals, portal, tasks, reports</span></div><div><strong>Sales</strong><span>Leads, consultations, proposals, follow-up, source attribution</span></div><div><strong>Operations</strong><span>Calendar, bookings, planning, documents, live events, guest lists</span></div><div><strong>Content</strong><span>Credentials, evidence, rights, and tasks</span></div><div><strong>Staff</strong><span>Operational records, tasks, and guest check-in; no access administration</span></div></div>
@@ -656,141 +652,6 @@ function AutomationsView({ snapshot }: { snapshot: AdminSnapshot }) {
   return <div><SectionHeader title="Provider job ledger" description="No background executor is enabled. These records are retained for visibility and cannot run until a real provider adapter and executor are configured." /><div className="automation-grid">{snapshot.automations.length ? snapshot.automations.map((automation) => <Panel key={automation.id} className="automation-card"><header><Workflow aria-hidden="true" /><span className="status-pill status-disabled">Executor disabled</span></header><h3>{automation.automationKey.replaceAll('_', ' ')}</h3><p>{automation.entityType ? `${automation.entityType} #${automation.entityId}` : 'Provider job record'}</p><dl><div><dt>Recorded schedule</dt><dd>{formatDate(automation.scheduledAt)} {formatTime(automation.scheduledAt)}</dd></div><div><dt>Completed</dt><dd>{formatDate(automation.completedAt)}</dd></div></dl>{automation.error ? <div className="automation-error"><CircleAlert aria-hidden="true" />{automation.error}</div> : null}</Panel>) : <EmptyState icon={Workflow} title="No provider jobs" body="Jobs appear only after a real executor is connected." />}</div><Panel><SectionHeader title="Planned adapters — disabled" description="These are implementation targets, not active automations." /><div className="capability-grid"><div><BellRing aria-hidden="true" /><strong>Inquiry response</strong><span>Requires Resend credentials and an executor</span></div><div><CalendarDays aria-hidden="true" /><strong>Consultation flow</strong><span>Requires a calendar adapter and an executor</span></div><div><FileText aria-hidden="true" /><strong>Commercial flow</strong><span>Requires contract and notification adapters</span></div><div><PanelsTopLeft aria-hidden="true" /><strong>Planning flow</strong><span>Requires a scheduled executor</span></div><div><CreditCard aria-hidden="true" /><strong>Payment flow</strong><span>Webhook reconciliation requires provider setup; reminders are not enabled</span></div><div><HeartHandshake aria-hidden="true" /><strong>Post-event flow</strong><span>Requires a notification executor</span></div></div></Panel></div>;
 }
 
-type McpTokenRow = {
-  id: string;
-  tokenHint: string;
-  staffEmail: string;
-  label: string;
-  createdAt: string;
-  expiresAt: string;
-  revokedAt: string | null;
-  lastUsedAt: string | null;
-};
-
-function McpAccessPanel({ userRole, userEmail }: { userRole: string; userEmail: string }) {
-  const canManage = hasStaffCapability(userRole, 'staff.manage');
-  const [tokens, setTokens] = useState<McpTokenRow[]>([]);
-  const [revealedToken, setRevealedToken] = useState('');
-  const [status, setStatus] = useState('');
-  const [error, setError] = useState('');
-  const [working, setWorking] = useState(false);
-
-  const [statusReferenceTime] = useState(() => Date.now());
-
-  const loadTokens = async () => {
-    if (!canManage) return;
-    try {
-      const response = await fetch('/api/mcp/tokens', { cache: 'no-store', credentials: 'same-origin' });
-      const data = await response.json() as { tokens?: McpTokenRow[]; error?: string };
-      if (!response.ok || !data.tokens) throw new Error(data.error ?? 'MCP access is unavailable.');
-      setTokens(data.tokens);
-      setError('');
-    } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'MCP access is unavailable.');
-    }
-  };
-
-  useEffect(() => {
-    if (!canManage) return;
-    let cancelled = false;
-    void fetch('/api/mcp/tokens', { cache: 'no-store', credentials: 'same-origin' })
-      .then(async (response) => {
-        const data = await response.json() as { tokens?: McpTokenRow[]; error?: string };
-        if (!response.ok || !data.tokens) throw new Error(data.error ?? 'MCP access is unavailable.');
-        return data.tokens;
-      })
-      .then((nextTokens) => {
-        if (cancelled) return;
-        setTokens(nextTokens);
-        setError('');
-      })
-      .catch((caught: unknown) => {
-        if (!cancelled) setError(caught instanceof Error ? caught.message : 'MCP access is unavailable.');
-      });
-    return () => { cancelled = true; };
-  }, [canManage, userEmail]);
-
-  const createToken = async () => {
-    setWorking(true);
-    setError('');
-    setStatus('');
-    setRevealedToken('');
-    try {
-      const expiresAt = new Date(Date.now() + 90 * 24 * 60 * 60 * 1000).toISOString();
-      const response = await fetch('/api/mcp/tokens', {
-        method: 'POST',
-        credentials: 'same-origin',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ action: 'mint', staffEmail: userEmail, label: 'DJ YS Operations', expiresAt }),
-      });
-      const data = await response.json() as { token?: McpTokenRow & { token: string }; error?: string };
-      if (!response.ok || !data.token?.token) throw new Error(data.error ?? 'The access token could not be created.');
-      setRevealedToken(data.token.token);
-      setStatus('Access token created. Copy it now; it will not be shown again.');
-      await loadTokens();
-    } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'The access token could not be created.');
-    } finally {
-      setWorking(false);
-    }
-  };
-
-  const copyToken = async () => {
-    try {
-      await navigator.clipboard.writeText(revealedToken);
-      setStatus('Access token copied. Store it in your MCP client’s secret manager.');
-    } catch {
-      setError('Copy was blocked by the browser. Select the token and copy it manually.');
-    }
-  };
-
-  const revokeToken = async (tokenId: string) => {
-    if (!window.confirm('Revoke this MCP access token now? Connected clients using it will stop working immediately.')) return;
-    setWorking(true);
-    setError('');
-    setStatus('');
-    try {
-      const response = await fetch('/api/mcp/tokens', {
-        method: 'POST',
-        credentials: 'same-origin',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ action: 'revoke', tokenId }),
-      });
-      const data = await response.json() as { revoked?: { id: string }; error?: string };
-      if (!response.ok || !data.revoked) throw new Error(data.error ?? 'The access token could not be revoked.');
-      setStatus('Access token revoked.');
-      await loadTokens();
-    } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'The access token could not be revoked.');
-    } finally {
-      setWorking(false);
-    }
-  };
-
-  if (!canManage) {
-    return <Panel className="mcp-access-panel"><SectionHeader title="MCP v2 access" description="Read-only operational access is available to the account owner. Token creation and revocation are owner-controlled." /><div className="mcp-access-locked"><ShieldCheck aria-hidden="true" /><span>Owner access required</span></div></Panel>;
-  }
-
-  return <Panel className="mcp-access-panel">
-    <SectionHeader title="MCP v2 access" description="Issue a scoped, expiring credential for the secured read-only DJ YS operations endpoint. Plaintext is shown once and never stored." action={<button className="admin-button" type="button" disabled={working} onClick={() => void createToken()}><KeyRound aria-hidden="true" />{working ? 'Working…' : 'Create 90-day token'}</button>} />
-    <div className="mcp-endpoint"><span>Streamable HTTP endpoint</span><code>/api/mcp</code></div>
-    {revealedToken ? <div className="mcp-token-reveal" role="status"><div><strong>Copy this token now</strong><p>{revealedToken}</p></div><button className="admin-button subtle" type="button" onClick={() => void copyToken()}><Copy aria-hidden="true" /> Copy token</button><button className="mcp-dismiss" type="button" aria-label="Hide plaintext access token" onClick={() => setRevealedToken('')}><X aria-hidden="true" /></button></div> : null}
-    {status ? <p className="mcp-status" role="status"><CheckCircle2 aria-hidden="true" />{status}</p> : null}
-    {error ? <p className="mcp-error" role="alert"><CircleAlert aria-hidden="true" />{error}</p> : null}
-    <div className="mcp-token-list">
-      {tokens.length ? tokens.map((token) => {
-        const expired = Date.parse(token.expiresAt) <= statusReferenceTime;
-        const inactive = Boolean(token.revokedAt) || expired;
-        return <article key={token.id}>
-          <div><strong>{token.label}</strong><span>{token.tokenHint} · {token.staffEmail}</span></div>
-          <dl><div><dt>Status</dt><dd>{token.revokedAt ? 'Revoked' : expired ? 'Expired' : 'Active'}</dd></div><div><dt>Expires</dt><dd>{formatDate(token.expiresAt)}</dd></div><div><dt>Last used</dt><dd>{token.lastUsedAt ? `${formatDate(token.lastUsedAt)} ${formatTime(token.lastUsedAt)}` : 'Never'}</dd></div></dl>
-          <button className="icon-control" type="button" aria-label={`Revoke ${token.label} token`} title="Revoke token" disabled={inactive || working} onClick={() => void revokeToken(token.id)}><Trash2 aria-hidden="true" /></button>
-        </article>;
-      }) : <EmptyState icon={KeyRound} title="No MCP tokens" body="Create a token when you are ready to connect an approved MCP client." />}
-    </div>
-  </Panel>;
-}
-
 type HealthCheck = { status: 'healthy' | 'warning' | 'error'; detail: string };
 
 function SystemHealthPanel() {
@@ -822,15 +683,15 @@ function SystemHealthPanel() {
   return <Panel className="system-health-panel">
     <SectionHeader title="System health" description={health ? `Checked ${formatDate(health.checkedAt)} at ${formatTime(health.checkedAt)}.` : 'Checking live storage and provider configuration.'} action={<button className="admin-button subtle" type="button" disabled={loading} onClick={() => void refresh()}><RefreshCw aria-hidden="true" className={loading ? 'is-spinning' : ''} /> Refresh checks</button>} />
     {error ? <div className="admin-error" role="alert"><CircleAlert aria-hidden="true" />{error}</div> : null}
-    {health ? <div className="system-health-list">{Object.entries(health.checks).map(([name, check]) => <div key={name}><span className={healthClass(check.status)} aria-hidden="true" /><div><strong>{name.replaceAll(/([a-z])([A-Z])/g, '$1 $2').replaceAll('_', ' ')}</strong><span>{check.detail}</span></div><span className={statusClass(check.status)}>{check.status}</span></div>)}</div> : loading ? <p className="system-health-pending">Checking D1, R2, and configured providers…</p> : null}
+    {health ? <div className="system-health-list">{Object.entries(health.checks).map(([name, check]) => <div key={name}><span className={healthClass(check.status)} aria-hidden="true" /><div><strong>{name.replaceAll(/([a-z])([A-Z])/g, '$1 $2').replaceAll('_', ' ')}</strong><span>{check.detail}</span></div><span className={statusClass(check.status)}>{check.status}</span></div>)}</div> : loading ? <p className="system-health-pending">Checking Neon PostgreSQL, R2 storage, and configured providers…</p> : null}
   </Panel>;
 }
 
-function SettingsView({ snapshot, runCommand, setModal, working, userRole, userEmail }: { snapshot: AdminSnapshot; runCommand: (command: Command, successMessage: string) => Promise<boolean>; setModal: (modal: ModalState) => void; working: boolean; userRole: string; userEmail: string }) {
+function SettingsView({ snapshot, runCommand, setModal, working }: { snapshot: AdminSnapshot; runCommand: (command: Command, successMessage: string) => Promise<boolean>; setModal: (modal: ModalState) => void; working: boolean }) {
   return <div><SectionHeader title="Workspace configuration" description="Manage connected services and proposal packages, then review access and system health below." /><div className="settings-grid"><Panel><SectionHeader title="Integration configuration" description="Configuration state only; live provider health cannot be set manually." /><div className="integration-list">{snapshot.integrations.map((integration) => {
     const hostManaged = integration.status === 'configured_by_binding' || integration.status === 'configured_by_host';
-    return <div key={integration.key}><span className={healthClass(integration.status)} /><div><strong>{integration.provider}</strong><small>{integration.lastError ?? integration.status.replaceAll('_', ' ')}</small></div>{hostManaged ? <span className="status-pill status-configured">Managed by Sites</span> : <select aria-label={`${integration.provider} configuration status`} value={integration.status} disabled={working} onChange={(event) => void runCommand({ type: 'integration.status', key: integration.key, provider: integration.provider, status: event.target.value }, `${integration.provider} configuration updated.`)}><option value="not_configured">Not configured</option><option value="configured">Configured</option><option value="disabled">Disabled</option><option value="ready_for_secret">Ready for secret</option><option value="binding_required">Binding required</option><option value="not_selected">Not selected</option></select>}</div>;
-  })}</div></Panel><Panel><SectionHeader title="Proposal packages" description="Saved scopes and prices used when drafting proposals. These prices are not displayed on the public website." action={<button className="admin-button subtle" type="button" onClick={() => setModal('package')}><Plus aria-hidden="true" /> Add package</button>} /><div className="package-list">{snapshot.packages.map((pkg) => <div key={pkg.id}><div><strong>{pkg.name}</strong><small>{pkg.audience} · {pkg.description}</small></div><b>{pkg.baseAmountCents ? formatCents(pkg.baseAmountCents) : 'Price pending'}</b></div>)}</div></Panel></div><McpAccessPanel userRole={userRole} userEmail={userEmail} /><Panel className="flush-panel"><SectionHeader title="Recent activity" description="A record of changes: when they happened, who made them, and which record was affected." />{snapshot.audit.length ? <div className="admin-table-wrap"><table className="admin-data-table"><thead><tr><th>When</th><th>Actor</th><th>Action</th><th>Entity</th></tr></thead><tbody>{snapshot.audit.slice(0, 20).map((event) => <tr key={event.id}><td><strong>{formatDate(event.createdAt)}</strong><span>{formatTime(event.createdAt)}</span></td><td>{event.actorEmail}</td><td>{event.action.replaceAll('_', ' ')}</td><td>{event.entityType}{event.entityId ? ` #${event.entityId}` : ''}</td></tr>)}</tbody></table></div> : <EmptyState title="No audit events yet" body="Changes made in this workspace will appear here with their time and author." />}</Panel><SystemHealthPanel /></div>;
+    return <div key={integration.key}><span className={healthClass(integration.status)} /><div><strong>{integration.provider}</strong><small>{integration.lastError ?? integration.status.replaceAll('_', ' ')}</small></div>{hostManaged ? <span className="status-pill status-configured">Managed by host</span> : <select aria-label={`${integration.provider} configuration status`} value={integration.status} disabled={working} onChange={(event) => void runCommand({ type: 'integration.status', key: integration.key, provider: integration.provider, status: event.target.value }, `${integration.provider} configuration updated.`)}><option value="not_configured">Not configured</option><option value="configured">Configured</option><option value="disabled">Disabled</option><option value="ready_for_secret">Ready for secret</option><option value="binding_required">Binding required</option><option value="not_selected">Not selected</option></select>}</div>;
+  })}</div></Panel><Panel><SectionHeader title="Proposal packages" description="Saved scopes and prices used when drafting proposals. These prices are not displayed on the public website." action={<button className="admin-button subtle" type="button" onClick={() => setModal('package')}><Plus aria-hidden="true" /> Add package</button>} /><div className="package-list">{snapshot.packages.map((pkg) => <div key={pkg.id}><div><strong>{pkg.name}</strong><small>{pkg.audience} · {pkg.description}</small></div><b>{pkg.baseAmountCents ? formatCents(pkg.baseAmountCents) : 'Price pending'}</b></div>)}</div></Panel></div><Panel className="flush-panel"><SectionHeader title="Recent activity" description="A record of changes: when they happened, who made them, and which record was affected." />{snapshot.audit.length ? <div className="admin-table-wrap"><table className="admin-data-table"><thead><tr><th>When</th><th>Actor</th><th>Action</th><th>Entity</th></tr></thead><tbody>{snapshot.audit.slice(0, 20).map((event) => <tr key={event.id}><td><strong>{formatDate(event.createdAt)}</strong><span>{formatTime(event.createdAt)}</span></td><td>{event.actorEmail}</td><td>{event.action.replaceAll('_', ' ')}</td><td>{event.entityType}{event.entityId ? ` #${event.entityId}` : ''}</td></tr>)}</tbody></table></div> : <EmptyState title="No audit events yet" body="Changes made in this workspace will appear here with their time and author." />}</Panel><SystemHealthPanel /></div>;
 }
 
 function CommandModal({ modal, snapshot, initialLeadId, close, runCommand, working, error }: { modal: Exclude<ModalState, null>; snapshot: AdminSnapshot; initialLeadId?: number | null; close: () => void; runCommand: (command: Command, successMessage: string) => Promise<boolean>; working: boolean; error: string }) {
@@ -891,7 +752,7 @@ function CommandModal({ modal, snapshot, initialLeadId, close, runCommand, worki
     {modal === 'package' ? <><label>Package name<input name="name" required /></label><div className="modal-row"><label>Audience<select name="audience"><option value="wedding">Wedding</option><option value="corporate">Corporate</option><option value="live">Live</option></select></label><label>Base amount (USD)<input name="amount" type="number" min="0" step="0.01" required /></label></div><label>Description<textarea name="description" rows={4} required /></label></> : null}
     {modal === 'invite' ? <><label>Client group<select name="clientGroupId" required>{snapshot.clients.map((client) => <option key={client.id} value={client.id}>{client.name}</option>)}</select></label><label>Email<input type="email" name="email" required /></label><label>Role<select name="role"><option value="client">Client</option><option value="partner">Partner</option><option value="planner">Planner</option><option value="parent">Parent / payer</option></select></label></> : null}
     {modal === 'revoke' ? <><label>Client group<select name="clientGroupId" required>{snapshot.clients.map((client) => <option key={client.id} value={client.id}>{client.name}</option>)}</select></label><label>Member email<input type="email" name="email" required /></label><p className="modal-help">Access is disabled immediately. The membership record remains in the audit trail and can be restored with a new invitation.</p></> : null}
-    {modal === 'staff' ? <><label>Display name<input name="displayName" required maxLength={160} /></label><label>ChatGPT account email<input type="email" name="email" required /></label><label>Role<select name="role"><option value="manager">Manager</option><option value="sales">Sales</option><option value="operations">Operations</option><option value="content">Content</option><option value="staff">Staff</option><option value="owner">Owner</option></select></label><p className="modal-help">The email must match the person’s Sign in with ChatGPT identity.</p></> : null}
+    {modal === 'staff' ? <><label>Display name<input name="displayName" required maxLength={160} /></label><label>Clerk account email<input type="email" name="email" required /></label><label>Role<select name="role"><option value="manager">Manager</option><option value="sales">Sales</option><option value="operations">Operations</option><option value="content">Content</option><option value="staff">Staff</option><option value="owner">Owner</option></select></label><p className="modal-help">The email must match the person’s Clerk identity.</p></> : null}
     {validationError || error ? <p className="admin-error modal-error" role="alert"><CircleAlert aria-hidden="true" />{validationError || error}</p> : null}
     <footer><button className="admin-button subtle" type="button" onClick={close}>Cancel</button><button className="admin-button" type="submit" disabled={working}>{working ? 'Saving…' : 'Save'}</button></footer>
   </form></section></div>;

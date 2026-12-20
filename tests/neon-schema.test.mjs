@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { getTableName, isTable } from 'drizzle-orm';
 import { getTableConfig } from 'drizzle-orm/pg-core';
-import * as legacy from '../db/schema.ts';
+import * as legacy from './fixtures/schema-baseline.mjs';
 import * as neon from '../db/neon-schema.ts';
 
 const tableNames = (schema) => Object.entries(schema).filter(([, value]) => isTable(value)).map(([, table]) => getTableName(table)).sort();

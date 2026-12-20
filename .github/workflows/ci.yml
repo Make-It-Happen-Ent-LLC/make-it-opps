@@ -32,9 +32,8 @@ jobs:
           cache: npm
           cache-dependency-path: package-lock.json
       - run: npm ci
-      # AGENTS.md contract: typecheck + lint + contract tests + preflight.
+      - run: node scripts/verify-pristine.mjs
+      - run: npm audit
       - run: npm run verify
-      # Verified locally with Clerk/DATABASE_URL unset: the build needs no env
-      # vars, so CI supplies no secrets. Preview deployments on Vercel must
-      # never run against the production database, Clerk instance, or R2 bucket.
+      - run: npm run verify:eve
       - run: npm run build

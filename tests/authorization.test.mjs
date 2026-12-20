@@ -56,7 +56,7 @@ test('snapshot projection removes data outside the caller role', () => {
   };
   const snapshot = {
     generatedAt: '2026-08-03T00:00:00.000Z',
-    storageMode: 'd1',
+    storageMode: 'neon',
     metrics: {
       newLeads: 1,
       upcomingEvents: 2,

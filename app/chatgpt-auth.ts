@@ -5,7 +5,7 @@ import { safeAuthReturnPath } from "@/lib/auth-redirect";
 
 /**
  * Compatibility API for existing page/route imports.
- * This no longer reads untrusted Sites identity headers on Vercel.
+ * Only a verified Clerk subject and primary email establish identity.
  */
 export type ChatGPTUser = VerifiedIdentity;
 

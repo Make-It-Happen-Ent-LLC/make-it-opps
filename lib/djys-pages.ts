@@ -317,7 +317,7 @@ export const djYsPages: Record<string, DjYsPage> = {
       },
       {
         "title": "Retention and access",
-        "body": "Inquiry and planning records are stored in the site’s Cloudflare D1 database. Authorized team members and invited event participants have role-based access. No automatic deletion schedule is currently configured; contact the team to request access or deletion, subject to legal and business record needs."
+        "body": "Inquiry and planning records are stored in Neon PostgreSQL. Authorized team members and invited event participants have role-based access. No automatic deletion schedule is currently configured; contact the team to request access or deletion, subject to legal and business record needs."
       },
       {
         "title": "Site interactions and external media",

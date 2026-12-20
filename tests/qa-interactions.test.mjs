@@ -19,21 +19,21 @@ function effectFrom(path, marker) {
   return ts.transpileModule(`const callback = ${callback}; callback();`, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None } }).outputText;
 }
 
-test('actual conversion effect ignores private routes and ambient replay, counting deliberate media once', () => {
-  const code = effectFrom('app/components/ConversionEvents.tsx', 'const pages:');
-  class Media { constructor(controls = false) { this.controls = controls; this.dataset = {}; } }
-  for (const pathname of ['/', '/admin/leads', '/portal']) {
-    const events = [], listeners = {};
-    const context = { location: { pathname }, publicPath: (path) => !/^\/(admin|portal)(\/|$)/.test(path), trackConversion: (name) => events.push(name), HTMLMediaElement: Media,
-      document: { addEventListener(name, fn) { listeners[name] = fn; }, removeEventListener() {} } };
+test('conversion effects record public page views and ignore private paths', () => {
+  const source = fs.readFileSync('app/components/ConversionEvents.tsx', 'utf8');
+  const code = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText;
+  for (const pathname of ['/', '/admin/leads', '/portal', '/proposal/token', '/api/files', '/sign-in', '/account']) {
+    const events = [];
+    const context = {
+      exports: {}, location: { pathname },
+      require: (name) => { assert.equal(name, 'react'); return { useEffect: (fn) => fn() }; },
+      fetch: async (url, init) => events.push([url, JSON.parse(init.body)]),
+    };
     vm.runInNewContext(code, context);
-    if (pathname !== '/') { assert.equal(Object.keys(listeners).length, 0); continue; }
-    const ambient = new Media(), controlled = new Media(true), deliberate = new Media();
-    deliberate.dataset.userPlayIntent = 'true';
-    listeners.play({ target: ambient }); listeners.play({ target: ambient });
-    assert.deepEqual(events, []);
-    listeners.play({ target: controlled }); listeners.play({ target: controlled }); listeners.play({ target: deliberate });
-    assert.deepEqual(events, ['media_played', 'media_played']);
+    context.exports.ConversionEvents();
+    assert.deepEqual(events, pathname === '/' ? [['/api/analytics', {name:'page_view', path:'/', room:''}]] : []);
+    context.exports.trackConversion('booking_started');
+    assert.equal(events.length, pathname === '/' ? 2 : 0);
   }
 });
 
@@ -44,20 +44,20 @@ test('each actual archive filter handler reveals the results, including a repeat
   const updates = [], scrolls = [], frames = [];
   const compiled = { exports: {} };
   const load = (name) => name === 'react' ? { ...React,
-    useState: () => ['all', (value) => updates.push(value)],
+    useState: () => ['All', (value) => updates.push(value)],
     useMemo: (fn) => fn(),
     useRef: () => ({ current: { scrollIntoView: (options) => scrolls.push(options) } }),
   } : name === './ScrollVideo' ? { ScrollVideo: () => null } : require(name);
   vm.runInNewContext(`(function(require,module,exports){${code}\n})`, { requestAnimationFrame: (fn) => frames.push(fn) })(load, compiled, compiled.exports);
   const tree = compiled.exports.MediaArchive();
-  const buttons = tree.props.children[0].props.children[0].props.children;
+  const buttons = tree.props.children[1].props.children;
   for (const button of [...buttons, buttons[2]]) {
     button.props.onClick();
     assert.equal(frames.length, 1, 'scroll is scheduled after the filtered DOM update');
     frames.shift()();
   }
-  assert.deepEqual(updates, ['all', 'photo', 'video', 'video']);
-  assert.equal(scrolls.length, 4);
+  assert.deepEqual(updates, ['All', 'Arena', 'Wedding', 'Corporate', 'Live', 'Private', 'Wedding']);
+  assert.equal(scrolls.length, 7);
   for (const options of scrolls) { assert.equal(options.block, 'start'); assert.equal(options.behavior, 'auto'); }
 });
 

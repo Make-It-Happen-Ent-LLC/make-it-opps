@@ -28,7 +28,7 @@ test('the not-found page can explicitly request a legible paper-surface header a
   assert.match(readFileSync('app/not-found.tsx', 'utf8'), /<SiteHeader surface="paper"\s*\/>/);
 });
 
-for (const route of ['/', '/sports', '/weddings', '/corporate-events', '/about', '/booking', '/live', '/music', '/media']) {
+for (const route of ['/', '/sports', '/weddings', '/corporate-events', '/about', '/booking', '/live', '/music', '/make-it-happen']) {
   test(`${route} renders the same labeled public navigation and working booking destination`, () => {
     const html = renderHeader(route);
     assert.match(html, /class="nm-header"/);
@@ -36,14 +36,20 @@ for (const route of ['/', '/sports', '/weddings', '/corporate-events', '/about',
     assert.match(html, />Music<\/a>/);
     assert.match(html, />About<\/a>/);
     assert.doesNotMatch(html, /href="\/(admin|portal)"/);
-    const href = route === '/corporate-events' ? '/booking?event=corporate' : route === '/weddings' ? '/booking?event=wedding' : '/booking';
+    const href = route === '/corporate-events' ? '/booking?event=corporate' : route === '/weddings' ? '/booking?event=wedding'
+      : route === '/sports' ? '/booking?event=sports' : route === '/live' ? '/booking?event=nightlife' : '/booking';
     assert.ok(html.includes(`href="${href}"`));
   });
 }
 
-for (const route of ['/sports', '/weddings', '/corporate-events', '/media', '/about', '/booking']) {
+for (const route of ['/sports', '/weddings', '/corporate-events', '/music', '/live', '/make-it-happen', '/about', '/booking']) {
   test(`${route} announces the current destination to assistive technology`, () => {
     const html = renderHeader(route);
     assert.match(html, new RegExp(`href="${route}(?:\\?event=[^"]+)?" aria-current="page"`));
   });
 }
+
+test('the old media URL forwards to the canonical music destination', () => {
+  assert.match(readFileSync('app/media/page.tsx', 'utf8'), /permanentRedirect\(['"]\/music['"]\)/);
+  assert.doesNotMatch(renderHeader('/music'), /href="\/media"/);
+});

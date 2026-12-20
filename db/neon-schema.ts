@@ -1,4 +1,4 @@
-// Native PostgreSQL mirror of the source SQLite/D1 schema.
+// PostgreSQL schema for DJ YS.
 // Monetary values and existing textual date representations are deliberately preserved.
 // Authorization must rely on a verified Clerk subject, never membership email alone.
 import { sql } from "drizzle-orm";

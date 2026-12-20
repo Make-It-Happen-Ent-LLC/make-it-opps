@@ -1,10 +1,7 @@
-# Exclude local credentials, caches, and original Sites runtime from CLI uploads.
+# Exclude local credentials, caches and local state from CLI uploads.
 .env*
 !.env.example
 .clerk/
-.sites-runtime/
-.vinext/
-.wrangler/
 .turbo/
 .next/
 .git/
