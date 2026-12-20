@@ -35,7 +35,8 @@ export default async function PublicRoute({ params, searchParams }: Props) {
   const key = keyFrom(slug);
   if (Object.hasOwn(reviewPages, key)) {
     const ReviewPage = reviewPages[key as keyof typeof reviewPages];
-    return <ReviewPage />;
+    const ownsLauncher = key === 'about' || key === 'make-it-happen';
+    return <><ReviewPage />{!ownsLauncher && <EveLauncher channel="customer" enabled={process.env.DJYS_EVE_ENABLED === "true"} />}</>;
   }
   const query = await searchParams;
   if (key==='contact') {
@@ -45,7 +46,7 @@ export default async function PublicRoute({ params, searchParams }: Props) {
   const page = djYsPages[key];
   if (!page) notFound();
   const initialEventType = bookingEventType(query.event);
-  if (key === 'booking') return <div className="public-site mih-standard"><a className="skip-link" href="#main">Skip to content</a><SiteHeader bookingAnchor="#availability"/><main id="main" style={{paddingTop:'90px'}}><CompactPublicInquiry initialEventType={initialEventType}/></main><SiteFooter/></div>;
+  if (key === 'booking') return <div className="public-site mih-standard"><a className="skip-link" href="#main">Skip to content</a><SiteHeader bookingAnchor="#availability"/><main id="main" style={{paddingTop:'90px'}}><CompactPublicInquiry initialEventType={initialEventType}/></main><SiteFooter/><EveLauncher channel="customer" enabled={process.env.DJYS_EVE_ENABLED === 'true'} /></div>;
   const consistentEvent = key.startsWith('weddings') || key === 'corporate-events' || key === 'sports';
   return <div data-public-route={key} className={consistentEvent ? `public-site noma-site event-world ${key.startsWith('weddings') || key === 'corporate-events' ? 'mih-led-world' : ''}` : 'public-site'}>
     {consistentEvent&&<DemoEntrance brand={key==='sports'?'djys':'mih'}/>}<a className="skip-link" href="#main">Skip to content</a>
