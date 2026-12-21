@@ -31,6 +31,9 @@ async function sendWithSmtp(message: OutboundMessage): Promise<EmailResult> {
       host,
       port,
       secure: process.env.SMTP_SECURE === 'true' || port === 465,
+      requireTLS: true,
+      disableFileAccess: true,
+      disableUrlAccess: true,
       ...(user && pass ? { auth: { user, pass } } : {}),
     });
     await transporter.sendMail({

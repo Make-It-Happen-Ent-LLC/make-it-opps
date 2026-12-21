@@ -3,8 +3,8 @@
 import { Check, Copy } from 'lucide-react';
 import { useState } from 'react';
 
-export const bioShort = 'Jordan Townsend, known as DJ YS (formerly DJ YoungStar), is a Twin Cities DJ and emcee working across arena game nights, live stages, nightclubs, weddings and corporate celebrations. He is an official DJ for the Minnesota Wild and PWHL Minnesota Frost and lead DJ for Be Different (@1bdifferent).';
-export const bioLong = 'Jordan Townsend — DJ YS — started as DJ YoungStar in the Twin Cities and has spent his career learning what makes a room move. His game-night work with the Minnesota Wild began in 2020, and he now serves as an official DJ for the Minnesota Wild and PWHL Minnesota Frost and lead DJ for Be Different (@1bdifferent). His sets move easily between house and disco, hip-hop and R&B, throwbacks, Latin and top 40, but the approach never changes: read the people, protect the moments that matter, and build the next record around them. Through Make It Happen Entertainment, Jordan and his team coordinate weddings, corporate events, galas and private celebrations from first inquiry to final song — with clear planning, dependable production and a packed floor. He is based in the Twin Cities and available across Minnesota and beyond.';
+export const bioShort = 'Jordan Townsend, known as DJ YS (formerly DJ YoungStar), is a Twin Cities DJ and emcee working across arena game nights, live stages, nightclubs, weddings and corporate celebrations. His documented Minnesota Wild game-night experience began in 2020.';
+export const bioLong = 'Jordan Townsend — DJ YS — started as DJ YoungStar in the Twin Cities and has spent his career learning what makes a room move. His game-night work with the Minnesota Wild began in 2020. His sets move easily between house and disco, hip-hop and R&B, throwbacks, Latin and top 40, but the approach never changes: read the people, protect the moments that matter, and build the next record around them. Through Make It Happen Entertainment, Jordan and his team coordinate weddings, corporate events, galas and private celebrations from first inquiry to final song — with clear planning, dependable production and a packed floor. He is based in the Twin Cities and available across Minnesota and beyond.';
 
 const socials = [
   ['Instagram', 'https://www.instagram.com/dj_ys/', '@dj_ys'],
@@ -29,7 +29,7 @@ export function PressFacts({ showCredentialAssets = false }: { showCredentialAss
       <div><dt>Name</dt><dd>Jordan Townsend</dd></div>
       <div><dt>Stage name</dt><dd>DJ YS (formerly DJ YoungStar)</dd></div>
       <div><dt>Based</dt><dd>Twin Cities, Minnesota</dd></div>
-      <div><dt>Roles</dt><dd>{showCredentialAssets ? 'Official DJ, Minnesota Wild and PWHL Minnesota Frost · Lead DJ, Be Different (@1bdifferent)' : 'DJ and emcee, Twin Cities'}</dd></div>
+      <div><dt>Roles</dt><dd>{showCredentialAssets ? 'Minnesota Wild game-night experience' : 'DJ and emcee, Twin Cities'}</dd></div>
       <div><dt>Wild game-night work</dt><dd>Since 2020</dd></div>
       <div><dt>Services</dt><dd>Weddings · Corporate events &amp; galas · Private celebrations · Sports &amp; arena · Live &amp; nightlife · Artist &amp; festival support</dd></div>
       <div><dt>Bookings &amp; press</dt><dd><a href="mailto:opps@makeithappenentllc.com">opps@makeithappenentllc.com</a> (or the contact form)</dd></div>

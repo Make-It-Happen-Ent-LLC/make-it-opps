@@ -16,6 +16,7 @@ Close the remaining operational loops in `AdminCommandCenter`, `LeadFinder`, and
 - [ ] Milestone 4: Pass `node scripts/verify-pristine.mjs`, `node scripts/verify-flagship-polish.mjs`, `npm run verify`, `npm run verify:eve`, and `npm run build`.
 
 ## Surprises & Discoveries
+- Production remediation (ExecPlan 08) added payment milestone/provider envelope attachment, internal automation checks and retry handling. External hosted payment/signing links, the command palette, CRM research import, provider email reminders, and full flagship acceptance remain incomplete. Migration 0003 is now the integrity migration; choose the next unused number for commercial links.
 - *(Record URL host-allowlist rules and PGlite migration test updates.)*
 
 ## Decision Log

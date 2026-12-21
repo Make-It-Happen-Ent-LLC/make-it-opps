@@ -1,4 +1,5 @@
 import { asc } from 'drizzle-orm';
+import { matchesSecret } from '@/lib/secret-compare';
 import { hasStaffCapability } from '@/lib/authorization';
 import { getAdminUser } from '@/lib/admin-auth';
 import { getNeonDb } from '@/db/neon';
@@ -12,7 +13,7 @@ export async function GET(request: Request) {
   const token = url.searchParams.get('token');
   const configuredToken = process.env.CALENDAR_FEED_TOKEN;
   const admin = await getAdminUser();
-  const tokenAllowed = Boolean(configuredToken && token === configuredToken);
+  const tokenAllowed = matchesSecret(token, configuredToken);
   const staffAllowed = Boolean(admin && (hasStaffCapability(admin.role, 'snapshot.sales') || hasStaffCapability(admin.role, 'snapshot.operations')));
   if (!tokenAllowed && !staffAllowed) return new Response('Calendar feed authorization required.', { status: admin ? 403 : 401 });
 
