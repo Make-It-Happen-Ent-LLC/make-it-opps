@@ -156,6 +156,21 @@ export async function runNeonAdminCommand(
           postCommit = { type: "calendar", action: "update", event: row };
           break;
         }
+        case "package.update": {
+          const [row] = await tx.update(packages).set({
+            name: command.name, audience: command.audience, description: command.description,
+            baseAmountCents: command.baseAmountCents, updatedAt: at,
+          }).where(eq(packages.id, command.packageId)).returning();
+          if (!row) throw new AdminCommandFailure("Package not found.", 404);
+          entityId = row.id; result = row;
+          break;
+        }
+        case "package.archive": {
+          const [row] = await tx.update(packages).set({ active: 0, updatedAt: at }).where(eq(packages.id, command.packageId)).returning();
+          if (!row) throw new AdminCommandFailure("Package not found.", 404);
+          entityId = row.id; result = { packageId: row.id, active: 0 };
+          break;
+        }
         case "package.create": {
           const [row] = await tx.insert(packages).values({
             name: command.name, audience: command.audience, description: command.description,
@@ -333,6 +348,26 @@ export async function runNeonAdminCommand(
           if (!row) throw new AdminCommandFailure("Portal membership not found.", 404);
           entityId = row.id;
           result = { membershipId: row.id, clientGroupId: command.clientGroupId, email, status: "revoked" };
+          break;
+        }
+        case "show.update": {
+          if (command.endsAt && new Date(command.endsAt) <= new Date(command.startsAt)) {
+            throw new AdminCommandFailure("Show end must be after its start.");
+          }
+          const [row] = await tx.update(shows).set({
+            title: command.title, venue: command.venue, startsAt: command.startsAt,
+            endsAt: command.endsAt ?? null, ticketUrl: command.ticketUrl ?? null,
+            guestListEnabled: command.guestListEnabled ? 1 : 0,
+            guestListCapacity: command.guestListCapacity ?? null, updatedAt: at,
+          }).where(eq(shows.id, command.showId)).returning();
+          if (!row) throw new AdminCommandFailure("Show not found.", 404);
+          entityId = row.id; result = row;
+          break;
+        }
+        case "show.archive": {
+          const [row] = await tx.update(shows).set({ status: "archived", updatedAt: at }).where(eq(shows.id, command.showId)).returning({ id: shows.id });
+          if (!row) throw new AdminCommandFailure("Show not found.", 404);
+          entityId = row.id; result = { showId: row.id, status: "archived" };
           break;
         }
         case "show.create": {

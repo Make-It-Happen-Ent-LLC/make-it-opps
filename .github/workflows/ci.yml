@@ -34,6 +34,7 @@ jobs:
       - run: npm ci
       - run: node scripts/verify-pristine.mjs
       - run: npm run verify
+      - run: npm run test:legacy-contracts
       - run: npm audit --omit=dev --audit=true
       - run: npm run verify:eve
       # Build is verified with Neon Auth/DATABASE_URL unset: the build needs no env

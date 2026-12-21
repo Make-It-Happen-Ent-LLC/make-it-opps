@@ -3,10 +3,12 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const read = (p) => fs.readFileSync(p, 'utf8');
 test('home puts service and availability ahead of optional media',()=>{
- const home = read('app/components/MIHReferenceHome.tsx');
- assert.match(home, /I play the room, not the playlist\./);
- assert.ok(home.indexOf('Check your date</Action>') < home.indexOf('aria-label="Arena film controls"'));
- assert.match(home, /role="group" aria-label="Arena film controls"/);
+ const home = read('app/components/CinemaHome.tsx');
+ assert.match(home, /Every night/);
+ assert.ok(home.indexOf('Tell me about yours') < home.indexOf('id="experiences"'));
+ assert.ok(home.indexOf('id="experiences"') < home.indexOf('id="quick-inquiry"') || home.includes('anchor="quick-inquiry"'));
+ assert.match(home, /href:"\/weddings"/);
+ assert.match(home, /href:"\/sports"/);
 });
 test('wedding is first in the room switcher; corporate and arena remain one action away',()=>{
  const room = read('app/components/RoomPicker.tsx');

@@ -18,6 +18,7 @@ import {
   packages,
   paymentSchedules,
   portalMemberships,
+  proposalItems,
   proposals,
   questionnaireResponses,
   shows,
@@ -52,6 +53,7 @@ export async function getNeonAdminSnapshot(db: ReturnType<typeof getNeonDb> = ge
       groupRows,
       packageRows,
       proposalRows,
+      proposalItemRows,
       paymentRows,
       memberRows,
       questionnaireRows,
@@ -77,6 +79,7 @@ export async function getNeonAdminSnapshot(db: ReturnType<typeof getNeonDb> = ge
       db.select().from(clientGroups).orderBy(desc(clientGroups.createdAt)),
       db.select().from(packages).orderBy(asc(packages.sortOrder)),
       db.select().from(proposals).orderBy(desc(proposals.createdAt)),
+      db.select().from(proposalItems).orderBy(asc(proposalItems.sortOrder), asc(proposalItems.id)),
       db.select().from(paymentSchedules).orderBy(asc(paymentSchedules.dueAt)),
       db.select().from(portalMemberships),
       db.select().from(questionnaireResponses),
@@ -98,6 +101,11 @@ export async function getNeonAdminSnapshot(db: ReturnType<typeof getNeonDb> = ge
     const contactsById = new Map(contactRows.map((row) => [row.id, row]));
     const groupsById = new Map(groupRows.map((row) => [row.id, row]));
     const packagesById = new Map(packageRows.map((row) => [row.id, row]));
+    const savedScopeByProposal = new Map<number, string>();
+    for (const item of proposalItemRows) {
+      if (!savedScopeByProposal.has(item.proposalId)) savedScopeByProposal.set(item.proposalId, item.label);
+    }
+    const proposalByBooking = new Map(proposalRows.filter((row) => row.bookingId).map((row) => [row.bookingId!, row]));
     const leadsById = new Map(leadRows.map((row) => [row.id, row]));
     const bookingsById = new Map(bookingRows.map((row) => [row.id, row]));
 
@@ -160,6 +168,7 @@ export async function getNeonAdminSnapshot(db: ReturnType<typeof getNeonDb> = ge
     const bookingsData: BookingRecord[] = bookingRows.map((row) => {
       const group = row.clientGroupId ? groupsById.get(row.clientGroupId) : undefined;
       const pkg = row.packageId ? packagesById.get(row.packageId) : undefined;
+      const bookedProposal = proposalByBooking.get(row.id);
       const portal = clients.find((client) => client.id === row.clientGroupId);
       return {
         id: row.id,
@@ -174,7 +183,7 @@ export async function getNeonAdminSnapshot(db: ReturnType<typeof getNeonDb> = ge
         totalAmountCents: row.totalAmountCents,
         depositAmountCents: row.depositAmountCents,
         balanceDueCents: row.balanceDueCents,
-        packageName: pkg?.name ?? null,
+        packageName: (bookedProposal ? savedScopeByProposal.get(bookedProposal.id) : undefined) ?? pkg?.name ?? null,
         portalCompletion: portal?.planningProgress ?? 0,
       };
     });
@@ -191,7 +200,7 @@ export async function getNeonAdminSnapshot(db: ReturnType<typeof getNeonDb> = ge
         clientName:
           group?.name ??
           (contact ? [contact.firstName, contact.lastName].filter(Boolean).join(" ") : `Proposal #${row.id}`),
-        packageName: pkg?.name ?? null,
+        packageName: savedScopeByProposal.get(row.id) ?? pkg?.name ?? null,
         status: row.status,
         totalAmountCents: row.totalAmountCents,
         expiresAt: row.expiresAt,
@@ -247,6 +256,8 @@ export async function getNeonAdminSnapshot(db: ReturnType<typeof getNeonDb> = ge
         title: show.title,
         venue: show.venue,
         startsAt: show.startsAt,
+        endsAt: show.endsAt,
+        ticketUrl: show.ticketUrl,
         status: show.status,
         guestListEnabled: show.guestListEnabled,
         guestListCapacity: show.guestListCapacity,
