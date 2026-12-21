@@ -14,7 +14,8 @@
 .nm-header .nm-nav a:hover::after, .nm-header .nm-nav a:focus-visible::after, .nm-header .nm-nav a[aria-current='page']::after { transform: scaleX(1); }
 .nm-header.is-scrolled { background: rgba(12, 11, 9, .88); backdrop-filter: blur(16px); border-bottom: 1px solid #e8be6a33; }
 .site-footer { border-top: 1px solid #e8be6a40; }
-.px-hero-copy, .px-hero-mark { position: relative; z-index: 2; }
+.px-hero-copy { position: relative; z-index: 2; }
+.px-hero-mark { z-index: 2; }
 @media (prefers-reduced-motion: reduce) {
   .nm-header .nm-nav a::after { transition: none; }
 }

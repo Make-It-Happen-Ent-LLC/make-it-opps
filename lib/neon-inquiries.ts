@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import type { getNeonDb } from "@/db/neon";
-import { attributionTouches, auditEvents, clientGroups, contacts, leads, tasks } from "../db/neon-schema.ts";
+import { attributionTouches, auditEvents, clientGroups, contacts, leadNotes, leads, tasks } from "../db/neon-schema.ts";
 
 type NeonDatabase = ReturnType<typeof getNeonDb>;
 
@@ -34,22 +34,18 @@ export async function persistNeonInquiry(db: NeonDatabase, input: NeonInquiryInp
   const name = input.company?.trim() || [input.firstName,input.lastName].filter(Boolean).join(" ");
   const priority = ["Corporate event","Gala / nonprofit"].includes(input.eventType) ? "high" : "normal";
   const nextActionAt = new Date(Date.now() + 4*60*60*1000).toISOString();
-  const now = new Date().toISOString();
   try {
     return await db.transaction(async tx => {
       const [existing] = await tx.select({id:leads.id}).from(leads).where(eq(leads.submissionKey,input.submissionKey)).limit(1);
       if(existing) return {leadId:existing.id,duplicate:true};
-      const [contact] = await tx.insert(contacts).values({
+      // An anonymous email match is not authorization to edit a CRM contact.
+      const [createdContact] = await tx.insert(contacts).values({
         firstName:input.firstName,lastName:input.lastName??"",email,
         phone:input.phone??null,company:input.company??null,city:input.city??null,contactType:"prospect",
-      }).onConflictDoUpdate({target:contacts.email,set:{
-        firstName:input.firstName,
-        ...(input.lastName?.trim() ? {lastName:input.lastName} : {}),
-        ...(input.phone?.trim() ? {phone:input.phone} : {}),
-        ...(input.company?.trim() ? {company:input.company} : {}),
-        ...(input.city?.trim() ? {city:input.city} : {}),
-        updatedAt:now,
-      }}).returning({id:contacts.id});
+      }).onConflictDoNothing({target:contacts.email}).returning({id:contacts.id});
+      const contact = createdContact ?? (await tx.select({id:contacts.id}).from(contacts)
+        .where(eq(contacts.email,email)).limit(1))[0];
+      if (!contact) throw new Error("Inquiry contact unavailable");
       const [group] = await tx.insert(clientGroups).values({
         name,primaryContactId:contact.id,eventType:input.eventType,status:"prospect",
       }).returning({id:clientGroups.id});
@@ -60,6 +56,13 @@ export async function persistNeonInquiry(db: NeonDatabase, input: NeonInquiryInp
         message:input.details??null,source:input.source,sourcePage:input.sourcePage,
         submissionKey:input.submissionKey,stage:"new",priority,nextActionAt,
       }).returning({id:leads.id});
+      if (!createdContact) {
+        await tx.insert(leadNotes).values({
+          leadId:lead.id, authorEmail:"anonymous-inquiry",
+          body:"Unverified contact details submitted with this inquiry (review before changing the CRM contact): " +
+            JSON.stringify({firstName:input.firstName,lastName:input.lastName??null,phone:input.phone??null,company:input.company??null,city:input.city??null}),
+        });
+      }
       await tx.insert(attributionTouches).values({
         leadId:lead.id,source:input.utmSource||input.source,medium:input.utmMedium??null,
         campaign:input.utmCampaign??null,content:input.utmContent??null,

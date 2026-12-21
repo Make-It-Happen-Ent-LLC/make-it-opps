@@ -1,7 +1,7 @@
 import { and, desc, eq, sql } from "drizzle-orm";
 import type { getNeonDb } from "../db/neon.ts";
 import {
-  auditEvents, bookings, clientGroups, credentials, events,
+  auditEvents, bookings, clientGroups, contracts, credentials, events,
   guestListEntries, integrations, leadNotes, leads, packages, paymentSchedules,
   portalMemberships, proposalItems, proposals, shows, staffMembers, tasks,
 } from "../db/neon-schema.ts";
@@ -9,6 +9,7 @@ import type { AdminCommand } from "../app/api/admin/command/route";
 import { canRunAdminCommand, projectAdminCommandResult, projectAdminSnapshot } from "./authorization.ts";
 import { getNeonAdminSnapshot } from "./neon-admin-data.ts";
 import { reconcileBookingPaymentState, leadStageForProposalStatus } from "./workflow-integrity.ts";
+import { runNeonAutomationChecks, retryNeonAutomation } from "./neon-automations.ts";
 import { sendPortalInvite } from "./email.ts";
 import { syncCalendarEvent } from "./integrations/calendar-sync.ts";
 
@@ -155,6 +156,21 @@ export async function runNeonAdminCommand(
           postCommit = { type: "calendar", action: "update", event: row };
           break;
         }
+        case "package.update": {
+          const [row] = await tx.update(packages).set({
+            name: command.name, audience: command.audience, description: command.description,
+            baseAmountCents: command.baseAmountCents, updatedAt: at,
+          }).where(eq(packages.id, command.packageId)).returning();
+          if (!row) throw new AdminCommandFailure("Package not found.", 404);
+          entityId = row.id; result = row;
+          break;
+        }
+        case "package.archive": {
+          const [row] = await tx.update(packages).set({ active: 0, updatedAt: at }).where(eq(packages.id, command.packageId)).returning();
+          if (!row) throw new AdminCommandFailure("Package not found.", 404);
+          entityId = row.id; result = { packageId: row.id, active: 0 };
+          break;
+        }
         case "package.create": {
           const [row] = await tx.insert(packages).values({
             name: command.name, audience: command.audience, description: command.description,
@@ -241,6 +257,51 @@ export async function runNeonAdminCommand(
           result = { bookingId: row.id, status: command.status };
           break;
         }
+        case "payment.upsert": {
+          // Match webhook lock order (payment then booking); new schedules serialize on booking.
+          const [prior] = command.paymentId ? await tx.select().from(paymentSchedules)
+            .where(eq(paymentSchedules.id, command.paymentId)).for("update").limit(1) : [];
+          if (command.paymentId && (!prior || prior.bookingId !== command.bookingId)) throw new AdminCommandFailure("Payment milestone not found for booking.",404);
+          if (prior && !["pending","overdue"].includes(prior.status)) throw new AdminCommandFailure("Only unpaid milestones can be edited.",409);
+          if (prior?.stripeSessionId && (command.amountCents !== prior.amountCents || (command.stripeSessionId && command.stripeSessionId !== prior.stripeSessionId))) {
+            throw new AdminCommandFailure("A linked checkout's amount and provider reference cannot be changed.",409);
+          }
+          const [booking] = await tx.select().from(bookings).where(eq(bookings.id,command.bookingId)).for("update").limit(1);
+          if (!booking) throw new AdminCommandFailure("Booking not found.",404);
+          if (booking.status === "canceled") throw new AdminCommandFailure("Canceled bookings cannot accept new payment milestones.",409);
+          const schedule = await tx.select().from(paymentSchedules).where(eq(paymentSchedules.bookingId,booking.id));
+          const scheduled = schedule.filter(row=>row.id!==prior?.id && row.status!=="refunded").reduce((sum,row)=>sum+row.amountCents,0);
+          if (scheduled + command.amountCents > booking.totalAmountCents) throw new AdminCommandFailure("Milestones cannot exceed the accepted booking total.",409);
+          const stripeSessionId = prior?.stripeSessionId ?? command.stripeSessionId ?? null;
+          if (stripeSessionId) {
+            const [linked] = await tx.select({id:paymentSchedules.id}).from(paymentSchedules).where(eq(paymentSchedules.stripeSessionId,stripeSessionId)).limit(1);
+            if (linked && linked.id !== prior?.id) throw new AdminCommandFailure("Checkout is already linked to another payment.",409);
+          }
+          const fields = {label:command.label,amountCents:command.amountCents,dueAt:command.dueAt,stripeSessionId,updatedAt:at};
+          const [payment] = prior ? await tx.update(paymentSchedules).set(fields).where(eq(paymentSchedules.id,prior.id)).returning()
+            : await tx.insert(paymentSchedules).values({...fields,bookingId:booking.id,status:"pending"}).returning();
+          const projected = [...schedule.filter(row=>row.id!==payment.id),payment];
+          await tx.update(bookings).set({...reconcileBookingPaymentState({totalAmountCents:booking.totalAmountCents,depositAmountCents:booking.depositAmountCents,schedule:projected}),updatedAt:at}).where(eq(bookings.id,booking.id));
+          entityId=payment.id; result={paymentId:payment.id,bookingId:booking.id}; break;
+        }
+        case "contract.upsert": {
+          // Never overwrite an externally linked agreement or its legally significant status.
+          const [prior] = command.contractId ? await tx.select().from(contracts).where(eq(contracts.id,command.contractId)).for("update").limit(1) : [];
+          if (command.contractId && (!prior || prior.bookingId!==command.bookingId)) throw new AdminCommandFailure("Contract not found for booking.",404);
+          if (prior && prior.status!=="not_sent") throw new AdminCommandFailure("Sent or settled agreements must be managed with the signing provider.",409);
+          if (prior?.externalId && prior.externalId!==command.externalId) throw new AdminCommandFailure("An attached provider envelope cannot be replaced.",409);
+          const [booking] = await tx.select().from(bookings).where(eq(bookings.id,command.bookingId)).for("update").limit(1);
+          if (!booking) throw new AdminCommandFailure("Booking not found.",404);
+          if (booking.status==="canceled") throw new AdminCommandFailure("Canceled bookings cannot accept agreements.",409);
+          const [existing] = await tx.select({id:contracts.id}).from(contracts).where(eq(contracts.bookingId,booking.id)).limit(1);
+          if (existing && existing.id!==prior?.id) throw new AdminCommandFailure("This booking already has an agreement. Edit its existing record.",409);
+          const [linked] = await tx.select({id:contracts.id}).from(contracts).where(eq(contracts.externalId,command.externalId)).limit(1);
+          if (linked && linked.id!==prior?.id) throw new AdminCommandFailure("Provider envelope is already linked.",409);
+          const fields={provider:command.provider,externalId:command.externalId,signerName:command.signerName,signerEmail:command.signerEmail.toLowerCase(),updatedAt:at};
+          const [contract] = prior ? await tx.update(contracts).set(fields).where(eq(contracts.id,prior.id)).returning()
+            : await tx.insert(contracts).values({...fields,bookingId:booking.id,status:"not_sent"}).returning();
+          entityId=contract.id; result={contractId:contract.id,bookingId:booking.id}; break;
+        }
         case "payment.status": {
           const [payment] = await tx.select().from(paymentSchedules)
             .where(eq(paymentSchedules.id, command.paymentId)).for("update").limit(1);
@@ -289,6 +350,26 @@ export async function runNeonAdminCommand(
           result = { membershipId: row.id, clientGroupId: command.clientGroupId, email, status: "revoked" };
           break;
         }
+        case "show.update": {
+          if (command.endsAt && new Date(command.endsAt) <= new Date(command.startsAt)) {
+            throw new AdminCommandFailure("Show end must be after its start.");
+          }
+          const [row] = await tx.update(shows).set({
+            title: command.title, venue: command.venue, startsAt: command.startsAt,
+            endsAt: command.endsAt ?? null, ticketUrl: command.ticketUrl ?? null,
+            guestListEnabled: command.guestListEnabled ? 1 : 0,
+            guestListCapacity: command.guestListCapacity ?? null, updatedAt: at,
+          }).where(eq(shows.id, command.showId)).returning();
+          if (!row) throw new AdminCommandFailure("Show not found.", 404);
+          entityId = row.id; result = row;
+          break;
+        }
+        case "show.archive": {
+          const [row] = await tx.update(shows).set({ status: "archived", updatedAt: at }).where(eq(shows.id, command.showId)).returning({ id: shows.id });
+          if (!row) throw new AdminCommandFailure("Show not found.", 404);
+          entityId = row.id; result = { showId: row.id, status: "archived" };
+          break;
+        }
         case "show.create": {
           if (command.endsAt && new Date(command.endsAt) <= new Date(command.startsAt)) {
             throw new AdminCommandFailure("Show end must be after its start.");
@@ -327,9 +408,13 @@ export async function runNeonAdminCommand(
           entityId = current.id; result = { credentialId: current.id };
           break;
         }
+        case "automation.run": {
+          result = await runNeonAutomationChecks(tx,at); break;
+        }
         case "automation.retry": {
-          // A queued state without an executing worker is a false promise.
-          throw new AdminCommandFailure("A verified Neon automation worker must be configured before retries can run.", 501);
+          const retried=await retryNeonAutomation(tx,command.automationId,at);
+          if (!retried) throw new AdminCommandFailure("Only supported scheduled or failed operational checks can be retried.",409);
+          entityId=command.automationId; result=retried; break;
         }
         case "integration.status": {
           await tx.insert(integrations).values({
@@ -346,6 +431,13 @@ export async function runNeonAdminCommand(
           const email = command.email.toLowerCase();
           if (email === actorEmail && command.role !== "owner") {
             throw new AdminCommandFailure("The signed-in owner cannot remove their own owner role.");
+          }
+          const [current] = await tx.select().from(staffMembers).where(eq(staffMembers.email,email)).for("update").limit(1);
+          if (command.clerkUserId && current?.clerkUserId && current.active && current.clerkUserId !== command.clerkUserId) {
+            throw new AdminCommandFailure("Deactivate access before changing the bound Neon Auth identity.", 409);
+          }
+          if (email === actorEmail && command.clerkUserId && actor.providerSubject && command.clerkUserId !== actor.providerSubject) {
+            throw new AdminCommandFailure("The signed-in owner cannot rebind their own identity.", 409);
           }
           const [row] = await tx.insert(staffMembers).values({
             email, displayName: command.displayName, role: command.role,

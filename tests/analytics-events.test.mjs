@@ -241,8 +241,10 @@ test('route wiring uses the tested handler, stores only anonymous conversion row
   const route = readFileSync(new URL('../app/api/analytics/route.ts', import.meta.url), 'utf8');
   assert.match(route, /handleAnalyticsRequest/);
   assert.match(route, /analyticsDataJson/);
-  assert.match(route, /actorEmail: 'anonymous'/);
-  assert.match(route, /entityType: 'conversion'/);
+  assert.match(route, /insert\(conversionEvents\)/);
+  assert.doesNotMatch(route, /auditEvents/);
+  assert.match(route, /name: event.name/);
+  assert.match(route, /path: event.path/);
   assert.match(route, /getNeonDb/);
   assert.doesNotMatch(route, /status:\s*503/);
   assert.match(route, /enforceNeonPublicRateLimit/);

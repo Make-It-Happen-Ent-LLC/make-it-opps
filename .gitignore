@@ -53,3 +53,5 @@ next-env.d.ts
 # Eve agent generated runtime, compile caches and local credentials
 **/.eve/
 **/.output/
+
+/.sites-runtime/

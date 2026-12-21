@@ -9,7 +9,7 @@ export const ANALYTICS_RESPONSE_HEADERS = { 'cache-control': 'no-store' } as con
 export type AnalyticsHandlerDeps = {
   /** Returns a 429 Response when the caller exceeded the window, or null when allowed. */
   rateLimit: (request: Request) => Promise<Response | null>;
-  /** Persists the validated event into audit_events (Neon or D1). May throw when storage is unreachable. */
+  /** Persists the validated event into conversion_events. May throw when storage is unreachable. */
   persist: (event: AnalyticsEventRecord) => Promise<void>;
   logError?: (context: string, error: unknown) => void;
 };
@@ -70,7 +70,7 @@ async function readBodyWithLimit(
 
 /**
  * Contract for `POST /api/analytics`:
- * - 201 `{ok:true}` — event persisted in audit_events.
+ * - 201 `{ok:true}` — event persisted in conversion_events.
  * - 202 `{ok:false,recorded:false}` — accepted, best-effort telemetry dropped because storage or
  *   the rate limiter was unavailable. Never a 5xx: anonymous telemetry must not produce browser
  *   console errors, and the explicit `recorded:false` keeps the response honest.

@@ -15,7 +15,7 @@ const moments = [
 
 export function DjysCareerTimeline() {
   return <section id="career" aria-labelledby="djys-career-title" className="djys-career mh-wrap">
-    <header><p className="mh-mono">DJ YS / The artist</p><h2 id="djys-career-title">From the booth.</h2><p>Official DJ for the Minnesota Wild and Minnesota Frost. Lead DJ for <a href="https://www.instagram.com/1bdifferent/">Be Different</a>.</p></header>
+    <header><p className="mh-mono">DJ YS / The artist</p><h2 id="djys-career-title">From the booth.</h2><p>Minnesota Wild game-night experience and live performance history.</p></header>
     <ol>{moments.map(moment => <li key={moment.date}>
       <time dateTime={moment.date}>{moment.label}</time>
       <h3>{moment.title}</h3>

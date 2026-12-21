@@ -1,5 +1,7 @@
 import { getNeonDb } from '@/db/neon';
 import { schemaVersion as neonSchemaVersion } from '@/db/neon-schema';
+import { emailDeliveryConfigured } from '@/lib/email';
+import { neonAuthConfigured } from '@/lib/auth/server';
 import { requireAdminApi } from '@/lib/admin-auth';
 import { checkNeonStorage, privateStorageProvider } from '@/lib/neon-storage';
 
@@ -35,9 +37,15 @@ export async function GET() {
     } else {
       checks.storage = { status: 'warning', detail: r2 ? 'DJ YS R2 is selected but bucket-scoped credentials are missing.' : 'Private object storage is not configured.' };
     }
-  checks.email = process.env.RESEND_API_KEY && process.env.RESEND_FROM_EMAIL
-    ? { status: 'healthy', detail: 'Resend credentials configured' }
-    : { status: 'warning', detail: 'Resend credentials not configured' };
+  checks.rateLimiter = (process.env.RATE_LIMIT_SALT?.length ?? 0) >= 32
+    ? { status: 'healthy', detail: 'Public rate limiter secret configured' }
+    : { status: 'error', detail: 'RATE_LIMIT_SALT must be at least 32 characters before accepting public inquiries and guest-list submissions.' };
+  checks.auth = neonAuthConfigured() && Boolean(process.env.DJYS_BOOTSTRAP_OWNER_SUBJECT)
+    ? { status: 'healthy', detail: 'Neon Auth and owner subject configured; verify real identity access in preview.' }
+    : { status: 'error', detail: 'Neon Auth or owner subject is not configured.' };
+  checks.email = emailDeliveryConfigured()
+    ? { status: 'healthy', detail: 'Email adapter configured; delivery still requires an approved live smoke check.' }
+    : { status: 'error', detail: 'Neither Resend nor authenticated SMTP delivery is configured.' };
   checks.calendar = process.env.GOOGLE_CALENDAR_WEBHOOK_URL
     ? { status: 'healthy', detail: 'Calendar write-through webhook configured' }
     : { status: 'warning', detail: 'Calendar ICS feed is available; external write-through is not configured' };

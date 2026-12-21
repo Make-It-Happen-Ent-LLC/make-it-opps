@@ -16,7 +16,7 @@ export const roomContent: Record<RoomId, Room> = {
     title: ["Make the whole", "building move."],
     intro: "From the first warmup cue to the last horn. DJ YS works the spaces between the action without ever taking the focus off it.",
     storyTitle: "Read the game. Read the room.",
-    story: "The music has a different job at every point in the game. Warmups need lift. A timeout needs a quick reset. The right cue can turn a crowd back into a home crowd. Jordan knows that rhythm from his work as a DJ for the Minnesota Wild and Minnesota Frost.",
+    story: "The music has a different job at every point in the game. Warmups need lift. A timeout needs a quick reset. The right cue can turn a crowd back into a home crowd. Jordan knows that rhythm from his documented Minnesota Wild game-night experience.",
     services: ["Warmups & player entrances", "In-game cues & crowd moments", "Game presentation team coordination"],
     hero: { path: "/media/dj-ys-wild-on-ice.jpeg", alt: "DJ YS on the ice in a Minnesota Wild arena", caption: "Minnesota Wild / on the ice", position: "50% 40%" },
     feature: { path: "/media/owner-selects/arena-jersey.jpeg", alt: "Jordan Townsend at the arena in a Minnesota Wild jersey", caption: "DJ YS / the arena", film: "/media/arena-hero-original-720.mp4" },

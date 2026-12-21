@@ -12,7 +12,7 @@ export default async function SportsPreview(){
  const posts=await publishedBlogs("sports",3);
  return <div className="public-site mih-standard"><a href="#main" className="skip-link">Skip to content</a><SiteHeader activePath="/sports" bookingAnchor="#booking-dates" />
   <main id="main"><SportsFilm booking={<DestinationBooking variant="sports"/>}/><section className={s.arena} aria-labelledby="cues-title">
-     <div><p className={s.eyebrow}>02 / Game presentation</p><h2 id="cues-title">Behind<br/><em>the cues.</em></h2><p>From warmups to the final horn, Jordan plays for the moment in front of him. He DJs for the Minnesota Wild and Minnesota Frost.</p></div>
+     <div><p className={s.eyebrow}>02 / Game presentation</p><h2 id="cues-title">Behind<br/><em>the cues.</em></h2><p>From warmups to the final horn, Jordan plays for the moment in front of him. His documented Minnesota Wild game-night experience began in 2020.</p></div>
      <figure>
        {/* eslint-disable-next-line @next/next/no-img-element */}
        <img src="/media/arena-hero-poster.jpg" alt="DJ YS working at the decks above the rink" width={1920} height={1080} loading="lazy" style={{width:"100%",height:"auto",display:"block"}} />
