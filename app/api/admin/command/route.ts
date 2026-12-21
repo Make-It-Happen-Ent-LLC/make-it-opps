@@ -27,6 +27,8 @@ const commandSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('proposal.status'), proposalId: z.number().int().positive(), status: z.enum(['sent', 'expired']) }),
   z.object({ type: z.literal('booking.create'), leadId: z.number().int().positive(), eventDate: z.string().refine(isCalendarDate, 'Choose a valid calendar date.'), venue: z.string().trim().max(240).nullable().optional(), depositAmountCents: z.number().int().nonnegative() }),
   z.object({ type: z.literal('booking.status'), bookingId: z.number().int().positive(), status: z.enum(['planning', 'final_review', 'completed', 'canceled', 'rescheduled']) }),
+  z.object({ type: z.literal('payment.upsert'), bookingId: z.number().int().positive(), paymentId: z.number().int().positive().optional(), label: z.string().trim().min(1).max(180), amountCents: z.number().int().positive().max(2147483647), dueAt: z.string().datetime(), stripeSessionId: z.string().trim().regex(/^cs_(test|live)_[A-Za-z0-9_]+$/).max(240).optional() }),
+  z.object({ type: z.literal('contract.upsert'), bookingId: z.number().int().positive(), contractId: z.number().int().positive().optional(), provider: z.string().trim().min(1).max(120), externalId: z.string().trim().min(1).max(240), signerName: z.string().trim().min(1).max(160), signerEmail: z.string().trim().email().max(200) }),
   z.object({ type: z.literal('payment.status'), paymentId: z.number().int().positive(), status: z.enum(['pending', 'overdue']) }),
   z.object({ type: z.literal('portal.invite'), clientGroupId: z.number().int().positive(), email: z.string().email(), role: z.enum(['client', 'partner', 'planner', 'parent']).default('client') }),
   z.object({ type: z.literal('portal.revoke'), clientGroupId: z.number().int().positive(), email: z.string().email() }),
@@ -34,6 +36,7 @@ const commandSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('guest.checkin'), entryId: z.number().int().positive(), checkedIn: z.boolean() }),
   z.object({ type: z.literal('credential.status'), credentialId: z.number().int().positive(), evidenceStatus: z.enum(['pending', 'review', 'verified', 'blocked', 'rejected']).optional(), rightsStatus: z.enum(['pending', 'text_only', 'not_applicable', 'approved', 'restricted', 'rejected']).optional(), publicStatus: z.enum(['hidden', 'text_only', 'draft', 'published']).optional() }),
   z.object({ type: z.literal('package.create'), name: z.string().trim().min(1).max(160), audience: z.enum(['wedding', 'corporate', 'live']), description: z.string().trim().min(1).max(1200), baseAmountCents: z.number().int().nonnegative() }),
+  z.object({ type: z.literal('automation.run') }),
   z.object({ type: z.literal('automation.retry'), automationId: z.number().int().positive() }),
   z.object({ type: z.literal('integration.status'), key: z.string().trim().min(1).max(80), provider: z.string().trim().min(1).max(120), status: z.enum(['not_configured', 'configured', 'disabled', 'ready_for_secret', 'binding_required', 'not_selected']), lastError: z.string().trim().max(1000).nullable().optional() }),
   z.object({ type: z.literal('staff.upsert'), email: z.string().trim().email().max(200), displayName: z.string().trim().min(1).max(160), role: z.enum(['owner', 'manager', 'sales', 'operations', 'content', 'staff']), clerkUserId: z.string().regex(/^[A-Za-z0-9_-]{6,128}$/).optional() }),
@@ -43,6 +46,9 @@ const commandSchema = z.discriminatedUnion('type', [
 export type AdminCommand = z.infer<typeof commandSchema>;
 
 export async function POST(request: Request) {
+  if (request.headers.get('origin') !== new URL(request.url).origin) {
+    return Response.json({error:'Cross-origin requests are not allowed.'},{status:403});
+  }
   const auth = await requireAdminApi();
   if (auth instanceof Response) return auth;
 

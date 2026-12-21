@@ -11,6 +11,9 @@ const schema = z.discriminatedUnion('type', [
 ]).and(z.object({ submissionKey: z.string().trim().min(12).max(160).optional() }));
 
 export async function POST(request: Request) {
+  if (request.headers.get('origin') !== new URL(request.url).origin) {
+    return Response.json({error:'Cross-origin requests are not allowed.'},{status:403});
+  }
   const user = await getChatGPTUser();
   if (!user) return Response.json({ error: 'Sign in required.' }, { status: 401 });
   const raw = await request.text();

@@ -389,6 +389,7 @@ const expectedTables = [
   "contacts",
   "content_pages",
   "contracts",
+  "conversion_events",
   "credentials",
   "documents",
   "eve_session_owners",
@@ -418,8 +419,8 @@ const expectedTables = [
 ];
 const tables = Object.fromEntries(Object.values(neon).filter(isTable).map(table => [getTableName(table), table]));
 
-test('all 35 named PostgreSQL tables exist', () => {
-  assert.equal(expectedTables.length, 35);
+test('all 36 named PostgreSQL tables exist', () => {
+  assert.equal(expectedTables.length, 36);
   assert.deepEqual(Object.keys(tables).sort(), expectedTables);
 });
 test('every pre-migration table and column is retained', () => {

@@ -136,7 +136,7 @@ export function ClientPortal() {
   if (!snapshot || !booking) return <main className="portal-access"><div><CalendarDays aria-hidden="true"/><h1>No event is linked to this account.</h1><p>Use the account that received your invitation, or contact the DJ YS team to check your access.</p>{snapshot && snapshot.clientGroups.length > 1 ? <label>Client group<select disabled={working} value={snapshot.clientGroup.id} onChange={(event) => void chooseClientGroup(Number(event.target.value))}>{snapshot.clientGroups.map((group) => <option key={group.id} value={group.id}>{group.name} · {group.role}</option>)}</select></label> : null}<Link className="button primary" href="/contact">Contact DJ YS</Link></div></main>;
 
   return <div className="client-portal">
-    <header className="portal-header"><Link className="portal-brand" href="/"><span>DJ</span><b>YS</b><small>CLIENT PORTAL</small></Link><div><span>{snapshot.user.displayName}</span><small>{snapshot.user.role} · {snapshot.user.email}</small></div></header>
+    <header className="portal-header"><Link className="portal-brand" href="/"><span>DJ</span><b>YS</b><small>CLIENT PORTAL</small></Link><div><span>{snapshot.user.displayName}</span><small>{snapshot.user.role} · {snapshot.user.email}</small>{!demo ? <Link href="/sign-out?return_to=%2F" prefetch={false}>Sign out</Link> : null}</div></header>
     {demo ? <div className="portal-demo"><CircleAlert aria-hidden="true" /><span>Preview workspace. Changes are kept only for this session.</span></div> : null}
     {notice ? <div className="portal-notice" role="status"><CheckCircle2 aria-hidden="true" />{notice}</div> : null}
     {error ? <div ref={errorRef} className="portal-error" role="alert" tabIndex={-1}><CircleAlert aria-hidden="true" />{error}</div> : null}
@@ -183,7 +183,7 @@ function MusicView({ snapshot, booking, working, canAdd, run }: { snapshot: Port
 }
 
 function VendorsView({ booking }: { booking: Booking }) {
-  return <div><header className="portal-page-header"><span>VENDOR TEAM</span><h2>Everyone who affects the run of show.</h2><p>Use this list for planning coordination. Financial and restricted details stay hidden by role.</p></header><div className="vendor-grid">{booking.vendors.map((vendor) => <section className="portal-panel" key={vendor.id}><span>{vendor.vendorType}</span><h3>{vendor.company}</h3><p>{vendor.contactName ?? 'Contact pending'}</p><a href={`mailto:${vendor.email ?? ''}`}>{vendor.email ?? 'No email'}</a><small>{vendor.phone ?? ''}</small><em>{vendor.notes ?? ''}</em></section>)}</div></div>;
+  return <div><header className="portal-page-header"><span>VENDOR TEAM</span><h2>Everyone who affects the run of show.</h2><p>Use this list for planning coordination. Financial and restricted details stay hidden by role.</p></header><div className="vendor-grid">{booking.vendors.map((vendor) => <section className="portal-panel" key={vendor.id}><span>{vendor.vendorType}</span><h3>{vendor.company}</h3><p>{vendor.contactName ?? 'Contact pending'}</p>{vendor.email ? <a href={`mailto:${vendor.email}`}>{vendor.email}</a> : <span>No email</span>}<small>{vendor.phone ?? ''}</small><em>{vendor.notes ?? ''}</em></section>)}</div></div>;
 }
 
 function PaymentsView({ booking, setTab }: { booking: Booking; setTab: (tab: Tab) => void }) {

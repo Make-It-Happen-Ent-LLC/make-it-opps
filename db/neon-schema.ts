@@ -5,6 +5,7 @@
 import { sql } from "drizzle-orm";
 import {
   index,
+  type AnyPgColumn,
   integer,
   primaryKey,
   doublePrecision,
@@ -140,7 +141,7 @@ export const events = pgTable(
     location: text("location"),
     status: text("status").notNull().default("tentative"),
     leadId: integer("lead_id").references(() => leads.id),
-    bookingId: integer("booking_id"),
+    bookingId: integer("booking_id").references((): AnyPgColumn => bookings.id),
     externalCalendarId: text("external_calendar_id"),
     notes: text("notes"),
     createdAt,
@@ -180,7 +181,7 @@ export const tasks = pgTable(
     dueAt: text("due_at"),
     assigneeEmail: text("assignee_email"),
     leadId: integer("lead_id").references(() => leads.id),
-    bookingId: integer("booking_id"),
+    bookingId: integer("booking_id").references((): AnyPgColumn => bookings.id),
     createdAt,
     updatedAt,
   },
@@ -289,7 +290,7 @@ export const contracts = pgTable(
     createdAt,
     updatedAt,
   },
-  (table) => [index("contracts_booking_idx").on(table.bookingId)],
+  (table) => [index("contracts_booking_idx").on(table.bookingId), uniqueIndex("contracts_external_id_unique").on(table.externalId)],
 );
 
 export const paymentSchedules = pgTable(
@@ -309,6 +310,7 @@ export const paymentSchedules = pgTable(
   (table) => [
     index("payment_booking_idx").on(table.bookingId),
     index("payment_due_idx").on(table.dueAt, table.status),
+    uniqueIndex("payments_stripe_session_unique").on(table.stripeSessionId),
   ],
 );
 
@@ -568,6 +570,14 @@ export const auditEvents = pgTable(
       .where(sql`jsonb_typeof(${table.dataJson}::jsonb -> 'submissionKey') = 'string'`),
   ],
 );
+
+export const conversionEvents = pgTable("conversion_events", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  path: text("path").notNull(),
+  dataJson: text("data_json").notNull().default("{}"),
+  createdAt,
+}, table => [index("conversion_created_idx").on(table.createdAt)]);
 
 export const rateLimits = pgTable(
   "rate_limits",

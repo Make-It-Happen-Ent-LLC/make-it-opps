@@ -94,6 +94,7 @@ export type BookingRecord = {
   venue: string | null;
   status: string;
   contractStatus: string;
+  contractId?: number | null;
   paymentStatus?: string;
   totalAmountCents?: number;
   depositAmountCents?: number;

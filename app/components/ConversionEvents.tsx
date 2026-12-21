@@ -7,7 +7,7 @@ export type ConversionEventName = 'page_view'|'booking_started'|'booking_complet
 export function trackConversion(name: ConversionEventName) {
   if (!isPublicAnalyticsPath(location.pathname)) return;
   let room='';try{room=sessionStorage.getItem('djys-room')||''}catch{/* Optional storage. */}
-  // First-party, cookieless event log (Neon audit_events) — always on. Best-effort: the endpoint
+  // First-party, cookieless event log (Neon conversion_events) — always on. Best-effort: the endpoint
   // answers 201 on persistence and 202 {ok:false,recorded:false} when storage is unavailable, so
   // telemetry never surfaces a console error on the page.
   void fetch('/api/analytics', {method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name,path:location.pathname,room}),keepalive:true}).catch(()=>{});
@@ -29,7 +29,8 @@ export function ConversionEvents() {
     const click=(event:MouseEvent)=>{
       const link=(event.target as Element)?.closest?.('a[href]');
       if(!link)return;
-      const destination=new URL(link.getAttribute('href')!,location.origin);
+      let destination: URL;
+      try { destination = new URL(link.getAttribute('href')!, location.origin); } catch { return; }
       if(destination.origin===location.origin&&pages.test(destination.pathname.slice(1)))trackConversion('cta_clicked');
     };
     const counted=new WeakSet<HTMLMediaElement>();
