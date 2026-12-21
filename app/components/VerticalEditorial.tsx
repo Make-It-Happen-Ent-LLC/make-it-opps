@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { articleHref, editorialArchiveHref, editorialDate, editorialEditions, type EditorialCategory, type EditorialPost } from '@/lib/djys-editorial';
 import { fieldNotesForDisplay } from '@/lib/field-notes-display';
 import styles from './vertical-editorial.module.css';
+import { ArrowMark } from './ArrowMark';
 
 export async function VerticalEditorial({ category, posts }: { category: EditorialCategory; posts: readonly EditorialPost[] }) {
   const edition = editorialEditions[category];
@@ -21,14 +22,14 @@ export async function VerticalEditorial({ category, posts }: { category: Editori
             <div>
               {post.draft && <span className={styles.date}>Review draft</span>}
               {date && <time className={styles.date} dateTime={date.iso}>{date.label}</time>}
-              <h3><Link href={articleHref(post.slug)}>{post.title}<span aria-hidden="true">↗</span></Link></h3>
+              <h3><Link href={articleHref(post.slug)}>{post.title}<ArrowMark /></Link></h3>
               <p>{post.excerpt}</p>
             </div>
           </article>
         </li>;
       })}
     </ul> : <p className={styles.empty}>No articles published in this section yet.</p>}
-    {selected.length > 0 && <Link href={editorialArchiveHref(category)} className={styles.archive}>All {edition.label} articles <span aria-hidden="true">↗</span></Link>}
+    {selected.length > 0 && <Link href={editorialArchiveHref(category)} className={styles.archive}>All {edition.label} articles <ArrowMark /></Link>}
   </section>;
 }
 

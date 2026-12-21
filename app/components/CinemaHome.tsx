@@ -8,6 +8,7 @@ import { SiteHeader } from "./SiteHeader";
 import { CompactPublicInquiry } from "./DestinationBooking";
 import { CinemaMotion } from "./CinemaMotion";
 import { ShaderField } from "./ShaderField";
+import { ArrowMark } from "./ArrowMark";
 import styles from "./CinemaHome.module.css";
 
 const cuts = [
@@ -18,7 +19,7 @@ const cuts = [
 ] as const;
 
 function Action({href,children}:{href:string;children:React.ReactNode}){
- return <a className={styles.action} href={href}>{children}<span aria-hidden="true">↗</span></a>;
+ return <a className={styles.action} href={href}>{children}<span aria-hidden="true"><ArrowMark /></span></a>;
 }
 
 export function CinemaHome() {
@@ -85,7 +86,7 @@ export function CinemaHome() {
    </div>
    <section className={styles.after} aria-labelledby="start-title" id="start">
     <div><p className={styles.eyebrow}>DJ YS / Minneapolis–Saint Paul</p><h2 id="start-title">What are we <em>making happen?</em></h2></div>
-    <div className={styles.closeLinks}><Action href="#quick-inquiry">Start an inquiry</Action><Link href="/about">Meet Jordan <span aria-hidden="true">↗</span></Link><Link href="/blog">Read the journal <span aria-hidden="true">↗</span></Link><Link href="/music">Explore the music <span aria-hidden="true">↗</span></Link></div>
+    <div className={styles.closeLinks}><Action href="#quick-inquiry">Start an inquiry</Action><Link href="/about">Meet Jordan <ArrowMark /></Link><Link href="/blog">Read the journal <ArrowMark /></Link><Link href="/music">Explore the music <ArrowMark /></Link></div>
    </section>
    <CompactPublicInquiry variant="public" anchor="quick-inquiry" />
   </main>

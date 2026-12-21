@@ -3,6 +3,7 @@
 import { useRef, useState, type ReactNode } from "react";
 import styles from "./sports-film.module.css";
 import { ShaderField } from "@/app/components/ShaderField";
+import { ArrowMark } from "@/app/components/ArrowMark";
 
 const root = "/media/review/djys/sports/";
 const edits = [
@@ -50,7 +51,7 @@ export function SportsFilm({booking}: {booking:ReactNode}) {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/media/ys-monogram-gold-trim.webp" alt="" width={602} height={900} />
         </span>
-        <span>Talk game day <b aria-hidden="true">↗</b></span>
+        <span>Talk game day <ArrowMark /></span>
       </button>
     </div>
     <div className={styles.track} aria-label="Game night sequence">
@@ -67,7 +68,7 @@ export function SportsFilm({booking}: {booking:ReactNode}) {
       </button>)}
     </div>}
     <details id="sports-inquiry" ref={inquiry} className={styles.inquiry} onToggle={event=>setOpened(event.currentTarget.open)}>
-      <summary>Request a game date <span aria-hidden="true">↓</span></summary>
+      <summary>Request a game date <span aria-hidden="true"><ArrowMark direction="down" /></span></summary>
       <div id="sports-inquiry-form" ref={focusTarget} tabIndex={-1} className={styles.inquiryBody} aria-label="Sports event inquiry" role="region">{booking}</div>
     </details>
   </section>;

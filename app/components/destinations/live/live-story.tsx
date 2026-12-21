@@ -6,6 +6,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import s from "./live-scroll.module.css";
 import { ShaderField } from "@/app/components/ShaderField";
+import { ArrowMark } from "@/app/components/ArrowMark";
 
 const media = "/media/review/djys/live";
 const scenes = [
@@ -95,7 +96,7 @@ export function LiveStory() {
       </div>
     </div>
     <details className={s.studies}>
-      <summary><span><span className={s.kicker}>Source notes</span><strong>Stage and portrait studies</strong></span><span aria-hidden="true">↓</span></summary>
+      <summary><span><span className={s.kicker}>Source notes</span><strong>Stage and portrait studies</strong></span><span aria-hidden="true"><ArrowMark direction="down" /></span></summary>
       <p>Original stage plates and white-background portrait references, including a separate two-performer setup.</p>
       <div className={s.studyGrid}>{studies.map(study=><figure key={study.file} data-paper={study.paper?"true":undefined}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
