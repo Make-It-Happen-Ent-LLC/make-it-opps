@@ -58,7 +58,9 @@ export async function loadNeonPublicProposal(db: Db, token: string) {
   const [contact] = lead?.contactId ? await db.select().from(contacts).where(eq(contacts.id, lead.contactId)).limit(1) : [];
   const [pkg] = current?.packageId ? await db.select().from(packages).where(eq(packages.id, current.packageId)).limit(1) : [];
   const items = await db.select().from(proposalItems).where(eq(proposalItems.proposalId, proposal.id));
-  return { proposal: current ?? proposal, lead, contact, pkg, items };
+  const saved = items.slice().sort((a, b) => a.sortOrder - b.sortOrder || a.id - b.id)[0];
+  const scoped = pkg && saved ? { ...pkg, name: saved.label, description: saved.description ?? saved.label } : pkg;
+  return { proposal: current ?? proposal, lead, contact, pkg: scoped, items };
 }
 
 class ResponseFailure extends Error {
