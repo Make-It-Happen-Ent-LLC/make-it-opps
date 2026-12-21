@@ -167,6 +167,8 @@ export type ShowRecord = {
   title: string;
   venue: string;
   startsAt: string;
+  endsAt: string | null;
+  ticketUrl: string | null;
   status: string;
   guestListEnabled: number;
   guestListCapacity: number | null;

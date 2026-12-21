@@ -45,6 +45,14 @@ test("event, package, proposal, booking and live show commands create real Neon 
  const second=await command({type:"booking.create",leadId:1,eventDate:"2027-08-01",depositAmountCents:50000});assert.equal(second.status,409);
  r=await command({type:"show.create",title:"Outdoor",venue:"Venue",startsAt:"2099-01-01T20:00:00Z",guestListEnabled:true,guestListCapacity:30});assert.equal(r.status,200);
  assert.equal(await getCount(c,"shows"),1);
+ r=await command({type:"package.update",packageId:1,name:"Wedding Evening",audience:"wedding",description:"Music, introductions, and emcee",baseAmountCents:275000});assert.equal(r.status,200);
+ assert.equal((await c.query("SELECT name, base_amount_cents FROM packages WHERE id=1")).rows[0].name,"Wedding Evening");
+ r=await command({type:"package.archive",packageId:1});assert.equal(r.status,200);
+ assert.equal((await c.query("SELECT active FROM packages WHERE id=1")).rows[0].active,0);
+ r=await command({type:"show.update",showId:1,title:"Outdoor night",venue:"Venue",startsAt:"2099-01-01T21:00:00Z",guestListEnabled:true,guestListCapacity:40});assert.equal(r.status,200);
+ assert.equal((await c.query("SELECT title FROM shows WHERE id=1")).rows[0].title,"Outdoor night");
+ r=await command({type:"show.archive",showId:1});assert.equal(r.status,200);
+ assert.equal((await c.query("SELECT status FROM shows WHERE id=1")).rows[0].status,"archived");
 }));
 test("non-owner role cannot execute finance and staff commands; owner can bind Clerk subjects",async()=>withDb(async(c,db)=>{
  const user={email:"staff@example.test",role:"sales"};

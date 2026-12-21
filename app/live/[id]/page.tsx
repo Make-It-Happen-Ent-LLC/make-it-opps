@@ -15,7 +15,7 @@ async function getShow(id: number) {
   const [show] = await db.select().from(neonShows).where(eq(neonShows.id, id)).limit(1);
   const entries = show ? await db.select().from(neonGuests).where(eq(neonGuests.showId, id)) : [];
 
-  if (!show) return null;
+  if (!show || show.status === 'archived') return null;
   const startsAt = Date.parse(show.startsAt);
   const guestListOpen = Boolean(show.guestListEnabled && show.status === 'scheduled' && Number.isFinite(startsAt) && startsAt > Date.now());
   return { ...show, guestCount: entries.reduce((total, entry) => total + (entry.status === 'confirmed' || entry.status === 'checked_in' ? entry.partySize : 0), 0), guestListOpen };

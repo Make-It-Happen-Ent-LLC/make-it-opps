@@ -18,7 +18,8 @@ Base: `cursor/clean-slate-55ee` at `24057b2`. This is a separate review branch, 
 - [ ] Perform read-only production migration preflight, backup/rollback verification, then approved migration and credential changes.
 - [ ] Finish provider-hosted payment/signing links, verified end-to-end Resend/SMTP and external providers; complete operator edit/archive flows for packages, shows, events, tasks, vendors and music requests.
 - [ ] Normalize historical textual UTC timestamps and replace unbounded dashboard projections with paginated/aggregated reads and streamed export; resolve unread message semantics.
-- [ ] Repair three legacy suites targeting retired UI structures, independently complete Track B performance and polish gates 04-07, and validate browser/accessibility behavior.
+- [ ] Repair three legacy suites targeting retired UI structures, independently complete Track B performance and polish gates 04-07, and validate browser/accessibility behavior. The three legacy suites now target the current CinemaHome, CinemaMotion, ConversionEvents, and MediaArchive surfaces. Track B polish gates remain open.
+- [ ] Package and show edit/archive commands are in source. Event, task, vendor, and music-request edit/archive flows remain incomplete.
 
 ## Decision log
 - Keep the historical storage column naming solely for compatibility; all authentication comes from verified Neon Auth sessions and matching immutable subject plus email.

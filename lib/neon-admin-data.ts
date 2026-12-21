@@ -247,6 +247,8 @@ export async function getNeonAdminSnapshot(db: ReturnType<typeof getNeonDb> = ge
         title: show.title,
         venue: show.venue,
         startsAt: show.startsAt,
+        endsAt: show.endsAt,
+        ticketUrl: show.ticketUrl,
         status: show.status,
         guestListEnabled: show.guestListEnabled,
         guestListCapacity: show.guestListCapacity,

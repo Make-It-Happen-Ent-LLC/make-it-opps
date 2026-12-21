@@ -27,7 +27,7 @@ function component(name, extras = {}) {
   return context.exports.component;
 }
 function nodes(tree) { const all = []; const walk = (node) => { if (!React.isValidElement(node)) return; all.push(node); React.Children.forEach(node.props.children, walk); }; walk(tree); return all; }
-const empty = { proposals: [], leads: [], packages: [], bookings: [], clients: [], events: [] };
+const empty = { proposals: [], leads: [], packages: [], shows: [], bookings: [], clients: [], events: [] };
 const accepted = { id: 6, leadId: 45, status: 'accepted', totalAmountCents: 123456, clientName: 'Synthetic client', publicToken: 'synthetic-link', expiresAt: null, sentAt: null, viewedAt: null, acceptedAt: '2027-08-01T12:00:00Z' };
 
 test('accepted proposal exposes explicit booking conversion only to permitted UI roles and links an existing booking', () => {
