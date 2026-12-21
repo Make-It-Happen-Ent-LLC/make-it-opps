@@ -274,6 +274,46 @@ export const djYsPages: Record<string, DjYsPage> = {
     "ctaHref": "/booking",
     "theme": "editorial"
   },
+  "private-events": {
+    "title": "Private Event DJ — Birthdays, Proms & School Dances",
+    "description": "Private event DJ and emcee in the Twin Cities for birthdays, family parties, school dances, proms and game shows.",
+    "label": "PRIVATE EVENTS",
+    "headline": "Your room. Your people. Your night.",
+    "intro": "Birthdays, family parties, school dances, proms and game shows across the Twin Cities. Tell us what you want the room to feel like, and we’ll build the music and timing around it.",
+    "proof": "The guest list changes the set. A sweet sixteen, a 50th and a school dance each need their own pace.",
+    "sections": [
+      {
+        "title": "Birthdays & family parties",
+        "body": "Milestone birthdays, anniversaries, graduations and family gatherings. We cover the cues that matter — toasts, entrance, cake, the song that gets everyone up — and let the rest follow the room.",
+        "points": [
+          "All-ages and multi-generational floors",
+          "Must-plays and do-not-plays",
+          "Emcee announcements when you want them"
+        ]
+      },
+      {
+        "title": "School dances, proms & game shows",
+        "body": "School dances, proms, homecomings and game-show nights. Clean versions only, with content and volume approved by the advisor in advance.",
+        "points": [
+          "Clean versions only",
+          "Advisor-approved content and volume",
+          "Load-in and curfew coordination"
+        ]
+      },
+      {
+        "title": "The details that make it run",
+        "body": "Share the date, venue, guest count and what the event is for. We’ll confirm what equipment is needed, coordinate with the venue, and build a simple run of show.",
+        "points": [
+          "Sound and microphone coverage",
+          "Venue load-in and sound limits",
+          "Backup and event-week confirmation"
+        ]
+      }
+    ],
+    "cta": "Plan a private event",
+    "ctaHref": "/booking?event=private",
+    "theme": "wedding"
+  },
   "contact": {
     "title": "Contact DJ YS",
     "description": "Contact DJ YS for weddings, corporate events, private events, live appearances, and talent booking.",

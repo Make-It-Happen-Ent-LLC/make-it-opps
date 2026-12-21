@@ -15,6 +15,7 @@ test("financial, access, external and destructive actions require approval", () 
     "payment.status", "portal.invite", "portal.revoke", "staff.upsert",
     "staff.status", "booking.status", "event.update", "proposal.status",
     "integration.status", "credential.status",
+    "package.update", "package.archive", "show.update", "show.archive",
   ]) assert.equal(agentCommandPolicy("owner", command), "approval", command);
   assert.equal(agentCommandPolicy("owner", "task.create"), "direct");
 });

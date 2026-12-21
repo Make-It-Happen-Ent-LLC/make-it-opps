@@ -10,10 +10,12 @@ Baseline commit: `ee395061a093ba321bfc586906fb4ef631e1085f` (`review/djys-integr
   - `npm run build` executes in CI with zero secrets. Never invoke database/storage/model initializers at module top-level when unconfigured.
   - When adopting Next.js 16 Cache Components (`cacheComponents: true`), request-bound readers (`await auth()`, `await currentUser()`, `cookies()`, `headers()`) must execute in dynamic boundaries or `<Suspense>`, and `'use cache'` must wrap extracted async data helpers rather than Route Handler bodies directly.
 - **React `19.2.6` (`react`, `react-dom`):** Supports Server Actions, `useOptimistic`, and RSC streaming.
-- **Clerk (`@clerk/nextjs` `^7.9.24`):**
-  - `proxy.ts` exports `clerkMiddleware()` with matcher `['/((?!_next|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest)).*)', '/(api|trpc)(.*)', '/__clerk/(.*)']`.
-  - `createRouteMatcher()` is **deprecated** in Clerk Core 3—enforce auth close to data via `await auth()` and `await currentUser()` (`app/chatgpt-auth.ts`, `lib/admin-auth.ts`).
-  - `<ClerkProvider>` mounts inside `<body>` (`app/layout.tsx`).
+- **Neon Auth (`@neon/auth` `^0.9.0`, Managed Better Auth):**
+  - `NEON_AUTH_BASE_URL` is the Auth URL for the Neon project that holds this app's database. `NEON_AUTH_COOKIE_SECRET` must be at least 32 characters.
+  - `lib/auth/server.ts` creates the server instance lazily so `npm run build` still succeeds when those settings are unset.
+  - `app/api/auth/[...path]/route.ts` proxies auth requests with `auth.handler()`.
+  - `proxy.ts` protects account, admin, portal, and staff API routes with `auth.middleware({ loginUrl: "/sign-in" })`. Public marketing routes stay outside that matcher.
+  - Session identity is read with `auth.getSession()` in `app/chatgpt-auth.ts`. Staff access still requires the verified subject plus an active staff row.
 - **Neon PostgreSQL 18 + Postgres.js (`postgres` `3.4.8`) + Drizzle (`drizzle-orm` `0.45.2`, `drizzle-kit` `0.31.10`):**
   - `db/neon.ts` configures `postgres(DATABASE_URL, { max: 3, prepare: false, idle_timeout: 10, connect_timeout: 10, ssl: "require" })`. **`prepare: false` is mandatory** for Neon's transaction-mode pooler.
   - `drizzle.config.ts` targets `./db/neon-schema.ts` -> `./drizzle/neon` (`dialect: "postgresql"`, `strict: true`).

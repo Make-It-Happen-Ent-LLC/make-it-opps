@@ -1,5 +1,7 @@
 import { CinemaMotion } from './CinemaMotion';
 import { MediaArchive } from './MediaArchive';
+import { PhotoGallery } from './PhotoGallery';
+import { PressFacts } from './PressFacts';
 import { PublishedCredentials } from './PublishedCredentials';
 import { OfficialVideoSelections } from './OfficialVideoSelections';
 import { MIHServicesReviews } from './MIHServicesReviews';
@@ -10,6 +12,8 @@ import Link from 'next/link';
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import { AvailabilityForm } from '@/app/components/AvailabilityForm';
 import { HeroVideo } from '@/app/components/HeroVideo';
+import { ShaderField } from '@/app/components/ShaderField';
+import { PublicMotion } from '@/app/components/PublicMotion';
 import type { DjYsPage } from '@/lib/djys-pages';
 import { ExperienceLinks } from './ExperienceLinks';
 import styles from './PublicJourney.module.css';
@@ -203,6 +207,26 @@ const routeArt: Record<string, RouteArt> = {
     visuals: [
     ],
   },
+  'private-events': {
+    hero: '/media/archive/ys-private-event.webp',
+    heroAlt: 'DJ YS sharing the controls with a young guest at a private event',
+    mark: '/media/ys-monogram-gold.webp',
+    layout: 'wedding',
+    proofLabel: 'THE ROOM MAKES THE SET',
+    proofTitle: 'The guest list changes the set. A sweet sixteen, a 50th and a school dance each need their own pace.',
+    detailKicker: 'What your party needs',
+    convictionEyebrow: 'PRIVATE CELEBRATIONS',
+    convictionTitle: 'Your room. Your people.',
+    convictionAccent: 'Your night.',
+    convictionBody: 'Tell us what you want the room to feel like, and we’ll build the music and timing around it.',
+    finalEyebrow: 'PRIVATE EVENTS',
+    finalTitle: 'Plan the party.',
+    visuals: [
+      { src: '/media/archive/ys-packed-room.webp', alt: 'A full dance floor at a private celebration', label: 'A packed private party' },
+      { src: '/media/weddings/owner/dancefloor-disco-1600.webp', alt: 'Guests dancing under disco lights at a celebration', label: 'The floor / all ages' },
+      { kind: 'video', src: '/media/selected/private-party-packed-room.mp4', poster: '/media/selected/private-party-packed-room-poster.jpg', alt: 'DJ YS playing to a packed private party', label: 'Private party / live footage' },
+    ],
+  },
 };
 
 function LegalExperience({ page }: { page: DjYsPage }) {
@@ -261,9 +285,11 @@ export function PublicExperiencePage({ routeKey, page, initialEventType = '', ci
       <div className="px-hero-media">
         {!art.hero ? null : art.heroVideo ? (cinematicPreview ? <CinemaMotion src={art.heroVideo} poster={art.hero} alt={art.heroAlt} priority /> : <HeroVideo src={art.heroVideo} poster={art.hero} />) : <Image src={art.hero} alt={art.heroAlt} fill priority unoptimized sizes={splitHero ? '(max-width: 820px) 100vw, 50vw' : '100vw'} />}
         <div className="px-hero-wash" aria-hidden="true" />
+        {art.hero ? <ShaderField tone={page.theme === 'wedding' ? 'gold' : 'gold'} /> : null}
+        <PublicMotion />
       </div>
       {art.mark && !splitHero ? <Image className="px-hero-mark" src={art.mark} alt="" width={1024} height={1536} unoptimized aria-hidden="true" /> : null}
-      <div className="px-hero-copy">
+      <div className="px-hero-copy" data-reveal="">
         <p>{page.label}</p>
         <h1 id="px-title">{routeKey === 'make-it-happen' ? <>Make It Happen <em>Entertainment</em></> : page.headline}</h1>
         {nextDestination ? <div className={styles.heroBrief}>
@@ -278,7 +304,7 @@ export function PublicExperiencePage({ routeKey, page, initialEventType = '', ci
 
     {art.layout === 'planning' ? <nav className="px-subroute-nav" aria-label="Wedding experience"><Link aria-current={routeKey === 'weddings' ? 'page' : undefined} href="/weddings">Wedding experience</Link><Link aria-current={routeKey === 'weddings/planning-process' ? 'page' : undefined} href="/weddings/planning-process">Planning process</Link><Link aria-current={routeKey === 'weddings/planners-and-venues' ? 'page' : undefined} href="/weddings/planners-and-venues">Planners + venues</Link></nav> : null}
 
-    {routeKey==='music'&&!cinematicPreview&&<><OfficialVideoSelections kind="mix"/><MediaArchive/></>}
+    {routeKey==='music'&&!cinematicPreview&&<><OfficialVideoSelections kind="mix"/><MediaArchive/><PhotoGallery/></>}
     <section id="experience-intro" className="px-manifesto">
       <p>{art.proofLabel}</p>
       <h2>{page.proof}</h2>
@@ -309,7 +335,7 @@ export function PublicExperiencePage({ routeKey, page, initialEventType = '', ci
       </div>
     </section>
 
-    {routeKey==='press'&&<><div className="press-identity"><strong>DJ YS</strong><span>Jordan Townsend · Minneapolis, Minnesota</span><Link href="/booking">Request press materials</Link></div><PublishedCredentials/></>}
+    {routeKey==='press'&&<><div className="press-identity"><strong>DJ YS</strong><span>Jordan Townsend · Minneapolis, Minnesota</span><Link href="/booking?event=other">Request press materials</Link></div><PressFacts showCredentialAssets={process.env.SHOW_CREDENTIAL_ASSETS === 'true'} /><PublishedCredentials/></>}
     <section className="px-conviction">
       <span aria-hidden="true">YS</span>
       <p className="px-conviction-kicker">{art.convictionEyebrow}</p>

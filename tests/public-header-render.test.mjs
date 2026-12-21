@@ -36,12 +36,12 @@ for (const route of ['/', '/sports', '/weddings', '/corporate-events', '/about',
     assert.match(html, />Music<\/a>/);
     assert.match(html, />About<\/a>/);
     assert.doesNotMatch(html, /href="\/(admin|portal)"/);
-    const href = route === '/corporate-events' ? '/booking?event=corporate' : route === '/weddings' ? '/booking?event=wedding' : '/booking';
+    const href = ({ '/corporate-events': '/booking?event=corporate', '/weddings': '/booking?event=wedding', '/sports': '/booking?event=sports', '/live': '/booking?event=nightlife' })[route] ?? '/booking';
     assert.ok(html.includes(`href="${href}"`));
   });
 }
 
-for (const route of ['/sports', '/weddings', '/corporate-events', '/media', '/about', '/booking']) {
+for (const route of ['/sports', '/weddings', '/corporate-events', '/music', '/about', '/booking']) {
   test(`${route} announces the current destination to assistive technology`, () => {
     const html = renderHeader(route);
     assert.match(html, new RegExp(`href="${route}(?:\\?event=[^"]+)?" aria-current="page"`));

@@ -3,6 +3,7 @@ import { and, eq } from "drizzle-orm";
 import { getNeonDb } from "../db/neon.ts";
 import { staffMembers } from "../db/neon-schema.ts";
 import { hasStaffCapability, type StaffCapability } from "./authorization.ts";
+import { isAuthProviderSubject } from "./auth-identity.ts";
 
 function currentCaller(ctx: SessionContext, channel: "customer" | "operations") {
   const current = ctx.session.auth.current;
@@ -23,12 +24,12 @@ export function requireEveCustomer(ctx: SessionContext): string {
   return caller.principalId;
 }
 
-/** Revalidate a signed Clerk subject against the *current* permissions in Neon. */
+/** Revalidate a signed Neon Auth subject against the *current* permissions in Neon. */
 export async function resolveEveStaffIdentity(
   subject: string,
   email: string,
 ): Promise<{ subject: string; role: string; email: string } | null> {
-  if (!/^user_[a-zA-Z0-9]+$/.test(subject) || !email.trim()) return null;
+  if (!isAuthProviderSubject(subject) || !email.trim()) return null;
 
   const ownerSubject = process.env.DJYS_BOOTSTRAP_OWNER_SUBJECT?.trim();
   if (ownerSubject && subject === ownerSubject) {
@@ -51,7 +52,7 @@ export async function requireEveStaff(
 ): Promise<{ subject: string; role: string; email: string }> {
   const caller = currentCaller(ctx, "operations");
   const email = caller.attributes?.email;
-  if (typeof email !== "string") throw new Error("A verified Clerk staff identity is required.");
+  if (typeof email !== "string") throw new Error("A verified Neon Auth staff identity is required.");
   const staff = await resolveEveStaffIdentity(caller.principalId, email);
   if (!staff || !hasStaffCapability(staff.role, capability)) {
     throw new Error("Staff membership is inactive or lacks permission.");

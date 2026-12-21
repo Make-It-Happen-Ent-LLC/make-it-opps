@@ -11,7 +11,7 @@ function fail(code) {
 }
 
 /**
- * Requires explicit origin pinning and two distinct authenticated Clerk accounts.
+ * Requires explicit origin pinning and two distinct authenticated Neon Auth accounts.
  * Nothing here logs cookies, subjects, response bodies or bypass credentials.
  */
 export function validateAuthSmokeConfig({
@@ -84,7 +84,7 @@ export async function runAuthIsolationSmoke(rawConfig, { fetchImpl = fetch } = {
     let html;
     try { html = await response.text(); } catch { fail(name + "_failed"); }
     const subjectInAccount = new RegExp("<code\\b[^>]*>\\s*" + subject + "\\s*</code>");
-    if (!html.includes("Clerk user ID") || !subjectInAccount.test(html)) {
+    if (!html.includes("Neon Auth user ID") || !subjectInAccount.test(html)) {
       fail(name + "_failed");
     }
     checks.push(name);
@@ -125,8 +125,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     expectedHostname: process.env.DJYS_EXPECTED_PREVIEW_HOST,
     ownerCookie: process.env.DJYS_OWNER_SESSION_COOKIE,
     outsiderCookie: process.env.DJYS_OUTSIDER_SESSION_COOKIE,
-    ownerSubject: process.env.DJYS_OWNER_CLERK_SUBJECT,
-    outsiderSubject: process.env.DJYS_OUTSIDER_CLERK_SUBJECT,
+    ownerSubject: process.env.DJYS_OWNER_AUTH_SUBJECT,
+    outsiderSubject: process.env.DJYS_OUTSIDER_AUTH_SUBJECT,
     bypassToken: process.env.DJYS_VERCEL_AUTOMATION_BYPASS || "",
     previewDeploymentVerified: process.env.DJYS_PREVIEW_DEPLOYMENT_VERIFIED === "true",
   }).then(

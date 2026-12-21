@@ -1,18 +1,14 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import {isCanonicalReviewPage,legacyReviewHref,reviewBranch,reviewRoutes} from "../lib/review-navigation.ts";
-test("one canonical URL for every destination; legacy aliases only in protected integration",()=>{
- for (const [key,slug] of Object.entries(reviewRoutes)) {
-  assert.equal(isCanonicalReviewPage(key,"preview",reviewBranch),true);
-  assert.equal(legacyReviewHref(slug,"preview",reviewBranch),"/"+key);
-  assert.equal(isCanonicalReviewPage(key,"production",reviewBranch),false);
-  assert.equal(legacyReviewHref(slug,"production",reviewBranch),null);
-  assert.equal(legacyReviewHref(slug,"preview","studio-launch-polish"),null);
-  assert.equal(isCanonicalReviewPage(key,"preview",undefined),false);
- }
- assert.equal(legacyReviewHref("corporate/delta","preview",reviewBranch),"/corporate-events#delta");
- assert.equal(legacyReviewHref("","preview",reviewBranch),"/#experiences");
- assert.equal(isCanonicalReviewPage("live-music","preview",reviewBranch),false);
- assert.equal(isCanonicalReviewPage("__proto__","preview",reviewBranch),false);
- assert.equal(legacyReviewHref("booking","preview",reviewBranch),null);
+import { readFileSync } from "node:fs";
+import { legacyReviewHref, reviewRoutes } from "../lib/review-navigation.ts";
+test("legacy URLs resolve to canonical destinations", () => {
+ for (const [key, slug] of Object.entries(reviewRoutes)) assert.equal(legacyReviewHref(slug), "/" + key);
+ assert.equal(legacyReviewHref("corporate/delta"), "/corporate-events#delta");
+ assert.equal(legacyReviewHref(""), "/#experiences");
+ assert.equal(legacyReviewHref("assist"), "/rooms/assist");
+ assert.equal(legacyReviewHref("__proto__"), null);
+ const page = readFileSync(new URL('../app/[...slug]/page.tsx', import.meta.url), 'utf8');
+ assert.match(page, /Object\.hasOwn\(reviewPages, key\)/);
+ assert.doesNotMatch(page, /isIntegratedReview|isCanonicalReviewPage/);
 });

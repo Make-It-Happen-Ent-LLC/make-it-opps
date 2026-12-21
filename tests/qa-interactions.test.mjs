@@ -20,34 +20,25 @@ function effectFrom(path, marker) {
 }
 
 for (const saveData of [false, true]) for (const reduced of [false, true]) test(`actual hero effect honors visibility and motion preferences: Save-Data ${saveData}, reduced ${reduced}`, () => {
-  const code = effectFrom('app/components/NomaJourney.tsx', 'heroVideo.current');
-  let plays = 0, pauses = 0, visibility, scroll;
-  let rootTop = 0;
+  const code = effectFrom('app/components/CinemaMotion.tsx', 'const sync');
+  let plays = 0, pauses = 0, visibility;
   const observers = [];
-  const video = { play() { plays++; return Promise.resolve(); }, pause() { pauses++; } };
+  const video = { play() { plays++; return Promise.resolve(); }, pause() { pauses++; }, getAttribute() { return '/media/arena-hero-original-720.mp4'; }, set src(_) {}, muted: false };
   const context = {
-    heroVideo: { current: video }, heroVisible: { current: false }, root: { current: { getBoundingClientRect() { return { top: rootTop }; }, querySelector() { return { offsetHeight: 900 }; } } },
-    frame: 0, paused: false, motionRequested: false,
+    video: { current: video }, stage: { current: {} }, paused: false, src: '/media/arena-hero-original-720.mp4',
+    setPlaying() {}, setLoaded() {},
     navigator: { connection: { saveData } },
-    window: { addEventListener(name, fn) { if (name === 'scroll') scroll = fn; }, removeEventListener() {}, matchMedia() { return { matches: reduced, addEventListener() {}, removeEventListener() {} }; } },
+    matchMedia() { return { matches: reduced, addEventListener() {}, removeEventListener() {} }; },
     document: { hidden: false, addEventListener(name, fn) { if (name === 'visibilitychange') visibility = fn; }, removeEventListener() {} },
     IntersectionObserver: class { constructor(fn) { this.fn = fn; observers.push(this); } observe() {} disconnect() {} },
   };
   vm.runInNewContext(code, context);
   assert.equal(plays, 0, 'offscreen autoplay is never started');
   assert.equal(observers.length, 1);
-  observers[0].fn([{ isIntersecting: true }]);
+  observers[0].fn([{ isIntersecting: true, intersectionRatio: 0.5 }]);
   assert.equal(plays, saveData || reduced ? 0 : 1);
-  observers[0].fn([{ isIntersecting: false }]);
+  observers[0].fn([{ isIntersecting: false, intersectionRatio: 0 }]);
   assert.ok(pauses >= 1);
-  context.motionRequested = true;
-  observers[0].fn([{ isIntersecting: true }]);
-  assert.ok(plays >= 1, 'explicit user play remains available');
-  const beforeCover = plays;
-  rootTop = -2200;
-  scroll();
-  assert.equal(plays, beforeCover, 'a sticky hero covered by later chapters does not restart');
-  assert.equal(context.heroVisible.current, false);
   context.document.hidden = true;
   visibility();
   assert.ok(pauses >= 2, 'background tabs pause');
@@ -58,7 +49,7 @@ test('actual conversion effect ignores private routes and ambient replay, counti
   class Media { constructor(controls = false) { this.controls = controls; this.dataset = {}; } }
   for (const pathname of ['/', '/admin/leads', '/portal']) {
     const events = [], listeners = {};
-    const context = { location: { pathname }, publicPath: (path) => !/^\/(admin|portal)(\/|$)/.test(path), trackConversion: (name) => events.push(name), HTMLMediaElement: Media,
+    const context = { location: { pathname }, isPublicAnalyticsPath: (path) => !/^\/(admin|portal)(\/|$)/.test(path), trackConversion: (name) => events.push(name), HTMLMediaElement: Media,
       document: { addEventListener(name, fn) { listeners[name] = fn; }, removeEventListener() {} } };
     vm.runInNewContext(code, context);
     if (pathname !== '/') { assert.equal(Object.keys(listeners).length, 0); continue; }
@@ -71,28 +62,20 @@ test('actual conversion effect ignores private routes and ambient replay, counti
   }
 });
 
-test('each actual archive filter handler reveals the results, including a repeated selected filter', () => {
+test('each actual archive filter handler updates the selected room, including a repeated selected filter', () => {
   const source = fs.readFileSync('app/components/MediaArchive.tsx', 'utf8');
   const code = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX } }).outputText;
   const require = createRequire(import.meta.url);
-  const updates = [], scrolls = [], frames = [];
+  const updates = [];
   const compiled = { exports: {} };
   const load = (name) => name === 'react' ? { ...React,
-    useState: () => ['all', (value) => updates.push(value)],
-    useMemo: (fn) => fn(),
-    useRef: () => ({ current: { scrollIntoView: (options) => scrolls.push(options) } }),
-  } : name === './ScrollVideo' ? { ScrollVideo: () => null } : require(name);
-  vm.runInNewContext(`(function(require,module,exports){${code}\n})`, { requestAnimationFrame: (fn) => frames.push(fn) })(load, compiled, compiled.exports);
+    useState: () => ['All', (value) => updates.push(value)],
+  } : name === './ScrollVideo' ? { ScrollVideo: () => null } : name === 'next/image' ? { default: () => null } : require(name);
+  vm.runInNewContext(`(function(require,module,exports){${code}\n})`, {})(load, compiled, compiled.exports);
   const tree = compiled.exports.MediaArchive();
-  const buttons = tree.props.children[0].props.children[0].props.children;
-  for (const button of [...buttons, buttons[2]]) {
-    button.props.onClick();
-    assert.equal(frames.length, 1, 'scroll is scheduled after the filtered DOM update');
-    frames.shift()();
-  }
-  assert.deepEqual(updates, ['all', 'photo', 'video', 'video']);
-  assert.equal(scrolls.length, 4);
-  for (const options of scrolls) { assert.equal(options.block, 'start'); assert.equal(options.behavior, 'auto'); }
+  const buttons = tree.props.children[1].props.children;
+  for (const button of [...buttons, buttons[2]]) button.props.onClick();
+  assert.deepEqual(updates, ['All', 'Arena', 'Wedding', 'Corporate', 'Live', 'Private', 'Wedding']);
 });
 
 test('the actual Overview exposes and completes open tasks beyond the six-row preview', () => {

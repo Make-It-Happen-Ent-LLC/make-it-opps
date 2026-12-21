@@ -1,7 +1,7 @@
-import { auth, currentUser } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
-import { verifiedClerkIdentity, type VerifiedIdentity } from "@/lib/auth-identity";
+import { verifiedNeonIdentity, type VerifiedIdentity } from "@/lib/auth-identity";
 import { safeAuthReturnPath } from "@/lib/auth-redirect";
+import { getNeonAuth, neonAuthConfigured } from "@/lib/auth/server";
 
 /**
  * Compatibility API for existing page/route imports.
@@ -10,17 +10,23 @@ import { safeAuthReturnPath } from "@/lib/auth-redirect";
 export type ChatGPTUser = VerifiedIdentity;
 
 export async function getChatGPTUser(): Promise<ChatGPTUser | null> {
-  // Do not permit an unauthenticated fallback while Clerk is unconfigured.
-  if (!process.env.CLERK_SECRET_KEY || !process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY) {
+  // Do not permit an unauthenticated fallback while Neon Auth is unconfigured.
+  if (!neonAuthConfigured()) {
     return null;
   }
 
   try {
-    const { userId } = await auth();
-    if (!userId) return null;
-    return verifiedClerkIdentity(userId, await currentUser());
+    const { data: session } = await getNeonAuth().getSession();
+    const user = session?.user;
+    if (!user?.id) return null;
+    return verifiedNeonIdentity(user.id, {
+      id: user.id,
+      email: user.email,
+      emailVerified: user.emailVerified,
+      name: user.name,
+    });
   } catch {
-    // If session verification/provider lookup fails, access is denied.
+    // If session verification or provider lookup fails, access is denied.
     return null;
   }
 }

@@ -23,7 +23,7 @@ function fakeFetch(options = {}) {
       const status = options.accountStatus?.[role] ?? 200;
       return new Response(
         status === 200
-          ? "<h1>Account connected.</h1><p>Clerk user ID</p><code>" +
+          ? "<h1>Account connected.</h1><p>Neon Auth user ID</p><code>" +
             (options.subject?.[role] ?? (role === "owner" ? "user_owner" : "user_outsider")) +
             "</code>"
           : "sign in",

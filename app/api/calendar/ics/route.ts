@@ -1,8 +1,7 @@
 import { asc } from 'drizzle-orm';
+import { matchesSecret } from '@/lib/secret-compare';
 import { hasStaffCapability } from '@/lib/authorization';
 import { getAdminUser } from '@/lib/admin-auth';
-import { getDb } from '@/db';
-import { events } from '@/db/schema';
 import { getNeonDb } from '@/db/neon';
 import { events as neonEvents } from '@/db/neon-schema';
 
@@ -14,14 +13,12 @@ export async function GET(request: Request) {
   const token = url.searchParams.get('token');
   const configuredToken = process.env.CALENDAR_FEED_TOKEN;
   const admin = await getAdminUser();
-  const tokenAllowed = Boolean(configuredToken && token === configuredToken);
+  const tokenAllowed = matchesSecret(token, configuredToken);
   const staffAllowed = Boolean(admin && (hasStaffCapability(admin.role, 'snapshot.sales') || hasStaffCapability(admin.role, 'snapshot.operations')));
   if (!tokenAllowed && !staffAllowed) return new Response('Calendar feed authorization required.', { status: admin ? 403 : 401 });
 
   try {
-    const rows = process.env.DATABASE_URL
-      ? await getNeonDb().select().from(neonEvents).orderBy(asc(neonEvents.startAt)).limit(1000)
-      : await getDb().select().from(events).orderBy(asc(events.startAt)).limit(1000);
+    const rows = await getNeonDb().select().from(neonEvents).orderBy(asc(neonEvents.startAt)).limit(1000);
     const lines = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',

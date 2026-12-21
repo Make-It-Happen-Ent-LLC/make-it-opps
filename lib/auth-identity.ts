@@ -1,17 +1,12 @@
 /**
- * Converts only a provider-verified Clerk account into an internal identity.
+ * Converts only a provider-verified Neon Auth account into an internal identity.
  * Email alone is not an authentication factor or a durable primary key.
  */
-export interface ClerkIdentityProfile {
+export interface NeonAuthIdentityProfile {
   id: string;
-  primaryEmailAddressId: string | null;
-  emailAddresses: ReadonlyArray<{
-    id: string;
-    emailAddress: string;
-    verification?: { status: string } | null;
-  }>;
-  firstName?: string | null;
-  lastName?: string | null;
+  email: string;
+  emailVerified: boolean;
+  name?: string | null;
 }
 
 export interface VerifiedIdentity {
@@ -21,29 +16,28 @@ export interface VerifiedIdentity {
   fullName: string | null;
 }
 
-export function verifiedClerkIdentity(
+/** Immutable provider subjects used for staff, portal, and owner binding. */
+export function isAuthProviderSubject(subject: string): boolean {
+  return /^[A-Za-z0-9_-]{6,128}$/.test(subject);
+}
+
+export function verifiedNeonIdentity(
   authenticatedSubject: string | null,
-  profile: ClerkIdentityProfile | null,
+  profile: NeonAuthIdentityProfile | null,
 ): VerifiedIdentity | null {
   if (!authenticatedSubject || !profile || profile.id !== authenticatedSubject) {
     return null;
   }
-
-  const primary = profile.emailAddresses.find(
-    (candidate) => candidate.id === profile.primaryEmailAddressId,
-  );
-  if (!primary || primary.verification?.status !== "verified") {
+  if (!isAuthProviderSubject(authenticatedSubject) || profile.emailVerified !== true) {
     return null;
   }
 
-  const email = primary.emailAddress.trim().toLowerCase();
+  const email = profile.email.trim().toLowerCase();
   if (!email || email.length > 200 || !email.includes("@")) {
     return null;
   }
 
-  const fullName = [profile.firstName?.trim(), profile.lastName?.trim()]
-    .filter(Boolean)
-    .join(" ") || null;
+  const fullName = profile.name?.trim() || null;
 
   return {
     providerSubject: authenticatedSubject,

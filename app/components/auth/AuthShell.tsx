@@ -55,11 +55,11 @@ export function AuthShell({
                   : "Create your DJ YS account to start planning."}
               </p>
             </div>
-            <div className="djys-auth-clerk">
+            <div className="djys-auth-form-slot">
               {children}
             </div>
             <p className="djys-auth-assurance">
-              Account access is protected by Clerk. Staff and client permissions
+              Account access is protected by Neon Auth. Staff and client permissions
               are assigned separately.
             </p>
           </div>

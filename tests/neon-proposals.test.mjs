@@ -25,7 +25,14 @@ test("draft proposal stays private; sent proposal renders immutable line items a
  const data=await loadNeonPublicProposal(db,token);
  assert.equal(data.proposal.status,"viewed");
  assert.equal(data.items.length,1);
+ assert.equal(data.pkg.name,"Premium");
  assert.equal(data.contact.firstName,"Ada");
+ await c.exec("UPDATE proposal_items SET description='Music' WHERE proposal_id=1");
+ await c.exec("UPDATE packages SET name='Renamed catalog', description='Changed catalog scope', base_amount_cents=1");
+ const afterEdit=await loadNeonPublicProposal(db,token);
+ assert.equal(afterEdit.pkg.name,"Premium");
+ assert.equal(afterEdit.pkg.description,"Music");
+ assert.equal(afterEdit.proposal.totalAmountCents,200000);
  assert.equal((await c.query("SELECT COUNT(*)::int AS n FROM audit_events")).rows[0].n,1);
  await loadNeonPublicProposal(db,token);
  assert.equal((await c.query("SELECT COUNT(*)::int AS n FROM audit_events")).rows[0].n,1);

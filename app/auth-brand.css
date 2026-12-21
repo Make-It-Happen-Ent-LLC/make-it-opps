@@ -1,4 +1,4 @@
-/* DJ YS / Make It Happen Entertainment — branded Clerk sign-in */
+/* DJ YS / Make It Happen Entertainment — branded Neon Auth sign-in */
 .djys-auth-page {
   --auth-cream: #f3f0e6;
   --auth-gold: #ddba77;
@@ -162,15 +162,43 @@
   font-size: 13px;
   line-height: 1.7;
 }
-.djys-auth-clerk {
+.djys-auth-form-slot {
   width: 100%;
   min-height: 300px;
 }
-.djys-auth-clerk [class*="cl-rootBox"],
-.djys-auth-clerk [class*="cl-cardBox"] {
+.djys-auth-form {
+  display: flex;
   width: 100%;
-  max-width: 100%;
+  max-width: 400px;
+  flex-direction: column;
+  gap: 8px;
 }
+.djys-auth-form label {
+  color: #d5dccf;
+  font-size: 12px;
+  font-weight: 650;
+}
+.djys-auth-form input {
+  min-height: 44px;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 10px;
+  background: rgba(255,255,255,.04);
+  padding: 0 12px;
+  color: #f4f1ea;
+}
+.djys-auth-form button {
+  min-height: 46px;
+  margin-top: 8px;
+  border: 0;
+  border-radius: 10px;
+  background: #d7b56d;
+  color: #140f0a;
+  font-weight: 750;
+}
+.djys-auth-form button:disabled { opacity: .7; }
+.djys-auth-error { margin: 4px 0 0; color: #f0a8a8; font-size: 13px; }
+.djys-auth-switch { margin: 8px 0 0; color: #bec4b8; font-size: 13px; }
+.djys-auth-switch a { color: #f4f1ea; }
 .djys-auth-assurance {
   margin-top: 24px;
   max-width: 400px;
@@ -248,11 +276,3 @@
   }
 }
 
-/* On the first Clerk screen the branded page provides its own heading.
-   Leave MFA, recovery and verification stage titles visible and accessible. */
-.djys-auth-clerk [data-localization-key="signIn.start.title"],
-.djys-auth-clerk [data-localization-key="signIn.start.subtitle"],
-.djys-auth-clerk [data-localization-key="signUp.start.title"],
-.djys-auth-clerk [data-localization-key="signUp.start.subtitle"] {
-  display: none !important;
-}

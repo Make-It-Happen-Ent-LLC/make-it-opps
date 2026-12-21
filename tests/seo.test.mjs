@@ -29,12 +29,18 @@ test('Make It Happen’s company experience has its own canonical URL', () => {
 });
 test('identity and service graphs use stable IDs with no fabricated local claims', () => {
   const graph = publicIdentityGraph()['@graph'];
-  assert.deepEqual(graph.map(item => item['@type']), ['Person', 'EntertainmentBusiness']);
+  assert.deepEqual(graph.map(item => item['@type']), ['Person', ['EntertainmentBusiness', 'LocalBusiness'], 'WebSite']);
+  const [person, business, site] = graph;
+  assert.equal(person.name, 'Jordan Townsend');
+  assert.equal(site.url, `${publicSiteUrl()}/`);
+  assert.equal(business.employee['@id'], person['@id']);
   const service = serviceGraph('weddings');
   assert.equal(service.provider['@id'], `${publicSiteUrl()}/#make-it-happen`);
   assert.equal(service['@type'], 'Service');
+  assert.equal(service.areaServed[0].name, 'Minneapolis');
   assert.equal(serviceGraph('contact'), null);
-  assert(!JSON.stringify(graph).match(/aggregateRating|PostalAddress|LocalBusiness|priceRange/));
+  assert(canonicalPublicPaths.includes('/private-events'));
+  assert(!JSON.stringify(graph).match(/aggregateRating|PostalAddress|priceRange/));
   assert(!JSON.stringify(service).match(/aggregateRating|offers|price/));
 });
 test('private-page metadata cannot gain indexable schema and JSON-LD escapes scripts', () => {
@@ -48,4 +54,18 @@ test('restricted surfaces retain noindex and identity markup stays off the root 
     assert.match(readFileSync(path,'utf8'), /index: false/);
   }
   assert.doesNotMatch(readFileSync('app/layout.tsx','utf8'), /application\/ld\+json/);
+});
+
+test('preview metadata is noindex regardless of branch and production can index', () => {
+  const previous = { env: process.env.VERCEL_ENV, preview: process.env.DJYS_PRIVATE_PREVIEW, branch: process.env.VERCEL_GIT_COMMIT_REF };
+  try {
+    process.env.VERCEL_ENV = 'preview'; process.env.VERCEL_GIT_COMMIT_REF = 'any-branch'; delete process.env.DJYS_PRIVATE_PREVIEW;
+    assert.deepEqual(metadataForPage('sports', { title: 'Sports', description: 'Sports' }).robots, { index: false, follow: false });
+    process.env.VERCEL_ENV = 'production';
+    assert.equal(metadataForPage('sports', { title: 'Sports', description: 'Sports' }).robots, undefined);
+    process.env.DJYS_PRIVATE_PREVIEW = 'true';
+    assert.deepEqual(metadataForPage('sports', { title: 'Sports', description: 'Sports' }).robots, { index: false, follow: false });
+  } finally {
+    for (const [key, value] of Object.entries({ VERCEL_ENV: previous.env, DJYS_PRIVATE_PREVIEW: previous.preview, VERCEL_GIT_COMMIT_REF: previous.branch })) { if (value === undefined) delete process.env[key]; else process.env[key] = value; }
+  }
 });

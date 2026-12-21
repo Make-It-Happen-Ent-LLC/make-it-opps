@@ -23,13 +23,13 @@ export default async function AccountPage() {
             <strong>DJ <span>YS</span></strong>
             <small>Account</small>
           </Link>
-          <Link href="/sign-out" className="text-sm text-primary underline-offset-4 hover:underline">Sign out</Link>
+          <Link href="/sign-out" prefetch={false} className="text-sm text-primary underline-offset-4 hover:underline">Sign out</Link>
         </header>
         <section className="djys-workspace-hero">
           <p className="djys-workspace-kicker">Verified sign-in</p>
           <h1 className="djys-workspace-title">Account <span className="text-primary">connected.</span></h1>
           <p className="djys-workspace-lead">
-            You have signed in with Clerk. Application privileges are assigned separately and cannot be granted just by verifying an email address.
+            You have signed in with Neon Auth. Application privileges are assigned separately and cannot be granted just by verifying an email address.
           </p>
         </section>
         <div className="space-y-5 rounded-xl border border-border bg-card p-6 sm:p-9">
@@ -39,10 +39,10 @@ export default async function AccountPage() {
             <p className="mt-1 text-sm text-muted-foreground">{identity.displayName}</p>
           </div>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Clerk user ID</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Neon Auth user ID</p>
             <code className="mt-2 block select-all break-all rounded-lg border border-border bg-background px-4 py-3 text-sm text-primary">{identity.providerSubject}</code>
             <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-              This is your verified Clerk subject, not a password or API key. It identifies your account for subject-bound access provisioning.
+              This is your verified Neon Auth subject, not a password or API key. It identifies your account for subject-bound access provisioning.
             </p>
           </div>
           <div>
@@ -54,7 +54,7 @@ export default async function AccountPage() {
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                 {ownerConfigured
                   ? "The configured owner identity or an active staff membership must match your verified subject."
-                  : "The preview owner account has not yet been bound. The operator must configure DJYS_BOOTSTRAP_OWNER_SUBJECT to the intended owner's verified Clerk user ID in the Vercel Preview environment. This is required before the Command Center can be accessed."}
+                  : "The owner account has not yet been bound. The operator must configure DJYS_BOOTSTRAP_OWNER_SUBJECT to the intended owner's verified Neon Auth user ID in this environment. This is required before the Command Center can be accessed."}
               </p>
             )}
           </div>

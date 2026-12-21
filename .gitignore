@@ -40,9 +40,6 @@ yarn-error.log*
 # typescript
 next-env.d.ts
 /tsconfig.tsbuildinfo
-/dist/
-/.wrangler/
-/.sites-runtime/
 /outputs/
 /work/
 /dj-ys-launch-film/
@@ -56,3 +53,5 @@ next-env.d.ts
 # Eve agent generated runtime, compile caches and local credentials
 **/.eve/
 **/.output/
+
+/.sites-runtime/
