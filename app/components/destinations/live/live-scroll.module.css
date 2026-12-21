@@ -1,5 +1,6 @@
 .story{--edge:clamp(1.25rem,5vw,5rem);--ink:#110f10;--paper:#f3ede3;--gold:#edc476;--display:"MIH Anton",Impact,sans-serif;--serif:"MIH Instrument Serif",Georgia,serif;--mono:"MIH DM Mono",monospace;--body:"MIH Instrument Sans",system-ui,sans-serif;background:var(--ink);color:var(--paper)}
-.viewport{position:relative}
+.viewport{position:relative;isolation:isolate}
+.viewport canvas{z-index:2}
 .scene{isolation:isolate;position:relative;display:grid;align-items:end;min-height:clamp(480px,89svh,960px);overflow:hidden}
 .layer{position:absolute;inset:0;margin:0!important;z-index:-2;overflow:hidden;background:#161218}
 .layer img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}

@@ -6,6 +6,8 @@ import { isPrivatePreview } from '@/lib/public-seo';
 import { fieldNotesForDisplay } from '@/lib/field-notes-display';
 import { articleHref, editorialArchiveHref, editorialCategories, editorialDate, editorialEditions, isEditorialCategory } from '@/lib/djys-editorial';
 import styles from './field-notes.module.css';
+import { PublicMotion } from '@/app/components/PublicMotion';
+import { ArrowMark } from '@/app/components/ArrowMark';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Field Notes', description: 'Event planning notes from DJ YS.', alternates: { canonical: '/blog' }, robots: isPrivatePreview() ? { index: false, follow: false } : undefined };
@@ -19,7 +21,8 @@ export default async function FieldNotes({ searchParams }: Props) {
   return <div className="public-site" data-public-route="blog">
     <SiteHeader surface="paper" />
     <main id="main" className={styles.archive}>
-      <header className={styles.masthead}>
+      <PublicMotion />
+      <header className={styles.masthead} data-reveal="">
         <p className={styles.kicker}>DJ YS <span aria-hidden="true">/</span> {edition?.label ?? 'Journal'}</p>
         <h1>{edition?.title ?? 'Field Notes'}</h1>
         <p>{edition?.intro ?? 'Practical notes for the people planning weddings, shows, game nights, and company events.'}</p>
@@ -35,7 +38,7 @@ export default async function FieldNotes({ searchParams }: Props) {
             <span className={styles.counter} aria-hidden="true">{String(i + 1).padStart(2,'0')}</span>
             <div>
               <p className={styles.kicker}>{post.category ? editorialEditions[post.category].label : 'Field Notes'} {post.draft ? <span className={styles.draft}>Review draft</span> : date ? <time dateTime={date.iso}>{date.label}</time> : null}</p>
-              <h2><Link href={articleHref(post.slug)}>{post.title}<span aria-hidden="true">↗</span></Link></h2>
+              <h2><Link href={articleHref(post.slug)}>{post.title}<ArrowMark /></Link></h2>
               <p>{post.excerpt}</p>
             </div>
           </article></li>;

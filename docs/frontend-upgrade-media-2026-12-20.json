@@ -1,0 +1,27 @@
+{
+  "title": "Public frontend upgrade media",
+  "supplied": "2026-12-20",
+  "note": "Event photographs supplied for the public DJ YS frontend. White-background portraits were keyed from the border so interior light clothing stayed intact. Placement is limited to public marketing pages.",
+  "files": [
+    {"file": "mic-cutout.webp", "placement": "Homepage live cut, foreground layer"},
+    {"file": "booth-plate.webp", "placement": "Homepage live cut, background plate"},
+    {"file": "mic-composite.webp", "placement": "About portrait"},
+    {"file": "booth-scene.webp", "placement": "Booking masthead"},
+    {"file": "booth-warm-plate.webp", "placement": "Prepared alternate plate, not placed"},
+    {"file": "booth-cutout.webp", "placement": "Prepared portrait layer, not placed"},
+    {"file": "peace-cutout.webp", "placement": "Prepared portrait layer, not placed"},
+    {"file": "led-wall.webp", "placement": "Music cover"},
+    {"file": "arena-composite.webp", "placement": "Prepared arena plate, not placed"},
+    {"file": "duo-cutout.webp", "placement": "Prepared portrait layer, not placed"},
+    {"file": "left-cutout.webp", "placement": "Prepared portrait layer, not placed"},
+    {"file": "right-cutout.webp", "placement": "Prepared portrait layer, not placed"},
+    {"file": "stage-empty.webp", "placement": "Prepared stage plate, not placed"},
+    {"file": "redbull-jeep.webp", "placement": "Homepage corporate cut and corporate opener"},
+    {"file": "jeep-cutout.webp", "placement": "Prepared vehicle layer, not placed"},
+    {"file": "deck-cutout.webp", "placement": "Prepared equipment layer, not placed"},
+    {"file": "park-plate.webp", "placement": "Prepared landscape layer, not placed"},
+    {"file": "deck-stage.webp", "placement": "Prepared equipment layer, not placed"},
+    {"file": "wild-cutout.webp", "placement": "Prepared sports portrait, not placed"},
+    {"file": "arena-logo.webp", "placement": "Homepage sports cut"}
+  ]
+}

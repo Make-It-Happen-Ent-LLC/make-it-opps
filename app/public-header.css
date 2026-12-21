@@ -9,7 +9,16 @@
 .nm-header .nm-nav a, .nm-header .nm-header-cta { font-family: 'MIH Instrument Sans', Arial, sans-serif; font-size: 13px; letter-spacing: .01em; font-weight: 600; text-transform: none; }
 .nm-header .nm-header-cta { background: #e8be6a; color: #0b0a08; border-radius: 30px; gap: 15px; }
 .nm-header :focus-visible { outline: 2px solid #e8be6a; outline-offset: 5px; }
-.nm-header .nm-nav a[aria-current='page']::after { transform: scaleX(1); }
+.nm-header .nm-nav a { position: relative; letter-spacing: .04em; }
+.nm-header .nm-nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: .15rem; height: 1px; background: #e8be6a; transform: scaleX(0); transform-origin: left; transition: transform .35s ease; }
+.nm-header .nm-nav a:hover::after, .nm-header .nm-nav a:focus-visible::after, .nm-header .nm-nav a[aria-current='page']::after { transform: scaleX(1); }
+.nm-header.is-scrolled { background: rgba(12, 11, 9, .88); backdrop-filter: blur(16px); border-bottom: 1px solid #e8be6a33; }
+.site-footer { border-top: 1px solid #e8be6a40; }
+.px-hero-copy { position: relative; z-index: 2; }
+.px-hero-mark { z-index: 2; }
+@media (prefers-reduced-motion: reduce) {
+  .nm-header .nm-nav a::after { transition: none; }
+}
 .nm-header:focus-within { transform: none; }
 @media (max-width: 700px) {
   .nm-header .nm-nav.is-open { background: #151310; border: 1px solid #ffffff30; padding: 25px; }

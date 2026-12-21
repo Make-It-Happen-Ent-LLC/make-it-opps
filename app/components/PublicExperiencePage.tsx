@@ -12,6 +12,8 @@ import Link from 'next/link';
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import { AvailabilityForm } from '@/app/components/AvailabilityForm';
 import { HeroVideo } from '@/app/components/HeroVideo';
+import { ShaderField } from '@/app/components/ShaderField';
+import { PublicMotion } from '@/app/components/PublicMotion';
 import type { DjYsPage } from '@/lib/djys-pages';
 import { ExperienceLinks } from './ExperienceLinks';
 import styles from './PublicJourney.module.css';
@@ -283,9 +285,11 @@ export function PublicExperiencePage({ routeKey, page, initialEventType = '', ci
       <div className="px-hero-media">
         {!art.hero ? null : art.heroVideo ? (cinematicPreview ? <CinemaMotion src={art.heroVideo} poster={art.hero} alt={art.heroAlt} priority /> : <HeroVideo src={art.heroVideo} poster={art.hero} />) : <Image src={art.hero} alt={art.heroAlt} fill priority unoptimized sizes={splitHero ? '(max-width: 820px) 100vw, 50vw' : '100vw'} />}
         <div className="px-hero-wash" aria-hidden="true" />
+        {art.hero ? <ShaderField tone={page.theme === 'wedding' ? 'gold' : 'gold'} /> : null}
+        <PublicMotion />
       </div>
       {art.mark && !splitHero ? <Image className="px-hero-mark" src={art.mark} alt="" width={1024} height={1536} unoptimized aria-hidden="true" /> : null}
-      <div className="px-hero-copy">
+      <div className="px-hero-copy" data-reveal="">
         <p>{page.label}</p>
         <h1 id="px-title">{routeKey === 'make-it-happen' ? <>Make It Happen <em>Entertainment</em></> : page.headline}</h1>
         {nextDestination ? <div className={styles.heroBrief}>

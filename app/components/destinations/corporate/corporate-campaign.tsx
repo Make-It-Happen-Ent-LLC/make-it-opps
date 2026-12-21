@@ -5,9 +5,11 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import styles from "./corporate-campaign.module.css";
 import { DeltaMatte } from "./delta/delta-matte";
+import { ShaderField } from "@/app/components/ShaderField";
+import { PublicMotion } from "@/app/components/PublicMotion";
 
 const media = {
-  redBull: "/media/selected/redbull-vehicle-original.jpeg",
+  redBull: "/media/upgrade/redbull-jeep.webp",
   close: "/media/rooms-preview/corporate-rem/close.jpg",
   wide: "/media/rooms-preview/corporate-rem/plane.jpg",
 };
@@ -36,8 +38,10 @@ export function CorporateCampaign() {
   return <div ref={root} className={styles.campaign}>
     <section className={styles.opener} aria-labelledby="corporate-title">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className={styles.redBull} src={media.redBull} alt="Red Bull event truck at an outdoor brand activation" fetchPriority="high"/>
-      <div className={styles.intro}>
+        <img className={styles.redBull} src={media.redBull} alt="Red Bull Jeep parked outside the Ordway for a brand activation" fetchPriority="high"/>
+      <ShaderField tone="gold"/>
+      <PublicMotion />
+      <div className={styles.intro} data-reveal="">
         <p className={styles.eyebrow}>Make It Happen Entertainment <span> / </span> Corporate events</p>
         <h1 id="corporate-title">Beyond the<br/><em>ballroom.</em></h1>
         <p className={styles.deck}>DJ and emcee for brand activations, live programs, and company events.</p>

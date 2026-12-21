@@ -2,6 +2,8 @@
 
 import { useRef, useState, type ReactNode } from "react";
 import styles from "./sports-film.module.css";
+import { ShaderField } from "@/app/components/ShaderField";
+import { ArrowMark } from "@/app/components/ArrowMark";
 
 const root = "/media/review/djys/sports/";
 const edits = [
@@ -41,6 +43,7 @@ export function SportsFilm({booking}: {booking:ReactNode}) {
     <figure className={styles.frame} data-full={full || undefined} data-portrait={index === edits.length - 1 || undefined}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img key={frame.image} src={root + frame.image} alt={frame.alt} width={index === edits.length - 1 ? 1536 : 2048} height={index === edits.length - 1 ? 864 : 1152} fetchPriority={index === 0 ? "high" : undefined} />
+      <ShaderField tone="arena"/>
     </figure>
     <div className={styles.ctaBar}>
       <button type="button" className={styles.markCta} onClick={openInquiry} aria-expanded={opened} aria-controls="sports-inquiry-form" aria-label="Ask about a sports event">
@@ -48,7 +51,7 @@ export function SportsFilm({booking}: {booking:ReactNode}) {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/media/ys-monogram-gold-trim.webp" alt="" width={602} height={900} />
         </span>
-        <span>Talk game day <b aria-hidden="true">↗</b></span>
+        <span>Talk game day <ArrowMark /></span>
       </button>
     </div>
     <div className={styles.track} aria-label="Game night sequence">
@@ -65,7 +68,7 @@ export function SportsFilm({booking}: {booking:ReactNode}) {
       </button>)}
     </div>}
     <details id="sports-inquiry" ref={inquiry} className={styles.inquiry} onToggle={event=>setOpened(event.currentTarget.open)}>
-      <summary>Request a game date <span aria-hidden="true">↓</span></summary>
+      <summary>Request a game date <span aria-hidden="true"><ArrowMark direction="down" /></span></summary>
       <div id="sports-inquiry-form" ref={focusTarget} tabIndex={-1} className={styles.inquiryBody} aria-label="Sports event inquiry" role="region">{booking}</div>
     </details>
   </section>;

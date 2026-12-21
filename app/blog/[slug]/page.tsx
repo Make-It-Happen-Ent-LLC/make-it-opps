@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { SiteHeader } from '@/app/components/SiteHeader';
 import { SiteFooter } from '@/app/components/SiteFooter';
+import { ArrowMark } from '@/app/components/ArrowMark';
 import { publishedBlog } from '@/lib/neon-site-editor';
 import { isPrivatePreview } from '@/lib/public-seo';
 import { reviewFieldNote } from '@/lib/review-field-notes';
@@ -53,7 +54,7 @@ export default async function Article({ params }: Props) {
           <aside className={styles.sources} aria-label="Sources"><h2>Sources</h2><ul>{draft.sources.map(source => <li key={source.href}><Link href={source.href}>{source.label}</Link></li>)}</ul></aside>
         </div> : <div className={styles.prose}><p className={styles.ownerText}>{published?.body}</p></div>}
       </article>
-      <Link className={styles.booking} href={category ? (draft ? bookingByEdition[category] : publishedBooking[category]) : '/booking'}>Check your date <span aria-hidden="true">↗</span></Link>
+      <Link className={styles.booking} href={category ? (draft ? bookingByEdition[category] : publishedBooking[category]) : '/booking'}>Check your date <ArrowMark /></Link>
     </main>
     <SiteFooter />
   </div>;

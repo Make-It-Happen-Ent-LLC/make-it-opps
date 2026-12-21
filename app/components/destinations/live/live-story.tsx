@@ -5,6 +5,8 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import s from "./live-scroll.module.css";
+import { ShaderField } from "@/app/components/ShaderField";
+import { ArrowMark } from "@/app/components/ArrowMark";
 
 const media = "/media/review/djys/live";
 const scenes = [
@@ -85,6 +87,7 @@ export function LiveStory() {
             <p className={s.description}>{scene.details}</p>
           </div>
         </article>)}
+        <ShaderField tone="violet"/>
         <div className={s.rail}>
           <p className={s.progress} aria-hidden="true"><b className={s.count}>{scenes[active].index}/04</b><span>{scenes[active].label}</span></p>
           <a className={s.book} href="#booking-dates">Discuss a live set <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" stroke="currentColor"/></svg></a>
@@ -93,7 +96,7 @@ export function LiveStory() {
       </div>
     </div>
     <details className={s.studies}>
-      <summary><span><span className={s.kicker}>Source notes</span><strong>Stage and portrait studies</strong></span><span aria-hidden="true">↓</span></summary>
+      <summary><span><span className={s.kicker}>Source notes</span><strong>Stage and portrait studies</strong></span><span aria-hidden="true"><ArrowMark direction="down" /></span></summary>
       <p>Original stage plates and white-background portrait references, including a separate two-performer setup.</p>
       <div className={s.studyGrid}>{studies.map(study=><figure key={study.file} data-paper={study.paper?"true":undefined}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
