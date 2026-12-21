@@ -409,7 +409,7 @@ export async function runNeonAdminCommand(
           break;
         }
         case "automation.run": {
-          result = await runNeonAutomationChecks(tx,at); break;
+          result = await runNeonAutomationChecks(db,at); break;
         }
         case "automation.retry": {
           const retried=await retryNeonAutomation(tx,command.automationId,at);

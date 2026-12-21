@@ -52,7 +52,11 @@ test('actual conversion effect ignores private routes and ambient replay, counti
     const context = { location: { pathname }, isPublicAnalyticsPath: (path) => !/^\/(admin|portal)(\/|$)/.test(path), trackConversion: (name) => events.push(name), HTMLMediaElement: Media,
       document: { addEventListener(name, fn) { listeners[name] = fn; }, removeEventListener() {} } };
     vm.runInNewContext(code, context);
-    if (pathname !== '/') { assert.equal(Object.keys(listeners).length, 0); continue; }
+    if (pathname !== '/') {
+      listeners.play({ target: new Media(true) });
+      assert.deepEqual(events, []);
+      continue;
+    }
     const ambient = new Media(), controlled = new Media(true), deliberate = new Media();
     deliberate.dataset.userPlayIntent = 'true';
     listeners.play({ target: ambient }); listeners.play({ target: ambient });

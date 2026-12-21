@@ -10,7 +10,7 @@ async function run(request: Request) {
     return Response.json({error:"Unauthorized."},{status:401});
   }
   try {
-    const result = await getNeonDb().transaction(tx=>runNeonAutomationChecks(tx,new Date().toISOString()));
+    const result = await runNeonAutomationChecks(getNeonDb(), new Date().toISOString());
     return Response.json({ok:true,...result},{headers:{"cache-control":"no-store"}});
   } catch {
     return Response.json({error:"Operational checks could not complete."},{status:503});
