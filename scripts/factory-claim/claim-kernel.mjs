@@ -40,6 +40,7 @@ export async function claimTask(request, adapter, policy, now = Date.now) {
       && issue.number === request.issueNumber && issue.state === "open"
       && issue.contractVerified === true && SLUG.test(issue.stableSlug)
       && issue.stableSlug.length <= 60, "ISSUE_MAP_MISMATCH");
+    require(issue.taskReady === true, "TASK_NOT_READY");
     if (issue.boardTaskId || issue.claimAuthority === "board") throw new Refusal("BOARD_AUTHORITY_REQUIRED");
     require(issue.claimAuthority === "github-ref", "UNKNOWN_CLAIM_AUTHORITY");
     ref = "refs/heads/task/" + issue.number + "-" + issue.stableSlug;
@@ -73,7 +74,7 @@ export async function claimTask(request, adapter, policy, now = Date.now) {
     const finalIssue = await adapter.readIssueMap(request.issueNumber);
     require(finalIssue?.id === issue.id && finalIssue.repositoryId === repo.id
       && finalIssue.number === issue.number && finalIssue.stableSlug === issue.stableSlug
-      && finalIssue.state === "open" && finalIssue.contractVerified === true
+      && finalIssue.state === "open" && finalIssue.contractVerified === true && finalIssue.taskReady === true
       && finalIssue.claimAuthority === "github-ref" && !finalIssue.boardTaskId, "ISSUE_CHANGED_AFTER_CLAIM");
     const finalDeps = await adapter.readVerifiedDependencyReceipt(finalIssue, after, identity);
     require(trustedProof(finalDeps,identity,repo.id,issue.id,after.sha,now())
@@ -94,6 +95,10 @@ export async function claimTask(request, adapter, policy, now = Date.now) {
     require(grantedRef?.sha === before.sha, "REF_CHANGED_BEFORE_GRANT");
     const grantedPreview = await adapter.readPreview();
     require(grantedPreview?.protected === true && grantedPreview.ref === before.ref && grantedPreview.sha === before.sha, "PREVIEW_MOVED_BEFORE_GRANT");
+    const grantedIssue = await adapter.readIssueMap(request.issueNumber);
+    require(grantedIssue?.id === issue.id && grantedIssue.repositoryId === repo.id && grantedIssue.number === issue.number
+      && grantedIssue.stableSlug === issue.stableSlug && grantedIssue.state === "open" && grantedIssue.contractVerified === true
+      && grantedIssue.taskReady === true && grantedIssue.claimAuthority === "github-ref" && !grantedIssue.boardTaskId, "ISSUE_CHANGED_BEFORE_GRANT");
     require(receipt.expiresAt > now(), "RECEIPT_EXPIRED_BEFORE_GRANT");
     return {status:"claimed",receipt};
   } catch (error) {

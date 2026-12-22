@@ -7,15 +7,15 @@ const root={issueNumber:104,issueId:2000,id:'FACTORY-00'};
 const graph={repository:repo,repositoryId:id,version:1,rulesetId:30243452,factoryGate:root,
  tasks:Array.from({length:17},(_,i)=>({issueNumber:87+i,issueId:1000+i,id:'OS-'+String(i).padStart(2,'0'),dependencyIssues:i?[86+i]:[]}))};
 function fixture(){
- const rules={id:30243452,target:'branch',enforcement:'active',bypass_actors:[],conditions:{ref_name:{include:['refs/heads/preview','refs/heads/production']}},
+ const rules={id:30243452,target:'branch',enforcement:'active',bypass_actors:[],conditions:{ref_name:{include:['refs/heads/preview','refs/heads/production'],exclude:[]}},
  rules:[{type:'deletion'},{type:'non_fast_forward'},{type:'required_linear_history'},{type:'pull_request',parameters:{allowed_merge_methods:['squash']}},
  {type:'required_status_checks',parameters:{strict_required_status_checks_policy:true,required_status_checks:[{context:'CI',integration_id:15368},{context:'Vercel CI',integration_id:8329}]}}]};
  const workflowPolicy={workflowRef:repo+'/.github/workflows/claim.yml@refs/heads/preview',workflowSHA:sha,issuer:'github-actions-protected-run',workflowId:321,workflowPath:'.github/workflows/claim.yml'};
  const env={GITHUB_ACTIONS:'true',GITHUB_EVENT_NAME:'workflow_dispatch',GITHUB_REF:'refs/heads/preview',GITHUB_REPOSITORY:repo,GITHUB_REPOSITORY_ID:String(id),GITHUB_WORKFLOW_REF:workflowPolicy.workflowRef,GITHUB_WORKFLOW_SHA:sha,GITHUB_SHA:sha,GITHUB_RUN_ID:'123',GITHUB_ACTOR_ID:'456',GITHUB_RUN_ATTEMPT:'1'};
  const run={id:123,repository:{id},head_repository:{id},head_branch:'preview',head_sha:sha,event:'workflow_dispatch',workflow_id:321,actor:{id:456},run_attempt:1,status:'in_progress',path:workflowPolicy.workflowPath};
- const state={sha,drift:false,post:[],badId:false,run,rules,graphDrift:false};
+ const state={sha,drift:false,post:[],badId:false,run,rules,graphDrift:false,labels:[{name:'task:ready'}]};
  const entries=new Map([root,...graph.tasks].map(t=>[t.issueNumber,t]));
- const issue=n=>({number:n,id:entries.get(n).issueId,repository_url:'https://api.github.com'+base,state:'open'});
+ const issue=n=>({number:n,id:entries.get(n).issueId,repository_url:'https://api.github.com'+base,state:'open',labels:state.labels});
  const request=async(path,method='GET',body)=>{
   if(method!=='GET'){state.post.push({path,method,body});return {data:{ref:body.ref,object:{sha:body.sha}}}}
   const clean=path.split('?')[0];
@@ -55,3 +55,6 @@ test('explicit empty bypass list yields complete rule inspection but not claim',
 test('explicit nonempty bypass list fails even metadata mode',async()=>{const f=fixture();f.state.rules.bypass_actors=[{id:1}];await assert.rejects(f.make().bootstrapProof(),/Ruleset has bypass/);await assert.rejects(f.make().readPreview(),/Ruleset has bypass/);});
 test('malformed explicit bypass field is not unavailable evidence',async()=>{const f=fixture();f.state.rules.bypass_actors=null;await assert.rejects(f.make().bootstrapProof(),/Unexpected bypass actor evidence/)});
 test('unknown bypass inspection blocks create even if synthetic trust prerequisites present',async()=>{const f=fixture();delete f.state.rules.bypass_actors;const a=f.make({allowWrite:true,verifiedStore:{verifiedImmutable:true,createOnly:async()=>{},read:async()=>null},receiptVerifier:async()=>({verified:true})});await a.authenticateWorkflow();await assert.rejects(a.createRefAtomic('refs/heads/task/104-factory-00',sha),/bypass actor inspection unavailable/);assert.equal(f.state.post.length,0)});
+
+test('permanent lane exclusion or absent exclusion evidence fails closed',async()=>{for(const exclude of [undefined,['refs/heads/production'],['refs/heads/*']]){const f=fixture();f.state.rules.conditions.ref_name.exclude=exclude;await assert.rejects(f.make().bootstrapProof(),/Permanent lane exclusions not permitted/);}});
+test('ready state is derived from server labels and competing lifecycle status refuses',async()=>{const f=fixture();assert.equal((await f.make().readIssueMap(87)).taskReady,true);for(const labels of [[],[{name:'task:blocked'}],[{name:'task:ready'},{name:'task:blocked'}],[{name:'task:ready'},{name:'task:claimed'}]]){f.state.labels=labels;assert.equal((await f.make().readIssueMap(87)).taskReady,false);}f.state.labels=undefined;await assert.rejects(f.make().readIssueMap(87),/Issue labels unavailable/)});

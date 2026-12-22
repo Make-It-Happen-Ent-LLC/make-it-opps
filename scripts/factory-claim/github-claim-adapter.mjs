@@ -51,6 +51,7 @@ function requireRuleset(r,{metadataOnly=false}={}) {
   need(r?.id===RULESET&&r.enforcement==="active"&&r.target==="branch","Unexpected ruleset");
   need(Array.isArray(r.conditions?.ref_name?.include)&&r.conditions.ref_name.include.includes("refs/heads/preview")
     &&r.conditions.ref_name.include.includes("refs/heads/production"),"Permanent lane rules missing");
+  need(Array.isArray(r.conditions.ref_name.exclude)&&r.conditions.ref_name.exclude.length===0,"Permanent lane exclusions not permitted");
   let bypassInspection;
   if(r.bypass_actors===undefined){
     need(metadataOnly,"Ruleset bypass actor inspection unavailable");
@@ -97,7 +98,10 @@ export function createAdapter({request, graph, expectedPreviewSHA, workflowPolic
     await readPinnedGraph();const t=records.get(n);need(t,"Unmapped issue");
     const issue=(await request(BASE+"/issues/"+n)).data;
     need(issue.repository_url===API+BASE&&issue.number===n&&issue.id===t.issueId&&!issue.pull_request,"Issue identity mismatch");
-    return {repositoryId:ID,id:issue.id,number:n,state:issue.state,contractVerified:true,stableSlug:t.stableSlug,
+    need(Array.isArray(issue.labels)&&issue.labels.every(label=>typeof label?.name==="string"),"Issue labels unavailable");
+    const labels=issue.labels.map(label=>label.name);
+    const taskReady=labels.includes("task:ready")&&!labels.some(label=>["task:blocked","task:claimed","task:review","task:verified","task:attention"].includes(label));
+    return {repositoryId:ID,id:issue.id,number:n,state:issue.state,taskReady,contractVerified:true,stableSlug:t.stableSlug,
       claimAuthority:t.claimAuthority,boardTaskId:t.boardTaskId??null};
   };
   const readNativeDeps=async n=>{

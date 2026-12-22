@@ -7,7 +7,7 @@ const policy={repositoryId:1445143963,issuer:"https://token.actions.githubuserco
 const request={repositoryId:policy.repositoryId,issueNumber:104,issueId:3456,expectedPreviewSHA:SHA};
 function fixture(){
  const identity={verified:true,issuer:policy.issuer,workflowRef:policy.workflowRef,workflowSHA:W,runId:"123",runAttempt:"1",actorId:"42",repositoryId:policy.repositoryId};
- const issue={repositoryId:policy.repositoryId,id:request.issueId,number:104,state:"open",contractVerified:true,stableSlug:"trusted-claim",claimAuthority:"github-ref"};
+ const issue={repositoryId:policy.repositoryId,id:request.issueId,number:104,state:"open",taskReady:true,contractVerified:true,stableSlug:"trusted-claim",claimAuthority:"github-ref"};
  const preview={protected:true,ref:"refs/heads/preview",sha:SHA};
  const proof={...identity,issueId:issue.id,previewSHA:SHA,expiresAt:1000000,acceptanceVerified:true,policyVerified:true};
  const deps={...proof,ready:true,readComplete:true,cycle:false,graphDigest:DIGEST};
@@ -46,3 +46,7 @@ test("Board linkage added after claim quarantines ref",async()=>{const f=fixture
 test("run attempt mismatch rejected",async()=>{const f=fixture();f.proof.runAttempt="2";assert.equal((await run(f)).code,"INVALID_FACTORY_RECEIPT");assert.equal(f.calls.create,0)});
 test("expiry after receipt persistence is recovery rather than grant",async()=>{const f=fixture();let at=1000;f.adapter.persistReceipt=async()=>{at=1000000;return {committed:true}};const r=await claimTask(request,f.adapter,policy,()=>at);assert.equal(r.status,"recovery-required");assert.equal(r.code,"RECEIPT_EXPIRED_BEFORE_GRANT");assert.equal(f.refs.size,1)});
 test("ref changed after persistence cannot grant",async()=>{const f=fixture();f.adapter.persistReceipt=async()=>{f.refs.set("refs/heads/task/104-trusted-claim",NEXT);return {committed:true}};const r=await run(f);assert.equal(r.status,"recovery-required");assert.equal(r.code,"REF_CHANGED_BEFORE_GRANT");});
+
+test("blocked or unknown readiness refuses before create",async()=>{for(const taskReady of [false,undefined]){const f=fixture();f.issue.taskReady=taskReady;const r=await run(f);assert.equal(r.code,"TASK_NOT_READY");assert.equal(f.calls.create,0);assert.equal(f.calls.store,0)}});
+test("task blocked after ref creation quarantines before receipt",async()=>{const f=fixture();let n=0;f.adapter.readIssueMap=async()=>({...f.issue,taskReady:++n===1});const r=await run(f);assert.equal(r.code,"ISSUE_CHANGED_AFTER_CLAIM");assert.equal(r.status,"recovery-required");assert.equal(f.calls.store,0);assert.equal(f.refs.size,1)});
+test("task blocked after receipt persistence quarantines before grant",async()=>{const f=fixture();let n=0;f.adapter.readIssueMap=async()=>({...f.issue,taskReady:++n<3});const r=await run(f);assert.equal(r.code,"ISSUE_CHANGED_BEFORE_GRANT");assert.equal(r.status,"recovery-required");assert.equal(f.calls.store,1);assert.equal(f.refs.size,1)});
