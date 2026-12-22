@@ -62,6 +62,13 @@ test("database operational checks perform changes, preserve audit, and are idemp
   assert.equal((await c.query("SELECT count(*)::integer AS n FROM audit_events")).rows[0].n,3);
   assert.equal((await c.query("SELECT status FROM proposals")).rows[0].status,"expired");
   assert.equal((await c.query("SELECT status FROM payment_schedules")).rows[0].status,"overdue");
+  const run={type:"automation.run",submissionKey:"automation-run-0001"};
+  const first=await runNeonAdminCommand(db,owner,run,origin);
+  assert.equal(first.status,200);
+  assert.deepEqual((await first.json()).result,{completed:0});
+  const again=await runNeonAdminCommand(db,owner,run,origin);
+  assert.equal((await again.json()).duplicate,true);
+  assert.equal((await c.query("SELECT count(*)::integer AS n FROM audit_events WHERE action='automation.run'")).rows[0].n,1);
 }));
 test("secret comparison rejects empty and incorrect values",()=>{
   assert.equal(matchesSecret("secret","secret"),true);

@@ -98,6 +98,8 @@ test('restricted admin/portal/api paths are rejected by the guard and the endpoi
     '/account',
     '/eve',
     '/sign-in',
+    '/sign-up',
+    '/verify-email',
   ];
   for (const path of restricted) {
     assert.equal(isPublicAnalyticsPath(path), false, path);
