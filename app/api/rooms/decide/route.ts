@@ -1,3 +1,4 @@
+import { resolveNeonRuntimeEnv } from "@/lib/neon-runtime-env";
 import { getNeonDb } from '@/db/neon';
 import { suggestBooking } from '@/lib/booking-decision';
 import { enforceNeonPublicRateLimit } from '@/lib/neon-public-limit';
@@ -16,7 +17,7 @@ export async function POST(request: Request) {
 
   const apiKey = process.env.DJYS_SUBQ_API_KEY?.trim();
   const canUseSubQ = process.env.DJYS_BOOKING_DECISIONS === 'true'
-    && apiKey && !!process.env.DATABASE_URL && (process.env.RATE_LIMIT_SALT?.length ?? 0) >= 32;
+    && apiKey && !!resolveNeonRuntimeEnv().databaseUrl && (process.env.RATE_LIMIT_SALT?.length ?? 0) >= 32;
   const suggestion = await suggestBooking(cue.data, canUseSubQ ? async (safeCue) => {
     const blocked = await enforceNeonPublicRateLimit(getNeonDb(), request, 'djys-rooms-subq', { limit: 4, windowMs: 3600000 });
     if (blocked) return { choice: null, probability: null };
