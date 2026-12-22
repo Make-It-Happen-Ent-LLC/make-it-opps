@@ -1,4 +1,6 @@
-import { experimental_decide as decide } from 'ai';
+import { resolveNeonRuntimeEnv } from "@/lib/neon-runtime-env";
+import { createGateway, experimental_decide as decide } from 'ai';
+import { getVercelOidcToken } from '@vercel/oidc';
 import { getNeonDb } from '@/db/neon';
 import { bookingDecisionInput, suggestBooking } from '@/lib/booking-decision';
 import { enforceNeonPublicRateLimit } from '@/lib/neon-public-limit';
@@ -29,13 +31,16 @@ export async function POST(request: Request) {
   const parsed = bookingDecisionInput.safeParse(data);
   if (!parsed.success) return Response.json({error:'Invalid booking hints.'}, {status:400, headers});
   const enabled = process.env.DJYS_BOOKING_DECISIONS === 'true'
-    && (!!process.env.AI_GATEWAY_API_KEY || !!process.env.VERCEL_OIDC_TOKEN) && !!process.env.DATABASE_URL && (process.env.RATE_LIMIT_SALT?.length ?? 0) >= 32;
+    && !!resolveNeonRuntimeEnv().databaseUrl && (process.env.RATE_LIMIT_SALT?.length ?? 0) >= 32;
   const result = await suggestBooking(parsed.data, enabled ? async cue => {
+    const token = await getVercelOidcToken();
+    if (!token) return { choice: null, probability: null };
     if (await enforceNeonPublicRateLimit(getNeonDb(), request, 'djys-booking-decisions', {limit: 6, windowMs: 3600000})) {
       return { choice: null, probability: null };
     }
     const { answers } = await decide({
-      model: 'typesafe-ai/jev',
+      // Explicitly bind the ephemeral project OIDC credential, not a static Gateway API key.
+      model: createGateway({apiKey:token}).decisionModel('typesafe-ai/jev'),
       state: cue,
       questions: { event: { type: 'choice', instructions: 'Suggest which intake fits these two explicit choices only. Choose unknown when ambiguous. Never infer personal traits or promise availability.', criteria: {
         wedding:'Wedding and ceremony', corporate:'Company programs, game shows, and brand events', gala:'Nonprofit or formal fundraising', live:'Artist bookings and showcases distinct from nightclub or sports programs', nightlife:'Nightclub bookings and promoter-led DJ sets', sports:'Sports team and arena in-game entertainment', private:'Private celebrations', unknown:'Insufficient information',

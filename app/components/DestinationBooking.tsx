@@ -2,13 +2,26 @@
 
 import { defineRegistry, JSONUIProvider, Renderer } from '@json-render/react';
 import { ArrowUpRight } from 'lucide-react';
-import { type FormEvent, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { type FormEvent, type ReactNode, createContext, useContext, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { trackConversion } from './ConversionEvents';
 import { dateInCentralTime, destinationBooking, type DestinationBookingVariant } from '../../lib/destination-booking';
-import { allowedInquiryEvent, buildCompactInquirySpec, compactInquiryCatalog, inquiryEvents, inquirySubmissionKey, prepareCompactInquiry, type CompactInquiryProfile } from '../../lib/compact-inquiry-spec';
+import { allowedInquiryEvent, buildProgressiveInquirySpec, compactInquiryCatalog, inquiryEvents, inquirySubmissionKey, prepareCompactInquiry, type CompactInquiryProfile, type InquiryEvent } from '../../lib/compact-inquiry-spec';
+import { BookingDecisionAssist } from './BookingDecisionAssist';
+import { progressiveInquiryProfile, conciergeStepError, type ConciergeStep } from '../../lib/progressive-inquiry';
 import s from './DestinationBooking.module.css';
 
+const Flow = createContext<{step:ConciergeStep; event?:InquiryEvent; setEvent:(value:InquiryEvent)=>void; setDate:(date:string)=>void; setVenue:(venue:string)=>void}>({step:1,setEvent:()=>{},setDate:()=>{},setVenue:()=>{}});
+function StepField({step,children}: {step:ConciergeStep;children:ReactNode}) {
+  const flow=useContext(Flow);
+  return <div hidden={flow.step!==step} className={s.stepField}>{children}</div>;
+}
+function ExperienceChoices() {
+  const flow=useContext(Flow);
+  return <div className={s.experienceChoices}><div className={s.optionGrid} role="group" aria-label="Event type">{inquiryEvents.map(value=> <label key={value} className={s.optionCard} data-selected={flow.event===value}><input type="radio" name="eventType" required value={value} checked={flow.event===value} onChange={()=>flow.setEvent(value)}/><span>{value}</span></label>)}</div><BookingDecisionAssist onSelect={label=>{const event=allowedInquiryEvent(label);if(event)flow.setEvent(event)}} /></div>;
+}
+
 function DateField({ label }: {label:string}) {
+  const flow=useContext(Flow);
   const [date,setDate] = useState('');
   const [flexible,setFlexible] = useState(false);
   const dateInput = useRef<HTMLInputElement>(null);
@@ -19,28 +32,28 @@ function DateField({ label }: {label:string}) {
   },[]);
   return <div className={s.dateGroup}>
     <label className={s.field}><span>{label} <small>Optional</small></span>
-      <input name="eventDate" type="date" ref={dateInput} value={date} onChange={e => {setDate(e.currentTarget.value);setFlexible(false)}} />
+      <input name="eventDate" type="date" ref={dateInput} value={date} onChange={e => {setDate(e.currentTarget.value);flow.setDate(e.currentTarget.value);setFlexible(false)}} />
     </label>
-    <button className={s.flexible} aria-pressed={flexible} type="button" onClick={() => {setDate('');setFlexible(true)}}><svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none"><path d={flexible ? 'm3 8 3 3 7-7' : 'M4 3v7h8m-3-3 3 3-3 3'} stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg> Date flexible</button>
+    <button className={s.flexible} aria-pressed={flexible} type="button" onClick={() => {setDate('');flow.setDate('');setFlexible(true)}}><svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none"><path d={flexible ? 'm3 8 3 3 7-7' : 'M4 3v7h8m-3-3 3 3-3 3'} stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg> Date flexible</button>
   </div>;
 }
 
 const { registry } = defineRegistry(compactInquiryCatalog,{
   components:{
     Fields:({children}) => <div className={s.fields}>{children}</div>,
-    EventBadge:({props}) => <div className={s.badge}><span aria-hidden="true" />{props.event}</div>,
-    EventSelect:({props}) => <label className={s.field}><span>Event type <small>Required</small></span><select required name="eventType" key={props.initialEvent ?? 'generic'} defaultValue={props.initialEvent ?? ''}><option value="" disabled>Choose an event</option>{inquiryEvents.map(value => <option key={value}>{value}</option>)}</select></label>,
-    DateField:({props}) => <DateField label={props.label}/>,
-    FormatSelect:({props}) => <label className={s.field}><span>{props.label} <small>Optional</small></span><select name="format" defaultValue=""><option value="">Still deciding</option>{props.options.map(value => <option key={value}>{value}</option>)}</select></label>,
-    ContactFields:() => <div className={s.contact}>
+    EventBadge:({props}) => <StepField step={1}><div className={s.badge}><span aria-hidden="true" />{props.event}</div></StepField>,
+    EventSelect:() => <StepField step={1}><ExperienceChoices/></StepField>,
+    DateField:({props}) => <StepField step={2}><DateField label={props.label}/></StepField>,
+    FormatSelect:({props}) => <StepField step={2}><label className={s.field}><span>{props.label} <small>Optional</small></span><select name="format" key={props.label} defaultValue=""><option value="">Still deciding</option>{props.options.map(value => <option key={value}>{value}</option>)}</select></label></StepField>,
+    ContactFields:() => <StepField step={3}><div className={s.contact}>
       <label className={s.field}><span>First name <small>Required</small></span><input autoComplete="given-name" maxLength={80} name="firstName" placeholder="Your first name" required /></label>
       <label className={s.field}><span>Email <small>Required</small></span><input autoComplete="email" maxLength={200} name="email" placeholder="you@example.com" type="email" required /></label>
-    </div>,
-    OptionalDetails:({props}) => <details className={s.details}><summary>Add venue or details <small>Optional</small></summary><div className={s.detailsBody}>
+    </div></StepField>,
+    OptionalDetails:({props}) => <StepField step={2}><details className={s.details}><summary>Add venue or details <small>Optional</small></summary><div className={s.detailsBody}>
       <label className={s.field}><span>{props.venueLabel}</span><input maxLength={240} name="venue" placeholder={props.venuePlaceholder} /></label>
       <label className={s.field}><span>{props.detailsLabel}</span><textarea maxLength={4500} name="details" placeholder={props.detailsPlaceholder} rows={3} /></label>
-    </div></details>,
-    Consent:() => <label className={s.consent}><input name="consent" required type="checkbox"/><span>DJ YS may contact me about this request. <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy notice</a>.</span></label>,
+    </div></details></StepField>,
+    Consent:() => <StepField step={3}><label className={s.consent}><input name="consent" required type="checkbox"/><span>DJ YS may contact me about this request. <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy notice</a>.</span></label></StepField>,
   },
 });
 
@@ -59,9 +72,16 @@ const serverSnapshot = () => false;
 
 export function CompactPublicInquiry({ variant = 'public', anchor = 'availability', initialEventType }: { variant?:DestinationBookingVariant | 'public'; anchor?:string; initialEventType?:string }) {
   const approvedInitial = allowedInquiryEvent(initialEventType);
-  const profile = useMemo(() => variant === 'public' ? {...publicProfile,initialEventType:approvedInitial} : destinationBooking[variant],[variant,approvedInitial]);
+  const [selected,setSelected]=useState<InquiryEvent|undefined>(approvedInitial);
+  const [step,setStep]=useState<ConciergeStep>(1);
+  const [briefDate,setBriefDate]=useState('');
+  const [briefVenue,setBriefVenue]=useState('');
+  const base = variant === 'public' ? publicProfile : destinationBooking[variant];
+  const profile = useMemo(() => ({...base,...progressiveInquiryProfile(base,selected)}),[base,selected]);
   const copy = variant === 'public' ? publicProfile : introductions[variant];
-  const spec = useMemo(() => buildCompactInquirySpec(profile), [profile]);
+  const spec = useMemo(() => buildProgressiveInquirySpec(profile), [profile]);
+  const flow = useMemo(()=>({step,event:profile.eventType??selected,setEvent:setSelected,setDate:setBriefDate,setVenue:setBriefVenue}),[step,profile.eventType,selected]);
+  const stepHeadingRef=useRef<HTMLHeadingElement>(null);
   const heading = useId();
   const noteId = useId();
   const errorRef = useRef<HTMLParagraphElement>(null);
@@ -82,10 +102,22 @@ export function CompactPublicInquiry({ variant = 'public', anchor = 'availabilit
     if (startedAt.current !== null) return;
     startedAt.current = Date.now();
   }
+  function changeStep(next:ConciergeStep) {
+    setStatus({kind:'idle'});
+    setStep(next);
+    requestAnimationFrame(()=>stepHeadingRef.current?.focus());
+  }
+  function advance(form:HTMLFormElement) {
+    const error=conciergeStepError(step,new FormData(form),profile,dateInCentralTime());
+    if(error) {setStatus({kind:'error',message:error});return;}
+    if(step<3) changeStep((step+1) as ConciergeStep);
+  }
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!hydrated || pending.current) return;
     const form = event.currentTarget;
+    if(step<3){advance(form);return;}
+    if(!form.reportValidity())return;
     const payload = prepareCompactInquiry(new FormData(form),profile,{
       sourcePage:window.location.pathname, referrer:document.referrer, search:window.location.search,
       startedAt:startedAt.current, today:dateInCentralTime(),
@@ -125,15 +157,24 @@ export function CompactPublicInquiry({ variant = 'public', anchor = 'availabilit
       <h2 id={heading}>{copy.title}</h2>
       <p className={s.description}>{copy.description}</p>
       <p id={noteId} className={s.note}>An inquiry doesn’t reserve a date.</p>
+      <div className={s.brief} aria-label="Live event brief">
+        <div className={s.briefHeader}><span>Live event brief</span><span>0{step} / 03</span></div>
+        <dl><div><dt>Experience</dt><dd>{profile.eventType??selected??'Not selected'}</dd></div><div><dt>Date</dt><dd>{briefDate||'Flexible / TBD'}</dd></div><div><dt>Location</dt><dd>{briefVenue||'Minneapolis / St. Paul'}</dd></div></dl>
+      </div>
     </div>
     {status.kind === 'success' ? <div className={s.panel} ref={submittedRef} role="status" tabIndex={-1}><h3>Request received.</h3><p>{status.message}</p></div> : spec ?
-      <form className={s.panel} method="post" action="/api/inquiries" onFocus={begin} onSubmit={submit} aria-busy={status.kind === 'sending'} aria-describedby={noteId}>
+      <form className={s.panel} method="post" action="/api/inquiries" onFocus={begin} onSubmit={submit} noValidate onChange={event=>{const field: EventTarget=event.target;if(field instanceof HTMLInputElement && field.name==='venue')setBriefVenue(field.value);}} aria-busy={status.kind === 'sending'} aria-describedby={noteId}>
         {status.kind === 'error' && <p className={s.error} ref={errorRef} role="alert" tabIndex={-1}>{status.message}</p>}
         <fieldset className={s.controls} disabled={!hydrated || status.kind === 'sending'}>
           <legend className={s.sr}>Event request</legend>
-          <JSONUIProvider registry={registry}><Renderer spec={spec} registry={registry}/></JSONUIProvider>
+          <div className={s.progress} aria-label="Inquiry progress">{(['Experience','Event details','Contact'] as const).map((label,index)=><span key={label} aria-current={step===index+1?'step':undefined} data-done={step>index+1}>{String(index+1).padStart(2,'0')} · {label}</span>)}</div>
+          <h3 ref={stepHeadingRef} tabIndex={-1} className={s.stepHeading}>{step===1?'What are we making happen?':step===2?'Tell us about the event.':'Where can Jordan reach you?'}</h3>
+          <Flow.Provider value={flow}><JSONUIProvider registry={registry}><Renderer spec={spec} registry={registry}/></JSONUIProvider></Flow.Provider>
           <label className={s.honey} aria-hidden="true">Leave blank<input name="website" tabIndex={-1} autoComplete="off"/></label>
-          <button className={s.submit} type="submit">{status.kind === 'sending' ? 'Sending…' : 'Send inquiry'} <span><ArrowUpRight aria-hidden="true" /></span></button>
+          <div className={s.stepActions}>
+            {step>1&&<button type="button" className={s.back} onClick={()=>changeStep((step-1) as ConciergeStep)}>← Back</button>}
+            <button className={s.submit} type="submit">{status.kind === 'sending' ? 'Sending…' : step===3 ? 'Send inquiry' : step===1 ? 'Continue to event details' : 'Continue to contact'} <span><ArrowUpRight aria-hidden="true" /></span></button>
+          </div>
         </fieldset>
         <noscript><p>Enable JavaScript to send an inquiry.</p></noscript>
       </form> : <p className={s.panel}>The inquiry form is unavailable. Please refresh and try again.</p>}

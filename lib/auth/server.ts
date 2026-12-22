@@ -1,10 +1,11 @@
+import { resolveNeonRuntimeEnv } from "../neon-runtime-env.ts";
 import { createNeonAuth, type NeonAuth } from "@neon/auth/next/server";
 
 let cached: NeonAuth | null = null;
 
 /** True only when both Neon Auth settings are present and the cookie secret is long enough. */
 export function neonAuthConfigured(): boolean {
-  const baseUrl = process.env.NEON_AUTH_BASE_URL?.trim() ?? "";
+  const baseUrl = resolveNeonRuntimeEnv().authBaseUrl;
   const secret = process.env.NEON_AUTH_COOKIE_SECRET?.trim() ?? "";
   return Boolean(baseUrl) && secret.length >= 32;
 }
@@ -20,7 +21,7 @@ export function getNeonAuth(): NeonAuth {
   }
   if (!cached) {
     cached = createNeonAuth({
-      baseUrl: process.env.NEON_AUTH_BASE_URL!.trim(),
+      baseUrl: resolveNeonRuntimeEnv().authBaseUrl,
       cookies: { secret: process.env.NEON_AUTH_COOKIE_SECRET!.trim() },
       logLevel: "silent",
     });

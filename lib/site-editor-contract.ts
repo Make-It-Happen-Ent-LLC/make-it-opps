@@ -1,3 +1,4 @@
+import { resolveNeonRuntimeEnv } from "./neon-runtime-env.ts";
 import { z } from 'zod';
 import { editorialCategories } from './djys-editorial.ts';
 
@@ -18,6 +19,6 @@ export function validSitePayload(key:string,data:unknown) {
  return key==='home'?homeDraft.safeParse(data):blogDraft.safeParse(data);
 }
 export function siteEditorEnabled() {
- return process.env.DJYS_SITE_EDITOR_ENABLED==='true' && Boolean(process.env.DATABASE_URL);
+ return process.env.DJYS_SITE_EDITOR_ENABLED==='true' && Boolean(resolveNeonRuntimeEnv().databaseUrl);
 }
 
