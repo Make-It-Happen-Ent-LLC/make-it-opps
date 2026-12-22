@@ -9,22 +9,23 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "node --experimental-strip-types --test tests/analytics-events.test.mjs tests/neon-admin-command.test.mjs tests/neon-admin-snapshot.test.mjs tests/neon-auth-onboarding.test.mjs tests/neon-contracts.test.mjs tests/neon-files.test.mjs tests/neon-guest-list.test.mjs tests/neon-inquiries.test.mjs tests/neon-migration.test.mjs tests/neon-portal-command.test.mjs tests/neon-portal-snapshot.test.mjs tests/neon-proposals.test.mjs tests/neon-rate-limit.test.mjs tests/neon-realtime.test.mjs tests/neon-schema.test.mjs tests/neon-stripe-reconciliation.test.mjs tests/neon-auth-identity.test.mjs tests/authorization.test.mjs tests/branded-sso.test.mjs tests/agent-command-policy.test.mjs tests/eve-agents.test.mjs tests/eve-embedded.test.mjs tests/eve-session-ownership.test.mjs tests/ui-sdk-eve.test.mjs tests/omniroute-model.test.mjs tests/omniroute-preflight.test.mjs tests/omniroute-wire-sse.test.mjs tests/firecrawl-leads.test.mjs tests/private-storage-config.test.mjs tests/business-time.test.mjs tests/portal-time-render.test.mjs tests/seo.test.mjs tests/native-next-runtime.test.mjs tests/design-system.test.mjs tests/inquiry-records-table.test.mjs tests/admin-readability.test.mjs tests/booking-decision.test.mjs tests/destination-booking.test.mjs tests/site-editor.test.mjs tests/vertical-editorial.test.mjs tests/review-field-notes.test.mjs tests/rooms-decision-assist.test.mjs tests/rooms-shader-contract.test.mjs tests/delta-layer-study.test.mjs tests/live-music-preview.test.mjs tests/integrated-review-navigation.test.mjs tests/djys-career.test.mjs tests/public-header.test.mjs tests/public-header-render.test.mjs tests/rooms-preview-integration.test.mjs tests/hosted-review-contract.test.mjs tests/production-remediation.test.mjs tests/admin-journeys.test.mjs tests/djys-preview-smoke.test.mjs tests/drive-corporate-assets.test.mjs tests/premium-conversion.test.mjs tests/wedding-editorial-portrait.test.mjs tests/djys-auth-isolation-smoke.test.mjs tests/frontend-motion-design.test.mjs tests/app-error-boundary.test.mjs tests/auth-alternative-methods.test.mjs",
+    "test": "node --experimental-strip-types --test tests/analytics-events.test.mjs tests/neon-admin-command.test.mjs tests/neon-admin-snapshot.test.mjs tests/neon-auth-onboarding.test.mjs tests/neon-contracts.test.mjs tests/neon-files.test.mjs tests/neon-guest-list.test.mjs tests/neon-inquiries.test.mjs tests/neon-migration.test.mjs tests/neon-portal-command.test.mjs tests/neon-portal-snapshot.test.mjs tests/neon-proposals.test.mjs tests/neon-rate-limit.test.mjs tests/neon-realtime.test.mjs tests/neon-schema.test.mjs tests/neon-stripe-reconciliation.test.mjs tests/neon-auth-identity.test.mjs tests/authorization.test.mjs tests/branded-sso.test.mjs tests/agent-command-policy.test.mjs tests/eve-agents.test.mjs tests/eve-embedded.test.mjs tests/eve-session-ownership.test.mjs tests/ui-sdk-eve.test.mjs tests/firecrawl-leads.test.mjs tests/private-storage-config.test.mjs tests/business-time.test.mjs tests/portal-time-render.test.mjs tests/seo.test.mjs tests/native-next-runtime.test.mjs tests/design-system.test.mjs tests/inquiry-records-table.test.mjs tests/admin-readability.test.mjs tests/booking-decision.test.mjs tests/destination-booking.test.mjs tests/site-editor.test.mjs tests/vertical-editorial.test.mjs tests/review-field-notes.test.mjs tests/rooms-decision-assist.test.mjs tests/rooms-shader-contract.test.mjs tests/delta-layer-study.test.mjs tests/live-music-preview.test.mjs tests/integrated-review-navigation.test.mjs tests/djys-career.test.mjs tests/public-header.test.mjs tests/public-header-render.test.mjs tests/rooms-preview-integration.test.mjs tests/hosted-review-contract.test.mjs tests/production-remediation.test.mjs tests/admin-journeys.test.mjs tests/djys-preview-smoke.test.mjs tests/drive-corporate-assets.test.mjs tests/premium-conversion.test.mjs tests/wedding-editorial-portrait.test.mjs tests/djys-auth-isolation-smoke.test.mjs tests/frontend-motion-design.test.mjs tests/app-error-boundary.test.mjs tests/auth-alternative-methods.test.mjs tests/progressive-concierge.test.mjs tests/gateway-factory.test.mjs",
     "lint": "eslint . --ignore-pattern .next --ignore-pattern .audit",
     "db:generate": "drizzle-kit generate --config drizzle.config.ts",
     "typecheck": "tsc --noEmit",
     "verify": "npm run typecheck && npm run lint && npm run test",
-    "test:next": "node --experimental-strip-types --test tests/native-next-runtime.test.mjs tests/neon-auth-identity.test.mjs tests/neon-schema.test.mjs tests/neon-migration.test.mjs tests/neon-inquiries.test.mjs tests/neon-rate-limit.test.mjs tests/neon-realtime.test.mjs tests/design-system.test.mjs tests/inquiry-records-table.test.mjs tests/neon-admin-snapshot.test.mjs tests/neon-auth-onboarding.test.mjs tests/neon-guest-list.test.mjs tests/neon-portal-snapshot.test.mjs tests/neon-portal-command.test.mjs tests/neon-admin-command.test.mjs tests/neon-proposals.test.mjs tests/neon-stripe-reconciliation.test.mjs tests/neon-contracts.test.mjs tests/neon-files.test.mjs tests/eve-agents.test.mjs tests/branded-sso.test.mjs tests/eve-embedded.test.mjs tests/omniroute-model.test.mjs tests/omniroute-preflight.test.mjs tests/eve-session-ownership.test.mjs tests/omniroute-wire-sse.test.mjs",
+    "test:next": "node --experimental-strip-types --test tests/native-next-runtime.test.mjs tests/neon-auth-identity.test.mjs tests/neon-schema.test.mjs tests/neon-migration.test.mjs tests/neon-inquiries.test.mjs tests/neon-rate-limit.test.mjs tests/neon-realtime.test.mjs tests/design-system.test.mjs tests/inquiry-records-table.test.mjs tests/neon-admin-snapshot.test.mjs tests/neon-auth-onboarding.test.mjs tests/neon-guest-list.test.mjs tests/neon-portal-snapshot.test.mjs tests/neon-portal-command.test.mjs tests/neon-admin-command.test.mjs tests/neon-proposals.test.mjs tests/neon-stripe-reconciliation.test.mjs tests/neon-contracts.test.mjs tests/neon-files.test.mjs tests/eve-agents.test.mjs tests/branded-sso.test.mjs tests/eve-embedded.test.mjs tests/eve-session-ownership.test.mjs tests/gateway-factory.test.mjs",
     "verify:next": "npm run test && npm run typecheck",
-    "preflight:omniroute": "node --experimental-strip-types scripts/omniroute-preflight.mjs",
-    "verify:eve": "node -e \"Object.assign(process.env,{DJYS_EVE_ENABLED:'false',OMNIROUTE_BASE_URL:'https://compile-only.invalid/v1',OMNIROUTE_API_KEY:'compile-placeholder',OMNIROUTE_MODEL:'compile-placeholder'});import('./scripts/verify-eve.mjs')\"",
-    "verify:omniroute": "node scripts/check-omniroute.mjs",
+    "verify:eve": "node scripts/verify-eve.mjs",
     "prebuild": "node scripts/check-production-env.mjs",
-    "test:legacy-contracts": "node --test tests/editorial-polish.test.mjs tests/launch-coherence.test.mjs tests/qa-interactions.test.mjs"
+    "test:legacy-contracts": "node --test tests/editorial-polish.test.mjs tests/launch-coherence.test.mjs tests/qa-interactions.test.mjs",
+    "verify:pristine": "node scripts/verify-pristine.mjs",
+    "test:build-policy": "node --test tests/ignore-vercel-build.test.mjs",
+    "factory:preflight": "node scripts/factory-preflight.mjs",
+    "factory:bootstrap": "node scripts/factory-preflight.mjs --bootstrap",
+    "factory:verify": "node scripts/factory-verify.mjs"
   },
   "dependencies": {
-    "@ai-sdk/openai": "4.0.134",
-    "@ai-sdk/openai-compatible": "3.0.105",
     "@aws-sdk/client-s3": "^3.1161.0",
     "@json-render/core": "0.24.0",
     "@json-render/react": "0.24.0",
@@ -37,6 +38,7 @@
     "@ui-sdk/core": "0.1.0-beta.24",
     "@ui-sdk/react": "0.1.0-beta.24",
     "@vercel/analytics": "2.0.1",
+    "@vercel/oidc": "3.2.0",
     "ai": "7.1.5",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -69,6 +71,7 @@
     "eslint": "9.39.4",
     "eslint-config-next": "16.4.5",
     "tailwindcss": "4.2.1",
+    "turbo": "2.11.7",
     "typescript": "5.9.3"
   },
   "type": "module",
@@ -77,5 +80,6 @@
     "@esbuild-kit/core-utils": {
       "esbuild": "^0.25.0"
     }
-  }
+  },
+  "packageManager": "npm@11.21.3"
 }

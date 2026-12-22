@@ -49,8 +49,15 @@ const publicSpec = z.strictObject({
     event: leaf('EventSelect'), ...common,
   }),
 });
+const adaptivePublicSpec = z.strictObject({
+  root: z.literal('fields'),
+  elements: z.strictObject({
+    fields: z.strictObject({type: z.literal('Fields'), props: empty, children: z.tuple([z.literal('event'), z.literal('date'), z.literal('format'), z.literal('contact'), z.literal('details'), z.literal('consent')])}),
+    event: leaf('EventSelect'), format: leaf('FormatSelect'), ...common,
+  }),
+});
 export function validateCompactInquirySpec(input: unknown): Spec | null {
-  const parsed = z.union([scopedSpec, publicSpec]).safeParse(input);
+  const parsed = z.union([scopedSpec, publicSpec, adaptivePublicSpec]).safeParse(input);
   return parsed.success ? parsed.data : null;
 }
 
@@ -78,6 +85,20 @@ export function buildCompactInquirySpec(profile: CompactInquiryProfile): Spec | 
       contact: {type: 'ContactFields', props: {}, children: []},
       details: {type: 'OptionalDetails', props: {venueLabel: profile.venueLabel, venuePlaceholder: profile.venuePlaceholder, detailsLabel: profile.detailsLabel, detailsPlaceholder: profile.detailsPlaceholder}, children: []},
       consent: {type: 'Consent', props: {}, children: []},
+    },
+  });
+}
+
+/** Public event selection remains editable; a validated catalog graph adds only the relevant branch. */
+export function buildProgressiveInquirySpec(profile: CompactInquiryProfile): Spec | null {
+  const spec = buildCompactInquirySpec(profile);
+  if (!spec || profile.eventType || !profile.formats.length) return spec;
+  return validateCompactInquirySpec({
+    ...spec,
+    elements: {
+      ...spec.elements,
+      fields: {...spec.elements.fields, children: ['event','date','format','contact','details','consent']},
+      format: {type: 'FormatSelect', props: {label: profile.intentLabel, options: [...profile.formats]}, children: []},
     },
   });
 }

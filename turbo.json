@@ -1,0 +1,95 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "tasks": {
+    "lint": {
+      "tags": [
+        "ci",
+        "ci:cpus:1"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "!README.md",
+        "!docs/**/*.md"
+      ]
+    },
+    "typecheck": {
+      "tags": [
+        "ci"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "!README.md",
+        "!docs/**/*.md"
+      ],
+      "outputs": []
+    },
+    "test": {
+      "tags": [
+        "ci",
+        "ci:cpus:4"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "!README.md",
+        "!docs/**/*.md"
+      ]
+    },
+    "verify:pristine": {
+      "tags": [
+        "ci",
+        "ci:cpus:1"
+      ]
+    },
+    "test:legacy-contracts": {
+      "tags": [
+        "ci",
+        "ci:cpus:1"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "!README.md",
+        "!docs/**/*.md"
+      ]
+    },
+    "build": {
+      "tags": [
+        "ci",
+        "ci:cpus:4"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "!README.md",
+        "!docs/**/*.md"
+      ],
+      "env": [
+        "VERCEL",
+        "VERCEL_ENV",
+        "VERCEL_GIT_COMMIT_SHA",
+        "DJYS_*",
+        "PUBLIC_SITE_URL",
+        "NEXT_PUBLIC_*",
+        "SHOW_CREDENTIAL_ASSETS",
+        "NEON_*",
+        "DATABASE_URL",
+        "RATE_LIMIT_SALT",
+        "RESEND_*",
+        "SMTP_*"
+      ],
+      "outputs": [
+        ".next/**",
+        "!.next/cache/**"
+      ]
+    },
+    "test:build-policy": {
+      "tags": [
+        "ci",
+        "ci:cpus:1"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "!README.md",
+        "!docs/**/*.md"
+      ]
+    }
+  }
+}

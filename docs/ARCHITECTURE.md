@@ -38,8 +38,7 @@ VERCEL ROUTING & SERVER BOUNDARY (proxy.ts + Route Handlers)
           │
           └──────────────► EXTERNAL ADAPTERS & MODEL GATEWAYS
                             Neon Auth, Resend, Stripe HMAC webhook, Contract Bearer webhook,
-                            optional Google Calendar webhook, Firecrawl, AI Gateway / SubQ,
-                            OmniRoute HTTPS `/v1`
+                            optional Google Calendar webhook, Firecrawl, AI Gateway (project OIDC) / optional SubQ
 ```
 
 ## Single Persistence & Transaction Model
