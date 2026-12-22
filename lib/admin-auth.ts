@@ -1,3 +1,4 @@
+import { resolveNeonRuntimeEnv } from "./neon-runtime-env.ts";
 import { redirect } from "next/navigation";
 import { getChatGPTUser, chatGPTSignInPath, type ChatGPTUser } from "@/app/chatgpt-auth";
 import { isBootstrapOwner } from "@/lib/auth-identity";
@@ -18,7 +19,7 @@ export async function getAdminUser(): Promise<AdminUser | null> {
     return { ...identity, role: "owner" };
   }
   // A verified subject is the binding authority. Never promote by email alone.
-  if (process.env.DATABASE_URL) {
+  if (resolveNeonRuntimeEnv().databaseUrl) {
     const [member] = await getNeonDb().select({
       role: staffMembers.role,
       email: staffMembers.email,

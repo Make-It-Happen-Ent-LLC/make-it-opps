@@ -1,3 +1,4 @@
+import { resolveNeonRuntimeEnv } from "@/lib/neon-runtime-env";
 import { experimental_decide as decide } from 'ai';
 import { getNeonDb } from '@/db/neon';
 import { bookingDecisionInput, suggestBooking } from '@/lib/booking-decision';
@@ -29,7 +30,7 @@ export async function POST(request: Request) {
   const parsed = bookingDecisionInput.safeParse(data);
   if (!parsed.success) return Response.json({error:'Invalid booking hints.'}, {status:400, headers});
   const enabled = process.env.DJYS_BOOKING_DECISIONS === 'true'
-    && (!!process.env.AI_GATEWAY_API_KEY || !!process.env.VERCEL_OIDC_TOKEN) && !!process.env.DATABASE_URL && (process.env.RATE_LIMIT_SALT?.length ?? 0) >= 32;
+    && (!!process.env.AI_GATEWAY_API_KEY || !!process.env.VERCEL_OIDC_TOKEN) && !!resolveNeonRuntimeEnv().databaseUrl && (process.env.RATE_LIMIT_SALT?.length ?? 0) >= 32;
   const result = await suggestBooking(parsed.data, enabled ? async cue => {
     if (await enforceNeonPublicRateLimit(getNeonDb(), request, 'djys-booking-decisions', {limit: 6, windowMs: 3600000})) {
       return { choice: null, probability: null };
