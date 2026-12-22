@@ -1,0 +1,486 @@
+{
+  "version": 1,
+  "repository": "Make-It-Happen-Ent-LLC/make-it-opps",
+  "repositoryId": 1445143963,
+  "observedBaseline": "b7ed7824891681a67c1ec447250d78875f86e4fb",
+  "targetLane": "preview",
+  "status": "protected preview/production exist and preview default; Port claim/receipt integration pending; no auto-run",
+  "forbiddenPaths": [
+    ".github/workflows/**",
+    "AGENTS.md",
+    "vercel.json",
+    "scripts/verify-pristine.mjs",
+    "scripts/verify-flagship-polish.mjs"
+  ],
+  "tasks": [
+    {
+      "id": "OS-00",
+      "title": "Action registry + access boundary",
+      "dependsOn": [],
+      "allowedPaths": [
+        "lib/domain/**",
+        "lib/headless-access.ts",
+        "lib/admin-command-schema.ts",
+        "app/api/admin/command/**",
+        "tests/domain/**"
+      ],
+      "checks": [
+        "policy-denial",
+        "idempotency",
+        "transaction-audit",
+        "actual-neon-write"
+      ],
+      "acceptance": "Run relevant automated tests plus isolated Preview/provider readback for Action registry + access boundary. No mocks alone, no production writes, no unapproved spend or contacts.",
+      "issueNumber": 87,
+      "issueId": 7192405535,
+      "issueUrl": "https://github.com/Make-It-Happen-Ent-LLC/make-it-opps/issues/87",
+      "dependencyIssues": []
+    },
+    {
+      "id": "OS-01",
+      "title": "Durable workflow orchestration",
+      "dependsOn": [
+        "OS-00"
+      ],
+      "allowedPaths": [
+        "lib/workflows/**",
+        "workflows/**",
+        "tests/workflows/**"
+      ],
+      "checks": [
+        "duplicate-trigger",
+        "resume-after-failure",
+        "budget-zero-no-call",
+        "outbox-reconciliation"
+      ],
+      "acceptance": "Run relevant automated tests plus isolated Preview/provider readback for Durable workflow orchestration. No mocks alone, no production writes, no unapproved spend or contacts.",
+      "issueNumber": 89,
+      "issueId": 7192426628,
+      "issueUrl": "https://github.com/Make-It-Happen-Ent-LLC/make-it-opps/issues/89",
+      "dependencyIssues": [
+        87
+      ]
+    },
+    {
+      "id": "OS-02",
+      "title": "CRM, inquiry and opportunity",
+      "dependsOn": [
+        "OS-00"
+      ],
+      "allowedPaths": [
+        "lib/crm/**",
+        "app/api/crm/**",
+        "tests/crm/**"
+      ],
+      "checks": [
+        "public-inquiry-once",
+        "dedupe",
+        "scope-denial",
+        "neon-readback"
+      ],
+      "acceptance": "Run relevant automated tests plus isolated Preview/provider readback for CRM, inquiry and opportunity. No mocks alone, no production writes, no unapproved spend or contacts.",
+      "issueNumber": 90,
+      "issueId": 7192429580,
+      "issueUrl": "https://github.com/Make-It-Happen-Ent-LLC/make-it-opps/issues/90",
+      "dependencyIssues": [
+        87
+      ]
+    },
+    {
+      "id": "OS-03",
+      "title": "Calendar and availability",
+      "dependsOn": [
+        "OS-00",
+        "OS-01"
+      ],
+      "allowedPaths": [
+        "lib/calendar/**",
+        "app/api/calendar/**",
+        "tests/calendar/**"
+      ],
+      "checks": [
+        "concurrent-hold",
+        "expiry",
+        "timezone-dst",
+        "google-test-calendar-roundtrip",
+        "no-sync-loop"
+      ],
+      "acceptance": "Run relevant automated tests plus isolated Preview/provider readback for Calendar and availability. No mocks alone, no production writes, no unapproved spend or contacts.",
+      "issueNumber": 93,
+      "issueId": 7192441765,
+      "issueUrl": "https://github.com/Make-It-Happen-Ent-LLC/make-it-opps/issues/93",
+      "dependencyIssues": [
+        87,
+        89
+      ]
+    },
+    {
+      "id": "OS-04",
+      "title": "Catalog, quote and agreement",
+      "dependsOn": [
+        "OS-00"
+      ],
+      "allowedPaths": [
+        "lib/catalog/**",
+        "lib/proposals/**",
+        "tests/catalog/**"
+      ],
+      "checks": [
+        "price-version",
+        "quote-acceptance",
+        "stale-approval",
+        "public-readback"
+      ],
+      "acceptance": "Run relevant automated tests plus isolated Preview/provider readback for Catalog, quote and agreement. No mocks alone, no production writes, no unapproved spend or contacts.",
+      "issueNumber": 88,
+      "issueId": 7192420455,
+      "issueUrl": "https://github.com/Make-It-Happen-Ent-LLC/make-it-opps/issues/88",
+      "dependencyIssues": [
+        87
+      ]
+    },
+    {
+      "id": "OS-05",
+      "title": "Booking lifecycle",
+      "dependsOn": [
+        "OS-02",
+        "OS-03",
+        "OS-04"
+      ],
+      "allowedPaths": [
+        "lib/booking/**",
+        "app/api/booking/**",
+        "tests/booking/**"
+      ],
+      "checks": [
+        "conflict-transaction",
+        "quote-to-booking",
+        "reschedule-cancel",
+        "provider-readback"
+      ],
+      "acceptance": "Run relevant automated tests plus isolated Preview/provider readback for Booking lifecycle. No mocks alone, no production writes, no unapproved spend or contacts.",
+      "issueNumber": 97,
+      "issueId": 7192457684,
+      "issueUrl": "https://github.com/Make-It-Happen-Ent-LLC/make-it-opps/issues/97",
+      "dependencyIssues": [
+        90,
+        93,
+        88
+      ]
+    },
+    {
+      "id": "OS-06",
+      "title": "Invoice, payment and communication",
+      "dependsOn": [
+        "OS-01",
+        "OS-05"
+      ],
+      "allowedPaths": [
+        "lib/billing/**",
+        "lib/communication/**",
+        "tests/billing/**"
+      ],
+      "checks": [
+        "invoice-total",
+        "test-payment-webhook-once",
+        "resend-test-receipt",
+        "suppression",
+        "reconciliation"
+      ],
+      "acceptance": "Run relevant automated tests plus isolated Preview/provider readback for Invoice, payment and communication. No mocks alone, no production writes, no unapproved spend or contacts.",
+      "issueNumber": 99,
+      "issueId": 7192467268,
+      "issueUrl": "https://github.com/Make-It-Happen-Ent-LLC/make-it-opps/issues/99",
+      "dependencyIssues": [
+        89,
+        97
+      ]
+    },
+    {
+      "id": "OS-07",
+      "title": "Connected account and source evidence",
+      "dependsOn": [
+        "OS-00",
+        "OS-01"
+      ],
+      "allowedPaths": [
+        "lib/sources/**",
+        "app/api/connections/**",
+        "tests/sources/**"
+      ],
+      "checks": [
+        "oauth-subject",
+        "revoke",
+        "source-dedupe",
+        "provenance",
+        "isolated-provider"
+      ],
+      "acceptance": "Run relevant automated tests plus isolated Preview/provider readback for Connected account and source evidence. No mocks alone, no production writes, no unapproved spend or contacts.",
+      "issueNumber": 92,
+      "issueId": 7192438783,
+      "issueUrl": "https://github.com/Make-It-Happen-Ent-LLC/make-it-opps/issues/92",
+      "dependencyIssues": [
+        87,
+        89
+      ]
+    },
+    {
+      "id": "OS-08",
+      "title": "Firecrawl opportunity campaigns",
+      "dependsOn": [
+        "OS-02",
+        "OS-07"
+      ],
+      "allowedPaths": [
+        "lib/growth/**",
+        "lib/firecrawl-leads.ts",
+        "tests/growth/**"
+      ],
+      "checks": [
+        "bounded-search",
+        "evidence-score",
+        "zero-budget-no-call",
+        "crm-dedupe",
+        "approved-outreach"
+      ],
+      "acceptance": "Run relevant automated tests plus isolated Preview/provider readback for Firecrawl opportunity campaigns. No mocks alone, no production writes, no unapproved spend or contacts.",
+      "issueNumber": 95,
+      "issueId": 7192451868,
+      "issueUrl": "https://github.com/Make-It-Happen-Ent-LLC/make-it-opps/issues/95",
+      "dependencyIssues": [
+        90,
+        92
+      ]
+    },
+    {
+      "id": "OS-09",
+      "title": "Instagram and Notebook sources",
+      "dependsOn": [
+        "OS-07"
+      ],
+      "allowedPaths": [
+        "lib/sources/instagram/**",
+        "lib/sources/notebook/**",
+        "tests/sources/instagram/**",
+        "tests/sources/notebook/**"
+      ],
+      "checks": [
+        "authorized-read",
+        "unknown-metric",
+        "revoked-denied",
+        "notebook-ingestion-only"
+      ],
+      "acceptance": "Run relevant automated tests plus isolated Preview/provider readback for Instagram and Notebook sources. No mocks alone, no production writes, no unapproved spend or contacts.",
+      "issueNumber": 96,
+      "issueId": 7192454896,
+      "issueUrl": "https://github.com/Make-It-Happen-Ent-LLC/make-it-opps/issues/96",
+      "dependencyIssues": [
+        92
+      ]
+    },
+    {
+      "id": "OS-10",
+      "title": "Media and editorial publication",
+      "dependsOn": [
+        "OS-07"
+      ],
+      "allowedPaths": [
+        "lib/editorial/**",
+        "lib/media/**",
+        "app/api/editorial/**",
+        "tests/editorial/**"
+      ],
+      "checks": [
+        "rights-check",
+        "revision",
+        "exact-publish-approval",
+        "rollback",
+        "seo-visible"
+      ],
+      "acceptance": "Run relevant automated tests plus isolated Preview/provider readback for Media and editorial publication. No mocks alone, no production writes, no unapproved spend or contacts.",
+      "issueNumber": 98,
+      "issueId": 7192462307,
+      "issueUrl": "https://github.com/Make-It-Happen-Ent-LLC/make-it-opps/issues/98",
+      "dependencyIssues": [
+        92
+      ]
+    },
+    {
+      "id": "OS-11",
+      "title": "Multiplayer canvas",
+      "dependsOn": [
+        "OS-00",
+        "OS-10"
+      ],
+      "allowedPaths": [
+        "app/components/editor/**",
+        "lib/collaboration/**",
+        "tests/collaboration/**"
+      ],
+      "checks": [
+        "two-client-convergence",
+        "real-agent-presence",
+        "duplicate-reordered-updates",
+        "reconnect",
+        "agent-undo-preserves-human",
+        "stale-publish-denied"
+      ],
+      "acceptance": "Run relevant automated tests plus isolated Preview/provider readback for Multiplayer canvas. No mocks alone, no production writes, no unapproved spend or contacts.",
+      "issueNumber": 100,
+      "issueId": 7192469744,
+      "issueUrl": "https://github.com/Make-It-Happen-Ent-LLC/make-it-opps/issues/100",
+      "dependencyIssues": [
+        87,
+        98
+      ]
+    },
+    {
+      "id": "OS-12",
+      "title": "UI SDK design primitives and action parity",
+      "dependsOn": [
+        "OS-00"
+      ],
+      "allowedPaths": [
+        "app/components/agent-ui/**",
+        "lib/ui-actions/**",
+        "tests/ui-actions/**"
+      ],
+      "checks": [
+        "registry-coverage",
+        "human-agent-same-receipt",
+        "scope-denial",
+        "no-raw-business-handler",
+        "keyboard-accessibility"
+      ],
+      "acceptance": "Run relevant automated tests plus isolated Preview/provider readback for UI SDK design primitives and action parity. No mocks alone, no production writes, no unapproved spend or contacts.",
+      "issueNumber": 91,
+      "issueId": 7192434138,
+      "issueUrl": "https://github.com/Make-It-Happen-Ent-LLC/make-it-opps/issues/91",
+      "dependencyIssues": [
+        87
+      ]
+    },
+    {
+      "id": "OS-13",
+      "title": "MCP tool and app adapter",
+      "dependsOn": [
+        "OS-00",
+        "OS-12"
+      ],
+      "allowedPaths": [
+        "app/api/mcp/**",
+        "lib/mcp/**",
+        "tests/mcp/**"
+      ],
+      "checks": [
+        "oauth-client-scope",
+        "headless-parity",
+        "stale-approval",
+        "widget-action-receipt"
+      ],
+      "acceptance": "Run relevant automated tests plus isolated Preview/provider readback for MCP tool and app adapter. No mocks alone, no production writes, no unapproved spend or contacts.",
+      "issueNumber": 94,
+      "issueId": 7192446468,
+      "issueUrl": "https://github.com/Make-It-Happen-Ent-LLC/make-it-opps/issues/94",
+      "dependencyIssues": [
+        87,
+        91
+      ]
+    },
+    {
+      "id": "OS-14",
+      "title": "Editorial ideas and social trend engine",
+      "dependsOn": [
+        "OS-09",
+        "OS-10",
+        "OS-11"
+      ],
+      "allowedPaths": [
+        "lib/editorial/ideas/**",
+        "lib/editorial/trends/**",
+        "tests/editorial/ideas/**"
+      ],
+      "checks": [
+        "evidence-backed-draft",
+        "three-ideas",
+        "unknown-not-zero",
+        "no-unsupported-claim",
+        "human-edit-preview"
+      ],
+      "acceptance": "Run relevant automated tests plus isolated Preview/provider readback for Editorial ideas and social trend engine. No mocks alone, no production writes, no unapproved spend or contacts.",
+      "issueNumber": 101,
+      "issueId": 7192472219,
+      "issueUrl": "https://github.com/Make-It-Happen-Ent-LLC/make-it-opps/issues/101",
+      "dependencyIssues": [
+        96,
+        98,
+        100
+      ]
+    },
+    {
+      "id": "OS-15",
+      "title": "Operations live dashboard journeys",
+      "dependsOn": [
+        "OS-05",
+        "OS-06",
+        "OS-08",
+        "OS-12",
+        "OS-13",
+        "OS-14"
+      ],
+      "allowedPaths": [
+        "app/components/admin/**",
+        "app/admin/**",
+        "tests/e2e/**"
+      ],
+      "checks": [
+        "desktop-mobile",
+        "two-client-live-query",
+        "booking-to-invoice",
+        "growth-to-crm",
+        "editor-to-public",
+        "mcp-no-browser"
+      ],
+      "acceptance": "Run relevant automated tests plus isolated Preview/provider readback for Operations live dashboard journeys. No mocks alone, no production writes, no unapproved spend or contacts.",
+      "issueNumber": 102,
+      "issueId": 7192477288,
+      "issueUrl": "https://github.com/Make-It-Happen-Ent-LLC/make-it-opps/issues/102",
+      "dependencyIssues": [
+        97,
+        99,
+        95,
+        91,
+        94,
+        101
+      ]
+    },
+    {
+      "id": "OS-16",
+      "title": "Release audit and recovery",
+      "dependsOn": [
+        "OS-15"
+      ],
+      "allowedPaths": [
+        "docs/acceptance/**",
+        "tests/release/**"
+      ],
+      "checks": [
+        "fresh-clone",
+        "exact-sha-ci",
+        "provider-isolation",
+        "no-bypass",
+        "release-smoke",
+        "rollback-rehearsal"
+      ],
+      "acceptance": "Run relevant automated tests plus isolated Preview/provider readback for Release audit and recovery. No mocks alone, no production writes, no unapproved spend or contacts.",
+      "issueNumber": 103,
+      "issueId": 7192481852,
+      "issueUrl": "https://github.com/Make-It-Happen-Ent-LLC/make-it-opps/issues/103",
+      "dependencyIssues": [
+        102
+      ]
+    }
+  ],
+  "factoryIssue": 104,
+  "rulesetId": 30243452
+}

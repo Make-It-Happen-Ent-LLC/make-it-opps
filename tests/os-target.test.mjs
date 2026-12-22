@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {validateGraph,inspectReadiness} from '../scripts/validate-os-target.mjs';
+const base=JSON.parse(readFileSync(new URL('../OS-TARGET.json',import.meta.url),'utf8'));
+test('all 17 task packets form an acyclic graph',()=>{const r=validateGraph(base);assert.equal(r.ok,true);assert.equal(r.order.length,17)});
+test('cycles fail closed',()=>{const g=structuredClone(base);g.tasks[0].dependsOn=['OS-16'];assert.equal(validateGraph(g).ok,false)});
+test('missing dependency fails closed',()=>{const g=structuredClone(base);g.tasks[1].dependsOn=['OS-99'];assert.equal(validateGraph(g).ok,false)});
+test('unknown task denied',()=>assert.equal(inspectReadiness(base,'OS-99',new Map(),()=>true).ready,false));
+test('no trusted receipt verifier means no readiness',()=>assert.equal(inspectReadiness(base,'OS-00',new Map()).ready,false));
+test('missing and incomplete receipts fail closed',()=>{const r=new Map([['OS-00',{repositoryId:base.repositoryId,taskId:'OS-00',mergeSha:'a'.repeat(40),checks:[]}]]);assert.equal(inspectReadiness(base,'OS-01',r,()=>true).ready,false)});
+test('complete receipt still requires trusted controller validation',()=>{const r=new Map([['OS-00',{repositoryId:base.repositoryId,taskId:'OS-00',mergeSha:'a'.repeat(40),checks:base.tasks[0].checks}]]);assert.equal(inspectReadiness(base,'OS-01',r,()=>false).ready,false);assert.equal(inspectReadiness(base,'OS-01',r,()=>true).ready,true)});
+test('dependency closure cannot be skipped',()=>{const t=base.tasks.find(x=>x.id==='OS-07');const r=new Map([['OS-07',{repositoryId:base.repositoryId,taskId:'OS-07',mergeSha:'a'.repeat(40),checks:t.checks}]]);assert.equal(inspectReadiness(base,'OS-09',r,()=>true).ready,false)});
