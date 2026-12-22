@@ -4,7 +4,7 @@
   "repositoryId": 1445143963,
   "observedBaseline": "b7ed7824891681a67c1ec447250d78875f86e4fb",
   "targetLane": "preview",
-  "status": "protected preview/production exist and preview default; Port claim/receipt integration pending; no auto-run",
+  "status": "protected lanes provisioned; factoryGate requires independent proof of native dependencies and exclusive claim/provisioning before any OS task",
   "forbiddenPaths": [
     ".github/workflows/**",
     "AGENTS.md",
@@ -482,5 +482,17 @@
     }
   ],
   "factoryIssue": 104,
-  "rulesetId": 30243452
+  "rulesetId": 30243452,
+  "factoryGate": {
+    "id": "FACTORY-00",
+    "issueNumber": 104,
+    "issueId": 7192994956,
+    "checks": [
+      "protected-lanes",
+      "canonical-contract",
+      "native-dependencies",
+      "claim-provisioning",
+      "trusted-evidence-controller"
+    ]
+  }
 }
