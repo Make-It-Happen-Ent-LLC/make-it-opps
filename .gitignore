@@ -36,6 +36,7 @@ yarn-error.log*
 
 # vercel
 .vercel
+.release-sha
 
 # typescript
 next-env.d.ts

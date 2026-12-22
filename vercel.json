@@ -17,6 +17,7 @@
       "dev": true,
       "staging": true,
       "preview/**": true,
+      "cursor/**": true,
       "**": false
     }
   }
