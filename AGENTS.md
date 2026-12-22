@@ -3,11 +3,14 @@
 Unified public website (`CinemaHome` + 7 editorial destinations), Field Notes journal, client planning portal, operator Command Center, Lead Finder, DJ Booth Cue Sheet, and Vercel Eve dual-agent workspace for **DJ YS (Jordan Townsend)** and **Make It Happen Entertainment**.
 
 ## Start here — same contract for every harness
-- Canonical repository: `Make-It-Happen-Ent-LLC/make-it-opps`; integration and Vercel Production branch: `v2-trunk`. Do not use legacy `main`.
+- Canonical repository: `Make-It-Happen-Ent-LLC/make-it-opps`; permanent integration branch: `preview` (default); permanent release branch: `production`. Existing deployed production still tracks legacy `v2-trunk` until an explicitly approved release-target migration. Never work directly on legacy `main`, `v2-trunk`, or permanent branches.
 - From a clean clone: `npm run factory:bootstrap`. It checks the repository/runtime and installs the locked dependencies. No provider credentials or paid worker required.
-- Read [the factory operating contract](docs/AGENT-FACTORY.md) before claiming or editing. Use a unique task branch/worktree from current `v2-trunk`; do not overwrite another agent’s work.
+- Read [the factory operating contract](docs/AGENT-FACTORY.md) before claiming or editing. Use a unique task branch/worktree from current `preview`; do not overwrite another agent’s work.
 - `npm run factory:verify` is the same local and CI acceptance path. Keep all existing mechanical gates intact.
-- Open a PR to `v2-trunk`, with exact SHA and test/visual evidence; required GitHub CI + Vercel CI must both pass. Never bypass protection, launch sandboxes, activate paid inference, or deploy without authorized scope/budget. The PR is the handoff, not a chat summary.
+- Open a PR to `preview`, with exact SHA and test/visual evidence; required GitHub CI + Vercel CI must both pass. Never bypass protection, launch sandboxes, activate paid inference, or deploy without authorized scope/budget. The PR is the handoff, not a chat summary.
+
+- **Task contract:** read [OS-TARGET.json](OS-TARGET.json) and [OS implementation](docs/OS-IMPLEMENTATION.md). Issue #104 is the governed foundation bootstrap; #87–#103 are the product tasks. Every task has explicit dependency issue references, actions, owner scope and acceptance checks. `task:blocked` is not claimable; no new task without a trusted exclusive lease and verified prerequisites. Port provisioning must return a scoped receipt before provider work. Until the claim controller is verified, coordinate local work explicitly and do not launch automatic workers.
+- **UI action parity:** use pinned UI SDK core/react and its installed documentation; every business control has a registered typed operation with shared server authorization, Neon transaction, audit and receipt. UI/Eve/MCP all call the same operation. Real Neon Realtime updates and provider readback must be tested in an isolated environment. No direct DB writes from browser/Eve; no fake cursor or mock business state.
 
 ## Stack & Runtime Baseline
 - **Runtime & Framework:** Node.js 26 (`.node-version`, `engines.node >= 24.0.0`), Next.js 16.4.5 (App Router, root `proxy.ts`, `cacheComponents`, `next/og`), React 19.2.6, TypeScript 5.9 on Vercel.
