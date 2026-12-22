@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "ci": {
+    "bootstrapping": {
+      "resources": {
+        "vcpus": 2
+      }
+    }
+  },
+  "ignoreCommand": "node scripts/ignore-vercel-build.mjs",
+  "git": {
+    "deploymentEnabled": {
+      "ci/djys-vercel-native-20261222": false
+    }
+  }
+}

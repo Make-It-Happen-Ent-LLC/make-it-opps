@@ -20,7 +20,9 @@
     "verify:eve": "node -e \"Object.assign(process.env,{DJYS_EVE_ENABLED:'false',OMNIROUTE_BASE_URL:'https://compile-only.invalid/v1',OMNIROUTE_API_KEY:'compile-placeholder',OMNIROUTE_MODEL:'compile-placeholder'});import('./scripts/verify-eve.mjs')\"",
     "verify:omniroute": "node scripts/check-omniroute.mjs",
     "prebuild": "node scripts/check-production-env.mjs",
-    "test:legacy-contracts": "node --test tests/editorial-polish.test.mjs tests/launch-coherence.test.mjs tests/qa-interactions.test.mjs"
+    "test:legacy-contracts": "node --test tests/editorial-polish.test.mjs tests/launch-coherence.test.mjs tests/qa-interactions.test.mjs",
+    "verify:pristine": "node scripts/verify-pristine.mjs",
+    "test:build-policy": "node --test tests/ignore-vercel-build.test.mjs"
   },
   "dependencies": {
     "@ai-sdk/openai": "4.0.134",
@@ -69,6 +71,7 @@
     "eslint": "9.39.4",
     "eslint-config-next": "16.4.5",
     "tailwindcss": "4.2.1",
+    "turbo": "2.11.7",
     "typescript": "5.9.3"
   },
   "type": "module",
@@ -77,5 +80,6 @@
     "@esbuild-kit/core-utils": {
       "esbuild": "^0.25.0"
     }
-  }
+  },
+  "packageManager": "npm@11.21.3"
 }
