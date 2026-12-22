@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, mkdirSync, rmSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -29,4 +29,14 @@ test('only documentation changes since the last successful deployment can skip b
     writeFileSync(join(cwd,'docs','runtime.json'),'{}');const json=commit('data');
     assert.equal(check(extraDocs,json),1,'non-Markdown docs may be runtime inputs');
   } finally {rmSync(cwd,{recursive:true,force:true});}
+});
+
+// Vercel's production deployment validator requires this field even when
+// native CI accepts a bootstrapping config without it.
+test('CI bootstrap configuration passes the required deployment schema shape', () => {
+  const config=JSON.parse(readFileSync(new URL('../vercel.json',import.meta.url),'utf8'));
+  const bootstrap=config.ci.bootstrapping;
+  assert.ok(Object.hasOwn(bootstrap,'installEnv'));
+  assert.deepEqual(bootstrap.installEnv, {});
+  assert.equal(bootstrap.resources.vcpus,2);
 });
