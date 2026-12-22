@@ -40,6 +40,17 @@ test("release SHA helper prefers the current Git commit over a stale marker", ()
   assert.equal(resolveReleaseSha({}, dir), second);
 });
 
+test("release SHA helper ignores a leftover marker on Vercel", () => {
+  const dir = mkdtempSync(join(tmpdir(), "djys-release-vercel-"));
+  const sha = "dddddddddddddddddddddddddddddddddddddddd";
+  writeFileSync(join(dir, ".release-sha"), `${sha}\n`);
+  assert.equal(resolveReleaseSha({ VERCEL: "1" }, dir), undefined);
+});
+
+test("Vercel CLI uploads exclude the local release marker", () => {
+  assert.match(readFileSync(".vercelignore", "utf8"), /^\.release-sha$/m);
+});
+
 test("next.config emits X-DJYS-Release from the shared resolver", () => {
   const config = readFileSync("next.config.ts", "utf8");
   assert.match(config, /resolveReleaseSha/);
