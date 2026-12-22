@@ -59,6 +59,30 @@ export async function runNeonAdminCommand(
   if (old === "conflict") return Response.json({ error: "Retry key does not match this command." }, { status: 409 });
   if (old === "duplicate") return snapshotResult({ id: null }, true);
 
+  // Each operational check commits on its own. Do not reserve the command
+  // transaction's pooled connection for the whole batch: the pool holds three
+  // connections, and concurrent runs would otherwise wait on each other.
+  // Checks are idempotent, so a retry after a partial failure can finish the
+  // remaining candidates. The submission key is recorded only after the batch.
+  if (command.type === "automation.run") {
+    try {
+      const result = await runNeonAutomationChecks(db, now());
+      await db.insert(auditEvents).values({
+        actorEmail, action: command.type, entityType: "automation",
+        entityId: null, dataJson: serialized,
+      });
+      return snapshotResult(result);
+    } catch (error) {
+      if (command.submissionKey) {
+        const after = await replay();
+        if (after === "duplicate") return snapshotResult({ id: null }, true);
+        if (after === "conflict") return Response.json({ error: "Retry key does not match this command." }, { status: 409 });
+      }
+      console.error("Neon automation command failed", error);
+      return Response.json({ error: "The command could not be saved. Please try again." }, { status: 500 });
+    }
+  }
+
   let result: unknown = null;
   let postCommit: { type: "invite"; email: string; role: string; name: string } |
     { type: "calendar"; action: "create" | "update"; event: {
@@ -407,9 +431,6 @@ export async function runNeonAdminCommand(
           }).where(eq(credentials.id, current.id));
           entityId = current.id; result = { credentialId: current.id };
           break;
-        }
-        case "automation.run": {
-          result = await runNeonAutomationChecks(tx,at); break;
         }
         case "automation.retry": {
           const retried=await retryNeonAutomation(tx,command.automationId,at);

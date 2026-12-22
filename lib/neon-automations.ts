@@ -54,11 +54,11 @@ export async function retryNeonAutomation(tx: Tx, automationId: number, at: stri
   return {automationId,status};
 }
 
-export async function runNeonAutomationChecks(tx: Tx, at: string) {
+export async function runNeonAutomationChecks(db: Db, at: string) {
   const [leadRows,proposalRows,paymentRows]=await Promise.all([
-    tx.select({id:leads.id,due:leads.nextActionAt}).from(leads).where(eq(leads.stage,"new")),
-    tx.select({id:proposals.id,due:proposals.expiresAt,status:proposals.status}).from(proposals),
-    tx.select({id:paymentSchedules.id,due:paymentSchedules.dueAt}).from(paymentSchedules).where(eq(paymentSchedules.status,"pending")),
+    db.select({id:leads.id,due:leads.nextActionAt}).from(leads).where(eq(leads.stage,"new")),
+    db.select({id:proposals.id,due:proposals.expiresAt,status:proposals.status}).from(proposals),
+    db.select({id:paymentSchedules.id,due:paymentSchedules.dueAt}).from(paymentSchedules).where(eq(paymentSchedules.status,"pending")),
   ]);
   const candidates: Array<{job:Job;id:number}> = [
     ...leadRows.filter(r=>overdue(r.due,at)).map(r=>({job:"lead_sla_overdue" as const,id:r.id})),
@@ -67,10 +67,13 @@ export async function runNeonAutomationChecks(tx: Tx, at: string) {
   ];
   let completed=0;
   for (const {job,id} of candidates) {
-    if (!await apply(tx,job,id,at)) continue;
-    await tx.insert(automationRuns).values({automationKey:job,status:"completed",entityType:scopes[job],entityId:String(id),scheduledAt:at,startedAt:at,completedAt:at,updatedAt:at});
-    await tx.insert(auditEvents).values({actorEmail:"system-automation",action:"automation.completed",entityType:scopes[job],entityId:String(id),dataJson:JSON.stringify({job})});
-    completed++;
+    const applied = await db.transaction(async (tx) => {
+      if (!await apply(tx,job,id,at)) return false;
+      await tx.insert(automationRuns).values({automationKey:job,status:"completed",entityType:scopes[job],entityId:String(id),scheduledAt:at,startedAt:at,completedAt:at,updatedAt:at});
+      await tx.insert(auditEvents).values({actorEmail:"system-automation",action:"automation.completed",entityType:scopes[job],entityId:String(id),dataJson:JSON.stringify({job})});
+      return true;
+    });
+    if (applied) completed++;
   }
   return {completed};
 }

@@ -25,8 +25,8 @@ export function ConversionEvents() {
   },[pathname]);
   useEffect(()=>{
     const pages: RegExp = /^(booking|contact)$/;
-    if(!isPublicAnalyticsPath(location.pathname))return;
     const click=(event:MouseEvent)=>{
+      if(!isPublicAnalyticsPath(location.pathname))return;
       const link=(event.target as Element)?.closest?.('a[href]');
       if(!link)return;
       let destination: URL;
@@ -35,12 +35,13 @@ export function ConversionEvents() {
     };
     const counted=new WeakSet<HTMLMediaElement>();
     const play=(event:Event)=>{
+      if(!isPublicAnalyticsPath(location.pathname))return;
       const media=event.target;
       if(!(media instanceof HTMLMediaElement)||counted.has(media)||(!media.controls&&media.dataset.userPlayIntent!=='true'))return;
       counted.add(media);trackConversion('media_played');
     };
     document.addEventListener('click',click);document.addEventListener('play',play,true);
     return()=>{document.removeEventListener('click',click);document.removeEventListener('play',play,true)};
-  },[]);
+  },[pathname]);
   return null;
 }

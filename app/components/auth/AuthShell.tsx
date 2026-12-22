@@ -6,7 +6,7 @@ export function AuthShell({
   mode,
 }: {
   children: ReactNode;
-  mode: "sign-in" | "sign-up";
+  mode: "sign-in" | "sign-up" | "verify-email";
 }) {
   return (
     <main className="djys-auth-page">
@@ -47,12 +47,14 @@ export function AuthShell({
               <span className="djys-auth-panel-mark" aria-hidden="true">✦</span>
               <p className="djys-auth-eyebrow">YOUR DJ YS ACCOUNT</p>
               <h2 id="djys-auth-panel-heading">
-                {mode === "sign-in" ? "Welcome back." : "Get connected."}
+                {mode === "sign-in" ? "Welcome back." : mode === "verify-email" ? "Verify your email." : "Get connected."}
               </h2>
               <p>
                 {mode === "sign-in"
                   ? "Sign in securely to continue to your workspace."
-                  : "Create your DJ YS account to start planning."}
+                  : mode === "verify-email"
+                    ? "Enter the code sent to your email before signing in."
+                    : "Create your DJ YS account to start planning."}
               </p>
             </div>
             <div className="djys-auth-form-slot">

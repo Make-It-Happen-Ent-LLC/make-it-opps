@@ -13,6 +13,7 @@ export const privateAnalyticsPrefixes = [
   '/account',
   '/sign-in',
   '/sign-up',
+  '/verify-email',
   '/sign-out',
   '/signout',
   '/login',

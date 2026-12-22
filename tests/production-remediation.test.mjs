@@ -56,12 +56,19 @@ test("finance controls enforce roles, total ceiling, linked immutability, and ve
 }));
 test("database operational checks perform changes, preserve audit, and are idempotent",()=>fixture(async(c,db)=>{
   await c.exec("INSERT INTO leads(event_type,stage,next_action_at) VALUES ('Wedding','new','2020-01-01T00:00:00Z'); INSERT INTO proposals(status,public_token,expires_at) VALUES ('sent','fixture-token','2020-01-01T00:00:00Z'); INSERT INTO payment_schedules(booking_id,label,amount_cents,due_at) VALUES (1,'Deposit',5000,'2020-01-01T00:00:00Z')");
-  assert.deepEqual(await db.transaction(tx=>runNeonAutomationChecks(tx,"2026-12-21T00:00:00.000Z")),{completed:3});
-  assert.deepEqual(await db.transaction(tx=>runNeonAutomationChecks(tx,"2026-12-21T00:00:00.000Z")),{completed:0});
+  assert.deepEqual(await runNeonAutomationChecks(db,"2026-12-21T00:00:00.000Z"),{completed:3});
+  assert.deepEqual(await runNeonAutomationChecks(db,"2026-12-21T00:00:00.000Z"),{completed:0});
   assert.equal((await c.query("SELECT count(*)::integer AS n FROM automation_runs")).rows[0].n,3);
   assert.equal((await c.query("SELECT count(*)::integer AS n FROM audit_events")).rows[0].n,3);
   assert.equal((await c.query("SELECT status FROM proposals")).rows[0].status,"expired");
   assert.equal((await c.query("SELECT status FROM payment_schedules")).rows[0].status,"overdue");
+  const run={type:"automation.run",submissionKey:"automation-run-0001"};
+  const first=await runNeonAdminCommand(db,owner,run,origin);
+  assert.equal(first.status,200);
+  assert.deepEqual((await first.json()).result,{completed:0});
+  const again=await runNeonAdminCommand(db,owner,run,origin);
+  assert.equal((await again.json()).duplicate,true);
+  assert.equal((await c.query("SELECT count(*)::integer AS n FROM audit_events WHERE action='automation.run'")).rows[0].n,1);
 }));
 test("secret comparison rejects empty and incorrect values",()=>{
   assert.equal(matchesSecret("secret","secret"),true);

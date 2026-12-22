@@ -25,7 +25,12 @@ export async function signUpWithEmail(
   }
 
   if (data?.user && data.user.emailVerified === false) {
-    return { error: "Check your email to verify the account before signing in." };
+    try {
+      await getNeonAuth().emailOtp.sendVerificationOtp({ email, type: "email-verification" });
+    } catch {
+      // The verify page can resend the code if the first delivery fails.
+    }
+    redirect(`/verify-email?email=${encodeURIComponent(email)}`);
   }
 
   redirect("/account");

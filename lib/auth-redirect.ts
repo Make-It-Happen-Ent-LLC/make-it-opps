@@ -2,6 +2,7 @@ const AUTH_PATHS = new Set([
   "/sign-in",
   "/sign-up",
   "/sign-out",
+  "/verify-email",
 ]);
 
 /** Retains an internal return path, never an external open redirect or auth loop. */
@@ -26,6 +27,7 @@ export function safeAuthReturnPath(value: string): string {
     pathname.startsWith("/sign-in/") ||
     pathname.startsWith("/sign-up/") ||
     pathname.startsWith("/sign-out/") ||
+    pathname.startsWith("/verify-email/") ||
     /%2f|%5c/i.test(pathname)
   ) {
     return "/";
