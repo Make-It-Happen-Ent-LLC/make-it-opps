@@ -31,13 +31,5 @@ jobs:
           node-version-file: .node-version
           cache: npm
           cache-dependency-path: package-lock.json
-      - run: npm ci
-      - run: node scripts/verify-pristine.mjs
-      - run: npm run verify
-      - run: npm run test:legacy-contracts
-      - run: npm audit --omit=dev --audit=true
-      - run: npm run verify:eve
-      # Build is verified with Neon Auth/DATABASE_URL unset: the build needs no env
-      # vars, so CI supplies no secrets. Preview deployments on Vercel must
-      # never run against the production database, Neon Auth settings, or R2 bucket.
-      - run: npm run build
+      - run: npm run factory:bootstrap
+      - run: npm run factory:verify

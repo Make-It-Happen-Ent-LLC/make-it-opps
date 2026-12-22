@@ -2,27 +2,19 @@
 
 Next.js application for the public DJ YS experience, client planning, and operator Command Center. The server uses Neon Auth, Neon PostgreSQL, private S3-compatible storage, and optional Eve agents. See [architecture](docs/ARCHITECTURE.md) and the [environment contract](docs/TECH_STACK_AND_ENV.md).
 
-## Local development
+## Start in any agent or local environment
 
-Use Node 26 and npm:
-
-```bash
-npm ci
-cp .env.example .env.local
-npm run dev
-```
-
-Fill `.env.local` with isolated development credentials. Never commit secrets or reuse production credentials in previews. Neon Auth settings are required for signed-in HTTP requests; the production build needs no application secrets. `DATABASE_URL` must target the intended Neon branch. Migrations are in `drizzle/neon/`; review the target before applying them. `npm run db:generate` generates migrations; it does not deploy them.
-
-## Verification
+Clone the canonical repository and start from the integration branch:
 
 ```bash
-node scripts/verify-pristine.mjs
-npm audit
-npm run verify
-npm run verify:eve
-npm run verify:omniroute
-npm run build
+git clone --branch v2-trunk https://github.com/Make-It-Happen-Ent-LLC/make-it-opps.git
+cd make-it-opps
+npm run factory:bootstrap
+npm run factory:verify
 ```
 
-`verify` runs typecheck, lint and PGlite/unit tests. `verify:eve` compiles manifests with placeholders; it does not prove a live provider or session. `verify:omniroute` makes real provider requests and needs configured credentials; it is not an offline CI check. See [verification](docs/VERIFICATION.md) and [operations](docs/OPERATIONS_RUNBOOK.md).
+Use Node 26 (minimum 24) and npm 11.21.3. The commands require no application credentials, start no paid agents, and run the same acceptance gates used by CI. See [AGENTS.md](AGENTS.md) and the [factory operating contract](docs/AGENT-FACTORY.md).
+
+For isolated local web development, copy `.env.example` to `.env.local` only if needed, request scoped Preview/Development bindings, and run `npm run dev`. Never copy production secrets. Migrations are in `drizzle/neon/`; `npm run db:generate` generates but does not deploy migrations. Vercel AI Gateway uses project OIDC rather than a dedicated API key. Keep paid inference disabled by default.
+
+See [verification](docs/VERIFICATION.md) and [operations](docs/OPERATIONS_RUNBOOK.md).
