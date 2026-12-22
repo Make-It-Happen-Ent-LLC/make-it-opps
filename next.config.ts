@@ -1,15 +1,17 @@
 import type { NextConfig } from "next";
 import { withEve } from "eve/next";
 import { publicMediaRewrites } from "./lib/public-media.mjs";
+import { resolveReleaseSha } from "./lib/release-sha.mjs";
 import { isPrivatePreview } from "./lib/public-seo";
 
 const nextConfig: NextConfig = {
   images: { unoptimized: true },
   async headers() {
     const rules = isPrivatePreview() ? [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }] : [];
-    // CLI builds can supply the exact source SHA when Vercel Git metadata is unavailable.
-    const release = process.env.VERCEL_GIT_COMMIT_SHA || process.env.DJYS_RELEASE_COMMIT;
-    if (release && /^[a-f0-9]{40}$/.test(release)) {
+    // Git deploys provide VERCEL_GIT_COMMIT_SHA. CLI builds can set DJYS_RELEASE_COMMIT,
+    // bake .release-sha during prebuild, or recover the SHA from a local git checkout.
+    const release = resolveReleaseSha();
+    if (release) {
       rules.push({ source: "/", headers: [{ key: "X-DJYS-Release", value: release }] });
     }
     return rules;

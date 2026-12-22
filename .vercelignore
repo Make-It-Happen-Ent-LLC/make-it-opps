@@ -8,6 +8,7 @@
 .turbo/
 .next/
 .git/
+.release-sha
 node_modules/
 *.tsbuildinfo
 private-assets/archive/

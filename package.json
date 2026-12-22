@@ -8,6 +8,7 @@
   "scripts": {
     "install:ci": "bash scripts/install-ci.sh",
     "dev": "next dev",
+    "prebuild": "node scripts/write-release-sha.mjs",
     "build": "next build",
     "start": "next start",
     "test": "npm run build && node --experimental-loader ./scripts/cloudflare-node-loader.mjs --test tests/rendered-html.test.mjs tests/seo-rendered.test.mjs tests/inquiry-persistence.test.mjs tests/portal-financial-boundary.test.mjs tests/redesign-rendered.test.mjs tests/workflow-qa.test.mjs tests/activity-order.test.mjs tests/business-workflows.test.mjs tests/security-boundaries.test.mjs",
@@ -17,7 +18,7 @@
     "typecheck": "tsc --noEmit",
     "preflight": "node scripts/sites-preflight.mjs",
     "seed:private-assets": "node scripts/seed-private-assets.mjs",
-    "verify": "npm run typecheck && npm run lint && node --experimental-strip-types --test tests/site-contract.test.mjs tests/authorization.test.mjs tests/mcp-contract.test.mjs tests/guest-list-registration.test.mjs tests/editorial-polish.test.mjs tests/reference-home.test.mjs tests/premium-conversion.test.mjs tests/seo.test.mjs tests/public-header.test.mjs tests/public-header-render.test.mjs tests/drive-corporate-assets.test.mjs tests/redesign-contract.test.mjs tests/command-retry-migration.test.mjs tests/qa-interactions.test.mjs tests/business-time.test.mjs tests/admin-journeys.test.mjs tests/admin-readability.test.mjs tests/portal-time-render.test.mjs && npm run preflight",
+    "verify": "npm run typecheck && npm run lint && node --experimental-strip-types --test tests/site-contract.test.mjs tests/authorization.test.mjs tests/mcp-contract.test.mjs tests/guest-list-registration.test.mjs tests/editorial-polish.test.mjs tests/reference-home.test.mjs tests/premium-conversion.test.mjs tests/seo.test.mjs tests/public-header.test.mjs tests/public-header-render.test.mjs tests/drive-corporate-assets.test.mjs tests/redesign-contract.test.mjs tests/command-retry-migration.test.mjs tests/qa-interactions.test.mjs tests/business-time.test.mjs tests/admin-journeys.test.mjs tests/admin-readability.test.mjs tests/portal-time-render.test.mjs tests/release-header.test.mjs && npm run preflight",
     "build:sites": "bash scripts/build-verified.sh",
     "dev:sites": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vite",
     "start:sites": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext start",
