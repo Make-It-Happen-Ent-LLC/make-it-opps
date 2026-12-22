@@ -1,4 +1,5 @@
 import { mkdtempSync, writeFileSync, readFileSync } from "node:fs";
+import { execSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -22,6 +23,21 @@ test("release SHA helper can recover a baked .release-sha marker", () => {
   const sha = "cccccccccccccccccccccccccccccccccccccccc";
   writeFileSync(join(dir, ".release-sha"), `${sha}\n`);
   assert.equal(resolveReleaseSha({}, dir), sha);
+});
+
+test("release SHA helper prefers the current Git commit over a stale marker", () => {
+  const dir = mkdtempSync(join(tmpdir(), "djys-release-git-"));
+  execSync("git init", { cwd: dir, stdio: "ignore" });
+  execSync("git config user.email djys@example.test && git config user.name djys", { cwd: dir, stdio: "ignore" });
+  writeFileSync(join(dir, "README"), "one\n");
+  execSync("git add README && git commit -m one", { cwd: dir, stdio: "ignore" });
+  const first = execSync("git rev-parse HEAD", { cwd: dir }).toString().trim();
+  writeFileSync(join(dir, ".release-sha"), `${first}\n`);
+  writeFileSync(join(dir, "README"), "two\n");
+  execSync("git add README && git commit -m two", { cwd: dir, stdio: "ignore" });
+  const second = execSync("git rev-parse HEAD", { cwd: dir }).toString().trim();
+  assert.notEqual(first, second);
+  assert.equal(resolveReleaseSha({}, dir), second);
 });
 
 test("next.config emits X-DJYS-Release from the shared resolver", () => {
