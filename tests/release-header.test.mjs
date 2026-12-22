@@ -51,6 +51,14 @@ test("Vercel CLI uploads exclude the local release marker", () => {
   assert.match(readFileSync(".vercelignore", "utf8"), /^\.release-sha$/m);
 });
 
+test("CLI production deploys pass the current commit as DJYS_RELEASE_COMMIT", () => {
+  const script = readFileSync("scripts/vercel-prod.sh", "utf8");
+  const readme = readFileSync("README.md", "utf8");
+  assert.match(script, /DJYS_RELEASE_COMMIT=\$\{sha\}/);
+  assert.match(script, /git rev-parse HEAD/);
+  assert.match(readme, /scripts\/vercel-prod\.sh/);
+});
+
 test("next.config emits X-DJYS-Release from the shared resolver", () => {
   const config = readFileSync("next.config.ts", "utf8");
   assert.match(config, /resolveReleaseSha/);

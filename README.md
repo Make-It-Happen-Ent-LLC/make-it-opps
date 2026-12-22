@@ -25,10 +25,12 @@ Pushing (or merging) to `main` triggers a Vercel production build through the Gi
 ```bash
 npm i -g vercel                      # CLI 65+ (once per machine)
 vercel link --yes --project dj-ys-official --scope make-it-happen-ent-llc
-vercel --prod                        # = vercel deploy --prod --scope make-it-happen-ent-llc
+bash scripts/vercel-prod.sh          # supplies DJYS_RELEASE_COMMIT from git HEAD
 ```
 
-Non-interactive / CI: `VERCEL_TOKEN=<token> vercel deploy --prod --scope make-it-happen-ent-llc --yes`.
+CLI uploads exclude `.git`, so a bare `vercel --prod` cannot see the commit SHA. `scripts/vercel-prod.sh` passes `DJYS_RELEASE_COMMIT` from `git rev-parse HEAD` so `/` still emits `X-DJYS-Release`. Do not upload a leftover `.release-sha` marker.
+
+Non-interactive / CI: `VERCEL_TOKEN=<token> bash scripts/vercel-prod.sh --yes`.
 
 ### Build skipping (affected-only builds) — disabled
 
@@ -87,7 +89,7 @@ vercel domains verify djysofficial.com
 
 # 4. Point canonical URLs at the domain and redeploy
 vercel env add PUBLIC_SITE_URL production      # value: https://djysofficial.com
-vercel --prod          # or push any commit to main
+bash scripts/vercel-prod.sh          # or push any commit to main
 ```
 
 HTTPS is automatic: Vercel issues and renews the certificate once DNS verifies, redirects `http://` → `https://`, and serves `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`.
@@ -128,7 +130,7 @@ vercel env ls production
 vercel env rm OLD_KEY production
 ```
 
-Vercel environment changes apply only to **new** deployments: run `vercel --prod`, `vercel redeploy <deployment-url>`, or push a commit to `main`.
+Vercel environment changes apply only to **new** deployments: run `bash scripts/vercel-prod.sh`, `vercel redeploy <deployment-url>`, or push a commit to `main`.
 
 Hygiene note: production currently holds 14 `SUPABASE_*` / `NEXT_PUBLIC_SUPABASE_*` records that no code references (the app uses Neon). Remove them and rotate the exposed service-role key once the owner confirms no Supabase migration is planned.
 
