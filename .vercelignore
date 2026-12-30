@@ -1,11 +1,6 @@
-# Exclude local credentials, caches, and original Sites runtime from CLI uploads.
 .env*
 !.env.example
-.clerk/
-.turbo/
 .next/
 .git/
 node_modules/
 *.tsbuildinfo
-private-assets/archive/
-media-source/

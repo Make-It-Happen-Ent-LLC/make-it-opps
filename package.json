@@ -12,9 +12,9 @@
     "eve:dev": "eve dev --no-ui",
     "eve:build": "eve build",
     "eve:info": "eve info",
-    "factory:preflight": "node scripts/factory-preflight.mjs",
-    "factory:bootstrap": "node scripts/factory-preflight.mjs --bootstrap",
-    "factory:verify": "node scripts/factory-verify.mjs"
+    "factory:bootstrap": "npm ci",
+    "factory:verify": "npm run validate && npm run typecheck && npm run build",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@json-render/core": "0.24.0",
