@@ -1,0 +1,867 @@
+[
+ {
+  "name": "PublicSlugRoute",
+  "sourcePath": "app/[...slug]/page.tsx",
+  "type": "page",
+  "rendering": "server",
+  "propsSignature": "generateMetadata({ params }: Props); PublicRoute({ params, searchParams }: Props)",
+  "interactivity": [
+   "image",
+   "links"
+  ],
+  "island": null
+ },
+ {
+  "name": "BlogPostPage",
+  "sourcePath": "app/blog/[slug]/page.tsx",
+  "type": "page",
+  "rendering": "server",
+  "propsSignature": "generateMetadata({ params }: Props); Article({ params }: Props)",
+  "interactivity": [
+   "links"
+  ],
+  "island": null
+ },
+ {
+  "name": "BlogIndexPage",
+  "sourcePath": "app/blog/page.tsx",
+  "type": "page",
+  "rendering": "server",
+  "propsSignature": "FieldNotes({ searchParams }: Props)",
+  "interactivity": [
+   "links"
+  ],
+  "island": null
+ },
+ {
+  "name": "ArrowMark",
+  "sourcePath": "app/components/ArrowMark.tsx",
+  "type": "ui",
+  "rendering": "server",
+  "propsSignature": "ArrowMark({ direction = \"up-right\" }: { direction?: \"up-right\" | \"down\" })",
+  "interactivity": [],
+  "island": null
+ },
+ {
+  "name": "AvailabilityForm",
+  "sourcePath": "app/components/AvailabilityForm.tsx",
+  "type": "section",
+  "rendering": "client",
+  "propsSignature": "AvailabilityForm({ initialEventType = '', headingAs: Heading = 'h2', presentation = 'guided', destination }: { initialEventType?: string; showCredentialAssets?: boolean; headingAs?: 'h1' | 'h2'; presentation?: 'guided' | 'continuous'; destination?: { profile: DestinationBookingProfile; date: string; format: string; onSendingChange?: (value: boolean) => void } })",
+  "interactivity": [
+   "state",
+   "effect",
+   "ref",
+   "event-handlers",
+   "form",
+   "fetch",
+   "web-storage",
+   "links",
+   "dom-apis"
+  ],
+  "island": null
+ },
+ {
+  "name": "BookingDecisionAssist",
+  "sourcePath": "app/components/BookingDecisionAssist.tsx",
+  "type": "component",
+  "rendering": "client",
+  "propsSignature": "BookingDecisionAssist({onSelect}: {onSelect: (label:string)=>void})",
+  "interactivity": [
+   "state",
+   "event-handlers",
+   "fetch",
+   "ui-sdk"
+  ],
+  "island": null
+ },
+ {
+  "name": "CanvasErrorBoundary",
+  "sourcePath": "app/components/CanvasErrorBoundary.tsx",
+  "type": "ui",
+  "rendering": "client",
+  "propsSignature": "CanvasErrorBoundary({children: ReactNode; onError?: () =)",
+  "interactivity": [],
+  "island": "poster"
+ },
+ {
+  "name": "CinemaHome",
+  "sourcePath": "app/components/CinemaHome.tsx",
+  "type": "section",
+  "rendering": "client",
+  "propsSignature": "CinemaHome()",
+  "interactivity": [
+   "ref",
+   "gsap-scroll",
+   "image",
+   "links"
+  ],
+  "island": null
+ },
+ {
+  "name": "CinemaMotion",
+  "sourcePath": "app/components/CinemaMotion.tsx",
+  "type": "component",
+  "rendering": "client",
+  "propsSignature": "CinemaMotion({ src, poster, alt, priority = false, position }: Props)",
+  "interactivity": [
+   "state",
+   "effect",
+   "ref",
+   "event-handlers",
+   "video",
+   "intersection-observer",
+   "image",
+   "dom-apis"
+  ],
+  "island": null
+ },
+ {
+  "name": "ControllerCanvas",
+  "sourcePath": "app/components/ControllerCanvas.tsx",
+  "type": "component",
+  "rendering": "client",
+  "propsSignature": "ControllerCanvas({progress}:{progress:number})",
+  "interactivity": [
+   "effect",
+   "memo",
+   "canvas/webgl"
+  ],
+  "island": "poster"
+ },
+ {
+  "name": "ConversionEvents",
+  "sourcePath": "app/components/ConversionEvents.tsx",
+  "type": "ui",
+  "rendering": "client",
+  "propsSignature": "trackConversion(name: ConversionEventName); ConversionEvents()",
+  "interactivity": [
+   "effect",
+   "ref",
+   "fetch",
+   "web-storage",
+   "dom-apis"
+  ],
+  "island": null
+ },
+ {
+  "name": "CredentialMarquee",
+  "sourcePath": "app/components/CredentialMarquee.tsx",
+  "type": "section",
+  "rendering": "client",
+  "propsSignature": "CredentialMarquee()",
+  "interactivity": [
+   "state",
+   "event-handlers",
+   "links"
+  ],
+  "island": null
+ },
+ {
+  "name": "DemoEntrance",
+  "sourcePath": "app/components/DemoEntrance.tsx",
+  "type": "component",
+  "rendering": "client",
+  "propsSignature": "DemoEntrance({brand='mih'}:{brand?:'mih'|'djys'})",
+  "interactivity": [
+   "effect",
+   "intersection-observer",
+   "image",
+   "dom-apis"
+  ],
+  "island": null
+ },
+ {
+  "name": "CompactPublicInquiry",
+  "sourcePath": "app/components/DestinationBooking.tsx",
+  "type": "section",
+  "rendering": "client",
+  "propsSignature": "CompactPublicInquiry({ variant = 'public', anchor = 'availability', initialEventType }: { variant?:DestinationBookingVariant | 'public'; anchor?:string; initialEventType?:string }); DestinationBooking({ variant }: {variant:DestinationBookingVariant})",
+  "interactivity": [
+   "state",
+   "effect",
+   "ref",
+   "memo",
+   "event-handlers",
+   "form",
+   "fetch",
+   "raf",
+   "json-render",
+   "links",
+   "context",
+   "dom-apis"
+  ],
+  "island": null
+ },
+ {
+  "name": "DjysCareerTimeline",
+  "sourcePath": "app/components/DjysCareerTimeline.tsx",
+  "type": "section",
+  "rendering": "server",
+  "propsSignature": "DjysCareerTimeline()",
+  "interactivity": [
+   "links"
+  ],
+  "island": null
+ },
+ {
+  "name": "DjysExperienceIndex",
+  "sourcePath": "app/components/DjysExperienceIndex.tsx",
+  "type": "section",
+  "rendering": "server",
+  "propsSignature": "DjysExperienceIndex()",
+  "interactivity": [
+   "image",
+   "links"
+  ],
+  "island": null
+ },
+ {
+  "name": "ExperienceLinks",
+  "sourcePath": "app/components/ExperienceLinks.tsx",
+  "type": "ui",
+  "rendering": "server",
+  "propsSignature": "ExperienceLinks({ routeKey }: { routeKey: string })",
+  "interactivity": [
+   "links"
+  ],
+  "island": null
+ },
+ {
+  "name": "HeroScenePicker",
+  "sourcePath": "app/components/HeroScenePicker.tsx",
+  "type": "component",
+  "rendering": "client",
+  "propsSignature": "HeroScenePicker({active,onPick}:{active:HeroScene;onPick:(id:HeroScene)=>void})",
+  "interactivity": [
+   "event-handlers",
+   "ui-sdk"
+  ],
+  "island": null
+ },
+ {
+  "name": "HeroVideo",
+  "sourcePath": "app/components/HeroVideo.tsx",
+  "type": "component",
+  "rendering": "client",
+  "propsSignature": "HeroVideo({ src, poster }: { src: string; poster: string })",
+  "interactivity": [],
+  "island": null
+ },
+ {
+  "name": "AboutJordan",
+  "sourcePath": "app/components/IdentityPages.tsx",
+  "type": "section",
+  "rendering": "server",
+  "propsSignature": "AboutJordan(); MakeItHappenCompany(); IdentityRoute({ page }: { page: IdentityKey }); identityMetadata(key: IdentityKey)",
+  "interactivity": [
+   "image",
+   "links"
+  ],
+  "island": null
+ },
+ {
+  "name": "MIHServicesReviews",
+  "sourcePath": "app/components/MIHServicesReviews.tsx",
+  "type": "section",
+  "rendering": "server",
+  "propsSignature": "MIHServicesReviews({context}:{context:'wedding'|'corporate'})",
+  "interactivity": [
+   "links"
+  ],
+  "island": null
+ },
+ {
+  "name": "MediaArchive",
+  "sourcePath": "app/components/MediaArchive.tsx",
+  "type": "section",
+  "rendering": "client",
+  "propsSignature": "MediaArchive()",
+  "interactivity": [
+   "state",
+   "event-handlers",
+   "image"
+  ],
+  "island": null
+ },
+ {
+  "name": "MonogramCanvas",
+  "sourcePath": "app/components/MonogramCanvas.tsx",
+  "type": "component",
+  "rendering": "client",
+  "propsSignature": "MonogramCanvas({onReady}:{onReady:()=>void})",
+  "interactivity": [
+   "effect",
+   "ref",
+   "memo",
+   "canvas/webgl"
+  ],
+  "island": "poster"
+ },
+ {
+  "name": "MonogramReveal",
+  "sourcePath": "app/components/MonogramReveal.tsx",
+  "type": "component",
+  "rendering": "client",
+  "propsSignature": "MonogramReveal()",
+  "interactivity": [
+   "state",
+   "effect",
+   "ref",
+   "memo",
+   "canvas/webgl",
+   "intersection-observer",
+   "image",
+   "dom-apis"
+  ],
+  "island": "poster"
+ },
+ {
+  "name": "OfficialVideoSelections",
+  "sourcePath": "app/components/OfficialVideoSelections.tsx",
+  "type": "section",
+  "rendering": "client",
+  "propsSignature": "OfficialVideoSelections({kind}:{kind:'corporate'|'mix'})",
+  "interactivity": [
+   "state",
+   "event-handlers",
+   "links"
+  ],
+  "island": null
+ },
+ {
+  "name": "OperationsPreview",
+  "sourcePath": "app/components/OperationsPreview.tsx",
+  "type": "section",
+  "rendering": "server",
+  "propsSignature": "OperationsPreview()",
+  "interactivity": [
+   "links"
+  ],
+  "island": null
+ },
+ {
+  "name": "PhotoGallery",
+  "sourcePath": "app/components/PhotoGallery.tsx",
+  "type": "section",
+  "rendering": "client",
+  "propsSignature": "PhotoGallery()",
+  "interactivity": [
+   "state",
+   "effect",
+   "ref",
+   "memo",
+   "event-handlers",
+   "dialog",
+   "image",
+   "dom-apis"
+  ],
+  "island": null
+ },
+ {
+  "name": "PhotoJournal",
+  "sourcePath": "app/components/PhotoJournal.tsx",
+  "type": "section",
+  "rendering": "server",
+  "propsSignature": "PhotoJournal()",
+  "interactivity": [
+   "image",
+   "links"
+  ],
+  "island": null
+ },
+ {
+  "name": "PressFacts",
+  "sourcePath": "app/components/PressFacts.tsx",
+  "type": "section",
+  "rendering": "client",
+  "propsSignature": "PressFacts({ showCredentialAssets = false }: { showCredentialAssets?: boolean })",
+  "interactivity": [
+   "state",
+   "event-handlers",
+   "links",
+   "dom-apis"
+  ],
+  "island": null
+ },
+ {
+  "name": "PublicExperiencePage",
+  "sourcePath": "app/components/PublicExperiencePage.tsx",
+  "type": "section",
+  "rendering": "server",
+  "propsSignature": "PublicExperiencePage({ routeKey, page, initialEventType = '', cinematicPreview = false }: { routeKey: string; page: DjYsPage; initialEventType?: string; cinematicPreview?: boolean })",
+  "interactivity": [
+   "image",
+   "links"
+  ],
+  "island": null
+ },
+ {
+  "name": "PublicMotion",
+  "sourcePath": "app/components/PublicMotion.tsx",
+  "type": "component",
+  "rendering": "client",
+  "propsSignature": "PublicMotion({ root }: { root?: string })",
+  "interactivity": [
+   "gsap-scroll",
+   "dom-apis"
+  ],
+  "island": null
+ },
+ {
+  "name": "PublishedCredentials",
+  "sourcePath": "app/components/PublishedCredentials.tsx",
+  "type": "section",
+  "rendering": "server",
+  "propsSignature": "PublishedCredentials()",
+  "interactivity": [
+   "links"
+  ],
+  "island": null
+ },
+ {
+  "name": "ResponsiveImage",
+  "sourcePath": "app/components/ResponsiveImage.tsx",
+  "type": "ui",
+  "rendering": "server",
+  "propsSignature": "ResponsiveImage(props: ImageProps)",
+  "interactivity": [
+   "image"
+  ],
+  "island": null
+ },
+ {
+  "name": "RoomContext",
+  "sourcePath": "app/components/RoomContext.tsx",
+  "type": "ui",
+  "rendering": "client",
+  "propsSignature": "RoomContext()",
+  "interactivity": [
+   "effect",
+   "web-storage",
+   "dom-apis"
+  ],
+  "island": null
+ },
+ {
+  "name": "RoomPicker",
+  "sourcePath": "app/components/RoomPicker.tsx",
+  "type": "component",
+  "rendering": "client",
+  "propsSignature": "RoomPicker()",
+  "interactivity": [
+   "state",
+   "event-handlers",
+   "web-storage",
+   "links"
+  ],
+  "island": null
+ },
+ {
+  "name": "ScrollController",
+  "sourcePath": "app/components/ScrollController.tsx",
+  "type": "component",
+  "rendering": "client",
+  "propsSignature": "ScrollController()",
+  "interactivity": [
+   "state",
+   "effect",
+   "ref",
+   "canvas/webgl",
+   "intersection-observer",
+   "raf",
+   "image",
+   "dom-apis"
+  ],
+  "island": "poster"
+ },
+ {
+  "name": "ScrollVideo",
+  "sourcePath": "app/components/ScrollVideo.tsx",
+  "type": "component",
+  "rendering": "client",
+  "propsSignature": "ScrollVideo({ src, mobileSrc, poster, label, captions }: { src: string; mobileSrc?: string; poster: string; label: string; captions?: string })",
+  "interactivity": [
+   "state",
+   "effect",
+   "ref",
+   "event-handlers",
+   "video",
+   "dom-apis"
+  ],
+  "island": null
+ },
+ {
+  "name": "ShaderField",
+  "sourcePath": "app/components/ShaderField.tsx",
+  "type": "component",
+  "rendering": "client",
+  "propsSignature": "ShaderField({ tone = \"gold\" }: { tone?: Tone })",
+  "interactivity": [
+   "effect",
+   "ref",
+   "canvas/webgl",
+   "intersection-observer",
+   "raf",
+   "dom-apis"
+  ],
+  "island": "poster"
+ },
+ {
+  "name": "SiteAnalytics",
+  "sourcePath": "app/components/SiteAnalytics.tsx",
+  "type": "ui",
+  "rendering": "client",
+  "propsSignature": "SiteAnalytics()",
+  "interactivity": [],
+  "island": null
+ },
+ {
+  "name": "SiteFooter",
+  "sourcePath": "app/components/SiteFooter.tsx",
+  "type": "ui",
+  "rendering": "server",
+  "propsSignature": "SiteFooter({eventLabel='Experiences'}:{eventLabel?:string}={})",
+  "interactivity": [
+   "image",
+   "links"
+  ],
+  "island": null
+ },
+ {
+  "name": "SiteHeader",
+  "sourcePath": "app/components/SiteHeader.tsx",
+  "type": "ui",
+  "rendering": "client",
+  "propsSignature": "SiteHeader({ surface, activePath, currentHref, bookingAnchor }: { surface?: 'paper'; activePath?: string; currentHref?: string; bookingAnchor?: string } = {})",
+  "interactivity": [
+   "state",
+   "effect",
+   "ref",
+   "event-handlers",
+   "image",
+   "links",
+   "dom-apis"
+  ],
+  "island": null
+ },
+ {
+  "name": "VerticalEditorial",
+  "sourcePath": "app/components/VerticalEditorial.tsx",
+  "type": "section",
+  "rendering": "server",
+  "propsSignature": "VerticalEditorial({ category, posts }: { category: EditorialCategory; posts: readonly EditorialPost[] })",
+  "interactivity": [
+   "links"
+  ],
+  "island": null
+ },
+ {
+  "name": "WeddingCreative",
+  "sourcePath": "app/components/WeddingCreative.tsx",
+  "type": "section",
+  "rendering": "server",
+  "propsSignature": "WeddingCreative()",
+  "interactivity": [
+   "image"
+  ],
+  "island": null
+ },
+ {
+  "name": "WeddingExperience",
+  "sourcePath": "app/components/WeddingExperience.tsx",
+  "type": "section",
+  "rendering": "server",
+  "propsSignature": "WeddingExperience()",
+  "interactivity": [
+   "image",
+   "links"
+  ],
+  "island": null
+ },
+ {
+  "name": "WeddingHeroAtmosphere",
+  "sourcePath": "app/components/WeddingHeroAtmosphere.tsx",
+  "type": "component",
+  "rendering": "client",
+  "propsSignature": "WeddingHeroAtmosphere({ src, poster, }: { src: string; poster: string; })",
+  "interactivity": [
+   "effect",
+   "ref",
+   "video",
+   "intersection-observer",
+   "image",
+   "dom-apis"
+  ],
+  "island": null
+ },
+ {
+  "name": "WorldSelector",
+  "sourcePath": "app/components/WorldSelector.tsx",
+  "type": "component",
+  "rendering": "client",
+  "propsSignature": "WorldSelector({ showCredentialAssets }: { showCredentialAssets: boolean })",
+  "interactivity": [
+   "state",
+   "event-handlers",
+   "image",
+   "links"
+  ],
+  "island": null
+ },
+ {
+  "name": "AboutContent",
+  "sourcePath": "app/components/destinations/about/content.tsx",
+  "type": "section/page-content",
+  "rendering": "server",
+  "propsSignature": "Page()",
+  "interactivity": [],
+  "island": null
+ },
+ {
+  "name": "ArenaContent",
+  "sourcePath": "app/components/destinations/arena/content.tsx",
+  "type": "section/page-content",
+  "rendering": "server",
+  "propsSignature": "SportsPreview()",
+  "interactivity": [
+   "image",
+   "links"
+  ],
+  "island": null
+ },
+ {
+  "name": "SportsFilm",
+  "sourcePath": "app/components/destinations/arena/sports-film.tsx",
+  "type": "component",
+  "rendering": "client",
+  "propsSignature": "SportsFilm({booking}: {booking:ReactNode})",
+  "interactivity": [
+   "state",
+   "ref",
+   "event-handlers",
+   "raf",
+   "image",
+   "dom-apis"
+  ],
+  "island": null
+ },
+ {
+  "name": "CompanyContent",
+  "sourcePath": "app/components/destinations/company/content.tsx",
+  "type": "section/page-content",
+  "rendering": "server",
+  "propsSignature": "Page()",
+  "interactivity": [],
+  "island": null
+ },
+ {
+  "name": "CorporateContent",
+  "sourcePath": "app/components/destinations/corporate/content.tsx",
+  "type": "section/page-content",
+  "rendering": "server",
+  "propsSignature": "CorporatePreview()",
+  "interactivity": [
+   "links"
+  ],
+  "island": null
+ },
+ {
+  "name": "CorporateCampaign",
+  "sourcePath": "app/components/destinations/corporate/corporate-campaign.tsx",
+  "type": "component",
+  "rendering": "client",
+  "propsSignature": "CorporateCampaign()",
+  "interactivity": [
+   "ref",
+   "gsap-scroll",
+   "image",
+   "links"
+  ],
+  "island": null
+ },
+ {
+  "name": "DeltaLayers",
+  "sourcePath": "app/components/destinations/corporate/delta/delta-layers.tsx",
+  "type": "component",
+  "rendering": "client",
+  "propsSignature": "DeltaLayers()",
+  "interactivity": [
+   "effect",
+   "ref",
+   "gsap-scroll",
+   "image",
+   "links"
+  ],
+  "island": null
+ },
+ {
+  "name": "DeltaMatte",
+  "sourcePath": "app/components/destinations/corporate/delta/delta-matte.tsx",
+  "type": "component",
+  "rendering": "client",
+  "propsSignature": "DeltaMatte({ scope }: { scope: React.RefObject<HTMLElement | null> })",
+  "interactivity": [
+   "effect",
+   "ref",
+   "canvas/webgl",
+   "intersection-observer",
+   "raf",
+   "dom-apis"
+  ],
+  "island": "poster"
+ },
+ {
+  "name": "LiveContent",
+  "sourcePath": "app/components/destinations/live/content.tsx",
+  "type": "section/page-content",
+  "rendering": "server",
+  "propsSignature": "LivePreview()",
+  "interactivity": [
+   "links"
+  ],
+  "island": null
+ },
+ {
+  "name": "LiveStory",
+  "sourcePath": "app/components/destinations/live/live-story.tsx",
+  "type": "component",
+  "rendering": "client",
+  "propsSignature": "LiveStory()",
+  "interactivity": [
+   "state",
+   "ref",
+   "gsap-scroll",
+   "image",
+   "links",
+   "dom-apis"
+  ],
+  "island": null
+ },
+ {
+  "name": "MusicContent",
+  "sourcePath": "app/components/destinations/music/content.tsx",
+  "type": "section/page-content",
+  "rendering": "server",
+  "propsSignature": "MusicPreview()",
+  "interactivity": [
+   "image",
+   "links"
+  ],
+  "island": null
+ },
+ {
+  "name": "WeddingsContent",
+  "sourcePath": "app/components/destinations/weddings/content.tsx",
+  "type": "section/page-content",
+  "rendering": "server",
+  "propsSignature": "WeddingsPreview()",
+  "interactivity": [
+   "image",
+   "links"
+  ],
+  "island": null
+ },
+ {
+  "name": "ErrorPage",
+  "sourcePath": "app/error.tsx",
+  "type": "error",
+  "rendering": "client",
+  "propsSignature": "ErrorPage({ error, reset, }: { error: Error & { digest?: string }; reset: () => void; })",
+  "interactivity": [
+   "effect",
+   "event-handlers",
+   "links"
+  ],
+  "island": null
+ },
+ {
+  "name": "GlobalError",
+  "sourcePath": "app/global-error.tsx",
+  "type": "global-error",
+  "rendering": "client",
+  "propsSignature": "GlobalError({ error, reset, }: { error: Error & { digest?: string }; reset: () => void; })",
+  "interactivity": [
+   "effect",
+   "event-handlers",
+   "links"
+  ],
+  "island": null
+ },
+ {
+  "name": "RootLayout",
+  "sourcePath": "app/layout.tsx",
+  "type": "layout",
+  "rendering": "server",
+  "propsSignature": "RootLayout({ children }: Readonly<{ children: React.ReactNode }>)",
+  "interactivity": [],
+  "island": null
+ },
+ {
+  "name": "MediaPage",
+  "sourcePath": "app/media/page.tsx",
+  "type": "page",
+  "rendering": "server",
+  "propsSignature": "MediaPage()",
+  "interactivity": [],
+  "island": null
+ },
+ {
+  "name": "NotFound",
+  "sourcePath": "app/not-found.tsx",
+  "type": "not-found",
+  "rendering": "server",
+  "propsSignature": "NotFound()",
+  "interactivity": [
+   "links"
+  ],
+  "island": null
+ },
+ {
+  "name": "HomePage",
+  "sourcePath": "app/page.tsx",
+  "type": "page",
+  "rendering": "server",
+  "propsSignature": "Home()",
+  "interactivity": [],
+  "island": null
+ },
+ {
+  "name": "RoomsAssistPage",
+  "sourcePath": "app/rooms/assist/page.tsx",
+  "type": "page",
+  "rendering": "server",
+  "propsSignature": "RoomsAssistPage({ searchParams }: { searchParams: Promise<{ room?: string | string[] }> })",
+  "interactivity": [],
+  "island": null
+ },
+ {
+  "name": "RoomsBookingAssist",
+  "sourcePath": "app/rooms/assist/room-booking-assist.tsx",
+  "type": "component",
+  "rendering": "client",
+  "propsSignature": "RoomsBookingAssist({ room }: { room: RoomId | null })",
+  "interactivity": [
+   "state",
+   "ref",
+   "event-handlers",
+   "form",
+   "fetch",
+   "json-render",
+   "links",
+   "dom-apis"
+  ],
+  "island": null
+ },
+ {
+  "name": "ThankYou",
+  "sourcePath": "app/thank-you/page.tsx",
+  "type": "page",
+  "rendering": "server",
+  "propsSignature": "ThankYou({ searchParams }: Props)",
+  "interactivity": [
+   "links"
+  ],
+  "island": null
+ }
+]

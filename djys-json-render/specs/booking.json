@@ -1,0 +1,232 @@
+{
+  "slug": "booking",
+  "title": "Booking",
+  "route": "/booking",
+  "versions": [
+    {
+      "version": 1,
+      "status": "published",
+      "spec": {
+        "root": "root",
+        "elements": {
+          "root": {
+            "type": "RootLayout",
+            "props": {
+              "eyebrow": null,
+              "headline": null,
+              "body": null,
+              "mediaSrc": null,
+              "mediaAlt": null,
+              "poster": null,
+              "ctaLabel": null,
+              "ctaHref": null,
+              "items": null,
+              "variant": null,
+              "direction": null,
+              "tone": null,
+              "kind": null,
+              "context": null,
+              "routeKey": null,
+              "initialEventType": null,
+              "eventLabel": null,
+              "activePath": null,
+              "brand": null,
+              "label": null,
+              "captions": null,
+              "mobileSrc": null,
+              "category": null,
+              "showCredentialAssets": null,
+              "progress": null
+            },
+            "children": [
+              "header",
+              "hero",
+              "assist",
+              "form",
+              "footer"
+            ]
+          },
+          "header": {
+            "type": "SiteHeader",
+            "props": {
+              "eyebrow": null,
+              "headline": null,
+              "body": null,
+              "mediaSrc": null,
+              "mediaAlt": null,
+              "poster": null,
+              "ctaLabel": null,
+              "ctaHref": null,
+              "items": null,
+              "variant": null,
+              "direction": null,
+              "tone": null,
+              "kind": null,
+              "context": null,
+              "routeKey": null,
+              "initialEventType": null,
+              "eventLabel": null,
+              "activePath": "/",
+              "brand": null,
+              "label": null,
+              "captions": null,
+              "mobileSrc": null,
+              "category": null,
+              "showCredentialAssets": null,
+              "progress": null
+            },
+            "children": []
+          },
+          "footer": {
+            "type": "SiteFooter",
+            "props": {
+              "eyebrow": null,
+              "headline": null,
+              "body": null,
+              "mediaSrc": null,
+              "mediaAlt": null,
+              "poster": null,
+              "ctaLabel": null,
+              "ctaHref": null,
+              "items": null,
+              "variant": null,
+              "direction": null,
+              "tone": null,
+              "kind": null,
+              "context": null,
+              "routeKey": null,
+              "initialEventType": null,
+              "eventLabel": null,
+              "activePath": null,
+              "brand": null,
+              "label": null,
+              "captions": null,
+              "mobileSrc": null,
+              "category": null,
+              "showCredentialAssets": null,
+              "progress": null
+            },
+            "children": []
+          },
+          "hero": {
+            "type": "RoomsAssistPage",
+            "props": {
+              "eyebrow": "BOOKING",
+              "headline": "Check your date",
+              "body": "Share the date, venue and the moments you want music to carry. Jordan reviews availability and fit before any commitment.",
+              "mediaSrc": null,
+              "mediaAlt": null,
+              "poster": null,
+              "ctaLabel": null,
+              "ctaHref": null,
+              "items": null,
+              "variant": null,
+              "direction": null,
+              "tone": null,
+              "kind": null,
+              "context": null,
+              "routeKey": null,
+              "initialEventType": null,
+              "eventLabel": null,
+              "activePath": null,
+              "brand": null,
+              "label": null,
+              "captions": null,
+              "mobileSrc": null,
+              "category": null,
+              "showCredentialAssets": null,
+              "progress": null
+            },
+            "children": []
+          },
+          "assist": {
+            "type": "BookingDecisionAssist",
+            "props": {
+              "eyebrow": null,
+              "headline": "What are you planning?",
+              "body": null,
+              "mediaSrc": null,
+              "mediaAlt": null,
+              "poster": null,
+              "ctaLabel": null,
+              "ctaHref": null,
+              "items": [
+                {
+                  "title": "Wedding",
+                  "body": null,
+                  "href": "/booking?event=wedding",
+                  "image": null,
+                  "imageAlt": null
+                },
+                {
+                  "title": "Corporate",
+                  "body": null,
+                  "href": "/booking?event=corporate",
+                  "image": null,
+                  "imageAlt": null
+                },
+                {
+                  "title": "Live / arena",
+                  "body": null,
+                  "href": "/booking?event=live",
+                  "image": null,
+                  "imageAlt": null
+                }
+              ],
+              "variant": null,
+              "direction": null,
+              "tone": null,
+              "kind": null,
+              "context": null,
+              "routeKey": null,
+              "initialEventType": null,
+              "eventLabel": null,
+              "activePath": null,
+              "brand": null,
+              "label": null,
+              "captions": null,
+              "mobileSrc": null,
+              "category": null,
+              "showCredentialAssets": null,
+              "progress": null
+            },
+            "children": []
+          },
+          "form": {
+            "type": "AvailabilityForm",
+            "props": {
+              "eyebrow": null,
+              "headline": "Availability",
+              "body": null,
+              "mediaSrc": null,
+              "mediaAlt": null,
+              "poster": null,
+              "ctaLabel": "Check your date",
+              "ctaHref": null,
+              "items": null,
+              "variant": null,
+              "direction": null,
+              "tone": null,
+              "kind": null,
+              "context": null,
+              "routeKey": null,
+              "initialEventType": null,
+              "eventLabel": null,
+              "activePath": null,
+              "brand": null,
+              "label": null,
+              "captions": null,
+              "mobileSrc": null,
+              "category": null,
+              "showCredentialAssets": null,
+              "progress": null
+            },
+            "children": []
+          }
+        }
+      },
+      "updatedAt": "2026-12-30T00:00:00.000Z",
+      "note": "initial local preview spec from source copy"
+    }
+  ]
+}

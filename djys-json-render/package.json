@@ -1,0 +1,39 @@
+{
+  "name": "djys-json-render-preview",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev -p 4317",
+    "build": "next build",
+    "start": "next start -p 4317",
+    "validate": "node scripts/validate.ts",
+    "proof": "node scripts/render-proof.ts",
+    "eve:dev": "eve dev --no-ui",
+    "eve:build": "eve build",
+    "eve:info": "eve info"
+  },
+  "dependencies": {
+    "@json-render/core": "0.24.0",
+    "@json-render/react": "0.24.0",
+    "@neondatabase/serverless": "1.2.2",
+    "@ui-sdk/core": "0.1.0-beta.26",
+    "@ui-sdk/react": "0.1.0-beta.26",
+    "ai": "7.1.20",
+    "eve": "1.31.0",
+    "next": "16.4.5",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "zod": "4.6.7",
+    "@vercel/connect": "3.0.8"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

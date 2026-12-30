@@ -1,0 +1,9 @@
+.env.local
+.env
+.vercel
+node_modules
+.next
+.eve
+.output
+.lane-c-backup
+*.tsbuildinfo

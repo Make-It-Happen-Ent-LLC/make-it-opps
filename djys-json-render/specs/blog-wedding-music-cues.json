@@ -1,0 +1,200 @@
+{
+  "slug": "blog-wedding-music-cues",
+  "title": "Blog post: wedding music cues",
+  "route": "/blog/wedding-music-cues-to-write-down",
+  "versions": [
+    {
+      "version": 1,
+      "status": "published",
+      "spec": {
+        "root": "root",
+        "elements": {
+          "root": {
+            "type": "RootLayout",
+            "props": {
+              "eyebrow": null,
+              "headline": null,
+              "body": null,
+              "mediaSrc": null,
+              "mediaAlt": null,
+              "poster": null,
+              "ctaLabel": null,
+              "ctaHref": null,
+              "items": null,
+              "variant": null,
+              "direction": null,
+              "tone": null,
+              "kind": null,
+              "context": null,
+              "routeKey": null,
+              "initialEventType": null,
+              "eventLabel": null,
+              "activePath": null,
+              "brand": null,
+              "label": null,
+              "captions": null,
+              "mobileSrc": null,
+              "category": null,
+              "showCredentialAssets": null,
+              "progress": null
+            },
+            "children": [
+              "header",
+              "post",
+              "cta",
+              "footer"
+            ]
+          },
+          "header": {
+            "type": "SiteHeader",
+            "props": {
+              "eyebrow": null,
+              "headline": null,
+              "body": null,
+              "mediaSrc": null,
+              "mediaAlt": null,
+              "poster": null,
+              "ctaLabel": null,
+              "ctaHref": null,
+              "items": null,
+              "variant": null,
+              "direction": null,
+              "tone": null,
+              "kind": null,
+              "context": null,
+              "routeKey": null,
+              "initialEventType": null,
+              "eventLabel": null,
+              "activePath": "/",
+              "brand": null,
+              "label": null,
+              "captions": null,
+              "mobileSrc": null,
+              "category": null,
+              "showCredentialAssets": null,
+              "progress": null
+            },
+            "children": []
+          },
+          "footer": {
+            "type": "SiteFooter",
+            "props": {
+              "eyebrow": null,
+              "headline": null,
+              "body": null,
+              "mediaSrc": null,
+              "mediaAlt": null,
+              "poster": null,
+              "ctaLabel": null,
+              "ctaHref": null,
+              "items": null,
+              "variant": null,
+              "direction": null,
+              "tone": null,
+              "kind": null,
+              "context": null,
+              "routeKey": null,
+              "initialEventType": null,
+              "eventLabel": null,
+              "activePath": null,
+              "brand": null,
+              "label": null,
+              "captions": null,
+              "mobileSrc": null,
+              "category": null,
+              "showCredentialAssets": null,
+              "progress": null
+            },
+            "children": []
+          },
+          "post": {
+            "type": "BlogPostPage",
+            "props": {
+              "eyebrow": "THE WEDDING JOURNAL",
+              "headline": "The wedding music cues worth writing down",
+              "body": "A playlist names the songs. A cue sheet tells the person on sound when to press play. Make one for the moments that need precision and let the DJ read the dance floor once the party starts.",
+              "mediaSrc": "/media-files/media/weddings/owner/dancefloor-disco-1600.webp",
+              "mediaAlt": "Wedding dance floor",
+              "poster": null,
+              "ctaLabel": null,
+              "ctaHref": null,
+              "items": [
+                {
+                  "title": "Give the ceremony a visible cue",
+                  "body": "For each entrance, write the exact track and version, the person walking, and the signal that starts it.",
+                  "href": null,
+                  "image": null,
+                  "imageAlt": null
+                },
+                {
+                  "title": "Plan the first dance with your photographer",
+                  "body": "A full song, a trimmed edit, and an early fade produce different moments for the couple and the camera.",
+                  "href": null,
+                  "image": null,
+                  "imageAlt": null
+                },
+                {
+                  "title": "Protect the toasts",
+                  "body": "Put names and pronunciations on the same sheet as speaking order.",
+                  "href": null,
+                  "image": null,
+                  "imageAlt": null
+                }
+              ],
+              "variant": null,
+              "direction": null,
+              "tone": null,
+              "kind": null,
+              "context": null,
+              "routeKey": null,
+              "initialEventType": null,
+              "eventLabel": null,
+              "activePath": null,
+              "brand": null,
+              "label": null,
+              "captions": null,
+              "mobileSrc": null,
+              "category": null,
+              "showCredentialAssets": null,
+              "progress": null
+            },
+            "children": []
+          },
+          "cta": {
+            "type": "CompactPublicInquiry",
+            "props": {
+              "eyebrow": null,
+              "headline": "Planning a wedding?",
+              "body": null,
+              "mediaSrc": null,
+              "mediaAlt": null,
+              "poster": null,
+              "ctaLabel": "Check your wedding date",
+              "ctaHref": null,
+              "items": null,
+              "variant": null,
+              "direction": null,
+              "tone": null,
+              "kind": null,
+              "context": null,
+              "routeKey": null,
+              "initialEventType": "wedding",
+              "eventLabel": null,
+              "activePath": null,
+              "brand": null,
+              "label": null,
+              "captions": null,
+              "mobileSrc": null,
+              "category": null,
+              "showCredentialAssets": null,
+              "progress": null
+            },
+            "children": []
+          }
+        }
+      },
+      "updatedAt": "2026-12-30T00:00:00.000Z",
+      "note": "initial local preview spec from source copy"
+    }
+  ]
+}

@@ -1,0 +1,293 @@
+{
+  "slug": "media",
+  "title": "Media",
+  "route": "/media",
+  "versions": [
+    {
+      "version": 1,
+      "status": "published",
+      "spec": {
+        "root": "root",
+        "elements": {
+          "root": {
+            "type": "RootLayout",
+            "props": {
+              "eyebrow": null,
+              "headline": null,
+              "body": null,
+              "mediaSrc": null,
+              "mediaAlt": null,
+              "poster": null,
+              "ctaLabel": null,
+              "ctaHref": null,
+              "items": null,
+              "variant": null,
+              "direction": null,
+              "tone": null,
+              "kind": null,
+              "context": null,
+              "routeKey": null,
+              "initialEventType": null,
+              "eventLabel": null,
+              "activePath": null,
+              "brand": null,
+              "label": null,
+              "captions": null,
+              "mobileSrc": null,
+              "category": null,
+              "showCredentialAssets": null,
+              "progress": null
+            },
+            "children": [
+              "header",
+              "hero",
+              "archive",
+              "film",
+              "gallery",
+              "footer"
+            ]
+          },
+          "header": {
+            "type": "SiteHeader",
+            "props": {
+              "eyebrow": null,
+              "headline": null,
+              "body": null,
+              "mediaSrc": null,
+              "mediaAlt": null,
+              "poster": null,
+              "ctaLabel": null,
+              "ctaHref": null,
+              "items": null,
+              "variant": null,
+              "direction": null,
+              "tone": null,
+              "kind": null,
+              "context": null,
+              "routeKey": null,
+              "initialEventType": null,
+              "eventLabel": null,
+              "activePath": "/",
+              "brand": null,
+              "label": null,
+              "captions": null,
+              "mobileSrc": null,
+              "category": null,
+              "showCredentialAssets": null,
+              "progress": null
+            },
+            "children": []
+          },
+          "footer": {
+            "type": "SiteFooter",
+            "props": {
+              "eyebrow": null,
+              "headline": null,
+              "body": null,
+              "mediaSrc": null,
+              "mediaAlt": null,
+              "poster": null,
+              "ctaLabel": null,
+              "ctaHref": null,
+              "items": null,
+              "variant": null,
+              "direction": null,
+              "tone": null,
+              "kind": null,
+              "context": null,
+              "routeKey": null,
+              "initialEventType": null,
+              "eventLabel": null,
+              "activePath": null,
+              "brand": null,
+              "label": null,
+              "captions": null,
+              "mobileSrc": null,
+              "category": null,
+              "showCredentialAssets": null,
+              "progress": null
+            },
+            "children": []
+          },
+          "hero": {
+            "type": "MediaPage",
+            "props": {
+              "eyebrow": "DJ YS MIXES AND PERFORMANCE ARCHIVE",
+              "headline": "The room changes. The instinct stays.",
+              "body": "A full-length house session from DJ YS. Press play, spend some time with the selection, and hear where the next record takes it.",
+              "mediaSrc": null,
+              "mediaAlt": null,
+              "poster": null,
+              "ctaLabel": null,
+              "ctaHref": null,
+              "items": null,
+              "variant": null,
+              "direction": null,
+              "tone": null,
+              "kind": null,
+              "context": null,
+              "routeKey": null,
+              "initialEventType": null,
+              "eventLabel": null,
+              "activePath": null,
+              "brand": null,
+              "label": null,
+              "captions": null,
+              "mobileSrc": null,
+              "category": null,
+              "showCredentialAssets": null,
+              "progress": null
+            },
+            "children": []
+          },
+          "archive": {
+            "type": "MediaArchive",
+            "props": {
+              "eyebrow": null,
+              "headline": "Archive",
+              "body": null,
+              "mediaSrc": null,
+              "mediaAlt": null,
+              "poster": null,
+              "ctaLabel": null,
+              "ctaHref": null,
+              "items": [
+                {
+                  "title": "Arena hero",
+                  "body": null,
+                  "href": null,
+                  "image": "/media-files/media/arena-hero-poster.jpg",
+                  "imageAlt": "Arena"
+                },
+                {
+                  "title": "Packed room",
+                  "body": null,
+                  "href": null,
+                  "image": "/media-files/media/archive/ys-packed-room.webp",
+                  "imageAlt": "Packed room"
+                },
+                {
+                  "title": "Wild on ice",
+                  "body": null,
+                  "href": null,
+                  "image": "/media-files/media/dj-ys-wild-on-ice.webp",
+                  "imageAlt": "DJ YS on ice"
+                },
+                {
+                  "title": "Live smile",
+                  "body": null,
+                  "href": null,
+                  "image": "/media-files/media/dj-ys-live-smile.webp",
+                  "imageAlt": "DJ YS live"
+                }
+              ],
+              "variant": null,
+              "direction": null,
+              "tone": null,
+              "kind": null,
+              "context": null,
+              "routeKey": null,
+              "initialEventType": null,
+              "eventLabel": null,
+              "activePath": null,
+              "brand": null,
+              "label": null,
+              "captions": null,
+              "mobileSrc": null,
+              "category": null,
+              "showCredentialAssets": null,
+              "progress": null
+            },
+            "children": []
+          },
+          "film": {
+            "type": "MediaVideo",
+            "props": {
+              "eyebrow": null,
+              "headline": "Live film",
+              "body": null,
+              "mediaSrc": "/media-files/media/selected/live-palace-opening-set.mp4",
+              "mediaAlt": "Opening set film",
+              "poster": "/media-files/media/selected/live-palace-opening-set-poster.jpg",
+              "ctaLabel": null,
+              "ctaHref": null,
+              "items": null,
+              "variant": null,
+              "direction": null,
+              "tone": null,
+              "kind": null,
+              "context": null,
+              "routeKey": null,
+              "initialEventType": null,
+              "eventLabel": null,
+              "activePath": null,
+              "brand": null,
+              "label": null,
+              "captions": null,
+              "mobileSrc": null,
+              "category": null,
+              "showCredentialAssets": null,
+              "progress": null
+            },
+            "children": []
+          },
+          "gallery": {
+            "type": "PhotoGallery",
+            "props": {
+              "eyebrow": null,
+              "headline": "Stills",
+              "body": null,
+              "mediaSrc": null,
+              "mediaAlt": null,
+              "poster": null,
+              "ctaLabel": null,
+              "ctaHref": null,
+              "items": [
+                {
+                  "title": "Booth",
+                  "body": null,
+                  "href": null,
+                  "image": "/media-files/media/field-notes/arena-booth.webp",
+                  "imageAlt": "Arena booth"
+                },
+                {
+                  "title": "First Avenue",
+                  "body": null,
+                  "href": null,
+                  "image": "/media-files/media/field-notes/first-avenue.webp",
+                  "imageAlt": "First Avenue"
+                },
+                {
+                  "title": "Packed club",
+                  "body": null,
+                  "href": null,
+                  "image": "/media-files/media/field-notes/packed-club.webp",
+                  "imageAlt": "Packed club"
+                }
+              ],
+              "variant": null,
+              "direction": null,
+              "tone": null,
+              "kind": null,
+              "context": null,
+              "routeKey": null,
+              "initialEventType": null,
+              "eventLabel": null,
+              "activePath": null,
+              "brand": null,
+              "label": null,
+              "captions": null,
+              "mobileSrc": null,
+              "category": null,
+              "showCredentialAssets": null,
+              "progress": null
+            },
+            "children": []
+          }
+        }
+      },
+      "updatedAt": "2026-12-30T00:00:00.000Z",
+      "note": "initial local preview spec from source copy"
+    }
+  ]
+}
