@@ -13,7 +13,7 @@
     "eve:build": "eve build",
     "eve:info": "eve info",
     "factory:bootstrap": "npm ci",
-    "factory:verify": "npm run validate && npm run typecheck && npm run build",
+    "factory:verify": "npm run validate && npm run proof && npm run typecheck && npm run build",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -22,18 +22,18 @@
     "@neondatabase/serverless": "1.2.2",
     "@ui-sdk/core": "0.1.0-beta.26",
     "@ui-sdk/react": "0.1.0-beta.26",
-    "ai": "7.1.20",
+    "@vercel/connect": "3.0.9",
+    "ai": "7.1.23",
     "eve": "1.31.0",
-    "next": "16.4.5",
-    "react": "19.2.6",
-    "react-dom": "19.2.6",
-    "zod": "4.6.7",
-    "@vercel/connect": "3.0.8"
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@types/node": "24.10.1",
-    "@types/react": "19.2.14",
-    "@types/react-dom": "19.2.3",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
     "typescript": "5.9.3"
   },
   "engines": {

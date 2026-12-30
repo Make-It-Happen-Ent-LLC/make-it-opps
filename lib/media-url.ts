@@ -3,7 +3,7 @@
 // the sha256-versioned R2 URL from media-registry.json (immutable cache).
 // Local fallback: DJYS_MEDIA_SOURCE=local serves /media-files/* streaming
 // from ../source/public (labeled in dashboard + data-media-source attr).
-import mediaRegistry from "./media-registry.json";
+import mediaRegistry from "./media-registry.json" with { type: "json" };
 
 export const R2_PUBLIC_BASE_URL =
   process.env.NEXT_PUBLIC_R2_PUBLIC_BASE_URL ??

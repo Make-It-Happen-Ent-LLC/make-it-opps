@@ -93,8 +93,14 @@ Caveats for a deployed preview:
   never chat. `VERCEL_OIDC_TOKEN` is platform-injected.
 - Media route streams from `../source/public` locally; a deployed preview
   needs media in R2/Neon storage (separate lane) or media 404s.
-- Spec store: Neon when `DATABASE_AUTHENTICATED_URL` set, else local JSON
-  files (read-only/ephemeral on Vercel — publish won't persist).
+- Spec store: Neon when `DATABASE_AUTHENTICATED_URL` set; local JSON files
+  in dev only. Production without the env var now fails closed instead of
+  silently serving/writing file specs (Lane B audit, 2026-12-30).
+- Write routes (`POST /api/agent`, `POST /api/specs`) fail closed in
+  production unless `DJYS_DASHBOARD_WRITE_TOKEN` is set and sent as
+  `x-djys-write-token` (`lib/write-guard.ts`). The dashboard page itself is
+  still readable on a deployed preview (drafts visible) — staff Neon Auth
+  sessions replace both before any public deployment.
 
 ## Repo / PR
 

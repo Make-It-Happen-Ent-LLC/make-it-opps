@@ -5,7 +5,7 @@ import { assertValidSpec, type SpecDoc, type SpecStore, type SpecVersion } from 
 // Neon SpecStore: specs authoritative in the DJ YS product DB (render schema).
 // Server-side only. Connects as the RLS-enforced `render_app` login role via
 // DATABASE_AUTHENTICATED_URL (never the owner DATABASE_URL, which bypasses
-// RLS). Every transaction sets app.subject/app.tenant_id so RLS policies and
+// RLS). Every transaction sets app.subject so RLS policies and
 // render.publish_spec() see the acting Neon Auth subject. In production the
 // subject comes from the verified Neon Auth session; the preview uses
 // DJYS_AGENT_SUBJECT (the dashboard agent's tenant-member subject).
@@ -129,21 +129,23 @@ export const neonStore: SpecStore = {
     if (!subject()) throw new Error("DJYS_AGENT_SUBJECT not set: publish needs a tenant-member subject (RLS)");
     await withSubject(async (q) => {
       const found = await q(
-        `select s.id, max(v.version) filter (where v.state = 'draft') as draft_version
+        `select s.id, v.version as draft_version, v.spec as draft_spec
          from render.specs s
          join render.projects p on p.id = s.project_id
          join render.tenants t on t.id = s.tenant_id
-         left join render.spec_versions v on v.spec_id = s.id
+         left join render.spec_versions v
+           on v.spec_id = s.id and v.state = 'draft'
          where t.slug = $1 and p.slug = $2 and s.slug = $3
-         group by s.id`,
+         order by v.version desc nulls last
+         limit 1`,
         [TENANT_SLUG, PROJECT_SLUG, slug],
       );
-      const row = (found.rows as { id: string; draft_version: number | null }[])[0];
+      const row = (found.rows as { id: string; draft_version: number | null; draft_spec: unknown }[])[0];
       if (!row) throw new Error(`unknown spec ${slug}`);
       if (row.draft_version == null) throw new Error(`no draft to publish for ${slug}`);
-      const doc = await neonStore.read(slug);
-      const draft = doc?.versions.find((v) => v.version === row.draft_version);
-      if (draft) assertValidSpec(draft.spec);
+      // Validate the exact draft row being published, inside the same
+      // transaction (no separate read that could race a newer draft).
+      assertValidSpec(row.draft_spec);
       // Atomic archive-old / publish-new / pointer move, role-checked in DB.
       await q("select render.publish_spec($1, $2, $3)", [row.id, row.draft_version, subject()]);
     });

@@ -27,10 +27,14 @@ function media(p: SectionProps) {
   const poster = resolveMediaUrl(p.poster);
   const pathOnly = p.mediaSrc.split("?")[0];
   if (/\.(mp4|webm)$/.test(pathOnly))
-    return h("video", { key: "m", src, poster, controls: true, preload: "none", playsInline: true, "data-media-source": mediaSource, "aria-label": p.mediaAlt ?? p.headline ?? "Video" });
+    // With a mobile variant, omit src so <source media> selection applies.
+    return h("video", { key: "m", src: p.mobileSrc ? undefined : src, poster, controls: true, preload: "none", playsInline: true, "data-media-source": mediaSource, "aria-label": p.mediaAlt ?? p.headline ?? "Video" },
+      p.mobileSrc ? h("source", { key: "mobile", src: resolveMediaUrl(p.mobileSrc), media: "(max-width: 720px)" }) : null,
+      p.mobileSrc ? h("source", { key: "desktop", src }) : null,
+      p.captions ? h("track", { key: "captions", kind: "captions", src: resolveMediaUrl(p.captions), srcLang: "en", label: "English" }) : null);
   if (/\.(mp3|wav|m4a)$/.test(pathOnly))
     return h("audio", { key: "m", src, controls: true, preload: "none", "data-media-source": mediaSource, "aria-label": p.mediaAlt ?? "Audio" });
-  return h("img", { key: "m", src, alt: p.mediaAlt ?? "", loading: "lazy", "data-media-source": mediaSource });
+  return h("img", { key: "m", src, srcSet: p.mobileSrc ? `${resolveMediaUrl(p.mobileSrc)} 720w, ${src} 1600w` : undefined, sizes: p.mobileSrc ? "(max-width: 720px) 100vw, 1600px" : undefined, alt: p.mediaAlt ?? "", loading: "lazy", decoding: "async", "data-media-source": mediaSource });
 }
 function cta(p: SectionProps) {
   return p.ctaLabel && p.ctaHref ? h("a", { key: "c", className: "cta", href: p.ctaHref }, p.ctaLabel) : null;
@@ -40,7 +44,7 @@ function cards(p: SectionProps) {
   if (!list.length) return null;
   return h("ul", { key: "i", className: "cards" }, list.map((i) =>
     h("li", { key: i.title },
-      i.image ? h("img", { src: resolveMediaUrl(i.image), alt: i.imageAlt ?? "", loading: "lazy", "data-media-source": mediaSource }) : null,
+      i.image ? h("img", { src: resolveMediaUrl(i.image), alt: i.imageAlt ?? "", loading: "lazy", decoding: "async", "data-media-source": mediaSource }) : null,
       h("h3", null, i.href ? h("a", { href: i.href }, i.title) : i.title),
       i.body ? h("p", null, i.body) : null)));
 }

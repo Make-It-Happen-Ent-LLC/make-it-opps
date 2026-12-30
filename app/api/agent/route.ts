@@ -1,7 +1,10 @@
 import { NextResponse } from "next/server";
 import { hasGatewayKey, makeAgent, fallbackAgent } from "../../../lib/agent";
+import { writeGuard } from "../../../lib/write-guard";
 export const dynamic = "force-dynamic";
 export async function POST(req: Request) {
+  const denied = writeGuard(req);
+  if (denied) return denied;
   const { prompt } = await req.json().catch(() => ({ prompt: "" }));
   if (!prompt || typeof prompt !== "string") return NextResponse.json({ error: "prompt required" }, { status: 400 });
   try {

@@ -3,6 +3,7 @@
 // behaviors styled by app/globals.css data-slot rules. createElement (no JSX)
 // so the node render-proof can import the same registry.
 import React from "react";
+import { resolveMediaUrl, mediaSource } from "./media-url.ts";
 import { Accordion, AccordionHeader, AccordionItem, AccordionPanel, AccordionTrigger } from "@ui-sdk/react/accordion";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, CarouselViewport } from "@ui-sdk/react/carousel";
 import { NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuList } from "@ui-sdk/react/navigation-menu";
@@ -21,7 +22,7 @@ export function GalleryIsland({ items, label }: { items: IslandItem[]; label: st
       h(CarouselPrevious, { "aria-label": "Previous slide" } as never, "‹"),
       h(CarouselViewport, null, h(CarouselContent, null, items.map((i) =>
         h(CarouselItem, { key: i.title } as never,
-          h("figure", null, i.image ? h("img", { src: i.image, alt: i.imageAlt ?? i.title, loading: "lazy" }) : null,
+          h("figure", null, i.image ? h("img", { src: resolveMediaUrl(i.image), alt: i.imageAlt ?? i.title, loading: "lazy", decoding: "async", "data-media-source": mediaSource }) : null,
             h("figcaption", null, i.title)))))),
       h(CarouselNext, { "aria-label": "Next slide" } as never, "›")));
 }
