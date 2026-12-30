@@ -8,7 +8,7 @@
     "build": "next build",
     "start": "next start -p 4317",
     "validate": "node scripts/validate.ts",
-    "proof": "node --import tsx --import ./scripts/css-proof.mjs scripts/render-proof.ts",
+    "proof": "node --import tsx --import ./scripts/css-proof.mjs scripts/render-proof.ts && node --import tsx --import ./scripts/css-proof.mjs scripts/editor-proof.ts",
     "eve:dev": "eve dev --no-ui",
     "eve:build": "eve build",
     "eve:info": "eve info",

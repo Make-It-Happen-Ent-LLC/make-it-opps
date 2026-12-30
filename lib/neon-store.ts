@@ -96,7 +96,7 @@ return  {
       return toDocs(rows as Row[])[0] ?? null;
     });
   },
-  async saveDraft(slug, title, route, spec, note) {
+  async saveDraft(slug, title, route, spec, note, expected) {
     assertValidSpec(spec);
     if (!subject()) throw new Error("No staff subject: draft writes need a tenant-member subject (RLS)");
     const checksum = createHash("sha256").update(JSON.stringify(spec)).digest("hex");
@@ -123,6 +123,7 @@ return  {
         [s.tenant_id, s.project_id, s.id, JSON.stringify(spec), CATALOG_NAME, CATALOG_VERSION, checksum, note, subject()],
       );
       const version = (ins.rows as { version: number }[])[0].version;
+      if (expected !== undefined && version !== expected + 1) throw Error("Page changed. Read it again.");
       await q("update render.specs set current_draft_version = $2, updated_at = now() where id = $1", [s.id, version]);
     });
     const doc = await this.read(slug);
@@ -138,7 +139,7 @@ return  {
          join render.projects p on p.id = s.project_id
          join render.tenants t on t.id = s.tenant_id
          left join render.spec_versions v
-           on v.spec_id = s.id and v.state = 'draft'
+           on v.spec_id = s.id and v.state = 'draft' and v.version = s.current_draft_version
          where t.slug = $1 and p.slug = $2 and s.slug = $3
          order by v.version desc nulls last
          limit 1 for update of s`,

@@ -1,17 +1,30 @@
 import { defineTool } from "eve/tools";
 import { z } from "zod";
+import { changes, edit } from "../../lib/editor.ts";
 
 export default defineTool({
-  description: "Title and route apply only to new pages. Save a new draft version of a page spec (catalog-validated; not published)",
+  description:
+    "Apply edits to the exact version read. Item indexes start at zero. For new posts use blog-<slug> and baseVersion 0.",
   inputSchema: z.strictObject({
-    slug: z.string(), title: z.string(), route: z.string(),
-    spec: z.unknown(), note: z.string(),
+    slug: z.string().regex(/^[a-z0-9-]+$/),
+    baseVersion: z.number().int().nonnegative(),
+    edits: changes,
+    note: z.string().max(400),
   }),
-  async execute({ slug, title, route, spec, note }, ctx) {
+  async execute({ slug, baseVersion, edits, note }, ctx) {
     const { staffStore } = await import("../../lib/spec-store.ts");
-    const specStore = staffStore(ctx.session.auth.current?.subject);
-    const { draftSpec } = await import("../../lib/store.ts");
-    const doc = await specStore.saveDraft(slug, title, route, spec, note);
-    return { slug, draftVersion: draftSpec(doc)?.version, status: "draft saved; not published" };
+    const store = staffStore(ctx.session.auth.current?.subject);
+    const { title, route, page } = edit(
+      await store.read(slug),
+      slug,
+      baseVersion,
+      edits,
+    );
+    await store.saveDraft(slug, title, route, page, note, baseVersion);
+    return {
+      slug,
+      draftVersion: baseVersion + 1,
+      status: "draft saved; not published",
+    };
   },
 });

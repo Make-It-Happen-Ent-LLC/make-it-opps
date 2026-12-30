@@ -11,7 +11,7 @@ export type SpecDoc = { slug: string; title: string; route: string; versions: Sp
 export interface SpecStore {
   list(): Promise<SpecDoc[]>;
   read(slug: string): Promise<SpecDoc | null>;
-  saveDraft(slug: string, title: string, route: string, spec: unknown, note: string): Promise<SpecDoc>;
+  saveDraft(slug: string, title: string, route: string, spec: unknown, note: string, expected?: number): Promise<SpecDoc>;
   publish(slug: string, expectedVersion: number): Promise<SpecDoc>;
 }
 
@@ -37,11 +37,12 @@ export const fileStore: SpecStore = {
   async read(slug) {
     try { return JSON.parse(await fs.readFile(fileFor(slug), "utf8")) as SpecDoc; } catch { return null; }
   },
-  async saveDraft(slug, title, route, spec, note) {
+  async saveDraft(slug, title, route, spec, note, expected) {
     assertValidSpec(spec);
     const existing = await this.read(slug);
     const doc: SpecDoc = existing ?? { slug, title, route, versions: [] };
     const version = Math.max(0, ...doc.versions.map((v) => v.version)) + 1;
+    if (expected !== undefined && version !== expected + 1) throw Error("Page changed. Read it again.");
     doc.versions.push({ version, status: "draft", spec, updatedAt: new Date().toISOString(), note });
     await fs.mkdir(dir, { recursive: true });
     await fs.writeFile(fileFor(slug), JSON.stringify(doc, null, 2));
@@ -50,7 +51,7 @@ export const fileStore: SpecStore = {
   async publish(slug, expectedVersion) {
     const doc = await this.read(slug);
     if (!doc) throw new Error(`unknown spec ${slug}`);
-    const draft = [...doc.versions].reverse().find((v) => v.status === "draft");
+    const draft = [...doc.versions].reverse().find((v) => v.status === "draft" && v.version > (publishedSpec(doc)?.version ?? 0));
     if (!draft) throw new Error(`no draft to publish for ${slug}`);
     if (draft.version !== expectedVersion) throw new Error("Draft changed. Review the new version before publishing.");
     assertValidSpec(draft.spec);
@@ -61,4 +62,4 @@ export const fileStore: SpecStore = {
   },
 };
 export const publishedSpec = (doc: SpecDoc) => [...doc.versions].reverse().find((v) => v.status === "published");
-export const draftSpec = (doc: SpecDoc) => [...doc.versions].reverse().find((v) => v.status === "draft") ?? publishedSpec(doc);
+export const draftSpec = (doc: SpecDoc) => [...doc.versions].reverse().find((v) => v.status === "draft" && v.version > (publishedSpec(doc)?.version ?? 0)) ?? publishedSpec(doc);
