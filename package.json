@@ -8,7 +8,7 @@
     "build": "next build",
     "start": "next start -p 4317",
     "validate": "node scripts/validate.ts",
-    "proof": "node scripts/render-proof.ts",
+    "proof": "node --import tsx --import ./scripts/css-proof.mjs scripts/render-proof.ts",
     "eve:dev": "eve dev --no-ui",
     "eve:build": "eve build",
     "eve:info": "eve info",
@@ -17,6 +17,10 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@fontsource-variable/instrument-sans": "^6.0.1",
+    "@fontsource/anton": "^6.0.2",
+    "@fontsource/dm-mono": "^6.0.1",
+    "@fontsource/instrument-serif": "^6.0.1",
     "@json-render/core": "0.24.0",
     "@json-render/react": "0.24.0",
     "@neondatabase/auth": "^0.8.1-beta",
@@ -26,6 +30,7 @@
     "@vercel/connect": "3.0.9",
     "ai": "7.1.23",
     "eve": "1.31.0",
+    "gsap": "^3.15.1",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -35,6 +40,7 @@
     "@types/node": "24.10.1",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
+    "tsx": "^4.23.18",
     "typescript": "5.9.3"
   },
   "engines": {

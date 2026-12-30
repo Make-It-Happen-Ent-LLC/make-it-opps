@@ -114,15 +114,37 @@
           "hero": {
             "type": "CinemaHome",
             "props": {
-              "eyebrow": "DJ YS / MAKE IT HAPPEN ENTERTAINMENT",
-              "headline": "One instinct. Every room.",
-              "body": "Jordan Townsend first performed as DJ YoungStar and now performs as DJ YS. Based in the Twin Cities, his work moves between arena nights, live stages, nightlife and personal celebrations.",
+              "eyebrow": "Minneapolis / Saint Paul",
+              "headline": "Every night has a pulse.",
+              "body": "Jordan Townsend / Make It Happen Entertainment",
               "mediaSrc": "/media-files/media/arena-hero-original-720.mp4",
               "mediaAlt": "DJ YS arena hero film",
               "poster": "/media-files/media/arena-hero-poster.jpg",
-              "ctaLabel": "Check your date",
+              "ctaLabel": "Tell me about yours",
               "ctaHref": "/booking",
-              "items": null,
+              "items": [
+                {
+                  "title": "Weddings",
+                  "href": "#cut-01",
+                  "body": null,
+                  "image": null,
+                  "imageAlt": null
+                },
+                {
+                  "title": "Corporate",
+                  "href": "#cut-02",
+                  "body": null,
+                  "image": null,
+                  "imageAlt": null
+                },
+                {
+                  "title": "Media",
+                  "href": "#cut-03",
+                  "body": null,
+                  "image": null,
+                  "imageAlt": null
+                }
+              ],
               "variant": null,
               "direction": null,
               "tone": null,
@@ -158,7 +180,7 @@
                   "title": "Weddings",
                   "body": "A packed floor. A night that still feels like you.",
                   "href": "/weddings",
-                  "image": "/media-files/media/weddings/owner/first-dance-dip-1600.webp",
+                  "image": "/media-files/media/worlds/weddings-1536.webp",
                   "imageAlt": "First dance dip"
                 },
                 {
@@ -285,7 +307,7 @@
                   "title": "Arena proof",
                   "body": null,
                   "href": null,
-                  "image": "/media-files/media/arena-jersey-proof.webp",
+                  "image": "/media-files/media/worlds/arena-1536.webp",
                   "imageAlt": "Arena crowd"
                 },
                 {
@@ -321,8 +343,8 @@
               "eyebrow": null,
               "headline": "Atmosphere",
               "body": null,
-              "mediaSrc": "/media-files/media/upgrade/booth-plate.webp",
-              "mediaAlt": "DJ booth plate",
+              "mediaSrc": "/media-files/media/worlds/nightlife-1536.webp",
+              "mediaAlt": "Nightlife",
               "poster": null,
               "ctaLabel": null,
               "ctaHref": null,

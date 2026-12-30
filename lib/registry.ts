@@ -1,6 +1,8 @@
 // Server-renderable implementations for every catalog entry. Semantic HTML,
 // alt/aria, lazy media. Heavy canvas/shader source components are documented
 // media/poster islands (data-island="poster") in this local preview.
+import { CinemaHome, WorldSelector } from "./cinema/CinemaHome.tsx";
+import { ShaderField } from "./cinema/ShaderField.tsx";
 import React from "react";
 import { catalogEntries, MEDIA_COMPONENTS, type SectionProps } from "./catalog.ts";
 import { NavIsland, GalleryIsland, AccordionIsland } from "./islands.ts";
@@ -89,7 +91,9 @@ const special: Record<string, (c: Ctx) => React.ReactNode> = {
   CompactPublicInquiry: booking("CompactPublicInquiry"),
   RoomsBookingAssist: booking("RoomsBookingAssist"),
   BookingDecisionAssist: ({ props: p }) => h("section", { className: "section", "data-component": "BookingDecisionAssist" }, ...head(p), cards(p), cta(p)),
-  CinemaHome: section("CinemaHome", 1),
+  CinemaHome: ({ props: p }) => h(CinemaHome, { p: {...p, mediaSrc: resolveMediaUrl(p.mediaSrc) ?? null, poster: resolveMediaUrl(p.poster) ?? null} }),
+  WorldSelector: ({ props: p }) => h(WorldSelector, { p: {...p, items: items(p).map(i=>({...i,image:resolveMediaUrl(i.image) ?? null}))} }),
+  ShaderField: ({props:p}) => h("section",{className:"atmosphere","data-component":"ShaderField"},media(p),h(ShaderField,{tone:"gold"}),...head(p)),
   WeddingsContent: section("WeddingsContent", 1),
   CorporateContent: section("CorporateContent", 1),
   ArrowMark: ({ props: p }) => h("span", { "aria-hidden": true, "data-component": "ArrowMark" }, p.direction === "down" ? "↓" : "↗"),
