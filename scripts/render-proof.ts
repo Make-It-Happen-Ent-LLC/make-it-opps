@@ -1,3 +1,4 @@
+import { parse } from "node-html-parser";
 import React from "react";
 import { renderToString } from "react-dom/server";
 import { renderSpec } from "@json-render/react/server";
@@ -11,10 +12,7 @@ for (const doc of await fileStore.list()) {
       catalog,
     }) as React.ReactElement,
   );
-  const headline = html
-    .match(/<h1\b[^>]*>(.*?)<\/h1>/s)?.[1]
-    ?.replace(/<[^>]*>/g, "")
-    .trim();
+  const headline = parse(html).querySelector("h1")?.text.trim();
   if (!headline)
     throw new Error(`Missing server-rendered heading on ${doc.route}`);
   console.log(
