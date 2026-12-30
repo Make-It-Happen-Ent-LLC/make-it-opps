@@ -3,6 +3,7 @@ import React from "react";
 import { renderToString } from "react-dom/server";
 import { renderSpec } from "@json-render/react/server";
 import { catalog } from "../lib/catalog.ts";
+import { mediaSource } from "../lib/media-url.ts";
 import { serverComponents } from "../lib/registry.ts";
 import { fileStore, publishedSpec } from "../lib/store.ts";
 for (const doc of await fileStore.list()) {
@@ -12,6 +13,8 @@ for (const doc of await fileStore.list()) {
       catalog,
     }) as React.ReactElement,
   );
+  if (mediaSource === "r2" && /(?:src|poster)="\/media-files\//.test(html))
+    throw new Error(`Unresolved public media on ${doc.route}`);
   const headline = parse(html).querySelector("h1")?.text.trim();
   if (!headline)
     throw new Error(`Missing server-rendered heading on ${doc.route}`);

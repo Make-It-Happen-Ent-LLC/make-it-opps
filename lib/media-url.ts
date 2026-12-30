@@ -21,6 +21,7 @@ export const r2MediaCount = byServeUrl.size;
 // Published specs retain their original keys. Prefer those as soon as the
 // upload is registered, without changing the published document.
 const alternatives = new Map([
+  ["weddings/owner/dancefloor-disco-1600.webp", "redesign/wedding-dance-floor-1600.webp"],
   ["weddings/owner/first-dance-dip-1600.webp", "redesign/wedding-first-dance-1600.webp"],
   ["arena-jersey-proof.webp", "selected/arena-jersey-20.jpeg"],
   ["upgrade/booth-plate.webp", "redesign/live-booth-1600.webp"],
