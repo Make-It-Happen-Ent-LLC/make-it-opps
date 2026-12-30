@@ -12,7 +12,7 @@ export interface SpecStore {
   list(): Promise<SpecDoc[]>;
   read(slug: string): Promise<SpecDoc | null>;
   saveDraft(slug: string, title: string, route: string, spec: unknown, note: string): Promise<SpecDoc>;
-  publish(slug: string): Promise<SpecDoc>;
+  publish(slug: string, expectedVersion: number): Promise<SpecDoc>;
 }
 
 export function assertValidSpec(spec: unknown) {
@@ -41,18 +41,18 @@ export const fileStore: SpecStore = {
     assertValidSpec(spec);
     const existing = await this.read(slug);
     const doc: SpecDoc = existing ?? { slug, title, route, versions: [] };
-    doc.title = title; doc.route = route;
     const version = Math.max(0, ...doc.versions.map((v) => v.version)) + 1;
     doc.versions.push({ version, status: "draft", spec, updatedAt: new Date().toISOString(), note });
     await fs.mkdir(dir, { recursive: true });
     await fs.writeFile(fileFor(slug), JSON.stringify(doc, null, 2));
     return doc;
   },
-  async publish(slug) {
+  async publish(slug, expectedVersion) {
     const doc = await this.read(slug);
     if (!doc) throw new Error(`unknown spec ${slug}`);
     const draft = [...doc.versions].reverse().find((v) => v.status === "draft");
     if (!draft) throw new Error(`no draft to publish for ${slug}`);
+    if (draft.version !== expectedVersion) throw new Error("Draft changed. Review the new version before publishing.");
     assertValidSpec(draft.spec);
     for (const v of doc.versions) if (v.status === "published") v.status = "superseded";
     draft.status = "published"; draft.updatedAt = new Date().toISOString();

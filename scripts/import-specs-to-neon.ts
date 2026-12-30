@@ -20,8 +20,8 @@ for (const doc of await fileStore.list()) {
     console.log(doc.slug, "already published v" + existingPublished.version, "(skip)");
     continue;
   }
-  await specStore.saveDraft(doc.slug, doc.title, doc.route, filePublished!.spec, "import from local specs/ (Lane A)");
-  const after = await specStore.publish(doc.slug);
+  const saved = await specStore.saveDraft(doc.slug, doc.title, doc.route, filePublished!.spec, "import from local specs/ (Lane A)");
+  const after = await specStore.publish(doc.slug, saved.versions.at(-1)!.version);
   console.log(doc.slug, "published v" + publishedSpec(after)?.version);
 }
 console.log("neon specs:", (await specStore.list()).map((d) => `${d.slug}@v${publishedSpec(d)?.version}`).join(" "));

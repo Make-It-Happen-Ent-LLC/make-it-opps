@@ -137,14 +137,14 @@ log("anon sees draft spec?", await dataApi(`specs?select=slug&slug=eq.${slug}`, 
 const specIdRows = await qSubject("select id from render.specs where slug=$1", [slug]);
 const specId = specIdRows[0]?.id;
 log("anon sees draft versions?", await dataApi(`spec_versions?select=version,state&spec_id=eq.${specId}`, anon.jwt));
-const pub1 = await specStore.publish(slug);
+const pub1 = await specStore.publish(slug, 1);
 log("roundtrip publish1", pub1.versions.map(v=>`v${v.version}:${v.status}`));
 log("anon sees published spec?", await dataApi(`specs?select=slug,current_published_version&slug=eq.${slug}`, anon.jwt));
 log("anon sees published version?", await dataApi(`spec_versions?select=version,state&spec_id=eq.${specId}`, anon.jwt));
 const draft2 = await specStore.saveDraft(slug, "Neon Audit Proof (throwaway)", `/blog/${slug}`, specJson, "lane-b audit proof draft v2");
 log("roundtrip draft2", draft2.versions.map(v=>`v${v.version}:${v.status}`));
 log("anon during draft2 (must be v1 published only)", await dataApi(`spec_versions?select=version,state&spec_id=eq.${specId}&order=version`, anon.jwt));
-const pub2 = await specStore.publish(slug);
+const pub2 = await specStore.publish(slug, 2);
 log("roundtrip publish2 (v1 archived, one published)", pub2.versions.map(v=>`v${v.version}:${v.status}`));
 log("anon after publish2", await dataApi(`spec_versions?select=version,state&spec_id=eq.${specId}&order=version`, anon.jwt));
 log("db pointer", await qSubject("select slug,current_draft_version,current_published_version from render.specs where slug=$1", [slug]));

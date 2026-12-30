@@ -41,16 +41,12 @@ menu (SiteHeader), carousel (PhotoGallery/MediaGallery), accordion
 8 specs in `specs/` (home, weddings, corporate, media, blog, two blog posts,
 booking), each with draft/published versions. `/dashboard`: spec list,
 server-rendered preview (`renderSpec` from `@json-render/react/server`),
-agent chat. Agent: AI SDK ToolLoopAgent with typed tools
-list_specs/read_spec/save_spec_draft/publish_spec (catalog-validated).
-Model auth: Vercel project OIDC (`VERCEL_OIDC_TOKEN`, name only; local via
-`vercel link` + env pull, platform-injected when deployed). No static
-gateway key, same rule as production DJ YS repo. Default model
-`zai/glm-5.3-flash` (Token Pass featured; team gateway credit balance is
-zero) — override via `DJYS_PREVIEW_MODEL`. With no auth present, a
-deterministic local fallback executes the same tools and is labeled as
-fallback in UI + API. Publish = version flip; preview/site update with
-no redeploy.
+Eve is the only editor. The model is pinned to `zai/glm-5.3-flash` through Vercel OIDC.
+Publication requires approval for the exact draft version. A newer draft requires fresh review.
+
+For deployed staff access set `NEON_AUTH_BASE_URL`, `NEON_AUTH_COOKIE_SECRET` (at least 32 characters), and `DJYS_STAFF_IDS` (comma-separated Neon Auth user IDs). Staff also need tenant membership in Neon. `DJYS_AGENT_SUBJECT` is for local development only.
+
+Run `node scripts/check-source.ts <source-ref>` with the original site commit available to audit coverage.
 
 ## Eve dashboard agent
 

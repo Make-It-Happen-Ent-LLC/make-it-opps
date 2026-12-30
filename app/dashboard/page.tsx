@@ -1,17 +1,20 @@
+import { Login } from "./login";
+import { staffId } from "../../lib/staff";
 import { publishedSpec, draftSpec } from "../../lib/store";
-import { specStore, specStoreBackend } from "../../lib/spec-store";
+import { staffStore, specStoreBackend } from "../../lib/spec-store";
 import { renderSlug } from "../../lib/render-page";
-import { hasGatewayKey } from "../../lib/agent";
 import { catalogComponentNames } from "../../lib/catalog";
 import media from "../../lib/media-registry.json";
 import { mediaSource, r2MediaCount } from "../../lib/media-url";
-import { ChatPanel } from "./chat";
 import { EveChatPanel } from "./eve-chat";
 export const dynamic = "force-dynamic";
-export default async function Dashboard({ searchParams }: { searchParams: Promise<{ spec?: string; version?: string }> }) {
+export default async function Dashboard({ searchParams }: { searchParams: Promise<{ spec?: string; version?: string; failed?: string }> }) {
   const { spec = "home", version = "draft" } = await searchParams;
+  const id = process.env.NODE_ENV === "production" ? await staffId() : undefined;
+  if (id === null) return <Login failed={!!(await searchParams).failed} />;
+  const specStore = staffStore(id);
   const docs = await specStore.list();
-  const preview = await renderSlug(spec, version === "published" ? "published" : "draft");
+  const preview = await renderSlug(spec, version === "published" ? "published" : "draft", specStore);
   return (
     <main className="dash">
       <div className="panel">
@@ -29,7 +32,6 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         <p><a href="/">Open site preview →</a></p>
       </div>
       <div className="preview" aria-label={`Preview of ${spec} (${version})`}>{preview}</div>
-      <ChatPanel fallback={!hasGatewayKey()} />
       {process.env.DJYS_EVE_ENABLED === "true" ? (
         <EveChatPanel />
       ) : (

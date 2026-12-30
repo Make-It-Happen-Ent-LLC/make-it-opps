@@ -28,7 +28,6 @@ function db(): Pool {
   return pool;
 }
 
-const subject = () => process.env.DJYS_AGENT_SUBJECT ?? "";
 
 type Row = {
   slug: string; title: string; route: string | null;
@@ -63,6 +62,8 @@ const SELECT_DOCS = `
   left join render.spec_versions v on v.spec_id = s.id
   where t.slug = $1 and p.slug = $2 and s.status = 'active'`;
 
+export function neonFor(id: string): SpecStore {
+const subject = () => id;
 async function withSubject<T>(fn: (q: (sql: string, params?: unknown[]) => Promise<{ rows: never[] }>) => Promise<T>): Promise<T> {
   const client = await db().connect();
   try {
@@ -79,7 +80,7 @@ async function withSubject<T>(fn: (q: (sql: string, params?: unknown[]) => Promi
   }
 }
 
-export const neonStore: SpecStore = {
+return  {
   async list() {
     return withSubject(async (q) => {
       const { rows } = await q(`${SELECT_DOCS} order by s.slug, v.version`, [TENANT_SLUG, PROJECT_SLUG]);
@@ -94,7 +95,7 @@ export const neonStore: SpecStore = {
   },
   async saveDraft(slug, title, route, spec, note) {
     assertValidSpec(spec);
-    if (!subject()) throw new Error("DJYS_AGENT_SUBJECT not set: draft writes need a tenant-member subject (RLS)");
+    if (!subject()) throw new Error("No staff subject: draft writes need a tenant-member subject (RLS)");
     const checksum = createHash("sha256").update(JSON.stringify(spec)).digest("hex");
     const kind = slug.startsWith("blog") ? "blog" : "page";
     await withSubject(async (q) => {
@@ -104,7 +105,7 @@ export const neonStore: SpecStore = {
          from render.tenants t join render.projects p on p.tenant_id = t.id
          where t.slug = $1 and p.slug = $2
          on conflict (project_id, slug) do update
-           set title = excluded.title, route = excluded.route, updated_at = now()
+           set updated_at = now()
          returning id, tenant_id, project_id`,
         [TENANT_SLUG, PROJECT_SLUG, slug, kind, title, route, CATALOG_NAME, CATALOG_VERSION, subject()],
       );
@@ -125,8 +126,8 @@ export const neonStore: SpecStore = {
     if (!doc) throw new Error(`spec ${slug} vanished after draft save`);
     return doc;
   },
-  async publish(slug) {
-    if (!subject()) throw new Error("DJYS_AGENT_SUBJECT not set: publish needs a tenant-member subject (RLS)");
+  async publish(slug, expectedVersion) {
+    if (!subject()) throw new Error("No staff subject: publish needs a tenant-member subject (RLS)");
     await withSubject(async (q) => {
       const found = await q(
         `select s.id, v.version as draft_version, v.spec as draft_spec
@@ -137,12 +138,13 @@ export const neonStore: SpecStore = {
            on v.spec_id = s.id and v.state = 'draft'
          where t.slug = $1 and p.slug = $2 and s.slug = $3
          order by v.version desc nulls last
-         limit 1`,
+         limit 1 for update of s`,
         [TENANT_SLUG, PROJECT_SLUG, slug],
       );
       const row = (found.rows as { id: string; draft_version: number | null; draft_spec: unknown }[])[0];
       if (!row) throw new Error(`unknown spec ${slug}`);
       if (row.draft_version == null) throw new Error(`no draft to publish for ${slug}`);
+      if (row.draft_version !== expectedVersion) throw new Error("Draft changed. Review the new version before publishing.");
       // Validate the exact draft row being published, inside the same
       // transaction (no separate read that could race a newer draft).
       assertValidSpec(row.draft_spec);
@@ -154,3 +156,4 @@ export const neonStore: SpecStore = {
     return doc;
   },
 };
+}

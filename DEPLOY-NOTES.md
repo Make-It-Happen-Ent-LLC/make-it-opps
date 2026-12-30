@@ -29,22 +29,7 @@ Standalone DJ YS product. No factory/Port dependency. Production
   `VERCEL_OIDC_TOKEN` (name only) into local `.env.local` (gitignored).
   Deployed on Vercel, the platform injects `VERCEL_OIDC_TOKEN`
   automatically — no env var to set.
-- `lib/agent.ts`: explicit `createGateway({ apiKey: <OIDC token> })`,
-  same pattern as production booking-decision route.
-- **Credit finding:** first call with `google/gemini-2.5-flash-lite`
-  failed: team AI Gateway credit balance is zero; Token Pass only covers
-  featured open-weight models. Default model is therefore
-  **`zai/glm-5.3-flash`** (Token Pass featured, already-paid allowance, no
-  new spend). Override with `DJYS_PREVIEW_MODEL` env name; switch back to
-  `google/gemini-2.5-flash-lite` after a gateway credit top-up
-  (Johnny spend decision; top-up URL was in the gateway error).
-- **Proof (2026-12-30, local preview :4317):** `POST /api/agent`
-  "add blog post…" → `mode:"gateway"`, 3 steps, draft
-  `blog-first-dance-tips` v1 saved catalog-validated; second call
-  published v1; `GET /blog/first-dance-tips` 200 with the model-written
-  headline/body. No redeploy.
-- Deterministic fallback remains only as the labeled no-auth state
-  (UI + API say "fallback"); with OIDC present it is not used.
+- The legacy agent endpoint is retired. Eve uses only the Token Pass model through Vercel OIDC.
 
 ## Eve (latest, integrated)
 
@@ -53,7 +38,7 @@ Standalone DJ YS product. No factory/Port dependency. Production
   satisfies eve peer `^7.1.20`. Official scaffold: `eve init .`.
 - `agent/` dashboard agent: `defineAgent({ tool:false,
   defaultTools:false, model:"zai/glm-5.3-flash" })`, instructions,
-  channel `vercelOidc()+localDev()`, `uploadPolicy:"disabled"`, 4 typed
+  channel `localDev() in development and Neon Auth in production`, `uploadPolicy:"disabled"`, 4 typed
   tools (`list_specs/read_spec/save_spec_draft/publish_spec`) wrapping the
   same `specStore` as the AI SDK agent; `publish_spec` has
   `approval: always()`.
@@ -96,11 +81,7 @@ Caveats for a deployed preview:
 - Spec store: Neon when `DATABASE_AUTHENTICATED_URL` set; local JSON files
   in dev only. Production without the env var now fails closed instead of
   silently serving/writing file specs (Lane B audit, 2026-12-30).
-- Write routes (`POST /api/agent`, `POST /api/specs`) fail closed in
-  production unless `DJYS_DASHBOARD_WRITE_TOKEN` is set and sent as
-  `x-djys-write-token` (`lib/write-guard.ts`). The dashboard page itself is
-  still readable on a deployed preview (drafts visible) — staff Neon Auth
-  sessions replace both before any public deployment.
+- Legacy write routes return 401 in production. See README for staff session configuration.
 
 ## Repo / PR
 
