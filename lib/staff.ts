@@ -15,5 +15,5 @@ export async function staffId() {
   if (!auth) return null;
   const session = await auth.getSession();
   const id = session.data?.user.id;
-  return id && allowedStaff(id) ? id : null;
+  return session.data?.user.emailVerified && id && allowedStaff(id) ? id : null;
 }

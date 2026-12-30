@@ -8,10 +8,10 @@ import media from "../../lib/media-registry.json";
 import { mediaSource, r2MediaCount } from "../../lib/media-url";
 import { EveChatPanel } from "./eve-chat";
 export const dynamic = "force-dynamic";
-export default async function Dashboard({ searchParams }: { searchParams: Promise<{ spec?: string; version?: string; failed?: string }> }) {
+export default async function Dashboard({ searchParams }: { searchParams: Promise<{ spec?: string; version?: string; code?: string; failed?: string }> }) {
   const { spec = "home", version = "draft" } = await searchParams;
   const id = process.env.NODE_ENV === "production" ? await staffId() : undefined;
-  if (id === null) return <Login failed={!!(await searchParams).failed} />;
+  if (id === null) return <Login code={!!(await searchParams).code} failed={!!(await searchParams).failed} />;
   const specStore = staffStore(id);
   const docs = await specStore.list();
   const preview = await renderSlug(spec, version === "published" ? "published" : "draft", specStore);

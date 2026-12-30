@@ -54,13 +54,16 @@ function toDocs(rows: Row[]): SpecDoc[] {
   return [...docs.values()].sort((a, b) => a.slug.localeCompare(b.slug));
 }
 
+// Anonymous readers cannot see render.tenants. Scope by configured UUID
+// without opening the tenant directory or using a staff identity.
+const tenantId = process.env.DJYS_TENANT_ID;
 const SELECT_DOCS = `
   select s.slug, s.title, s.route, v.version, v.state, v.spec, v.note, v.created_at
   from render.specs s
   join render.projects p on p.id = s.project_id
-  join render.tenants t on t.id = s.tenant_id
+  ${tenantId ? "" : "join render.tenants t on t.id = s.tenant_id"}
   left join render.spec_versions v on v.spec_id = s.id
-  where t.slug = $1 and p.slug = $2 and s.status = 'active'`;
+  where ${tenantId ? "s.tenant_id = $1::uuid" : "t.slug = $1"} and p.slug = $2 and s.status = 'active'`;
 
 export function neonFor(id: string): SpecStore {
 const subject = () => id;
@@ -83,13 +86,13 @@ async function withSubject<T>(fn: (q: (sql: string, params?: unknown[]) => Promi
 return  {
   async list() {
     return withSubject(async (q) => {
-      const { rows } = await q(`${SELECT_DOCS} order by s.slug, v.version`, [TENANT_SLUG, PROJECT_SLUG]);
+      const { rows } = await q(`${SELECT_DOCS} order by s.slug, v.version`, [tenantId || TENANT_SLUG, PROJECT_SLUG]);
       return toDocs(rows as Row[]);
     });
   },
   async read(slug) {
     return withSubject(async (q) => {
-      const { rows } = await q(`${SELECT_DOCS} and s.slug = $3 order by v.version`, [TENANT_SLUG, PROJECT_SLUG, slug]);
+      const { rows } = await q(`${SELECT_DOCS} and s.slug = $3 order by v.version`, [tenantId || TENANT_SLUG, PROJECT_SLUG, slug]);
       return toDocs(rows as Row[])[0] ?? null;
     });
   },

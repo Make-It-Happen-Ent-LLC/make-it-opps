@@ -13,7 +13,7 @@ const staff: AuthFn = async (request) => {
   if (!response.ok) return null;
   const data = await response.json();
   const id = data?.user?.id;
-  if (typeof id !== "string" || !id || data?.session?.userId !== id ||
+  if (data?.user?.emailVerified !== true || typeof id !== "string" || !id || data?.session?.userId !== id ||
       !process.env.DJYS_STAFF_IDS?.split(",").some(value => value.trim() === id)) return null;
   return { authenticator: "neon", principalId: id, subject: id,
     principalType: "user", attributes: {} };
