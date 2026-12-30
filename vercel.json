@@ -8,11 +8,11 @@
       "installEnv": {}
     }
   },
-  "ignoreCommand": "node scripts/ignore-vercel-build.mjs",
   "git": {
     "deploymentEnabled": {
       "ci/djys-vercel-native-20261222": false,
       "ci/djys-vercel-schema-fix": false
     }
-  }
+  },
+  "ignoreCommand": "node scripts/ignore-vercel-build.mjs"
 }
