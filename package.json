@@ -13,6 +13,8 @@
     "eve:build": "eve build",
     "eve:info": "eve info",
     "bootstrap": "npm ci",
+    "factory:bootstrap": "npm run bootstrap",
+    "factory:verify": "npm run verify",
     "verify": "node scripts/check-no-factory.mjs && npm run validate && npm run proof && npm run typecheck && npm run build",
     "typecheck": "tsc --noEmit"
   },
