@@ -5,7 +5,8 @@ import assert from "node:assert";
 import { catalog, catalogActionNames, catalogPropKeys, props } from "../lib/catalog.ts";
 import { isStaffEmail, isStaffId, parseStaffIds } from "../lib/staff-allowlist.ts";
 import { dataApiConfig } from "../lib/data-api.ts";
-import { leadInput, leadRow, submitLead } from "../lib/leads.ts";
+import { leadInput, leadRow, submitLead, submitLeadDirect } from "../lib/leads.ts";
+import { leadsDbConfig, leadsDbHealth, type LeadTx } from "../lib/leads-db.ts";
 
 const spec = (type: string, p: object, on?: object) => ({
   root: "x",
@@ -88,4 +89,56 @@ process.env.NEON_DATA_API_URL = stale.NEON_DATA_API_URL;
 const blocked = await submitLead(good, mockFetch);
 assert.ok(!blocked.ok && blocked.status === 503, "stale Data API env blocks lead submit");
 console.log("booking leads ok");
+
+// --- leads direct PG (option 3; mocked tx — no network, no DB) ---
+const leadsUrl = "postgresql://render_leads:pw@ep-weathered-heart-bo6o48j6.c-2.us-east-2.aws.neon.tech/neondb?sslmode=require";
+assert.ok(leadsDbConfig({ DJYS_LEADS_DATABASE_URL: leadsUrl, NEON_AUTH_BASE_URL: same.NEON_AUTH_BASE_URL }).ok, "same-branch render_leads ok");
+assert.ok(!leadsDbConfig({ NEON_AUTH_BASE_URL: same.NEON_AUTH_BASE_URL }).ok, "missing direct env not ok");
+const staleDb = leadsDbConfig({ DJYS_LEADS_DATABASE_URL: leadsUrl.replace("ep-weathered-heart-bo6o48j6", "ep-wispy-band-bnaskaxs"), NEON_AUTH_BASE_URL: same.NEON_AUTH_BASE_URL });
+assert.ok(!staleDb.ok && staleDb.configured, "stale-branch direct env fails closed");
+for (const badUser of ["render_app", "neondb_owner"]) {
+  const c = leadsDbConfig({ DJYS_LEADS_DATABASE_URL: leadsUrl.replace("render_leads", badUser), NEON_AUTH_BASE_URL: same.NEON_AUTH_BASE_URL });
+  assert.ok(!c.ok && c.configured, `${badUser} credential rejected for public leads`);
+}
+assert.ok(!leadsDbConfig({ DJYS_LEADS_DATABASE_URL: leadsUrl }).ok, "missing branch anchor fails closed");
+
+// fake transaction runner: records statements, canned project row
+const stmts: { sql: string; params?: unknown[] }[] = [];
+const fakeTx = (insertError?: { code: string }): LeadTx => async (fn) =>
+  fn(async (sql, params) => {
+    stmts.push({ sql, params });
+    if (sql.includes("from render.projects")) return { rows: [{ id: "project-uuid" }], rowCount: 1 };
+    if (sql.includes("insert into render.leads")) {
+      if (insertError) throw Object.assign(new Error("db detail must not leak"), insertError);
+      return { rows: [], rowCount: 1 };
+    }
+    if (sql.includes("count(*)")) return { rows: [{ n: 8 }], rowCount: 1 };
+    return { rows: [], rowCount: 0 };
+  });
+stmts.length = 0;
+assert.deepEqual(await submitLeadDirect(good, "tenant-uuid", "dj-ys-site", fakeTx()), { ok: true, duplicate: false });
+const ins = stmts.find((s) => s.sql.includes("insert into render.leads"));
+assert.ok(ins && ins.sql.includes("'new'") && !/returning|on conflict/i.test(ins.sql), "fixed insert, stage new, no read-back");
+assert.ok(!/owner_subject|estimated_value|promo_id/.test(ins!.sql), "caller cannot set owner/value/promo");
+assert.equal((ins!.params as unknown[])[4], "ada@example.com", "parameterized email");
+assert.ok(!stmts.some((s) => /update|delete/i.test(s.sql)), "no update/delete path");
+// duplicate submission_key (23505) -> ok duplicate; other DB error -> 502, no leak
+assert.deepEqual(await submitLeadDirect(good, "tenant-uuid", "dj-ys-site", fakeTx({ code: "23505" })), { ok: true, duplicate: true });
+const dbFail = await submitLeadDirect(good, "tenant-uuid", "dj-ys-site", fakeTx({ code: "42501" }));
+assert.ok(!dbFail.ok && dbFail.status === 502 && !dbFail.error.includes("db detail"), "DB error mapped, not leaked");
+// routing: direct env set -> direct path, Data API never called
+process.env.DJYS_LEADS_DATABASE_URL = leadsUrl;
+process.env.NEON_AUTH_BASE_URL = same.NEON_AUTH_BASE_URL;
+calls.length = 0;
+assert.deepEqual(await submitLead(good, mockFetch, { tx: fakeTx() }), { ok: true, duplicate: false });
+assert.equal(calls.length, 0, "direct path makes no Data API request");
+// set-but-stale direct env -> 503, no fallthrough to Data API
+process.env.DJYS_LEADS_DATABASE_URL = leadsUrl.replace("ep-weathered-heart-bo6o48j6", "ep-wispy-band-bnaskaxs");
+const staleBlocked = await submitLead(good, mockFetch, { tx: fakeTx() });
+assert.ok(!staleBlocked.ok && staleBlocked.status === 503 && calls.length === 0, "stale direct env blocks, no fallback");
+// health: anon published-spec count via direct PG
+process.env.DJYS_LEADS_DATABASE_URL = leadsUrl;
+assert.deepEqual(await leadsDbHealth(fakeTx()), { configured: true, ok: true, detail: "direct PG anon read ok", publishedSpecs: 8 });
+delete process.env.DJYS_LEADS_DATABASE_URL;
+console.log("booking leads direct-PG ok");
 console.log("UNIT PROOF OK");

@@ -14,7 +14,9 @@ export type DataApiConfig =
   | { ok: true; apiUrl: string; authBaseUrl: string }
   | { ok: false; reason: string };
 
-function endpointId(url: string): string | null {
+/** Neon branch endpoint prefix (`ep-<words>-<id>`) of a branch URL — the
+ *  shared stale-branch guard anchor (Data API, Auth, direct-PG leads). */
+export function neonEndpointId(url: string): string | null {
   try {
     const host = new URL(url).hostname;
     const m = host.match(/^(ep-[a-z]+-[a-z]+-[a-z0-9]+)/);
@@ -38,8 +40,8 @@ export function dataApiConfig(env: Record<string, string | undefined> = process.
   const expected = env.NEON_DATA_API_EXPECTED_HOST;
   if (expected && apiHost !== expected)
     return { ok: false, reason: "NEON_DATA_API_URL host does not match NEON_DATA_API_EXPECTED_HOST (stale branch env?)" };
-  const apiEp = endpointId(apiUrl);
-  const authEp = endpointId(authBaseUrl);
+  const apiEp = neonEndpointId(apiUrl);
+  const authEp = neonEndpointId(authBaseUrl);
   if (apiEp && authEp && apiEp !== authEp)
     return { ok: false, reason: "NEON_DATA_API_URL and NEON_AUTH_BASE_URL are on different Neon branches (stale branch env?)" };
   return { ok: true, apiUrl, authBaseUrl };

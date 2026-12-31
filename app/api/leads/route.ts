@@ -1,6 +1,7 @@
-// Public booking inquiry endpoint. Validates, rate-limits per IP, and
-// inserts into render.leads via the Data API anonymous role (lib/leads.ts).
-// No customer data is logged; responses never echo the submission.
+// Public booking inquiry endpoint. Validates, rate-limits per IP, caps
+// body size, and inserts into render.leads as anonymous (direct PG via
+// render_leads, Data API fallback — lib/leads.ts). No customer data is
+// logged; responses never echo the submission.
 import { leadInput, submitLead } from "../../../lib/leads";
 
 export const dynamic = "force-dynamic";
@@ -21,6 +22,9 @@ export async function POST(request: Request) {
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
   if (rateLimited(ip))
     return Response.json({ ok: false, error: "Too many inquiries. Please wait a few minutes." }, { status: 429 });
+  // Form payload is a few hundred bytes; anything large is not a lead.
+  if (Number(request.headers.get("content-length") ?? 0) > 16_384)
+    return Response.json({ ok: false, error: "Request too large" }, { status: 413 });
   let raw: unknown;
   try {
     raw = await request.json();
