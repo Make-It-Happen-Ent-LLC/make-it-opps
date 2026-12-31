@@ -7,6 +7,7 @@ import { isStaffEmail, isStaffId, parseStaffIds } from "../lib/staff-allowlist.t
 import { dataApiConfig } from "../lib/data-api.ts";
 import { leadInput, leadRow, submitLead, submitLeadDirect } from "../lib/leads.ts";
 import { leadsDbConfig, leadsDbHealth, type LeadTx } from "../lib/leads-db.ts";
+import { gaMeasurementId } from "../lib/analytics.ts";
 
 const spec = (type: string, p: object, on?: object) => ({
   root: "x",
@@ -141,4 +142,12 @@ process.env.DJYS_LEADS_DATABASE_URL = leadsUrl;
 assert.deepEqual(await leadsDbHealth(fakeTx()), { configured: true, ok: true, detail: "direct PG anon read ok", publishedSpecs: 8 });
 delete process.env.DJYS_LEADS_DATABASE_URL;
 console.log("booking leads direct-PG ok");
+// --- analytics: GA env-gated, never a fake ID ---
+assert.equal(gaMeasurementId({}), null, "GA unset -> no gtag");
+assert.equal(gaMeasurementId({ NEXT_PUBLIC_GA_MEASUREMENT_ID: "" }), null);
+assert.equal(gaMeasurementId({ NEXT_PUBLIC_GA_MEASUREMENT_ID: "UA-123" }), null, "non-GA4 id rejected");
+assert.equal(gaMeasurementId({ NEXT_PUBLIC_GA_MEASUREMENT_ID: "G-ABC123XYZ0" }), "G-ABC123XYZ0");
+assert.equal(gaMeasurementId({ NEXT_PUBLIC_GA_MEASUREMENT_ID: " G-ABC123XYZ0 " }), "G-ABC123XYZ0");
+assert.equal(gaMeasurementId({ NEXT_PUBLIC_GA_MEASUREMENT_ID: "G-ABC';evil()" }), null, "injection-shaped id rejected");
+console.log("analytics GA gate ok");
 console.log("UNIT PROOF OK");
