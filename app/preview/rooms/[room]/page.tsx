@@ -1,2 +1,0 @@
-import { notFound, permanentRedirect } from 'next/navigation';
-export default async function LegacyRoom({ params }: { params: Promise<{ room: string }> }) { const { room } = await params; const paths: Record<string, string> = { arena: '/sports', weddings: '/weddings', live: '/live', corporate: '/corporate-events', music: '/music', about: '/about', company: '/make-it-happen', assist: '/rooms/assist' }; if (!Object.hasOwn(paths, room)) notFound(); permanentRedirect(paths[room]); }

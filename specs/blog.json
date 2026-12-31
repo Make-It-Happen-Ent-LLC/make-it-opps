@@ -1,0 +1,200 @@
+{
+  "slug": "blog",
+  "title": "Blog",
+  "route": "/blog",
+  "versions": [
+    {
+      "version": 1,
+      "status": "published",
+      "spec": {
+        "root": "root",
+        "elements": {
+          "root": {
+            "type": "RootLayout",
+            "props": {
+              "eyebrow": null,
+              "headline": null,
+              "body": null,
+              "mediaSrc": null,
+              "mediaAlt": null,
+              "poster": null,
+              "ctaLabel": null,
+              "ctaHref": null,
+              "items": null,
+              "variant": null,
+              "direction": null,
+              "tone": null,
+              "kind": null,
+              "context": null,
+              "routeKey": null,
+              "initialEventType": null,
+              "eventLabel": null,
+              "activePath": null,
+              "brand": null,
+              "label": null,
+              "captions": null,
+              "mobileSrc": null,
+              "category": null,
+              "showCredentialAssets": null,
+              "progress": null
+            },
+            "children": [
+              "header",
+              "hero",
+              "list",
+              "footer"
+            ]
+          },
+          "header": {
+            "type": "SiteHeader",
+            "props": {
+              "eyebrow": null,
+              "headline": null,
+              "body": null,
+              "mediaSrc": null,
+              "mediaAlt": null,
+              "poster": null,
+              "ctaLabel": null,
+              "ctaHref": null,
+              "items": null,
+              "variant": null,
+              "direction": null,
+              "tone": null,
+              "kind": null,
+              "context": null,
+              "routeKey": null,
+              "initialEventType": null,
+              "eventLabel": null,
+              "activePath": "/",
+              "brand": null,
+              "label": null,
+              "captions": null,
+              "mobileSrc": null,
+              "category": null,
+              "showCredentialAssets": null,
+              "progress": null
+            },
+            "children": []
+          },
+          "footer": {
+            "type": "SiteFooter",
+            "props": {
+              "eyebrow": null,
+              "headline": null,
+              "body": null,
+              "mediaSrc": null,
+              "mediaAlt": null,
+              "poster": null,
+              "ctaLabel": null,
+              "ctaHref": null,
+              "items": null,
+              "variant": null,
+              "direction": null,
+              "tone": null,
+              "kind": null,
+              "context": null,
+              "routeKey": null,
+              "initialEventType": null,
+              "eventLabel": null,
+              "activePath": null,
+              "brand": null,
+              "label": null,
+              "captions": null,
+              "mobileSrc": null,
+              "category": null,
+              "showCredentialAssets": null,
+              "progress": null
+            },
+            "children": []
+          },
+          "hero": {
+            "type": "BlogIndexPage",
+            "props": {
+              "eyebrow": "FIELD NOTES",
+              "headline": "Notes from the booth",
+              "body": "Ceremony cues, first dances, game presentation, and the moments in between.",
+              "mediaSrc": null,
+              "mediaAlt": null,
+              "poster": null,
+              "ctaLabel": null,
+              "ctaHref": null,
+              "items": null,
+              "variant": null,
+              "direction": null,
+              "tone": null,
+              "kind": null,
+              "context": null,
+              "routeKey": null,
+              "initialEventType": null,
+              "eventLabel": null,
+              "activePath": null,
+              "brand": null,
+              "label": null,
+              "captions": null,
+              "mobileSrc": null,
+              "category": null,
+              "showCredentialAssets": null,
+              "progress": null
+            },
+            "children": []
+          },
+          "list": {
+            "type": "VerticalEditorial",
+            "props": {
+              "eyebrow": null,
+              "headline": "Latest",
+              "body": null,
+              "mediaSrc": null,
+              "mediaAlt": null,
+              "poster": null,
+              "ctaLabel": null,
+              "ctaHref": null,
+              "items": [
+                {
+                  "title": "The wedding music cues worth writing down",
+                  "body": "A short list for your planner and DJ: what starts each song, who calls it, and when to fade.",
+                  "href": "/blog/wedding-music-cues-to-write-down",
+                  "image": "/media-files/media/field-notes/packed-club.webp",
+                  "imageAlt": "Packed club"
+                },
+                {
+                  "title": "Run of show for company events",
+                  "body": "Cues, owners, and handoffs for corporate production.",
+                  "href": "/blog",
+                  "image": "/media-files/media/field-notes/arena-booth.webp",
+                  "imageAlt": "Arena booth"
+                },
+                {
+                  "title": "Arena warmups, stoppages and intermissions",
+                  "body": "Music and timing from behind the decks.",
+                  "href": "/blog",
+                  "image": "/media-files/media/field-notes/soundset-stage.webp",
+                  "imageAlt": "Stage"
+                }
+              ],
+              "variant": null,
+              "direction": null,
+              "tone": null,
+              "kind": null,
+              "context": null,
+              "routeKey": null,
+              "initialEventType": null,
+              "eventLabel": null,
+              "activePath": null,
+              "brand": null,
+              "label": null,
+              "captions": null,
+              "mobileSrc": null,
+              "category": "weddings",
+              "showCredentialAssets": null,
+              "progress": null
+            },
+            "children": []
+          }
+        }
+      },
+      "updatedAt": "2026-12-30T00:00:00.000Z",
+      "note": "initial local preview spec from source copy"
+    }
+  ]
+}

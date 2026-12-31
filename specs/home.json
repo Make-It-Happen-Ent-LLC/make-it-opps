@@ -1,0 +1,408 @@
+{
+  "slug": "home",
+  "title": "Home",
+  "route": "/",
+  "versions": [
+    {
+      "version": 1,
+      "status": "published",
+      "spec": {
+        "root": "root",
+        "elements": {
+          "root": {
+            "type": "RootLayout",
+            "props": {
+              "eyebrow": null,
+              "headline": null,
+              "body": null,
+              "mediaSrc": null,
+              "mediaAlt": null,
+              "poster": null,
+              "ctaLabel": null,
+              "ctaHref": null,
+              "items": null,
+              "variant": null,
+              "direction": null,
+              "tone": null,
+              "kind": null,
+              "context": null,
+              "routeKey": null,
+              "initialEventType": null,
+              "eventLabel": null,
+              "activePath": null,
+              "brand": null,
+              "label": null,
+              "captions": null,
+              "mobileSrc": null,
+              "category": null,
+              "showCredentialAssets": null,
+              "progress": null
+            },
+            "children": [
+              "header",
+              "hero",
+              "worlds",
+              "creds",
+              "gallery",
+              "shader",
+              "book",
+              "footer"
+            ]
+          },
+          "header": {
+            "type": "SiteHeader",
+            "props": {
+              "eyebrow": null,
+              "headline": null,
+              "body": null,
+              "mediaSrc": null,
+              "mediaAlt": null,
+              "poster": null,
+              "ctaLabel": null,
+              "ctaHref": null,
+              "items": null,
+              "variant": null,
+              "direction": null,
+              "tone": null,
+              "kind": null,
+              "context": null,
+              "routeKey": null,
+              "initialEventType": null,
+              "eventLabel": null,
+              "activePath": "/",
+              "brand": null,
+              "label": null,
+              "captions": null,
+              "mobileSrc": null,
+              "category": null,
+              "showCredentialAssets": null,
+              "progress": null
+            },
+            "children": []
+          },
+          "footer": {
+            "type": "SiteFooter",
+            "props": {
+              "eyebrow": null,
+              "headline": null,
+              "body": null,
+              "mediaSrc": null,
+              "mediaAlt": null,
+              "poster": null,
+              "ctaLabel": null,
+              "ctaHref": null,
+              "items": null,
+              "variant": null,
+              "direction": null,
+              "tone": null,
+              "kind": null,
+              "context": null,
+              "routeKey": null,
+              "initialEventType": null,
+              "eventLabel": null,
+              "activePath": null,
+              "brand": null,
+              "label": null,
+              "captions": null,
+              "mobileSrc": null,
+              "category": null,
+              "showCredentialAssets": null,
+              "progress": null
+            },
+            "children": []
+          },
+          "hero": {
+            "type": "CinemaHome",
+            "props": {
+              "eyebrow": "Minneapolis / Saint Paul",
+              "headline": "Every night has a pulse.",
+              "body": "Jordan Townsend / Make It Happen Entertainment",
+              "mediaSrc": "/media-files/media/arena-hero-original-720.mp4",
+              "mediaAlt": "DJ YS arena hero film",
+              "poster": "/media-files/media/arena-hero-poster.jpg",
+              "ctaLabel": "Tell me about yours",
+              "ctaHref": "/booking",
+              "items": [
+                {
+                  "title": "Weddings",
+                  "href": "#cut-01",
+                  "body": null,
+                  "image": null,
+                  "imageAlt": null
+                },
+                {
+                  "title": "Corporate",
+                  "href": "#cut-02",
+                  "body": null,
+                  "image": null,
+                  "imageAlt": null
+                },
+                {
+                  "title": "Media",
+                  "href": "#cut-03",
+                  "body": null,
+                  "image": null,
+                  "imageAlt": null
+                }
+              ],
+              "variant": null,
+              "direction": null,
+              "tone": null,
+              "kind": null,
+              "context": null,
+              "routeKey": null,
+              "initialEventType": null,
+              "eventLabel": null,
+              "activePath": null,
+              "brand": null,
+              "label": null,
+              "captions": null,
+              "mobileSrc": null,
+              "category": null,
+              "showCredentialAssets": null,
+              "progress": null
+            },
+            "children": []
+          },
+          "worlds": {
+            "type": "WorldSelector",
+            "props": {
+              "eyebrow": null,
+              "headline": "Choose your room",
+              "body": null,
+              "mediaSrc": null,
+              "mediaAlt": null,
+              "poster": null,
+              "ctaLabel": null,
+              "ctaHref": null,
+              "items": [
+                {
+                  "title": "Weddings",
+                  "body": "A packed floor. A night that still feels like you.",
+                  "href": "/weddings",
+                  "image": "/media-files/media/worlds/weddings-1536.webp",
+                  "imageAlt": "First dance dip"
+                },
+                {
+                  "title": "Corporate",
+                  "body": "Hit every cue. Move the room.",
+                  "href": "/corporate",
+                  "image": "/media-files/media/redesign/corporate-ces-wide-1280.webp",
+                  "imageAlt": "Corporate event"
+                },
+                {
+                  "title": "Media",
+                  "body": "Live footage and the performance archive.",
+                  "href": "/media",
+                  "image": "/media-files/media/archive/ys-packed-room.webp",
+                  "imageAlt": "Packed room"
+                }
+              ],
+              "variant": null,
+              "direction": null,
+              "tone": null,
+              "kind": null,
+              "context": null,
+              "routeKey": null,
+              "initialEventType": null,
+              "eventLabel": null,
+              "activePath": null,
+              "brand": null,
+              "label": null,
+              "captions": null,
+              "mobileSrc": null,
+              "category": null,
+              "showCredentialAssets": null,
+              "progress": null
+            },
+            "children": []
+          },
+          "creds": {
+            "type": "CredentialMarquee",
+            "props": {
+              "eyebrow": null,
+              "headline": "Credentials",
+              "body": null,
+              "mediaSrc": null,
+              "mediaAlt": null,
+              "poster": null,
+              "ctaLabel": null,
+              "ctaHref": null,
+              "items": [
+                {
+                  "title": "Arena nights",
+                  "body": null,
+                  "href": null,
+                  "image": null,
+                  "imageAlt": null
+                },
+                {
+                  "title": "Weddings",
+                  "body": null,
+                  "href": null,
+                  "image": null,
+                  "imageAlt": null
+                },
+                {
+                  "title": "Corporate galas",
+                  "body": null,
+                  "href": null,
+                  "image": null,
+                  "imageAlt": null
+                },
+                {
+                  "title": "Live stages",
+                  "body": null,
+                  "href": null,
+                  "image": null,
+                  "imageAlt": null
+                },
+                {
+                  "title": "Twin Cities",
+                  "body": null,
+                  "href": null,
+                  "image": null,
+                  "imageAlt": null
+                }
+              ],
+              "variant": null,
+              "direction": null,
+              "tone": null,
+              "kind": null,
+              "context": null,
+              "routeKey": null,
+              "initialEventType": null,
+              "eventLabel": null,
+              "activePath": null,
+              "brand": null,
+              "label": null,
+              "captions": null,
+              "mobileSrc": null,
+              "category": null,
+              "showCredentialAssets": null,
+              "progress": null
+            },
+            "children": []
+          },
+          "gallery": {
+            "type": "PhotoGallery",
+            "props": {
+              "eyebrow": null,
+              "headline": "From the floor",
+              "body": null,
+              "mediaSrc": null,
+              "mediaAlt": null,
+              "poster": null,
+              "ctaLabel": null,
+              "ctaHref": null,
+              "items": [
+                {
+                  "title": "Packed room",
+                  "body": null,
+                  "href": null,
+                  "image": "/media-files/media/archive/ys-packed-room.webp",
+                  "imageAlt": "Packed dance floor"
+                },
+                {
+                  "title": "Arena proof",
+                  "body": null,
+                  "href": null,
+                  "image": "/media-files/media/worlds/arena-1536.webp",
+                  "imageAlt": "Arena crowd"
+                },
+                {
+                  "title": "Private event",
+                  "body": null,
+                  "href": null,
+                  "image": "/media-files/media/archive/ys-private-event.webp",
+                  "imageAlt": "Private event"
+                }
+              ],
+              "variant": null,
+              "direction": null,
+              "tone": null,
+              "kind": null,
+              "context": null,
+              "routeKey": null,
+              "initialEventType": null,
+              "eventLabel": null,
+              "activePath": null,
+              "brand": null,
+              "label": null,
+              "captions": null,
+              "mobileSrc": null,
+              "category": null,
+              "showCredentialAssets": null,
+              "progress": null
+            },
+            "children": []
+          },
+          "shader": {
+            "type": "ShaderField",
+            "props": {
+              "eyebrow": null,
+              "headline": "Atmosphere",
+              "body": null,
+              "mediaSrc": "/media-files/media/worlds/nightlife-1536.webp",
+              "mediaAlt": "Nightlife",
+              "poster": null,
+              "ctaLabel": null,
+              "ctaHref": null,
+              "items": null,
+              "variant": null,
+              "direction": null,
+              "tone": "gold",
+              "kind": null,
+              "context": null,
+              "routeKey": null,
+              "initialEventType": null,
+              "eventLabel": null,
+              "activePath": null,
+              "brand": null,
+              "label": null,
+              "captions": null,
+              "mobileSrc": null,
+              "category": null,
+              "showCredentialAssets": null,
+              "progress": null
+            },
+            "children": []
+          },
+          "book": {
+            "type": "CompactPublicInquiry",
+            "props": {
+              "eyebrow": null,
+              "headline": "Check your date",
+              "body": "Share the date and room. Availability is confirmed by reply, never guaranteed by a form.",
+              "mediaSrc": null,
+              "mediaAlt": null,
+              "poster": null,
+              "ctaLabel": "Check your date",
+              "ctaHref": null,
+              "items": null,
+              "variant": null,
+              "direction": null,
+              "tone": null,
+              "kind": null,
+              "context": null,
+              "routeKey": null,
+              "initialEventType": null,
+              "eventLabel": null,
+              "activePath": null,
+              "brand": null,
+              "label": null,
+              "captions": null,
+              "mobileSrc": null,
+              "category": null,
+              "showCredentialAssets": null,
+              "progress": null
+            },
+            "children": []
+          }
+        }
+      },
+      "updatedAt": "2026-12-30T00:00:00.000Z",
+      "note": "initial local preview spec from source copy"
+    }
+  ]
+}
