@@ -12,8 +12,8 @@
     "eve:dev": "eve dev --no-ui",
     "eve:build": "eve build",
     "eve:info": "eve info",
-    "factory:bootstrap": "npm ci",
-    "factory:verify": "npm run validate && npm run proof && npm run typecheck && npm run build",
+    "bootstrap": "npm ci",
+    "verify": "node scripts/check-no-factory.mjs && npm run validate && npm run proof && npm run typecheck && npm run build",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
