@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { staffAuth } from "../../lib/staff";
+import { isStaffEmail, staffAuth } from "../../lib/staff";
 
 async function signIn(form: FormData) {
   "use server";
@@ -12,10 +12,7 @@ async function signIn(form: FormData) {
       ? String(form.get("email")).trim().toLowerCase()
       : jar.get("djys-login")?.value;
   if (!auth || !email) redirect("/dashboard?failed=1");
-  if (
-    !/^[a-z0-9._+-]+@makeithappenentllc\.com$/.test(email) &&
-    email !== process.env.DJYS_STAFF_EMAIL?.toLowerCase()
-  )
+  if (!isStaffEmail(email, process.env.DJYS_STAFF_EMAIL))
     redirect("/dashboard?failed=1");
   if (otp === null) {
     {

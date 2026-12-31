@@ -13,4 +13,6 @@ for (const d of docs) for (const v of d.versions) {
 // strictness: unknown prop + unknown component must fail
 const bad = { root: "x", elements: { x: { type: "CinemaHome", props: { nope: 1 }, children: [] } } };
 if (catalog.validate(bad as never).success) { console.error("FAIL strict props"); process.exit(1); }
+const bad2 = { root: "x", elements: { x: { type: "ArrowMark", props: { headline: "irrelevant" }, children: [] } } };
+if (catalog.validate(bad2 as never).success) { console.error("FAIL per-entry props"); process.exit(1); }
 console.log(`catalog entries=${catalogComponentNames.length} (source public=${catalogEntries.length} + media=${MEDIA_COMPONENTS.length}) media=${media.length} specs=${docs.length} versions=${versions} ALL VALID`);

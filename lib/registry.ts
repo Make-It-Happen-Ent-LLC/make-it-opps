@@ -5,7 +5,7 @@ import { CinemaHome, WorldSelector } from "./cinema/CinemaHome.tsx";
 import { ShaderField } from "./cinema/ShaderField.tsx";
 import React from "react";
 import { catalogEntries, MEDIA_COMPONENTS, type SectionProps } from "./catalog.ts";
-import { NavIsland, GalleryIsland, AccordionIsland } from "./islands.ts";
+import { NavIsland, GalleryIsland, AccordionIsland, BookingFormIsland } from "./islands.ts";
 import { resolveMediaUrl, mediaSource } from "./media-url.ts";
 const h = React.createElement;
 type Ctx = { props: SectionProps; children?: React.ReactNode };
@@ -56,14 +56,7 @@ const section = (name: string, level = 2) => ({ props: p, children }: Ctx) =>
 function booking(name: string) {
   return ({ props: p, children }: Ctx) => h("section", { className: "section booking", "data-component": name, id: "availability" },
     ...head(p),
-    h("form", { method: "get", action: "/booking", "aria-label": p.headline ?? "Check availability" },
-      h("label", null, "Event type", h("select", { name: "event", defaultValue: p.initialEventType ?? "" },
-        h("option", { value: "" }, "Choose…"), h("option", { value: "wedding" }, "Wedding"),
-        h("option", { value: "corporate" }, "Corporate"), h("option", { value: "live" }, "Live / arena"))),
-      h("label", null, "Event date", h("input", { name: "date", type: "date" })),
-      h("label", null, "City / venue", h("input", { name: "venue", type: "text", autoComplete: "off" })),
-      h("button", { type: "submit" }, p.ctaLabel ?? "Check your date"),
-      h("p", { className: "note" }, "Local preview: this form does not submit or store customer data.")),
+    h(BookingFormIsland, { initialEventType: p.initialEventType, ctaLabel: p.ctaLabel, label: p.headline ?? "Check availability" }),
     children);
 }
 

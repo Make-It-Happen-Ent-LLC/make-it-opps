@@ -29,3 +29,15 @@ typed broker/Port governed transitions (provision/branch/env.wire/
 role.lease), never raw SQL, never factory tables/data here. Product
 runtime has no factory/Port dependency. `npm run verify` runs
 `scripts/check-no-factory.mjs` and fails closed on residue.
+
+Booking leads: public form -> POST /api/leads -> render.leads via Data API
+anonymous insert (RLS stage='new' only, honeypot + rate limit + idempotent
+submission_key). Data API client (lib/data-api.ts) fails closed when
+NEON_DATA_API_URL is missing or on a different Neon branch than
+NEON_AUTH_BASE_URL (stale-env guard); staff-gated GET /api/health reports
+wiring booleans + anon published-spec count. Catalog entries carry
+per-component prop subsets + typed navigate/submitInquiry actions
+(scripts/unit-proof.ts). Remaining live gate: provision Data API on the
+preview branch (anonymous-role reconciliation) + replace stale
+NEON_DATA_API_URL branch env, and staff sign-up -> DJYS_STAFF_IDS/EMAIL
+branch-scoped env; code fails closed until then.

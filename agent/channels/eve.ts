@@ -1,5 +1,6 @@
 import { eveChannel } from "eve/channels/eve";
 import { localDev, type AuthFn } from "eve/channels/auth";
+import { isStaffId } from "../../lib/staff-allowlist";
 
 const staff: AuthFn = async (request) => {
   const base = process.env.NEON_AUTH_BASE_URL;
@@ -14,7 +15,7 @@ const staff: AuthFn = async (request) => {
   const data = await response.json();
   const id = data?.user?.id;
   if (data?.user?.emailVerified !== true || typeof id !== "string" || !id || data?.session?.userId !== id ||
-      !process.env.DJYS_STAFF_IDS?.split(",").some(value => value.trim() === id)) return null;
+      !isStaffId(id, process.env.DJYS_STAFF_IDS)) return null;
   return { authenticator: "neon", principalId: id, subject: id,
     principalType: "user", attributes: {} };
 };

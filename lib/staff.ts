@@ -1,4 +1,6 @@
 import { createNeonAuth } from "@neondatabase/auth/next/server";
+import { isStaffId } from "./staff-allowlist.ts";
+export { parseStaffIds, isStaffId, isStaffEmail } from "./staff-allowlist.ts";
 
 export function staffAuth() {
   const baseUrl = process.env.NEON_AUTH_BASE_URL;
@@ -7,7 +9,7 @@ export function staffAuth() {
 }
 
 export function allowedStaff(id?: string) {
-  return !!id && !!process.env.DJYS_STAFF_IDS?.split(",").some(value => value.trim() === id);
+  return isStaffId(id, process.env.DJYS_STAFF_IDS);
 }
 
 export async function staffId() {

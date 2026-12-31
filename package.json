@@ -8,7 +8,7 @@
     "build": "next build",
     "start": "next start -p 4317",
     "validate": "node scripts/validate.ts",
-    "proof": "node --import tsx --import ./scripts/css-proof.mjs scripts/render-proof.ts && node --import tsx --import ./scripts/css-proof.mjs scripts/editor-proof.ts",
+    "proof": "node --import tsx scripts/unit-proof.ts && node --import tsx --import ./scripts/css-proof.mjs scripts/render-proof.ts && node --import tsx --import ./scripts/css-proof.mjs scripts/editor-proof.ts",
     "eve:dev": "eve dev --no-ui",
     "eve:build": "eve build",
     "eve:info": "eve info",
@@ -16,7 +16,8 @@
     "factory:bootstrap": "npm run bootstrap",
     "factory:verify": "npm run verify",
     "verify": "node scripts/check-no-factory.mjs && npm run validate && npm run proof && npm run typecheck && npm run build",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx scripts/unit-proof.ts"
   },
   "dependencies": {
     "@fontsource-variable/instrument-sans": "^6.0.1",

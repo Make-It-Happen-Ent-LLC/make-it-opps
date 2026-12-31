@@ -1,5 +1,6 @@
 import { fileStore, type SpecStore } from "./store.ts";
 import { neonFor } from "./neon-store.ts";
+import { isStaffId } from "./staff-allowlist.ts";
 
 // Specs are authoritative in the DJ YS product DB when
 // DATABASE_AUTHENTICATED_URL is set (Neon preview branch locally, product DB
@@ -24,7 +25,7 @@ export const specStore: SpecStore =
 
 export function staffStore(id?: string): SpecStore {
   if (process.env.NODE_ENV !== "production") return specStore;
-  if (!id || !process.env.DJYS_STAFF_IDS?.split(",").some(value => value.trim() === id)) {
+  if (!id || !isStaffId(id, process.env.DJYS_STAFF_IDS)) {
     throw new Error("Staff session required");
   }
   return specStoreBackend === "neon" ? neonFor(id) : productionMissingDb;
